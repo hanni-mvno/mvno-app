@@ -51,6 +51,16 @@ export function pickOfficialTargets(records, state, { forced = new Set(), max = 
   return due.slice(0, max);
 }
 
+/** 파일 앞부분으로 이미지 종류 확인(PNG·JPEG·GIF·WEBP), 아니면 null */
+export function sniffImage(buf) {
+  if (buf.length < 12) return null;
+  if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) return 'image/png';
+  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return 'image/jpeg';
+  if (buf.subarray(0, 4).toString('latin1') === 'GIF8') return 'image/gif';
+  if (buf.subarray(0, 4).toString('latin1') === 'RIFF' && buf.subarray(8, 12).toString('latin1') === 'WEBP') return 'image/webp';
+  return null;
+}
+
 function extOf(type, url) {
   if (/png/i.test(type)) return 'png';
   if (/jpe?g/i.test(type)) return 'jpg';
@@ -114,7 +124,7 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
     try {
       extracted = extractOfficial(t.slug, got.body.toString('utf8'), usedUrl);
       read = readOfficial(extracted);
-      entry = { status: 'ok', lastStatus: 'ok', triedAt, fetchedAt: triedAt, url: usedUrl, contentSha, start: extracted.start, end: extracted.end, title: extracted.title, images: prev.contentSha === contentSha ? prev.images ?? [] : [] };
+      entry = { status: 'ok', lastStatus: 'ok', triedAt, fetchedAt: triedAt, url: usedUrl, contentSha, start: extracted.start, end: extracted.end, title: extracted.title, images: prev.contentSha === contentSha ? (prev.images ?? []).filter((i) => i.sha) : [] }; // 실패한 이미지는 다음 확인 때 다시
       report.ok.push(t.key);
       if (changed) report.changed.push(`${t.key} ${extracted.title}`);
     } catch (e) {
@@ -133,7 +143,11 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
         if (budget <= 0) { report.images.skipped++; continue; }
         await wait(imageGapMs);
         try {
-          const img = await getOnce(url, { accept: /^image\//i, maxBytes: Math.min(IMAGE_MAX_BYTES, budget), fetchImpl });
+          // 헬로 CDN은 형식(content-type)을 안 보내는 경우가 있어 비어 있으면 파일 앞부분으로 확인
+          const img = await getOnce(url, { accept: /^(image\/|$)/i, maxBytes: Math.min(IMAGE_MAX_BYTES, budget), fetchImpl });
+          const sniffed = sniffImage(img.body);
+          if (!sniffed) throw new FetchError('type', `이미지가 아님(${img.type || '형식 없음'})`);
+          if (!img.type) img.type = sniffed;
           const sha = sha256(img.body);
           const file = join('snapshots', 'official-img', t.slug, `${sha}.${extOf(img.type, url)}`);
           if (!existsSync(join(archiveDir, file))) {

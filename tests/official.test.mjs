@@ -225,6 +225,7 @@ function fakeFetch(routes, calls) {
 const SK_ING = 'https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=abc';
 const SK_END = 'https://www.sk7mobile.com/bnef/event/eventEndView.do?cntId=abc';
 const SK_IMG = 'https://www.sk7mobile.com/telink/upload/event/1/main.png';
+const PNG = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 1, 2]);
 const ACTIVE_SK7 = SK7_HTML.replace('2026-11-06 ~ 2026-11-10', '2026-12-01 ~ 2026-12-31');
 
 test('대상 고르기: 새 것·바뀐 것 먼저, 20시간 안 지난 것은 건너뜀, 끝난 행사는 다시 안 봄', () => {
@@ -244,7 +245,7 @@ test('대상 고르기: 새 것·바뀐 것 먼저, 20시간 안 지난 것은 �
 test('수집: SK세븐 진행(302) → 종료 페이지, 원문·이미지 보관, 다시 실행하면 요청 없음', async () => {
   const arc = mkdtempSync(join(tmpdir(), 'arc-'));
   const calls = [];
-  const routes = { [SK_ING]: { status: 302 }, [SK_END]: { body: ACTIVE_SK7, type: 'text/html;charset=UTF-8' }, [SK_IMG]: { body: new Uint8Array([137, 80, 78, 71, 1, 2, 3]), type: 'image/png' } };
+  const routes = { [SK_ING]: { status: 302 }, [SK_END]: { body: ACTIVE_SK7, type: 'text/html;charset=UTF-8' }, [SK_IMG]: { body: PNG, type: 'image/png' } };
   const now = () => new Date('2026-12-03T10:00:00Z');
   const recs = [{ slug: 'sk7mobile', extId: 'abc', startDate: '2026-11-06', endDate: '2026-11-10' }];
   const r1 = await runOfficial({ archiveDir: arc, records: recs, gapMs: 0, imageGapMs: 0, fetchImpl: fakeFetch(routes, calls), now });
@@ -289,6 +290,24 @@ test('수집: 접속 실패는 지난 읽기 결과를 지우지 않음, 읽기 
   assert.equal(res3.status, 'read_fail');
   assert.equal(readdirSync(join(arc2, 'snapshots', 'official', 'sk7mobile', 'abc')).length, 1);
   assert.equal(officialSummary({ slug: 'sk7mobile' }, res3).status, 'read_fail');
+});
+
+test('수집: 형식 없는 이미지는 파일 앞부분으로 확인, 실패한 이미지는 다음 확인 때 다시', async () => {
+  const arc = mkdtempSync(join(tmpdir(), 'arc-'));
+  const recs = [{ slug: 'sk7mobile', extId: 'abc', startDate: '2026-12-01', endDate: '2026-12-31' }];
+  let imgOk = false;
+  const fetchImpl = async (url) => {
+    if (url === SK_ING) return new Response(ACTIVE_SK7, { headers: { 'content-type': 'text/html' } });
+    if (url === SK_IMG) return imgOk ? new Response(PNG) : new Response('<html>오류</html>', { headers: { 'content-type': '' } });
+    return new Response('x', { status: 404, headers: { 'content-type': 'text/html' } });
+  };
+  const r1 = await runOfficial({ archiveDir: arc, records: recs, gapMs: 0, imageGapMs: 0, fetchImpl, now: () => new Date('2026-12-03T10:00:00Z') });
+  assert.equal(r1.images.failed, 1);
+  imgOk = true;
+  const r2 = await runOfficial({ archiveDir: arc, records: recs, gapMs: 0, imageGapMs: 0, fetchImpl, now: () => new Date('2026-12-04T08:00:00Z') });
+  assert.equal(r2.images.saved, 1);
+  const res = JSON.parse(readFileSync(join(arc, 'official', 'sk7mobile', 'abc.json'), 'utf8'));
+  assert.equal(res.images.filter((i) => i.sha).length, 1);
 });
 
 test('수집: 헬로는 JSON을 POST로(행사 번호만 보냄)', async () => {
