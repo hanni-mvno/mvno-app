@@ -68,6 +68,8 @@ input:disabled,select:disabled{background:#f1f3f6;color:var(--sub)}
 .discbox li[aria-current="true"]{background:var(--soft)}
 ul.plain{margin:.4rem 0 0;padding-left:1.1rem;font-size:.85rem;line-height:1.45}
 #ndResult .ntab td,#ndResult .ntab th{white-space:nowrap}
+#ndResult .holdbox{margin-top:.8rem;border-top:1px solid #e6ecf3;padding-top:.6rem}
+#ndResult .holdbox h4{margin:.2rem 0 .4rem}
 #ndResult .warn{color:var(--unk);font-size:.85rem}
 .discbox li{padding:.45rem 0;border-top:1px solid #e6ecf3}
 .discbox li .t{font-weight:600;line-height:1.35}

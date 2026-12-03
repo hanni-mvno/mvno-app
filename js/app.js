@@ -6,6 +6,7 @@ import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { DEFAULT_MODELS, isKeyShape, maskKey, keyKind, testConnection, testImageUrl, readEventImages } from './ai.mjs';
 import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES } from '../lib/interpret/reading.mjs';
+import { holdAll } from '../lib/interpret/hold.mjs';
 import { buildRecord } from '../collector/record.mjs';
 
 const S = {
@@ -76,10 +77,13 @@ function renderDiscovered() {
     const rd = S.reads[newKeyOf(e)];
     const tot = rd ? planTotals(rd.result) : null;
     const best = tot ? Math.max(...tot.map((t) => t.total)) : 0;
+    let calc = null;
+    try { calc = rd ? holdAll(rd.result, { joinDate: rd.joinDate || todayStr(), threshold: S.prefs.threshold }).best : null; } catch { calc = null; }
     return el('li', { 'aria-current': String(newKeyOf(e) === S.newKey) }, el('button', { type: 'button', onclick: () => openNew(e, true) },
       el('div', { class: 't', text: e.title || `행사 ${e.extId}` }),
       el('div', { class: 's' },
         rd ? el('span', { class: `badge ${rd.confirmedAt ? 'okb' : 'warnb'}`, text: rd.confirmedAt ? `✔ 판독 확인${best ? ` · 사은품 ${won(best)}원` : ''}` : `판독 확인 전${best ? ` · 사은품 ${won(best)}원?` : ''}` }) : null,
+        calc ? el('span', { class: `badge ${calc.recommend.avg >= S.prefs.threshold ? 'okb' : 'gray'}`, text: `월 ${signed(calc.recommend.avg)}원 · ${calc.recommend.months}개월${rd.confirmedAt ? '' : '?'}`, title: `판독 값으로 계산(친구초대 제외, 가입월 일할). ${calc.name}, ${calc.recommend.untilYm}까지 유지 → ${calc.recommend.moveYm} 번호이동` }) : null,
         el('span', { class: 'badge', text: e.carrier }),
         el('span', { class: 'badge gray', text: '쌀먹에 없음' }),
         left ? el('span', { class: `badge ${e.daysLeft <= 2 ? 'warnb' : 'gray'}`, text: left }) : null,
@@ -138,6 +142,40 @@ async function renderNew() {
   $('ndReadBtns').replaceChildren(...btns);
   renderReadResult(rd);
 }
+/** 유지 기간·월 평균 계산(F-4): 그달 이득이 기준 이상이면 유지, 가입월 일할 */
+function holdSection(rd) {
+  const join = rd.joinDate || todayStr();
+  const thr = S.prefs.threshold;
+  let calc;
+  try { calc = holdAll(rd.result, { joinDate: join, threshold: thr }); } catch (err) { return el('p', { class: 'warn', text: `계산 실패: ${err.message}` }); }
+  const dateIn = el('input', { type: 'date', value: join, 'aria-label': '가입(개통) 예정일', onchange: (ev) => { const v = ev.target.value; if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return; rd.joinDate = v === todayStr() ? null : v; saveReads(); renderReadResult(rd); renderDiscovered(); } });
+  const th = (t) => el('th', { text: t });
+  const td = (t, cls = '') => el('td', { text: t ?? '', class: cls });
+  const ymK = (s) => `${Number(s.slice(2, 4))}년 ${Number(s.slice(5))}월`;
+  const sum = el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
+    el('thead', {}, el('tr', {}, th('요금제'), th('추천 유지'), th('월 평균'), th('누적 이득'), th('쌀먹식(평균 최대)'))),
+    el('tbody', {}, ...calc.plans.map((p) => p.ok
+      ? el('tr', { class: calc.best && p.name === calc.best.name ? 'sel' : '' },
+        td(`${calc.best && p.name === calc.best.name ? '★ ' : ''}${p.name}`),
+        td(`${ymK(p.recommend.untilYm)}까지 ${p.recommend.months}개월 → ${ymK(p.recommend.moveYm)} 이동`),
+        td(`${signed(p.recommend.avg)}원`, p.recommend.avg >= thr ? 'pos' : 'neg'),
+        td(`${signed(p.recommend.cum)}원`),
+        td(p.ssalmukStyle.k === p.recommend.k ? '같음' : `${p.ssalmukStyle.months}개월 · ${signed(p.ssalmukStyle.avg)}원`))
+      : el('tr', {}, td(p.name), td(`계산 불가: ${p.reason}`), td(''), td(''), td(''))))));
+  const b = calc.best;
+  const monthly = b ? el('details', {}, el('summary', { text: `달별 이득 보기(${b.name})` }), el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
+    el('thead', {}, el('tr', {}, th('달'), th('요금'), th('사은품'), th('그달 이득'), th('누적'), th('월 평균'))),
+    el('tbody', {}, ...b.rows.map((r) => el('tr', { class: r.k === b.recommend.k ? 'sel' : '' },
+      td(`${ymK(r.ym)}${r.k === 0 ? ' (일할)' : ''}`), td(won(r.fee)), td(r.gift ? won(r.gift) : '—'),
+      td(signed(r.gain), r.k > 0 && r.gain < thr ? 'neg' : ''), td(signed(r.cum)), td(signed(r.avg)))))))) : null;
+  const warns = [...new Set(calc.plans.flatMap((p) => p.warnings ?? []))];
+  return el('div', { class: 'holdbox' },
+    el('h4', { text: '유지 기간·월 평균(판독 값으로 계산)' }),
+    el('label', { class: 'f' }, '가입(개통) 예정일 ', dateIn),
+    el('p', { class: 'hint', text: `그달 받는 사은품 − 그달 요금이 기준(${won(thr)}원) 이상인 동안 유지하고, 기준 밑으로 떨어지기 전에 번호이동하는 것으로 계산합니다. 가입월 요금은 일할, 사은품은 지급되는 달에 셉니다(지급일에 회선 유지 필요). 판독이 '확인 전'이면 숫자도 추정입니다.` }),
+    sum, monthly,
+    ...warns.map((w) => el('p', { class: 'warn', text: `⚠ ${w}` })));
+}
 function renderReadResult(rd) {
   const box = $('ndResult');
   if (!rd) { box.replaceChildren(); return; }
@@ -154,8 +192,9 @@ function renderReadResult(rd) {
     el('tbody', {}, ...r.benefits.map((b) => el('tr', { class: b.friend ? 'gray' : '' }, td(`${b.friend ? '(친구초대) ' : ''}${b.name}`), td(b.medium), td(b.perMonth === null ? '?' : won(b.perMonth)), td(b.months === null ? '?' : `${b.months}`), td(b.total === null ? '?' : won(b.total)), td(fmtPlans(b.plans)), td(b.when ?? ''))))));
   const feeNotes = r.plans.filter((p) => p.feeNote).map((p) => `${p.name}: ${p.feeNote}`);
   box.replaceChildren(
-    el('p', { class: 'hint', text: `${fmtTime(rd.at)} · ${rd.model} · 이미지 ${rd.images.length}장 판독. 월 평균(요금 빼기)은 아직 계산하지 않습니다(F-4). 현물·요금할인은 합계에서 뺌.` }),
+    el('p', { class: 'hint', text: `${fmtTime(rd.at)} · ${rd.model} · 이미지 ${rd.images.length}장 판독. 현물·요금할인·친구초대는 합계에서 뺌.` }),
     planTab, benTab,
+    holdSection(rd),
     ...feeNotes.map((t) => el('p', { class: 'hint', text: `요금 표기: ${t}` })),
     ...r.warnings.map((w) => el('p', { class: 'warn', text: `⚠ ${w}` })),
     ...r.notes.map((n) => el('p', { class: 'hint', text: `AI 메모: ${n}` })));
