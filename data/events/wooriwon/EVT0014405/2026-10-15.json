@@ -13,7 +13,7 @@
   "url": "https://ssalmuk.life/events/wooriwon/EVT0014405/2026-10-15",
   "fetchedAt": "2026-12-03T09:50:15.392Z",
   "lastmod": "2026-10-18",
-  "parserVersion": "ssalmuk-1",
+  "parserVersion": "ssalmuk-2",
   "contentSha": "6ce8b95cdf446a2ec507784e8df657ef589bca6ddf41a594f92d92f99daaab2f"
  },
  "official": [],
@@ -122,6 +122,34 @@
    "text": "추가할인 1,500원은 요금제 유지 시 제공"
   }
  ],
+ "summary": {
+  "rows": [
+   {
+    "name": "청년드림 5GB+",
+    "feeRaw": "8,100",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "64,800",
+    "giftTotalRaw": "240,000",
+    "profitRaw": "+175,200",
+    "best": true,
+    "giftLines": [
+     "요금제 꿀머니 30,000원 x 6개월",
+     "요금제 웰컴리워드 네이버페이 (1회) 30,000원 x 1개월",
+     "요금제 멤버십 쿠폰 5,000원 x 6개월"
+    ]
+   }
+  ],
+  "holdRaw": "8",
+  "feeTotalRaw": "64,800원",
+  "giftTotalRaw": "240,000원",
+  "giftLines": [
+   "요금제 꿀머니 30,000원 x 6개월",
+   "요금제 웰컴리워드 네이버페이 (1회) 30,000원 x 1개월",
+   "요금제 멤버십 쿠폰 5,000원 x 6개월"
+  ],
+  "profitRaw": "+175,200원 · 쌀먹",
+  "monthlyRaw": "+21,900원"
+ },
  "conditions": [
   {
    "type": "retention",

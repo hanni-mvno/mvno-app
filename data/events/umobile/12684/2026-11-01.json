@@ -13,7 +13,7 @@
   "url": "https://ssalmuk.life/events/umobile/12684/2026-11-01",
   "fetchedAt": "2026-12-03T09:49:32.924Z",
   "lastmod": "2026-11-09",
-  "parserVersion": "ssalmuk-1",
+  "parserVersion": "ssalmuk-2",
   "contentSha": "27657c2ab5d9bf2fba96dfa3bdf7a68d4284a5caefc1b07417904f0c3c12efc1"
  },
  "official": [
@@ -132,6 +132,57 @@
    "text": "요금제 쿠폰 유효기간: 지급일 기준 익월 말까지"
   }
  ],
+ "summary": {
+  "rows": [
+   {
+    "name": "5G (15GB+/300분)",
+    "feeRaw": "16,900",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "135,200",
+    "giftTotalRaw": "180,000",
+    "profitRaw": "+44,800",
+    "best": false,
+    "giftLines": [
+     "요금제 네이버페이 #2 30,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "플러스알파 (7GB+/통화기본)",
+    "feeRaw": "17,500",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "140,000",
+    "giftTotalRaw": "236,000",
+    "profitRaw": "+96,000",
+    "best": true,
+    "giftLines": [
+     "요금제 네이버페이 #2 30,000원 x 6개월",
+     "요금제 윌 야쿠르트 7,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "플러스알파 (1GB+/통화기본)",
+    "feeRaw": "11,500",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "92,000",
+    "giftTotalRaw": "176,000",
+    "profitRaw": "+84,000",
+    "best": false,
+    "giftLines": [
+     "요금제 네이버페이 #1 20,000원 x 6개월",
+     "요금제 윌 야쿠르트 7,000원 x 8개월"
+    ]
+   }
+  ],
+  "holdRaw": "8",
+  "feeTotalRaw": "140,000원",
+  "giftTotalRaw": "236,000원",
+  "giftLines": [
+   "요금제 네이버페이 #2 30,000원 x 6개월",
+   "요금제 윌 야쿠르트 7,000원 x 8개월"
+  ],
+  "profitRaw": "+96,000원 · 쌀먹",
+  "monthlyRaw": "+12,000원"
+ },
  "conditions": [
   {
    "type": "code",

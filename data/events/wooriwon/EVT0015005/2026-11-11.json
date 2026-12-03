@@ -13,7 +13,7 @@
   "url": "https://ssalmuk.life/events/wooriwon/EVT0015005/2026-11-11",
   "fetchedAt": "2026-12-03T09:49:29.691Z",
   "lastmod": "2026-11-12",
-  "parserVersion": "ssalmuk-1",
+  "parserVersion": "ssalmuk-2",
   "contentSha": "92ced486e29964fdf13c700181fe54b65712bb6399c69d4d1828767fbc86134c"
  },
  "official": [],
@@ -106,6 +106,34 @@
    "text": "부터 60일 · bhc 뿌링클+콜라 1.25L 모바일 쿠폰 경품은 2027.2.19(금), Npay 포인트 30,000원 / 50,000원 경품은 2027.3.18(목) 이내로 발송될 예정으로, 당사(우리은행) 및 제휴 업체의 사정에 따라 변경될 수 있습니다. · 쿠폰 사용 방법은 쿠폰 발송 시 발송되는 세부내용을 참고하"
   }
  ],
+ "summary": {
+  "rows": [
+   {
+    "name": "우리WON LTE 500MB/50분",
+    "feeRaw": "2,100",
+    "holdRaw": "5개월",
+    "feeTotalRaw": "10,500",
+    "giftTotalRaw": "105,000",
+    "profitRaw": "+94,500",
+    "best": true,
+    "giftLines": [
+     "요금제 이벤트 꿀머니 10,000원 x 3개월",
+     "요금제 블랙프라이데이 네이버페이 (1회) 50,000원 x 1개월",
+     "요금제 멤버십 쿠폰 5,000원 x 5개월"
+    ]
+   }
+  ],
+  "holdRaw": "5",
+  "feeTotalRaw": "10,500원",
+  "giftTotalRaw": "105,000원",
+  "giftLines": [
+   "요금제 이벤트 꿀머니 10,000원 x 3개월",
+   "요금제 블랙프라이데이 네이버페이 (1회) 50,000원 x 1개월",
+   "요금제 멤버십 쿠폰 5,000원 x 5개월"
+  ],
+  "profitRaw": "+94,500원 · 쌀먹",
+  "monthlyRaw": "+18,900원"
+ },
  "conditions": [
   {
    "type": "other",

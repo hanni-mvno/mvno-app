@@ -13,7 +13,7 @@
   "url": "https://ssalmuk.life/events/hellomobile/8791/2026-10-14",
   "fetchedAt": "2026-12-03T09:50:28.429Z",
   "lastmod": "2026-10-14",
-  "parserVersion": "ssalmuk-1",
+  "parserVersion": "ssalmuk-2",
   "contentSha": "cf4e5fec48fc2c5cbffa6a7519482791198e693265ebbb2bb7470666e842325a"
  },
  "official": [
@@ -94,6 +94,42 @@
    "text": "네이버페이 타임딜 사은품: 1회차 26년 11월 23일, 2~6회차 매월 23일 지급"
   }
  ],
+ "summary": {
+  "rows": [
+   {
+    "name": "보편 안심 유심 5GB 100분",
+    "feeRaw": "13,500",
+    "holdRaw": "7개월",
+    "feeTotalRaw": "94,500",
+    "giftTotalRaw": "180,000",
+    "profitRaw": "+85,500",
+    "best": true,
+    "giftLines": [
+     "공통 프로모션코드 타임딜 사은품 30,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "The 착한 데이터 유심 300MB",
+    "feeRaw": "14,900",
+    "holdRaw": "7개월",
+    "feeTotalRaw": "104,300",
+    "giftTotalRaw": "180,000",
+    "profitRaw": "+75,700",
+    "best": false,
+    "giftLines": [
+     "공통 프로모션코드 타임딜 사은품 30,000원 x 6개월"
+    ]
+   }
+  ],
+  "holdRaw": "7",
+  "feeTotalRaw": "94,500원",
+  "giftTotalRaw": "180,000원",
+  "giftLines": [
+   "공통 프로모션코드 타임딜 사은품 30,000원 x 6개월"
+  ],
+  "profitRaw": "+85,500원 · 쌀먹",
+  "monthlyRaw": "+12,214원"
+ },
  "conditions": [
   {
    "type": "code",

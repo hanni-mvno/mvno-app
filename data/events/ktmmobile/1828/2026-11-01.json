@@ -13,7 +13,7 @@
   "url": "https://ssalmuk.life/events/ktmmobile/1828/2026-11-01",
   "fetchedAt": "2026-12-03T09:49:46.003Z",
   "lastmod": "2026-11-06",
-  "parserVersion": "ssalmuk-1",
+  "parserVersion": "ssalmuk-2",
   "contentSha": "4d356bf03eada0e6809cd147fe8c06d57676de37ac41b419fc1d13452328a67a"
  },
  "official": [
@@ -136,6 +136,36 @@
    "text": "친구초대 피추천인: 가입월+2개월부터 매월 말 지급 (월 5천원 x 6개월)"
   }
  ],
+ "summary": {
+  "rows": [
+   {
+    "name": "22GB+ 맘껏",
+    "feeRaw": "18,500",
+    "holdRaw": "11개월",
+    "feeTotalRaw": "203,500",
+    "giftTotalRaw": "295,000",
+    "profitRaw": "+91,500",
+    "best": true,
+    "giftLines": [
+     "공통 바로배송유심/바로유심 가입 사은품 (1회) 10,000원 x 2개월",
+     "요금제 매달 5천원 쿠폰 5,000원 x 11개월",
+     "요금제 M 이벤트 코드 M마켓 포인트 #3 20,000원 x 9개월",
+     "요금제 친구초대 피추천인 M마켓 포인트 5,000원 x 6개월"
+    ]
+   }
+  ],
+  "holdRaw": "11",
+  "feeTotalRaw": "203,500원",
+  "giftTotalRaw": "295,000원",
+  "giftLines": [
+   "공통 바로배송유심/바로유심 가입 사은품 (1회) 10,000원 x 2개월",
+   "요금제 매달 5천원 쿠폰 5,000원 x 11개월",
+   "요금제 M 이벤트 코드 M마켓 포인트 #3 20,000원 x 9개월",
+   "요금제 친구초대 피추천인 M마켓 포인트 5,000원 x 6개월"
+  ],
+  "profitRaw": "+91,500원 · 쌀먹",
+  "monthlyRaw": "+8,318원"
+ },
  "conditions": [
   {
    "type": "code",

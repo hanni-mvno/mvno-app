@@ -14,13 +14,23 @@
    ],
    "plans": 6,
    "benefits": 7,
+   "ss": {
+    "plan": "5G 데이터 충분 3GB/200분",
+    "hold": 8,
+    "profit": 126800,
+    "monthlyFull": 15850,
+    "monthly": 15850,
+    "friend": 0,
+    "naverPay": 0,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:08.184Z",
    "official": "ok",
    "officialActive": false,
    "officialMatch": "different",
    "officialCurrent": "2026-11-26~2026-11-26",
-   "rev": "315ccbc66417",
+   "rev": "094e7f512e81",
    "path": "events/ktmmobile/1764/2026-11-27.json"
   },
   {
@@ -35,13 +45,23 @@
    ],
    "plans": 3,
    "benefits": 5,
+   "ss": {
+    "plan": "보편 안심 유심 10GB 100분",
+    "hold": 7,
+    "profit": 140500,
+    "monthlyFull": 20071,
+    "monthly": 20071,
+    "friend": 0,
+    "naverPay": 270000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:23.107Z",
    "official": "read_fail",
    "officialActive": false,
    "officialMatch": null,
    "officialCurrent": null,
-   "rev": "82bc632aba65",
+   "rev": "30d943dff688",
    "path": "events/hellomobile/9013/2026-11-19.json"
   },
   {
@@ -56,13 +76,23 @@
    ],
    "plans": 6,
    "benefits": 7,
+   "ss": {
+    "plan": "5G 데이터 충분 3GB/200분",
+    "hold": 8,
+    "profit": 156800,
+    "monthlyFull": 19600,
+    "monthly": 19600,
+    "friend": 0,
+    "naverPay": 0,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:11.968Z",
    "official": "ok",
    "officialActive": false,
    "officialMatch": "same",
    "officialCurrent": "2026-11-26~2026-11-26",
-   "rev": "abc287d50a14",
+   "rev": "b39cfe660e0c",
    "path": "events/ktmmobile/1764/2026-11-17.json"
   },
   {
@@ -77,13 +107,23 @@
    ],
    "plans": 14,
    "benefits": 7,
+   "ss": {
+    "plan": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+    "hold": 8,
+    "profit": 147000,
+    "monthlyFull": 18375,
+    "monthly": 18375,
+    "friend": 0,
+    "naverPay": 35000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:26.356Z",
    "official": "ok",
    "officialActive": false,
    "officialMatch": "different",
    "officialCurrent": "2026-11-17~2026-11-30",
-   "rev": "f8b42e76d7d2",
+   "rev": "2e4df28533bd",
    "path": "events/ktmmobile/1818/2026-11-11.json"
   },
   {
@@ -96,13 +136,23 @@
    "codes": [],
    "plans": 1,
    "benefits": 3,
+   "ss": {
+    "plan": "우리WON LTE 500MB/50분",
+    "hold": 5,
+    "profit": 94500,
+    "monthlyFull": 18900,
+    "monthly": 18900,
+    "friend": 0,
+    "naverPay": 50000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:29.691Z",
    "official": "none",
    "officialActive": false,
    "officialMatch": null,
    "officialCurrent": null,
-   "rev": "ded365894e03",
+   "rev": "c0fd5c400b9f",
    "path": "events/wooriwon/EVT0015005/2026-11-11.json"
   },
   {
@@ -117,13 +167,23 @@
    ],
    "plans": 28,
    "benefits": 8,
+   "ss": {
+    "plan": "쿠폰팩 유심 7GB",
+    "hold": 8,
+    "profit": 158360,
+    "monthlyFull": 19795,
+    "monthly": 8545,
+    "friend": 90000,
+    "naverPay": 180000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:18.797Z",
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "4ad46adda467",
+   "rev": "8cc8cb2c60d6",
    "path": "events/hellomobile/586/2026-11-09.json"
   },
   {
@@ -138,13 +198,23 @@
    ],
    "plans": 5,
    "benefits": 13,
+   "ss": {
+    "plan": "현대홈쇼핑 유심 7GB",
+    "hold": 8,
+    "profit": 194200,
+    "monthlyFull": 24275,
+    "monthly": 13025,
+    "friend": 90000,
+    "naverPay": 230000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:15.373Z",
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "f5b4c7ea5971",
+   "rev": "7fa400a1e0cb",
    "path": "events/hellomobile/8231/2026-11-09.json"
   },
   {
@@ -159,13 +229,23 @@
    ],
    "plans": 3,
    "benefits": 2,
+   "ss": {
+    "plan": "LTE 안심 (5GB+/1000분)",
+    "hold": 7,
+    "profit": 119160,
+    "monthlyFull": 17023,
+    "monthly": 15594,
+    "friend": 10000,
+    "naverPay": 0,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:36.188Z",
    "official": "ok",
    "officialActive": false,
    "officialMatch": "same",
    "officialCurrent": "2025-11-06~2026-11-10",
-   "rev": "65d56f3eb8a2",
+   "rev": "4f9547e2711d",
    "path": "events/sk7mobile/a88d103f286762d920008cd3d6fa5a9c/2026-11-06.json"
   },
   {
@@ -180,13 +260,23 @@
    ],
    "plans": 8,
    "benefits": 9,
+   "ss": {
+    "plan": "쿠폰팩 유심 7GB",
+    "hold": 9,
+    "profit": 131030,
+    "monthlyFull": 14559,
+    "monthly": -552,
+    "friend": 136000,
+    "naverPay": 120000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:42.706Z",
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "c50b470aed4b",
+   "rev": "09fc6689cc2f",
    "path": "events/hellomobile/586/2026-11-02.json"
   },
   {
@@ -201,13 +291,23 @@
    ],
    "plans": 5,
    "benefits": 9,
+   "ss": {
+    "plan": "현대홈쇼핑 유심 7GB",
+    "hold": 6,
+    "profit": 109400,
+    "monthlyFull": 18233,
+    "monthly": 13233,
+    "friend": 30000,
+    "naverPay": 170000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:39.431Z",
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "e272d026b1af",
+   "rev": "fd8f9b766791",
    "path": "events/hellomobile/8231/2026-11-02.json"
   },
   {
@@ -222,13 +322,23 @@
    ],
    "plans": 1,
    "benefits": 6,
+   "ss": {
+    "plan": "22GB+ 맘껏",
+    "hold": 11,
+    "profit": 91500,
+    "monthlyFull": 8318,
+    "monthly": 5591,
+    "friend": 30000,
+    "naverPay": 0,
+    "warn": 1
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:46.003Z",
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-01~2026-12-15",
-   "rev": "26a9f60447b9",
+   "rev": "1addf1f273d3",
    "path": "events/ktmmobile/1828/2026-11-01.json"
   },
   {
@@ -243,13 +353,23 @@
    ],
    "plans": 3,
    "benefits": 5,
+   "ss": {
+    "plan": "플러스알파 (7GB+/통화기본)",
+    "hold": 8,
+    "profit": 96000,
+    "monthlyFull": 12000,
+    "monthly": 12000,
+    "friend": 0,
+    "naverPay": 180000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:32.924Z",
    "official": "ok",
    "officialActive": false,
    "officialMatch": "different",
    "officialCurrent": "2026-11-18~2026-11-26",
-   "rev": "0f3d8eadc412",
+   "rev": "47ec06264001",
    "path": "events/umobile/12684/2026-11-01.json"
   },
   {
@@ -262,13 +382,23 @@
    "codes": [],
    "plans": 7,
    "benefits": 15,
+   "ss": {
+    "plan": "LTE 500MB / 50분",
+    "hold": 5,
+    "profit": 76700,
+    "monthlyFull": 15340,
+    "monthly": 13340,
+    "friend": 10000,
+    "naverPay": 50000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:49.245Z",
    "official": "none",
    "officialActive": false,
    "officialMatch": null,
    "officialCurrent": null,
-   "rev": "dcf259bccad2",
+   "rev": "39a1be128790",
    "path": "events/wooriwon/EVT0014805/2026-11-01.json"
   },
   {
@@ -283,13 +413,23 @@
    ],
    "plans": 3,
    "benefits": 4,
+   "ss": {
+    "plan": "The 착한 데이터 유심 9GB 3000분",
+    "hold": 7,
+    "profit": 121700,
+    "monthlyFull": 17386,
+    "monthly": 17386,
+    "friend": 0,
+    "naverPay": 240000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:05.605Z",
    "official": "read_fail",
    "officialActive": false,
    "officialMatch": null,
    "officialCurrent": null,
-   "rev": "4336d272f1bb",
+   "rev": "1eaca2224601",
    "path": "events/hellomobile/8871/2026-10-28.json"
   },
   {
@@ -304,13 +444,23 @@
    ],
    "plans": 3,
    "benefits": 5,
+   "ss": {
+    "plan": "플러스알파 (1GB+/통화기본)",
+    "hold": 8,
+    "profit": 114000,
+    "monthlyFull": 14250,
+    "monthly": 14250,
+    "friend": 0,
+    "naverPay": 150000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:08.851Z",
    "official": "ok",
    "officialActive": false,
    "officialMatch": "different",
    "officialCurrent": "2026-11-18~2026-11-26",
-   "rev": "44def1e25f9b",
+   "rev": "6d98c483cc89",
    "path": "events/umobile/12684/2026-10-27.json"
   },
   {
@@ -325,13 +475,23 @@
    ],
    "plans": 7,
    "benefits": 8,
+   "ss": {
+    "plan": "DATA 걱정없는 유심 7GB",
+    "hold": 10,
+    "profit": 167000,
+    "monthlyFull": 16700,
+    "monthly": 11100,
+    "friend": 56000,
+    "naverPay": 270000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:52.525Z",
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "203ed6f546bd",
+   "rev": "81454a2a2fa3",
    "path": "events/hellomobile/4071/2026-10-16.json"
   },
   {
@@ -346,13 +506,23 @@
    ],
    "plans": 8,
    "benefits": 9,
+   "ss": {
+    "plan": "쿠폰팩 유심 7GB",
+    "hold": 10,
+    "profit": 117700,
+    "monthlyFull": 11770,
+    "monthly": -1830,
+    "friend": 136000,
+    "naverPay": 120000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:02.312Z",
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "8e6d8a721782",
+   "rev": "67c2f70f9b04",
    "path": "events/hellomobile/586/2026-10-16.json"
   },
   {
@@ -367,13 +537,23 @@
    ],
    "plans": 8,
    "benefits": 5,
+   "ss": {
+    "plan": "쿠폰팩 유심 7GB",
+    "hold": 10,
+    "profit": 117700,
+    "monthlyFull": 11770,
+    "monthly": 6170,
+    "friend": 56000,
+    "naverPay": 245000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:55.781Z",
    "official": "fetch_fail",
    "officialActive": false,
    "officialMatch": null,
    "officialCurrent": null,
-   "rev": "68415c346bfd",
+   "rev": "5581f3149542",
    "path": "events/hellomobile/6691/2026-10-16.json"
   },
   {
@@ -388,13 +568,23 @@
    ],
    "plans": 7,
    "benefits": 6,
+   "ss": {
+    "plan": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+    "hold": 9,
+    "profit": 138500,
+    "monthlyFull": 15389,
+    "monthly": 15389,
+    "friend": 0,
+    "naverPay": 40000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:12.113Z",
    "official": "ok",
    "officialActive": false,
    "officialMatch": "different",
    "officialCurrent": "2026-11-17~2026-11-30",
-   "rev": "1bfb549215f6",
+   "rev": "5c19d9946453",
    "path": "events/ktmmobile/1818/2026-10-16.json"
   },
   {
@@ -409,13 +599,23 @@
    ],
    "plans": 2,
    "benefits": 6,
+   "ss": {
+    "plan": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+    "hold": 10,
+    "profit": 310000,
+    "monthlyFull": 31000,
+    "monthly": 28000,
+    "friend": 30000,
+    "naverPay": 65000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:59.063Z",
    "official": "ok",
    "officialActive": false,
    "officialMatch": "same",
    "officialCurrent": "2026-10-16~2026-10-31",
-   "rev": "1246a9c6d354",
+   "rev": "9973107ca0ea",
    "path": "events/ktmmobile/1856/2026-10-16.json"
   },
   {
@@ -430,13 +630,23 @@
    ],
    "plans": 3,
    "benefits": 5,
+   "ss": {
+    "plan": "플러스알파 (1GB+/통화기본)",
+    "hold": 8,
+    "profit": 84000,
+    "monthlyFull": 10500,
+    "monthly": 10500,
+    "friend": 0,
+    "naverPay": 120000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:18.620Z",
    "official": "ok",
    "officialActive": false,
    "officialMatch": "different",
    "officialCurrent": "2026-11-18~2026-11-26",
-   "rev": "ebe5033d2cd9",
+   "rev": "861ab42663e1",
    "path": "events/umobile/12684/2026-10-15.json"
   },
   {
@@ -449,13 +659,23 @@
    "codes": [],
    "plans": 1,
    "benefits": 3,
+   "ss": {
+    "plan": "청년드림 5GB+",
+    "hold": 8,
+    "profit": 175200,
+    "monthlyFull": 21900,
+    "monthly": 21900,
+    "friend": 0,
+    "naverPay": 30000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:15.392Z",
    "official": "none",
    "officialActive": false,
    "officialMatch": null,
    "officialCurrent": null,
-   "rev": "25fe0308ae86",
+   "rev": "bcb5c10a849a",
    "path": "events/wooriwon/EVT0014405/2026-10-15.json"
   },
   {
@@ -470,13 +690,23 @@
    ],
    "plans": 2,
    "benefits": 3,
+   "ss": {
+    "plan": "보편 안심 유심 5GB 100분",
+    "hold": 7,
+    "profit": 85500,
+    "monthlyFull": 12214,
+    "monthly": 12214,
+    "friend": 0,
+    "naverPay": 180000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:28.429Z",
    "official": "read_fail",
    "officialActive": false,
    "officialMatch": null,
    "officialCurrent": null,
-   "rev": "eef0afdca628",
+   "rev": "3267a33bc720",
    "path": "events/hellomobile/8791/2026-10-14.json"
   },
   {
@@ -491,13 +721,23 @@
    ],
    "plans": 3,
    "benefits": 4,
+   "ss": {
+    "plan": "플러스알파 (1GB+/통화기본)",
+    "hold": 8,
+    "profit": 137000,
+    "monthlyFull": 17125,
+    "monthly": 17125,
+    "friend": 0,
+    "naverPay": 180000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:21.868Z",
    "official": "ok",
    "officialActive": false,
    "officialMatch": "different",
    "officialCurrent": "2026-11-18~2026-11-26",
-   "rev": "e295c85d26fe",
+   "rev": "84f0fbce2951",
    "path": "events/umobile/12684/2026-10-02.json"
   },
   {
@@ -512,13 +752,23 @@
    ],
    "plans": 7,
    "benefits": 8,
+   "ss": {
+    "plan": "DATA 걱정없는 유심 7GB",
+    "hold": 10,
+    "profit": 97000,
+    "monthlyFull": 9700,
+    "monthly": -3900,
+    "friend": 136000,
+    "naverPay": 120000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:31.674Z",
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "d23711c30a44",
+   "rev": "73b71af17de5",
    "path": "events/hellomobile/4071/2026-10-01.json"
   },
   {
@@ -533,13 +783,23 @@
    ],
    "plans": 8,
    "benefits": 9,
+   "ss": {
+    "plan": "쿠폰팩 유심 7GB",
+    "hold": 10,
+    "profit": 117700,
+    "monthlyFull": 11770,
+    "monthly": -1830,
+    "friend": 136000,
+    "naverPay": 120000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:34.927Z",
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "f10f70d0da8e",
+   "rev": "47bf28c3975e",
    "path": "events/hellomobile/586/2026-10-01.json"
   },
   {
@@ -554,13 +814,23 @@
    ],
    "plans": 9,
    "benefits": 5,
+   "ss": {
+    "plan": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+    "hold": 9,
+    "profit": 138500,
+    "monthlyFull": 15389,
+    "monthly": 15389,
+    "friend": 0,
+    "naverPay": 40000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:38.225Z",
    "official": "ok",
    "officialActive": false,
    "officialMatch": "different",
    "officialCurrent": "2026-11-17~2026-11-30",
-   "rev": "1847df95290d",
+   "rev": "799b06eb06b9",
    "path": "events/ktmmobile/1818/2026-10-01.json"
   },
   {
@@ -573,13 +843,23 @@
    "codes": [],
    "plans": 10,
    "benefits": 18,
+   "ss": {
+    "plan": "우리WON LTE 500MB/50분",
+    "hold": 5,
+    "profit": 76700,
+    "monthlyFull": 15340,
+    "monthly": 13340,
+    "friend": 10000,
+    "naverPay": 50000,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:25.118Z",
    "official": "none",
    "officialActive": false,
    "officialMatch": null,
    "officialCurrent": null,
-   "rev": "c1e8aef885d4",
+   "rev": "b6d111b7b404",
    "path": "events/wooriwon/EVT0013414/2026-10-01.json"
   },
   {
@@ -594,13 +874,23 @@
    ],
    "plans": 4,
    "benefits": 4,
+   "ss": {
+    "plan": "플러스알파 (7GB+/통화기본) 22GB+",
+    "hold": 8,
+    "profit": 216000,
+    "monthlyFull": 27000,
+    "monthly": 27000,
+    "friend": 0,
+    "naverPay": 0,
+    "warn": 0
+   },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:41.489Z",
    "official": "ok",
    "officialActive": false,
    "officialMatch": "same",
    "officialCurrent": "2026-09-10~2026-09-29",
-   "rev": "c04b0e1ed798",
+   "rev": "d857a1c3791d",
    "path": "events/umobile/12662/2026-09-10.json"
   }
  ]

@@ -13,7 +13,7 @@
   "url": "https://ssalmuk.life/events/ktmmobile/1764/2026-11-17",
   "fetchedAt": "2026-12-03T09:49:11.968Z",
   "lastmod": "2026-11-23",
-  "parserVersion": "ssalmuk-1",
+  "parserVersion": "ssalmuk-2",
   "contentSha": "312c899834aeb7b835f8339b6cde19a3adf1b2a6894da1bfd3805bc39389e8b9"
  },
  "official": [
@@ -160,6 +160,98 @@
    "text": "유심 혜택: 2027년 3월 10,000원, 2027년 6월 10,000원 분할 지급"
   }
  ],
+ "summary": {
+  "rows": [
+   {
+    "name": "5G 데이터 충분 3GB/200분",
+    "feeRaw": "5,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "43,200",
+    "giftTotalRaw": "200,000",
+    "profitRaw": "+156,800",
+    "best": true,
+    "giftLines": [
+     "공통 바로유심 사은품 10,000원 x 2개월",
+     "요금제 블프 이벤트코드 사은품 #1 30,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "모두다 맘껏 안심 2.5GB+",
+    "feeRaw": "6,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "51,200",
+    "giftTotalRaw": "200,000",
+    "profitRaw": "+148,800",
+    "best": false,
+    "giftLines": [
+     "공통 바로유심 사은품 10,000원 x 2개월",
+     "요금제 블프 이벤트코드 사은품 #1 30,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "통화 맘껏 10GB",
+    "feeRaw": "10,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "83,200",
+    "giftTotalRaw": "230,000",
+    "profitRaw": "+146,800",
+    "best": false,
+    "giftLines": [
+     "공통 바로유심 사은품 10,000원 x 2개월",
+     "요금제 블프 이벤트코드 사은품 #2 35,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "5G 데이터 충분 20GB/200분",
+    "feeRaw": "14,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "115,200",
+    "giftTotalRaw": "260,000",
+    "profitRaw": "+144,800",
+    "best": false,
+    "giftLines": [
+     "공통 바로유심 사은품 10,000원 x 2개월",
+     "요금제 블프 이벤트코드 사은품 #3 40,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+    "feeRaw": "18,500",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "148,000",
+    "giftTotalRaw": "295,000",
+    "profitRaw": "+147,000",
+    "best": false,
+    "giftLines": [
+     "공통 바로유심 사은품 10,000원 x 2개월",
+     "요금제 블프 이벤트코드 사은품 #3 40,000원 x 6개월",
+     "요금제 PAY쿠폰 5000P 5,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "5G 통화 맘껏 30GB",
+    "feeRaw": "17,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "139,200",
+    "giftTotalRaw": "290,000",
+    "profitRaw": "+150,800",
+    "best": false,
+    "giftLines": [
+     "공통 바로유심 사은품 10,000원 x 2개월",
+     "요금제 블프 이벤트코드 사은품 #4 45,000원 x 6개월"
+    ]
+   }
+  ],
+  "holdRaw": "8",
+  "feeTotalRaw": "43,200원",
+  "giftTotalRaw": "200,000원",
+  "giftLines": [
+   "공통 바로유심 사은품 10,000원 x 2개월",
+   "요금제 블프 이벤트코드 사은품 #1 30,000원 x 6개월"
+  ],
+  "profitRaw": "+156,800원 · 쌀먹",
+  "monthlyRaw": "+19,600원"
+ },
  "conditions": [
   {
    "type": "code",

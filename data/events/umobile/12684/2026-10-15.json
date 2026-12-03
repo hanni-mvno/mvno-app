@@ -13,7 +13,7 @@
   "url": "https://ssalmuk.life/events/umobile/12684/2026-10-15",
   "fetchedAt": "2026-12-03T09:50:18.620Z",
   "lastmod": "2026-10-15",
-  "parserVersion": "ssalmuk-1",
+  "parserVersion": "ssalmuk-2",
   "contentSha": "8e96930c3a9993b5b95559af6caa45c107b0377b9b16181b3fcabffb6ff72bc9"
  },
  "official": [
@@ -117,6 +117,58 @@
    "text": "hy 윌 야쿠르트 교환쿠폰: 익월 16일 발송 (주말/공휴일인 경우 다음 영업일 지급, 유효기간 지급일 기준 익월 말일)"
   }
  ],
+ "summary": {
+  "rows": [
+   {
+    "name": "플러스알파 (7GB+/통화기본)",
+    "feeRaw": "17,500",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "140,000",
+    "giftTotalRaw": "206,000",
+    "profitRaw": "+66,000",
+    "best": false,
+    "giftLines": [
+     "공통 윌 야쿠르트 교환쿠폰 7,000원 x 8개월",
+     "요금제 N페이 #3 25,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "플러스알파 (4.5GB+/통화기본)",
+    "feeRaw": "15,500",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "124,000",
+    "giftTotalRaw": "176,000",
+    "profitRaw": "+52,000",
+    "best": false,
+    "giftLines": [
+     "공통 윌 야쿠르트 교환쿠폰 7,000원 x 8개월",
+     "요금제 N페이 #1 20,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "플러스알파 (1GB+/통화기본)",
+    "feeRaw": "11,500",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "92,000",
+    "giftTotalRaw": "176,000",
+    "profitRaw": "+84,000",
+    "best": true,
+    "giftLines": [
+     "공통 윌 야쿠르트 교환쿠폰 7,000원 x 8개월",
+     "요금제 N페이 #2 20,000원 x 6개월"
+    ]
+   }
+  ],
+  "holdRaw": "8",
+  "feeTotalRaw": "92,000원",
+  "giftTotalRaw": "176,000원",
+  "giftLines": [
+   "공통 윌 야쿠르트 교환쿠폰 7,000원 x 8개월",
+   "요금제 N페이 #2 20,000원 x 6개월"
+  ],
+  "profitRaw": "+84,000원 · 쌀먹",
+  "monthlyRaw": "+10,500원"
+ },
  "conditions": [
   {
    "type": "code",

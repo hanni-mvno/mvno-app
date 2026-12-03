@@ -13,7 +13,7 @@
   "url": "https://ssalmuk.life/events/wooriwon/EVT0014805/2026-11-01",
   "fetchedAt": "2026-12-03T09:49:49.245Z",
   "lastmod": "2026-11-02",
-  "parserVersion": "ssalmuk-1",
+  "parserVersion": "ssalmuk-2",
   "contentSha": "819dc4b301b024e3d0b7b166fd8cd8aea34cef87f97e9923438a660da5bd97a0"
  },
  "official": [],
@@ -283,6 +283,124 @@
    "text": "멤버십 쿠폰 5천원: 가입월부터 매월 1일 발급 (멤버십 페이지에서 직접 발급)"
   }
  ],
+ "summary": {
+  "rows": [
+   {
+    "name": "우리WON 청년드림 5G 125GB+",
+    "feeRaw": "37,800",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "309,000",
+    "giftTotalRaw": "257,000",
+    "profitRaw": "-52,000",
+    "best": false,
+    "giftLines": [
+     "공통 친구추천 피추천인 꿀머니 (1회) 10,000원 x 1개월",
+     "요금제 웰컴 리워드 Npay 포인트 #1 (1회) 30,000원 x 1개월",
+     "요금제 통신비 꿀머니 지원 #6 29,500원 x 6개월",
+     "요금제 멤버십 쿠폰 5,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "우리WON 청년드림 LTE 71GB+",
+    "feeRaw": "28,600",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "235,400",
+    "giftTotalRaw": "208,400",
+    "profitRaw": "-27,000",
+    "best": false,
+    "giftLines": [
+     "공통 친구추천 피추천인 꿀머니 (1회) 10,000원 x 1개월",
+     "요금제 웰컴 리워드 Npay 포인트 #1 (1회) 30,000원 x 1개월",
+     "요금제 통신비 꿀머니 지원 #4 21,400원 x 6개월",
+     "요금제 멤버십 쿠폰 5,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "우리 WON 더블쿠폰 LTE 71GB+",
+    "feeRaw": "34,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "281,800",
+    "giftTotalRaw": "213,200",
+    "profitRaw": "-68,600",
+    "best": false,
+    "giftLines": [
+     "공통 친구추천 피추천인 꿀머니 (1회) 10,000원 x 1개월",
+     "요금제 웰컴 리워드 Npay 포인트 #1 (1회) 30,000원 x 1개월",
+     "요금제 통신비 꿀머니 지원 #5 22,200원 x 6개월",
+     "요금제 멤버십 쿠폰 5,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "우리 WON 더블쿠폰 LTE 15GB+",
+    "feeRaw": "21,600",
+    "holdRaw": "5개월",
+    "feeTotalRaw": "111,300",
+    "giftTotalRaw": "96,500",
+    "profitRaw": "-14,800",
+    "best": false,
+    "giftLines": [
+     "공통 친구추천 피추천인 꿀머니 (1회) 10,000원 x 1개월",
+     "요금제 웰컴 리워드 Npay 포인트 #1 (1회) 30,000원 x 1개월",
+     "요금제 통신비 꿀머니 지원 #1 10,500원 x 3개월",
+     "요금제 멤버십 쿠폰 5,000원 x 5개월"
+    ]
+   },
+   {
+    "name": "우리 멤버십 데이터 업 LTE 17GB+",
+    "feeRaw": "18,400",
+    "holdRaw": "5개월",
+    "feeTotalRaw": "95,300",
+    "giftTotalRaw": "121,900",
+    "profitRaw": "+26,600",
+    "best": false,
+    "giftLines": [
+     "공통 친구추천 피추천인 꿀머니 (1회) 10,000원 x 1개월",
+     "요금제 웰컴 리워드 Npay 포인트 #2 (1회) 50,000원 x 1개월",
+     "요금제 통신비 꿀머니 지원 #3 12,300원 x 3개월",
+     "요금제 멤버십 쿠폰 5,000원 x 5개월"
+    ]
+   },
+   {
+    "name": "우리 멤버십 데이터 업 LTE 10GB+",
+    "feeRaw": "16,900",
+    "holdRaw": "5개월",
+    "feeTotalRaw": "87,800",
+    "giftTotalRaw": "117,400",
+    "profitRaw": "+29,600",
+    "best": false,
+    "giftLines": [
+     "공통 친구추천 피추천인 꿀머니 (1회) 10,000원 x 1개월",
+     "요금제 웰컴 리워드 Npay 포인트 #2 (1회) 50,000원 x 1개월",
+     "요금제 통신비 꿀머니 지원 #2 10,800원 x 3개월",
+     "요금제 멤버십 쿠폰 5,000원 x 5개월"
+    ]
+   },
+   {
+    "name": "LTE 500MB / 50분",
+    "feeRaw": "1,000",
+    "holdRaw": "5개월",
+    "feeTotalRaw": "8,300",
+    "giftTotalRaw": "85,000",
+    "profitRaw": "+76,700",
+    "best": true,
+    "giftLines": [
+     "공통 친구추천 피추천인 꿀머니 (1회) 10,000원 x 1개월",
+     "요금제 웰컴 리워드 Npay 포인트 #2 (1회) 50,000원 x 1개월",
+     "요금제 멤버십 쿠폰 5,000원 x 5개월"
+    ]
+   }
+  ],
+  "holdRaw": "5",
+  "feeTotalRaw": "8,300원",
+  "giftTotalRaw": "85,000원",
+  "giftLines": [
+   "공통 친구추천 피추천인 꿀머니 (1회) 10,000원 x 1개월",
+   "요금제 웰컴 리워드 Npay 포인트 #2 (1회) 50,000원 x 1개월",
+   "요금제 멤버십 쿠폰 5,000원 x 5개월"
+  ],
+  "profitRaw": "+76,700원 · 쌀먹",
+  "monthlyRaw": "+15,340원"
+ },
  "conditions": [
   {
    "type": "other",

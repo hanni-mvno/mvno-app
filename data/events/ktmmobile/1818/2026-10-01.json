@@ -13,7 +13,7 @@
   "url": "https://ssalmuk.life/events/ktmmobile/1818/2026-10-01",
   "fetchedAt": "2026-12-03T09:50:38.225Z",
   "lastmod": "2026-10-02",
-  "parserVersion": "ssalmuk-1",
+  "parserVersion": "ssalmuk-2",
   "contentSha": "15195d75cbe574ba2c4c162bc77db0763cae23fb6338bf1bf1ae8860f2d423c6"
  },
  "official": [
@@ -159,6 +159,140 @@
    "text": "유심 혜택: 27년 2월, 27년 5월 각 1만원 지급"
   }
  ],
+ "summary": {
+  "rows": [
+   {
+    "name": "통화 맘껏 6.5GB",
+    "feeRaw": "8,400",
+    "holdRaw": "9개월",
+    "feeTotalRaw": "75,600",
+    "giftTotalRaw": "195,000",
+    "profitRaw": "+119,400",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 혜택 10,000원 x 2개월",
+     "요금제 M마켓 포인트요금제) #1 25,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "5G 데이터 충분 10GB/200분",
+    "feeRaw": "9,400",
+    "holdRaw": "9개월",
+    "feeTotalRaw": "84,600",
+    "giftTotalRaw": "195,000",
+    "profitRaw": "+110,400",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 혜택 10,000원 x 2개월",
+     "요금제 M마켓 포인트요금제) #1 25,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "통화 맘껏 10GB",
+    "feeRaw": "10,400",
+    "holdRaw": "9개월",
+    "feeTotalRaw": "93,600",
+    "giftTotalRaw": "230,000",
+    "profitRaw": "+136,400",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 혜택 10,000원 x 2개월",
+     "요금제 M마켓 포인트요금제) #2 30,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "5G 통화 맘껏 10GB",
+    "feeRaw": "11,400",
+    "holdRaw": "9개월",
+    "feeTotalRaw": "102,600",
+    "giftTotalRaw": "230,000",
+    "profitRaw": "+127,400",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 혜택 10,000원 x 2개월",
+     "요금제 M마켓 포인트요금제) #2 30,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "모두다 맘껏 안심 20GB Her",
+    "feeRaw": "16,400",
+    "holdRaw": "9개월",
+    "feeTotalRaw": "147,600",
+    "giftTotalRaw": "265,000",
+    "profitRaw": "+117,400",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 혜택 10,000원 x 2개월",
+     "요금제 M마켓 포인트요금제) #3 35,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "5G 통화 맘껏 30GB",
+    "feeRaw": "17,400",
+    "holdRaw": "9개월",
+    "feeTotalRaw": "156,600",
+    "giftTotalRaw": "265,000",
+    "profitRaw": "+108,400",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 혜택 10,000원 x 2개월",
+     "요금제 M마켓 포인트요금제) #3 35,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+    "feeRaw": "18,500",
+    "holdRaw": "9개월",
+    "feeTotalRaw": "166,500",
+    "giftTotalRaw": "305,000",
+    "profitRaw": "+138,500",
+    "best": true,
+    "giftLines": [
+     "공통 바로배송/바로유심 혜택 10,000원 x 2개월",
+     "요금제 M마켓 포인트요금제) #3 35,000원 x 7개월",
+     "요금제 네이버페이 매월 5천원 쿠폰 5,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "모두다 맘껏 10GB+(PAY쿠폰 5000P)",
+    "feeRaw": "21,200",
+    "holdRaw": "9개월",
+    "feeTotalRaw": "190,800",
+    "giftTotalRaw": "305,000",
+    "profitRaw": "+114,200",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 혜택 10,000원 x 2개월",
+     "요금제 M마켓 포인트요금제) #3 35,000원 x 7개월",
+     "요금제 네이버페이 매월 5천원 쿠폰 5,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "모두다 맘껏 15GB+(PAY쿠폰 5000P)",
+    "feeRaw": "23,700",
+    "holdRaw": "9개월",
+    "feeTotalRaw": "213,300",
+    "giftTotalRaw": "305,000",
+    "profitRaw": "+91,700",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 혜택 10,000원 x 2개월",
+     "요금제 M마켓 포인트요금제) #3 35,000원 x 7개월",
+     "요금제 네이버페이 매월 5천원 쿠폰 5,000원 x 8개월"
+    ]
+   }
+  ],
+  "holdRaw": "9",
+  "feeTotalRaw": "166,500원",
+  "giftTotalRaw": "305,000원",
+  "giftLines": [
+   "공통 바로배송/바로유심 혜택 10,000원 x 2개월",
+   "요금제 M마켓 포인트요금제) #3 35,000원 x 7개월",
+   "요금제 네이버페이 매월 5천원 쿠폰 5,000원 x 8개월"
+  ],
+  "profitRaw": "+138,500원 · 쌀먹",
+  "monthlyRaw": "+15,389원"
+ },
  "conditions": [
   {
    "type": "code",

@@ -13,7 +13,7 @@
   "url": "https://ssalmuk.life/events/hellomobile/4071/2026-10-16",
   "fetchedAt": "2026-12-03T09:49:52.525Z",
   "lastmod": "2026-11-01",
-  "parserVersion": "ssalmuk-1",
+  "parserVersion": "ssalmuk-2",
   "contentSha": "09016cf9ab672c9e5888e5fd86606f7fbf0ab185b66f877e1a661f6517e0d977"
  },
  "official": [
@@ -202,6 +202,116 @@
    "text": "휴대폰 교체 지원금 쿠폰 코드 11/23 LMS 발송, 개통 완료시 익월 10만원 지급"
   }
  ],
+ "summary": {
+  "rows": [
+   {
+    "name": "DATA 걱정없는 유심 15GB",
+    "feeRaw": "20,950",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "209,500",
+    "giftTotalRaw": "326,000",
+    "profitRaw": "+116,500",
+    "best": false,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 사은품 25,000원 x 8개월",
+     "요금제 친구추천 사은품 (15,900원 이상) 7,000원 x 8개월",
+     "요금제 갤럭시Z8/아이폰18 확정기변 사은품 10,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "DATA 걱정없는 유심 7GB",
+    "feeRaw": "15,900",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "159,000",
+    "giftTotalRaw": "326,000",
+    "profitRaw": "+167,000",
+    "best": true,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 사은품 25,000원 x 8개월",
+     "요금제 친구추천 사은품 (15,900원 이상) 7,000원 x 8개월",
+     "요금제 갤럭시Z8/아이폰18 확정기변 사은품 10,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "DATA 걱정없는 유심 1GB",
+    "feeRaw": "7,500",
+    "holdRaw": "7개월",
+    "feeTotalRaw": "52,500",
+    "giftTotalRaw": "15,000",
+    "profitRaw": "-37,500",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 사은품 (15,900원 미만) 3,000원 x 5개월"
+    ]
+   },
+   {
+    "name": "DATA 걱정없는 유심 10GB",
+    "feeRaw": "18,900",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "189,000",
+    "giftTotalRaw": "326,000",
+    "profitRaw": "+137,000",
+    "best": false,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 사은품 25,000원 x 8개월",
+     "요금제 친구추천 사은품 (15,900원 이상) 7,000원 x 8개월",
+     "요금제 갤럭시Z8/아이폰18 확정기변 사은품 10,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "보편 안심 유심 15GB 100분",
+    "feeRaw": "28,820",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "288,200",
+    "giftTotalRaw": "326,000",
+    "profitRaw": "+37,800",
+    "best": false,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 사은품 25,000원 x 8개월",
+     "요금제 친구추천 사은품 (15,900원 이상) 7,000원 x 8개월",
+     "요금제 갤럭시Z8/아이폰18 확정기변 사은품 10,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "The 착한 데이터 유심 11GB",
+    "feeRaw": "32,990",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "329,900",
+    "giftTotalRaw": "326,000",
+    "profitRaw": "-3,900",
+    "best": false,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 사은품 25,000원 x 8개월",
+     "요금제 친구추천 사은품 (15,900원 이상) 7,000원 x 8개월",
+     "요금제 갤럭시Z8/아이폰18 확정기변 사은품 10,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "DATA 걱정없는 유심 일5GB",
+    "feeRaw": "38,990",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "389,900",
+    "giftTotalRaw": "326,000",
+    "profitRaw": "-63,900",
+    "best": false,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 사은품 25,000원 x 8개월",
+     "요금제 친구추천 사은품 (15,900원 이상) 7,000원 x 8개월",
+     "요금제 갤럭시Z8/아이폰18 확정기변 사은품 10,000원 x 7개월"
+    ]
+   }
+  ],
+  "holdRaw": "10",
+  "feeTotalRaw": "159,000원",
+  "giftTotalRaw": "326,000원",
+  "giftLines": [
+   "요금제 프로모션코드 셀프개통 사은품 25,000원 x 8개월",
+   "요금제 친구추천 사은품 (15,900원 이상) 7,000원 x 8개월",
+   "요금제 갤럭시Z8/아이폰18 확정기변 사은품 10,000원 x 7개월"
+  ],
+  "profitRaw": "+167,000원 · 쌀먹",
+  "monthlyRaw": "+16,700원"
+ },
  "conditions": [
   {
    "type": "code",

@@ -13,7 +13,7 @@
   "url": "https://ssalmuk.life/events/sk7mobile/a88d103f286762d920008cd3d6fa5a9c/2026-11-06",
   "fetchedAt": "2026-12-03T09:49:36.188Z",
   "lastmod": "2026-11-06",
-  "parserVersion": "ssalmuk-1",
+  "parserVersion": "ssalmuk-2",
   "contentSha": "0e7170c0ee1cd0daf854c958d14fde819a558703b2a8527328c0f2d6dc612572"
  },
  "official": [
@@ -104,6 +104,58 @@
    "text": "모바일 상품권 유효기간: 발송일로부터 30일 이내"
   }
  ],
+ "summary": {
+  "rows": [
+   {
+    "name": "LTE 유심 (10GB/100분)",
+    "feeRaw": "10,200",
+    "holdRaw": "7개월",
+    "feeTotalRaw": "71,400",
+    "giftTotalRaw": "190,000",
+    "profitRaw": "+118,600",
+    "best": false,
+    "giftLines": [
+     "요금제 세븐타임딜 코드 사은품 (1,500명 이상) 30,000원 x 6개월",
+     "요금제 친구초대 피추천인 사은품 (1회) 10,000원 x 1개월"
+    ]
+   },
+   {
+    "name": "[셀프] LTE 유심 (8GB/2000분)",
+    "feeRaw": "11,000",
+    "holdRaw": "7개월",
+    "feeTotalRaw": "77,000",
+    "giftTotalRaw": "190,000",
+    "profitRaw": "+113,000",
+    "best": false,
+    "giftLines": [
+     "요금제 세븐타임딜 코드 사은품 (1,500명 이상) 30,000원 x 6개월",
+     "요금제 친구초대 피추천인 사은품 (1회) 10,000원 x 1개월"
+    ]
+   },
+   {
+    "name": "LTE 안심 (5GB+/1000분)",
+    "feeRaw": "10,120",
+    "holdRaw": "7개월",
+    "feeTotalRaw": "70,840",
+    "giftTotalRaw": "190,000",
+    "profitRaw": "+119,160",
+    "best": true,
+    "giftLines": [
+     "요금제 세븐타임딜 코드 사은품 (1,500명 이상) 30,000원 x 6개월",
+     "요금제 친구초대 피추천인 사은품 (1회) 10,000원 x 1개월"
+    ]
+   }
+  ],
+  "holdRaw": "7",
+  "feeTotalRaw": "70,840원",
+  "giftTotalRaw": "190,000원",
+  "giftLines": [
+   "요금제 세븐타임딜 코드 사은품 (1,500명 이상) 30,000원 x 6개월",
+   "요금제 친구초대 피추천인 사은품 (1회) 10,000원 x 1개월"
+  ],
+  "profitRaw": "+119,160원 · 쌀먹",
+  "monthlyRaw": "+17,023원"
+ },
  "conditions": [
   {
    "type": "code",

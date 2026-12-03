@@ -13,7 +13,7 @@
   "url": "https://ssalmuk.life/events/ktmmobile/1818/2026-11-11",
   "fetchedAt": "2026-12-03T09:49:26.356Z",
   "lastmod": "2026-11-13",
-  "parserVersion": "ssalmuk-1",
+  "parserVersion": "ssalmuk-2",
   "contentSha": "d87ccf978f6521cb29e8101cadf096c67092f0d62990625cc42638d3080b947d"
  },
  "official": [
@@ -263,6 +263,200 @@
    "text": "2012년 11월 1일 이후 출생 고객은 M마켓 포인트 대신 네이버페이로 지급됩니다."
   }
  ],
+ "summary": {
+  "rows": [
+   {
+    "name": "모두다 맘껏 7GB+(밀리의 서재 FREE)",
+    "feeRaw": "16,300",
+    "holdRaw": "3개월",
+    "feeTotalRaw": "48,900",
+    "giftTotalRaw": "30,000",
+    "profitRaw": "-18,900",
+    "best": false,
+    "giftLines": [
+     "요금제 TOP 3 요금제 셀프개통 사은품 (1회) 30,000원 x 1개월"
+    ]
+   },
+   {
+    "name": "모두다 맘껏 10GB+(밀리의 서재 FREE)",
+    "feeRaw": "19,000",
+    "holdRaw": "3개월",
+    "feeTotalRaw": "57,000",
+    "giftTotalRaw": "30,000",
+    "profitRaw": "-27,000",
+    "best": false,
+    "giftLines": [
+     "요금제 TOP 3 요금제 셀프개통 사은품 (1회) 30,000원 x 1개월"
+    ]
+   },
+   {
+    "name": "모두다 맘껏 안심 30GB+",
+    "feeRaw": "20,400",
+    "holdRaw": "3개월",
+    "feeTotalRaw": "61,200",
+    "giftTotalRaw": "30,000",
+    "profitRaw": "-31,200",
+    "best": false,
+    "giftLines": [
+     "요금제 TOP 3 요금제 셀프개통 사은품 (1회) 30,000원 x 1개월"
+    ]
+   },
+   {
+    "name": "5G 데이터 충분 30GB/200분",
+    "feeRaw": "16,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "131,200",
+    "giftTotalRaw": "260,000",
+    "profitRaw": "+128,800",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 빅찬스 이벤트코드 사은품 #3 40,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "5G 통화 맘껏 30GB",
+    "feeRaw": "17,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "139,200",
+    "giftTotalRaw": "260,000",
+    "profitRaw": "+120,800",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 빅찬스 이벤트코드 사은품 #3 40,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+    "feeRaw": "18,500",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "148,000",
+    "giftTotalRaw": "295,000",
+    "profitRaw": "+147,000",
+    "best": true,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 빅찬스 이벤트코드 사은품 #3 40,000원 x 6개월",
+     "요금제 PAY쿠폰 5,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "통화 맘껏 10GB",
+    "feeRaw": "10,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "83,200",
+    "giftTotalRaw": "230,000",
+    "profitRaw": "+146,800",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 빅찬스 이벤트코드 사은품 #2 35,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "모두다 맘껏 안심 10GB+",
+    "feeRaw": "12,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "99,200",
+    "giftTotalRaw": "230,000",
+    "profitRaw": "+130,800",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 빅찬스 이벤트코드 사은품 #2 35,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "통화 맘껏 6.5GB",
+    "feeRaw": "8,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "67,200",
+    "giftTotalRaw": "200,000",
+    "profitRaw": "+132,800",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 빅찬스 이벤트코드 사은품 #1 30,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "모두다 맘껏 안심 6GB+",
+    "feeRaw": "9,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "75,200",
+    "giftTotalRaw": "200,000",
+    "profitRaw": "+124,800",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 빅찬스 이벤트코드 사은품 #1 30,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "5G 모두다 맘껏 70GB+(밀리의 서재 FREE)",
+    "feeRaw": "39,100",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "312,800",
+    "giftTotalRaw": "160,000",
+    "profitRaw": "-152,800",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 롱찬스 이벤트코드 사은품 20,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "5G 모두다 맘껏 90GB+(밀리의 서재 FREE)",
+    "feeRaw": "40,300",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "322,400",
+    "giftTotalRaw": "160,000",
+    "profitRaw": "-162,400",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 롱찬스 이벤트코드 사은품 20,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "5G 모두다 맘껏 110GB+(밀리의 서재 FREE)",
+    "feeRaw": "41,500",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "332,000",
+    "giftTotalRaw": "160,000",
+    "profitRaw": "-172,000",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 롱찬스 이벤트코드 사은품 20,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "5G 모두다 맘껏 200GB+(밀리의 서재 FREE)",
+    "feeRaw": "47,700",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "381,600",
+    "giftTotalRaw": "160,000",
+    "profitRaw": "-221,600",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 롱찬스 이벤트코드 사은품 20,000원 x 7개월"
+    ]
+   }
+  ],
+  "holdRaw": "8",
+  "feeTotalRaw": "148,000원",
+  "giftTotalRaw": "295,000원",
+  "giftLines": [
+   "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+   "요금제 빅찬스 이벤트코드 사은품 #3 40,000원 x 6개월",
+   "요금제 PAY쿠폰 5,000원 x 7개월"
+  ],
+  "profitRaw": "+147,000원 · 쌀먹",
+  "monthlyRaw": "+18,375원"
+ },
  "conditions": [
   {
    "type": "other",

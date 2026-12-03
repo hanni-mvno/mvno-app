@@ -13,7 +13,7 @@
   "url": "https://ssalmuk.life/events/hellomobile/4071/2026-10-01",
   "fetchedAt": "2026-12-03T09:50:31.674Z",
   "lastmod": "2026-10-07",
-  "parserVersion": "ssalmuk-1",
+  "parserVersion": "ssalmuk-2",
   "contentSha": "3d7df432eb7207d2ff215ab2f071d3f627a4bc569817920606147de2b134d663"
  },
  "official": [
@@ -183,6 +183,109 @@
    "text": "프레딧 쿠폰: 1개월차 11월 3주차, 2~4개월차 매월 3주차 발송"
   }
  ],
+ "summary": {
+  "rows": [
+   {
+    "name": "DATA 걱정없는 유심 15GB",
+    "feeRaw": "20,950",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "209,500",
+    "giftTotalRaw": "256,000",
+    "profitRaw": "+46,500",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 사은품 (15,900원 이상) 17,000원 x 8개월",
+     "요금제 프로모션코드 셀프개통 사은품 15,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "DATA 걱정없는 유심 7GB",
+    "feeRaw": "15,900",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "159,000",
+    "giftTotalRaw": "256,000",
+    "profitRaw": "+97,000",
+    "best": true,
+    "giftLines": [
+     "요금제 친구추천 사은품 (15,900원 이상) 17,000원 x 8개월",
+     "요금제 프로모션코드 셀프개통 사은품 15,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "DATA 걱정없는 유심 1GB",
+    "feeRaw": "7,500",
+    "holdRaw": "7개월",
+    "feeTotalRaw": "52,500",
+    "giftTotalRaw": "50,000",
+    "profitRaw": "-2,500",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 사은품 (5,000원 이상~15,900원 미만) 10,000원 x 5개월"
+    ]
+   },
+   {
+    "name": "DATA 걱정없는 유심 10GB",
+    "feeRaw": "18,900",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "189,000",
+    "giftTotalRaw": "256,000",
+    "profitRaw": "+67,000",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 사은품 (15,900원 이상) 17,000원 x 8개월",
+     "요금제 프로모션코드 셀프개통 사은품 15,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "보편 안심 유심 15GB 100분",
+    "feeRaw": "28,820",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "288,200",
+    "giftTotalRaw": "256,000",
+    "profitRaw": "-32,200",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 사은품 (15,900원 이상) 17,000원 x 8개월",
+     "요금제 프로모션코드 셀프개통 사은품 15,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "The 착한 데이터 유심 11GB",
+    "feeRaw": "32,990",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "329,900",
+    "giftTotalRaw": "256,000",
+    "profitRaw": "-73,900",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 사은품 (15,900원 이상) 17,000원 x 8개월",
+     "요금제 프로모션코드 셀프개통 사은품 15,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "DATA 걱정없는 유심 일5GB",
+    "feeRaw": "38,990",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "389,900",
+    "giftTotalRaw": "256,000",
+    "profitRaw": "-133,900",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 사은품 (15,900원 이상) 17,000원 x 8개월",
+     "요금제 프로모션코드 셀프개통 사은품 15,000원 x 8개월"
+    ]
+   }
+  ],
+  "holdRaw": "10",
+  "feeTotalRaw": "159,000원",
+  "giftTotalRaw": "256,000원",
+  "giftLines": [
+   "요금제 친구추천 사은품 (15,900원 이상) 17,000원 x 8개월",
+   "요금제 프로모션코드 셀프개통 사은품 15,000원 x 8개월"
+  ],
+  "profitRaw": "+97,000원 · 쌀먹",
+  "monthlyRaw": "+9,700원"
+ },
  "conditions": [
   {
    "type": "code",

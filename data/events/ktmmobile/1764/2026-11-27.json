@@ -13,7 +13,7 @@
   "url": "https://ssalmuk.life/events/ktmmobile/1764/2026-11-27",
   "fetchedAt": "2026-12-03T09:49:08.184Z",
   "lastmod": "2026-11-27",
-  "parserVersion": "ssalmuk-1",
+  "parserVersion": "ssalmuk-2",
   "contentSha": "a822f60389fe40b1e082c12291c5741723a8856eea7d180551479f8432c4e42b"
  },
  "official": [
@@ -168,6 +168,98 @@
    "text": "2012년 11월 1일 이후 출생 고객은 M마켓 포인트 대신 네이버페이로 지급됩니다."
   }
  ],
+ "summary": {
+  "rows": [
+   {
+    "name": "모두다 맘껏 안심 2.5GB+",
+    "feeRaw": "6,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "51,200",
+    "giftTotalRaw": "170,000",
+    "profitRaw": "+118,800",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 라스트팡 이벤트코드 사은품 #1 25,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "5G 데이터 충분 3GB/200분",
+    "feeRaw": "5,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "43,200",
+    "giftTotalRaw": "170,000",
+    "profitRaw": "+126,800",
+    "best": true,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 라스트팡 이벤트코드 사은품 #1 25,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "통화 맘껏 10GB",
+    "feeRaw": "10,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "83,200",
+    "giftTotalRaw": "200,000",
+    "profitRaw": "+116,800",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 라스트팡 이벤트코드 사은품 #2 30,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+    "feeRaw": "18,500",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "148,000",
+    "giftTotalRaw": "265,000",
+    "profitRaw": "+117,000",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 라스트팡 이벤트코드 사은품 #3 35,000원 x 6개월",
+     "요금제 PAY쿠폰 5,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "5G 데이터 충분 20GB/200분",
+    "feeRaw": "14,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "115,200",
+    "giftTotalRaw": "230,000",
+    "profitRaw": "+114,800",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 라스트팡 이벤트코드 사은품 #3 35,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "5G 통화 맘껏 30GB",
+    "feeRaw": "17,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "139,200",
+    "giftTotalRaw": "260,000",
+    "profitRaw": "+120,800",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 라스트팡 이벤트코드 사은품 #4 40,000원 x 6개월"
+    ]
+   }
+  ],
+  "holdRaw": "8",
+  "feeTotalRaw": "43,200원",
+  "giftTotalRaw": "170,000원",
+  "giftLines": [
+   "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+   "요금제 라스트팡 이벤트코드 사은품 #1 25,000원 x 6개월"
+  ],
+  "profitRaw": "+126,800원 · 쌀먹",
+  "monthlyRaw": "+15,850원"
+ },
  "conditions": [
   {
    "type": "code",

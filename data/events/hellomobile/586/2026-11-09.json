@@ -13,7 +13,7 @@
   "url": "https://ssalmuk.life/events/hellomobile/586/2026-11-09",
   "fetchedAt": "2026-12-03T09:49:18.797Z",
   "lastmod": "2026-11-23",
-  "parserVersion": "ssalmuk-1",
+  "parserVersion": "ssalmuk-2",
   "contentSha": "a4ac6fe45a3a85e95e30454cc9ff3728c81f5d682d847348f3bb06417fd44646"
  },
  "official": [
@@ -322,6 +322,381 @@
    "text": "토스미, 오픽미 혜택: 12월 3주차 발송"
   }
  ],
+ "summary": {
+  "rows": [
+   {
+    "name": "쿠폰팩 유심 15GB 100분",
+    "feeRaw": "31,220",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "249,760",
+    "giftTotalRaw": "305,000",
+    "profitRaw": "+55,240",
+    "best": false,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 네이버페이 30,000원 x 6개월",
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월",
+     "요금제 쿠폰팩 5,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "쿠폰팩 유심 11GB",
+    "feeRaw": "35,730",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "285,840",
+    "giftTotalRaw": "305,000",
+    "profitRaw": "+19,160",
+    "best": false,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 네이버페이 30,000원 x 6개월",
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월",
+     "요금제 쿠폰팩 5,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "쿠폰팩 유심 일5GB",
+    "feeRaw": "41,390",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "331,120",
+    "giftTotalRaw": "305,000",
+    "profitRaw": "-26,120",
+    "best": false,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 네이버페이 30,000원 x 6개월",
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월",
+     "요금제 쿠폰팩 5,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "쿠폰팩 유심 7GB",
+    "feeRaw": "18,330",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "146,640",
+    "giftTotalRaw": "305,000",
+    "profitRaw": "+158,360",
+    "best": true,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 네이버페이 30,000원 x 6개월",
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월",
+     "요금제 쿠폰팩 5,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "쿠폰팩 데이터 더주는 유심 7GB",
+    "feeRaw": "19,800",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "158,400",
+    "giftTotalRaw": "305,000",
+    "profitRaw": "+146,600",
+    "best": false,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 네이버페이 30,000원 x 6개월",
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월",
+     "요금제 쿠폰팩 5,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "쿠폰팩 유심 10GB",
+    "feeRaw": "21,300",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "170,400",
+    "giftTotalRaw": "305,000",
+    "profitRaw": "+134,600",
+    "best": false,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 네이버페이 30,000원 x 6개월",
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월",
+     "요금제 쿠폰팩 5,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "쿠폰팩 데이터 더주는 유심 10GB",
+    "feeRaw": "22,900",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "183,200",
+    "giftTotalRaw": "305,000",
+    "profitRaw": "+121,800",
+    "best": false,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 네이버페이 30,000원 x 6개월",
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월",
+     "요금제 쿠폰팩 5,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "쿠폰팩 유심 1GB",
+    "feeRaw": "9,900",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "83,250",
+    "giftTotalRaw": "125,000",
+    "profitRaw": "+41,750",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월",
+     "요금제 쿠폰팩 5,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "현대홈쇼핑 유심 1GB",
+    "feeRaw": "11,700",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "97,650",
+    "giftTotalRaw": "90,000",
+    "profitRaw": "-7,650",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "현대홈쇼핑 유심 7GB",
+    "feeRaw": "20,100",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "160,800",
+    "giftTotalRaw": "270,000",
+    "profitRaw": "+109,200",
+    "best": false,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 네이버페이 30,000원 x 6개월",
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "현대홈쇼핑 데이터 더주는 유심 7GB",
+    "feeRaw": "21,600",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "172,800",
+    "giftTotalRaw": "270,000",
+    "profitRaw": "+97,200",
+    "best": false,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 네이버페이 30,000원 x 6개월",
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "현대홈쇼핑 유심 100GB",
+    "feeRaw": "42,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "339,200",
+    "giftTotalRaw": "270,000",
+    "profitRaw": "-69,200",
+    "best": false,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 네이버페이 30,000원 x 6개월",
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "현대홈쇼핑 유심 11GB",
+    "feeRaw": "37,190",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "297,520",
+    "giftTotalRaw": "270,000",
+    "profitRaw": "-27,520",
+    "best": false,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 네이버페이 30,000원 x 6개월",
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "보편 안심 유심 15GB 100분",
+    "feeRaw": "28,820",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "230,560",
+    "giftTotalRaw": "270,000",
+    "profitRaw": "+39,440",
+    "best": false,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 네이버페이 30,000원 x 6개월",
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "DATA 걱정없는 유심 7GB",
+    "feeRaw": "15,900",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "127,200",
+    "giftTotalRaw": "270,000",
+    "profitRaw": "+142,800",
+    "best": false,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 네이버페이 30,000원 x 6개월",
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "5G 유심 6GB 200분",
+    "feeRaw": "7,900",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "63,200",
+    "giftTotalRaw": "90,000",
+    "profitRaw": "+26,800",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "5G 유심 10GB 200분",
+    "feeRaw": "9,900",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "79,200",
+    "giftTotalRaw": "90,000",
+    "profitRaw": "+10,800",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "5G 유심 중간요금제 50GB",
+    "feeRaw": "38,500",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "308,000",
+    "giftTotalRaw": "270,000",
+    "profitRaw": "-38,000",
+    "best": false,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 네이버페이 30,000원 x 6개월",
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "The 착한 데이터 유심 11GB",
+    "feeRaw": "32,990",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "263,920",
+    "giftTotalRaw": "270,000",
+    "profitRaw": "+6,080",
+    "best": false,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 네이버페이 30,000원 x 6개월",
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "DATA 걱정없는 유심 일5GB",
+    "feeRaw": "38,990",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "311,920",
+    "giftTotalRaw": "270,000",
+    "profitRaw": "-41,920",
+    "best": false,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 네이버페이 30,000원 x 6개월",
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "보편 안심 유심 10GB 200분",
+    "feeRaw": "18,900",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "151,200",
+    "giftTotalRaw": "270,000",
+    "profitRaw": "+118,800",
+    "best": false,
+    "giftLines": [
+     "요금제 프로모션코드 셀프개통 네이버페이 30,000원 x 6개월",
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "The 착한 데이터 유심 1.3GB",
+    "feeRaw": "6,300",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "50,400",
+    "giftTotalRaw": "90,000",
+    "profitRaw": "+39,600",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "DATA 걱정없는 유심 1GB",
+    "feeRaw": "7,500",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "64,050",
+    "giftTotalRaw": "90,000",
+    "profitRaw": "+25,950",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "보편 안심 유심 1GB 100분",
+    "feeRaw": "7,900",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "63,200",
+    "giftTotalRaw": "90,000",
+    "profitRaw": "+26,800",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "슬림 유심 500MB 50분",
+    "feeRaw": "1,900",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "15,200",
+    "giftTotalRaw": "12,000",
+    "profitRaw": "-3,200",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 사은품 (5,000원 미만) 2,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "1GB (2700원)",
+    "feeRaw": "2,700",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "21,600",
+    "giftTotalRaw": "12,000",
+    "profitRaw": "-9,600",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 사은품 (5,000원 미만) 2,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "2GB (3700원)",
+    "feeRaw": "3,700",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "29,600",
+    "giftTotalRaw": "12,000",
+    "profitRaw": "-17,600",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 사은품 (5,000원 미만) 2,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "0GB (4900원)",
+    "feeRaw": "4,900",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "39,200",
+    "giftTotalRaw": "12,000",
+    "profitRaw": "-27,200",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 사은품 (5,000원 미만) 2,000원 x 6개월"
+    ]
+   }
+  ],
+  "holdRaw": "8",
+  "feeTotalRaw": "146,640원",
+  "giftTotalRaw": "305,000원",
+  "giftLines": [
+   "요금제 프로모션코드 셀프개통 네이버페이 30,000원 x 6개월",
+   "요금제 친구추천 사은품 (5,000원 이상) 15,000원 x 6개월",
+   "요금제 쿠폰팩 5,000원 x 7개월"
+  ],
+  "profitRaw": "+158,360원 · 쌀먹",
+  "monthlyRaw": "+19,795원"
+ },
  "conditions": [
   {
    "type": "code",

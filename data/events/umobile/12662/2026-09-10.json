@@ -13,7 +13,7 @@
   "url": "https://ssalmuk.life/events/umobile/12662/2026-09-10",
   "fetchedAt": "2026-12-03T09:50:41.489Z",
   "lastmod": "2026-09-19",
-  "parserVersion": "ssalmuk-1",
+  "parserVersion": "ssalmuk-2",
   "contentSha": "6547c36a53b87b7fdf3b17d7806a3ffb9c627c0179b0a673beefb7ee8cc1be08"
  },
  "official": [
@@ -125,6 +125,76 @@
    "text": "프레딧상품권: 가입월 기준 M+2개월 후부터 매월 20일경 지급"
   }
  ],
+ "summary": {
+  "rows": [
+   {
+    "name": "PAY (7GB+/통화기본) 12GB+",
+    "feeRaw": "18,300",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "146,400",
+    "giftTotalRaw": "340,000",
+    "profitRaw": "+193,600",
+    "best": false,
+    "giftLines": [
+     "공통 LG라이프케어몰 포인트 30,000원 x 6개월",
+     "공통 프레딧 상품권 20,000원 x 6개월",
+     "요금제 네이버페이 포인트 5,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "PAY (71GB+/통화기본) 91GB+",
+    "feeRaw": "35,300",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "282,400",
+    "giftTotalRaw": "340,000",
+    "profitRaw": "+57,600",
+    "best": false,
+    "giftLines": [
+     "공통 LG라이프케어몰 포인트 30,000원 x 6개월",
+     "공통 프레딧 상품권 20,000원 x 6개월",
+     "요금제 네이버페이 포인트 5,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "플러스알파 (7GB+/통화기본) 22GB+",
+    "feeRaw": "17,500",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "140,000",
+    "giftTotalRaw": "356,000",
+    "profitRaw": "+216,000",
+    "best": true,
+    "giftLines": [
+     "공통 LG라이프케어몰 포인트 30,000원 x 6개월",
+     "공통 프레딧 상품권 20,000원 x 6개월",
+     "요금제 윌 야쿠르트 7,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "플러스알파 (71GB+/통화기본) 91GB+",
+    "feeRaw": "34,600",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "276,800",
+    "giftTotalRaw": "356,000",
+    "profitRaw": "+79,200",
+    "best": false,
+    "giftLines": [
+     "공통 LG라이프케어몰 포인트 30,000원 x 6개월",
+     "공통 프레딧 상품권 20,000원 x 6개월",
+     "요금제 윌 야쿠르트 7,000원 x 8개월"
+    ]
+   }
+  ],
+  "holdRaw": "8",
+  "feeTotalRaw": "140,000원",
+  "giftTotalRaw": "356,000원",
+  "giftLines": [
+   "공통 LG라이프케어몰 포인트 30,000원 x 6개월",
+   "공통 프레딧 상품권 20,000원 x 6개월",
+   "요금제 윌 야쿠르트 7,000원 x 8개월"
+  ],
+  "profitRaw": "+216,000원 · 쌀먹",
+  "monthlyRaw": "+27,000원"
+ },
  "conditions": [
   {
    "type": "code",

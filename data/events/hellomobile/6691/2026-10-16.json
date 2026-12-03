@@ -13,7 +13,7 @@
   "url": "https://ssalmuk.life/events/hellomobile/6691/2026-10-16",
   "fetchedAt": "2026-12-03T09:49:55.781Z",
   "lastmod": "2026-10-31",
-  "parserVersion": "ssalmuk-1",
+  "parserVersion": "ssalmuk-2",
   "contentSha": "e1eb76d3687c19da06df5b32047bd50ed445d93987503185e1b7b13c993c5def"
  },
  "official": [
@@ -174,6 +174,132 @@
    "text": "쿠폰팩(PAY쿠폰): 개통 익월 같은 날 MMS로 첫 지급, 이후 매월(M+1부터)"
   }
  ],
+ "summary": {
+  "rows": [
+   {
+    "name": "쿠폰팩 유심 7GB",
+    "feeRaw": "18,330",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "183,300",
+    "giftTotalRaw": "301,000",
+    "profitRaw": "+117,700",
+    "best": true,
+    "giftLines": [
+     "공통 쿠폰팩(PAY쿠폰) 5,000원 x 9개월",
+     "요금제 친구추천 사은품 #2 7,000원 x 8개월",
+     "요금제 프로모션코드 셀프개통 사은품 25,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "쿠폰팩 유심 15GB 100분",
+    "feeRaw": "31,220",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "312,200",
+    "giftTotalRaw": "301,000",
+    "profitRaw": "-11,200",
+    "best": false,
+    "giftLines": [
+     "공통 쿠폰팩(PAY쿠폰) 5,000원 x 9개월",
+     "요금제 친구추천 사은품 #2 7,000원 x 8개월",
+     "요금제 프로모션코드 셀프개통 사은품 25,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "쿠폰팩 유심 11GB",
+    "feeRaw": "35,730",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "357,300",
+    "giftTotalRaw": "301,000",
+    "profitRaw": "-56,300",
+    "best": false,
+    "giftLines": [
+     "공통 쿠폰팩(PAY쿠폰) 5,000원 x 9개월",
+     "요금제 친구추천 사은품 #2 7,000원 x 8개월",
+     "요금제 프로모션코드 셀프개통 사은품 25,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "쿠폰팩 유심 일5GB",
+    "feeRaw": "41,390",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "413,900",
+    "giftTotalRaw": "301,000",
+    "profitRaw": "-112,900",
+    "best": false,
+    "giftLines": [
+     "공통 쿠폰팩(PAY쿠폰) 5,000원 x 9개월",
+     "요금제 친구추천 사은품 #2 7,000원 x 8개월",
+     "요금제 프로모션코드 셀프개통 사은품 25,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "쿠폰팩 데이터 더주는 유심 7GB",
+    "feeRaw": "19,800",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "198,000",
+    "giftTotalRaw": "301,000",
+    "profitRaw": "+103,000",
+    "best": false,
+    "giftLines": [
+     "공통 쿠폰팩(PAY쿠폰) 5,000원 x 9개월",
+     "요금제 친구추천 사은품 #2 7,000원 x 8개월",
+     "요금제 프로모션코드 셀프개통 사은품 25,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "쿠폰팩 데이터 더주는 유심 15GB 100분",
+    "feeRaw": "32,300",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "323,000",
+    "giftTotalRaw": "301,000",
+    "profitRaw": "-22,000",
+    "best": false,
+    "giftLines": [
+     "공통 쿠폰팩(PAY쿠폰) 5,000원 x 9개월",
+     "요금제 친구추천 사은품 #2 7,000원 x 8개월",
+     "요금제 프로모션코드 셀프개통 사은품 25,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "쿠폰팩 데이터 더주는 유심 11GB",
+    "feeRaw": "37,330",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "373,300",
+    "giftTotalRaw": "301,000",
+    "profitRaw": "-72,300",
+    "best": false,
+    "giftLines": [
+     "공통 쿠폰팩(PAY쿠폰) 5,000원 x 9개월",
+     "요금제 친구추천 사은품 #2 7,000원 x 8개월",
+     "요금제 프로모션코드 셀프개통 사은품 25,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "쿠폰팩 데이터 더주는 유심 일5GB",
+    "feeRaw": "43,050",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "430,500",
+    "giftTotalRaw": "301,000",
+    "profitRaw": "-129,500",
+    "best": false,
+    "giftLines": [
+     "공통 쿠폰팩(PAY쿠폰) 5,000원 x 9개월",
+     "요금제 친구추천 사은품 #2 7,000원 x 8개월",
+     "요금제 프로모션코드 셀프개통 사은품 25,000원 x 8개월"
+    ]
+   }
+  ],
+  "holdRaw": "10",
+  "feeTotalRaw": "183,300원",
+  "giftTotalRaw": "301,000원",
+  "giftLines": [
+   "공통 쿠폰팩(PAY쿠폰) 5,000원 x 9개월",
+   "요금제 친구추천 사은품 #2 7,000원 x 8개월",
+   "요금제 프로모션코드 셀프개통 사은품 25,000원 x 8개월"
+  ],
+  "profitRaw": "+117,700원 · 쌀먹",
+  "monthlyRaw": "+11,770원"
+ },
  "conditions": [
   {
    "type": "code",

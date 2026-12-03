@@ -13,7 +13,7 @@
   "url": "https://ssalmuk.life/events/hellomobile/8871/2026-10-28",
   "fetchedAt": "2026-12-03T09:50:05.605Z",
   "lastmod": "2026-10-28",
-  "parserVersion": "ssalmuk-1",
+  "parserVersion": "ssalmuk-2",
   "contentSha": "9ed8f333d6a01d21e61e5aeecabb43e31cb982ea5c31181743a9fbaf72ddebbd"
  },
  "official": [
@@ -110,6 +110,54 @@
    "text": "네이버페이 지급시기: 1회차 26년 11월 23일, 2~6회차 매월 23일"
   }
  ],
+ "summary": {
+  "rows": [
+   {
+    "name": "The 착한 데이터 유심 9GB 3000분",
+    "feeRaw": "16,900",
+    "holdRaw": "7개월",
+    "feeTotalRaw": "118,300",
+    "giftTotalRaw": "240,000",
+    "profitRaw": "+121,700",
+    "best": true,
+    "giftLines": [
+     "요금제 타임딜 네이버페이 #3 40,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "보편 안심 유심 5GB 100분",
+    "feeRaw": "13,500",
+    "holdRaw": "7개월",
+    "feeTotalRaw": "94,500",
+    "giftTotalRaw": "210,000",
+    "profitRaw": "+115,500",
+    "best": false,
+    "giftLines": [
+     "요금제 타임딜 네이버페이 #2 35,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "보편 유심 5GB 100분",
+    "feeRaw": "9,500",
+    "holdRaw": "7개월",
+    "feeTotalRaw": "66,500",
+    "giftTotalRaw": "150,000",
+    "profitRaw": "+83,500",
+    "best": false,
+    "giftLines": [
+     "요금제 타임딜 네이버페이 #1 25,000원 x 6개월"
+    ]
+   }
+  ],
+  "holdRaw": "7",
+  "feeTotalRaw": "118,300원",
+  "giftTotalRaw": "240,000원",
+  "giftLines": [
+   "요금제 타임딜 네이버페이 #3 40,000원 x 6개월"
+  ],
+  "profitRaw": "+121,700원 · 쌀먹",
+  "monthlyRaw": "+17,386원"
+ },
  "conditions": [
   {
    "type": "code",

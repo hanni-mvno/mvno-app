@@ -13,7 +13,7 @@
   "url": "https://ssalmuk.life/events/hellomobile/586/2026-11-02",
   "fetchedAt": "2026-12-03T09:49:42.706Z",
   "lastmod": "2026-11-06",
-  "parserVersion": "ssalmuk-1",
+  "parserVersion": "ssalmuk-2",
   "contentSha": "07e61ba3fd4a8dcf5217a6f9d78be25f4791aa31a0f0316ff1d75de13da87fa0"
  },
  "official": [
@@ -225,6 +225,125 @@
    "text": "현대홈쇼핑 제휴 사은품: 개통 익월부터 매월 22일 발송"
   }
  ],
+ "summary": {
+  "rows": [
+   {
+    "name": "DATA 걱정없는 유심 7GB",
+    "feeRaw": "15,900",
+    "holdRaw": "9개월",
+    "feeTotalRaw": "143,100",
+    "giftTotalRaw": "256,000",
+    "profitRaw": "+112,900",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 피추천인 혜택 (15,900원 이상) 17,000원 x 8개월",
+     "요금제 프로모션 코드 셀프개통 혜택 15,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "쿠폰팩 유심 7GB",
+    "feeRaw": "18,330",
+    "holdRaw": "9개월",
+    "feeTotalRaw": "164,970",
+    "giftTotalRaw": "296,000",
+    "profitRaw": "+131,030",
+    "best": true,
+    "giftLines": [
+     "요금제 친구추천 피추천인 혜택 (15,900원 이상) 17,000원 x 8개월",
+     "요금제 프로모션 코드 셀프개통 혜택 15,000원 x 8개월",
+     "요금제 쿠폰팩 요금제 혜택 5,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "보편 안심 유심 15GB 100분",
+    "feeRaw": "28,820",
+    "holdRaw": "9개월",
+    "feeTotalRaw": "259,380",
+    "giftTotalRaw": "256,000",
+    "profitRaw": "-3,380",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 피추천인 혜택 (15,900원 이상) 17,000원 x 8개월",
+     "요금제 프로모션 코드 셀프개통 혜택 15,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "쿠폰팩 유심 11GB",
+    "feeRaw": "35,730",
+    "holdRaw": "9개월",
+    "feeTotalRaw": "321,570",
+    "giftTotalRaw": "296,000",
+    "profitRaw": "-25,570",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 피추천인 혜택 (15,900원 이상) 17,000원 x 8개월",
+     "요금제 프로모션 코드 셀프개통 혜택 15,000원 x 8개월",
+     "요금제 쿠폰팩 요금제 혜택 5,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "쿠폰팩 유심 15GB 100분",
+    "feeRaw": "31,220",
+    "holdRaw": "9개월",
+    "feeTotalRaw": "280,980",
+    "giftTotalRaw": "296,000",
+    "profitRaw": "+15,020",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 피추천인 혜택 (15,900원 이상) 17,000원 x 8개월",
+     "요금제 프로모션 코드 셀프개통 혜택 15,000원 x 8개월",
+     "요금제 쿠폰팩 요금제 혜택 5,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "5G 유심 6GB 200분",
+    "feeRaw": "7,900",
+    "holdRaw": "9개월",
+    "feeTotalRaw": "71,100",
+    "giftTotalRaw": "80,000",
+    "profitRaw": "+8,900",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 피추천인 혜택 (5,000원 이상 15,900원 미만) 10,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "5G 유심 10GB 200분",
+    "feeRaw": "9,900",
+    "holdRaw": "9개월",
+    "feeTotalRaw": "89,100",
+    "giftTotalRaw": "80,000",
+    "profitRaw": "-9,100",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 피추천인 혜택 (5,000원 이상 15,900원 미만) 10,000원 x 8개월"
+    ]
+   },
+   {
+    "name": "5G 유심 중간요금제 50GB",
+    "feeRaw": "38,500",
+    "holdRaw": "9개월",
+    "feeTotalRaw": "346,500",
+    "giftTotalRaw": "256,000",
+    "profitRaw": "-90,500",
+    "best": false,
+    "giftLines": [
+     "요금제 친구추천 피추천인 혜택 (15,900원 이상) 17,000원 x 8개월",
+     "요금제 프로모션 코드 셀프개통 혜택 15,000원 x 8개월"
+    ]
+   }
+  ],
+  "holdRaw": "9",
+  "feeTotalRaw": "164,970원",
+  "giftTotalRaw": "296,000원",
+  "giftLines": [
+   "요금제 친구추천 피추천인 혜택 (15,900원 이상) 17,000원 x 8개월",
+   "요금제 프로모션 코드 셀프개통 혜택 15,000원 x 8개월",
+   "요금제 쿠폰팩 요금제 혜택 5,000원 x 8개월"
+  ],
+  "profitRaw": "+131,030원 · 쌀먹",
+  "monthlyRaw": "+14,559원"
+ },
  "conditions": [
   {
    "type": "code",

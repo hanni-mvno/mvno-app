@@ -13,7 +13,7 @@
   "url": "https://ssalmuk.life/events/ktmmobile/1856/2026-10-16",
   "fetchedAt": "2026-12-03T09:49:59.063Z",
   "lastmod": "2026-10-31",
-  "parserVersion": "ssalmuk-1",
+  "parserVersion": "ssalmuk-2",
   "contentSha": "bf947884cfa23be3c71258c590c73cdf0cc3cbaea5f8078024423881ce0176d5"
  },
  "official": [
@@ -147,6 +147,53 @@
    "text": "바로배송유심/바로유심 사은품: 1만원(2027년 2월 중순), 1만원(2027년 5월 중순)"
   }
  ],
+ "summary": {
+  "rows": [
+   {
+    "name": "모두다 맘껏 7GB+(밀리의서재FREE)",
+    "feeRaw": "16,300",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "163,000",
+    "giftTotalRaw": "450,000",
+    "profitRaw": "+287,000",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송유심 / 바로유심 가입 사은품 10,000원 x 2개월",
+     "요금제 자급제 등록 사은품 30,000원 x 8개월",
+     "요금제 프로모션코드 셀프개통 사은품 20,000원 x 8개월",
+     "요금제 친구추천 사은품 5,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+    "feeRaw": "18,500",
+    "holdRaw": "10개월",
+    "feeTotalRaw": "185,000",
+    "giftTotalRaw": "495,000",
+    "profitRaw": "+310,000",
+    "best": true,
+    "giftLines": [
+     "공통 바로배송유심 / 바로유심 가입 사은품 10,000원 x 2개월",
+     "요금제 자급제 등록 사은품 30,000원 x 8개월",
+     "요금제 프로모션코드 셀프개통 사은품 20,000원 x 8개월",
+     "요금제 친구추천 사은품 5,000원 x 6개월",
+     "요금제 PAY쿠폰 5,000원 x 9개월"
+    ]
+   }
+  ],
+  "holdRaw": "10",
+  "feeTotalRaw": "185,000원",
+  "giftTotalRaw": "495,000원",
+  "giftLines": [
+   "공통 바로배송유심 / 바로유심 가입 사은품 10,000원 x 2개월",
+   "요금제 자급제 등록 사은품 30,000원 x 8개월",
+   "요금제 프로모션코드 셀프개통 사은품 20,000원 x 8개월",
+   "요금제 친구추천 사은품 5,000원 x 6개월",
+   "요금제 PAY쿠폰 5,000원 x 9개월"
+  ],
+  "profitRaw": "+310,000원 · 쌀먹",
+  "monthlyRaw": "+31,000원"
+ },
  "conditions": [
   {
    "type": "code",
