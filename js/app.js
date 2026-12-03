@@ -468,8 +468,8 @@ async function sampleImages() {
     for (const e of evs) {
       try {
         const r = await loadRecord(e.key);
-        const u = r.officialRead?.images?.urls?.[0];
-        if (u) { out.push({ slug, carrier: e.carrier, url: u }); break; }
+        const us = (r.officialRead?.images?.urls || []).slice(0, 3);
+        if (us.length) { out.push({ slug, carrier: e.carrier, urls: us }); break; }
       } catch { /* 다음 행사 */ }
     }
   }
@@ -527,12 +527,20 @@ async function aiSection() {
     if (!samples.length) { results.replaceChildren(el('li', { text: '시험할 공식 이미지 주소가 없습니다(행사 자료를 먼저 받아 주세요).' })); busy(imgBtn, false); return; }
     const lines = [];
     for (const smp of samples) {
-      try {
-        const r = await testImageUrl(s2.key, smp.url, { models: modelsOf(s2) });
-        lines.push({ ok: true, text: `✔ ${smp.carrier}: 읽힘(${r.model}) — ${r.text.slice(0, 60)}` });
-      } catch (e) {
-        lines.push({ ok: false, text: `✖ ${smp.carrier}: ${e.message}` });
+      // 끊김·시간 초과면 같은 통신사의 다른 이미지로 한 번 더(최대 2장) — 일시적인지, 그 통신사 전체 문제인지 가리기
+      const tried = [];
+      let done = null;
+      for (const url of smp.urls.slice(0, 2)) {
+        try {
+          const r = await testImageUrl(s2.key, url, { models: modelsOf(s2) });
+          done = { ok: true, text: `✔ ${smp.carrier}: 읽힘(${r.model}${tried.length ? `, ${tried.length + 1}번째 이미지` : ''}) — ${r.text.slice(0, 60)}` };
+          break;
+        } catch (e) {
+          tried.push(e.message);
+          if (!['network', 'timeout'].includes(e.kind)) break;
+        }
       }
+      lines.push(done ?? { ok: false, text: `✖ ${smp.carrier}: ${tried.length > 1 ? `이미지 ${tried.length}장 모두 실패 — ` : ''}${tried.at(-1)}` });
       results.replaceChildren(...lines.map((l) => el('li', { class: l.ok ? '' : 'warn', text: l.text })));
     }
     s2.imageTest = { at: new Date().toISOString(), lines: lines.map((l) => l.text) };

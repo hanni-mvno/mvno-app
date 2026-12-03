@@ -53,7 +53,9 @@ export async function generate({ key, models = DEFAULT_MODELS, parts, maxTokens 
         referrerPolicy: 'no-referrer',
       });
     } catch (e) {
-      throw new AiError('network', `연결 실패(인터넷 확인): ${e?.name === 'TimeoutError' ? '시간 초과' : e?.message || e}`);
+      if (e?.name === 'TimeoutError') throw new AiError('timeout', '시간 초과(60초) — 구글이 이미지를 받는 데 오래 걸림');
+      // 브라우저의 'Failed to fetch': 응답이 중간에 끊김. 인터넷 문제이거나, 구글이 이미지 주소를 받지 못해 오류를 낸 경우
+      throw new AiError('network', `응답이 중간에 끊김(${e?.message || e}) — 인터넷이 되면 구글이 이 이미지 주소를 받지 못했을 수 있음`);
     }
     const bodyText = await res.text();
     if (res.status === 404) { lastErr = new AiError('model', explain(404, bodyText), 404); continue; }
