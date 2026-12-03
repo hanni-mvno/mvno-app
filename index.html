@@ -25,7 +25,7 @@
 
   <main id="panes" class="panes">
     <!-- 왼쪽 칸: 고르기 -->
-    <section id="paneList" class="pane" aria-label="행사 목록">
+    <section id="paneList" class="pane pl" aria-label="행사 목록">
       <div class="card">
         <input id="q" type="search" placeholder="행사 이름·통신사·코드 검색" autocomplete="off" aria-label="검색">
         <div id="carrierChips" class="chips" role="group" aria-label="통신사"></div>
@@ -60,7 +60,7 @@
     </section>
 
     <!-- 오른쪽 칸: 자세히 -->
-    <section id="paneDetail" class="pane" aria-label="행사 자세히">
+    <section id="paneDetail" class="pane pd" aria-label="행사 자세히">
       <div id="emptyDetail" class="empty">
         <p>왼쪽 목록에서 행사를 고르세요.</p>
         <p class="hint">요금제를 고르면 받을 혜택과 월별 예정이 정리됩니다.</p>
@@ -81,6 +81,10 @@
           <div id="ndReadBtns" class="row wrap"></div>
           <p id="ndReadStatus" class="hint" role="status"></p>
           <div id="ndResult"></div>
+        </div>
+        <div class="card">
+          <button type="button" id="subFromNewBtn" class="btn ghost block">이 행사로 가입 기록 만들기(회선 탭)</button>
+          <p class="hint">판독한 요금제 중 월 평균이 가장 높은 요금제로 혜택 줄을 만듭니다. 판독 '확인 전'이면 금액을 이미지와 맞춰 본 뒤 만드세요.</p>
         </div>
         <details class="card">
           <summary>공식 페이지 글자(사은품·요금제·지급 줄)</summary>
@@ -147,6 +151,7 @@
         <div class="card">
           <h2>월별 예정 <span class="hint inline">— 체크한 혜택</span></h2>
           <ul id="monthList" class="mlist"></ul>
+          <button type="button" id="subFromEventBtn" class="btn ghost block">이 행사로 가입 기록 만들기(회선 탭)</button>
         </div>
 
         <div class="card">
@@ -157,6 +162,50 @@
       </div>
     </section>
   </main>
+
+  <!-- 회선 탭(B-1): 회선 → 가입 기록 → 월별 수령 체크. 자료는 폰에만 -->
+  <main id="linePanes" class="panes" hidden>
+    <section id="lineListPane" class="pane pl" aria-label="회선 목록">
+      <div class="card">
+        <input id="lineQ" type="search" placeholder="번호·별칭·명의자·통신사 검색" autocomplete="off" aria-label="회선 검색">
+        <button type="button" id="lineAddBtn" class="btn block">회선 등록</button>
+      </div>
+      <p id="lineInfo" class="hint pad"></p>
+      <ul id="lineList" class="elist"></ul>
+      <div id="lineEmpty" class="card">
+        <p>등록한 회선이 없습니다.</p>
+        <p class="hint">회선을 등록한 뒤, 행사 탭에서 행사를 열고 "이 행사로 가입 기록 만들기"를 누르면 받을 혜택이 달마다 채워집니다. 번호·명의자는 이 폰에만 저장됩니다.</p>
+        <button type="button" id="lineAddBtn2" class="btn ghost">회선 등록</button>
+      </div>
+    </section>
+    <section id="lineDetailPane" class="pane pd" aria-label="회선 자세히">
+      <div id="lineEmptyDetail" class="empty"><p>왼쪽에서 회선을 고르세요.</p></div>
+      <div id="lineDetail" hidden>
+        <div class="card">
+          <h2 id="ldTitle" class="evtitle"></h2>
+          <p id="ldMeta" class="hint"></p>
+          <div id="ldBtns" class="row wrap"></div>
+        </div>
+        <div class="card">
+          <h3>가입 기록</h3>
+          <ul id="ldSubs" class="elist"></ul>
+          <button type="button" id="subAddBtn" class="btn ghost sm">가입 추가(직접 입력)</button>
+        </div>
+        <div id="ldSub" class="card" hidden>
+          <h3 id="lsTitle"></h3>
+          <p id="lsMeta" class="hint"></p>
+          <p id="lsSum" class="sumline"></p>
+          <ul id="lsMonths" class="mlist"></ul>
+          <div id="lsBtns" class="row wrap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav id="tabs" class="tabbar" aria-label="화면">
+    <button type="button" data-tab="events" aria-current="page">행사</button>
+    <button type="button" data-tab="lines">회선</button>
+  </nav>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">

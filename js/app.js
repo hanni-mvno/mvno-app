@@ -7,10 +7,12 @@ import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { DEFAULT_MODELS, isKeyShape, maskKey, keyKind, testConnection, testImageUrl, readEventImages } from './ai.mjs';
 import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES } from '../lib/interpret/reading.mjs';
 import { holdAll } from '../lib/interpret/hold.mjs';
+import { loadLines, renderLines, initLines, startSubFromEvent, showLineDetail, lineDetailOpen, linesBackup, restoreLines } from './lines-ui.mjs';
+import { payoutsFromMatch, payoutsFromRead } from '../lib/lines.mjs';
 import { buildRecord } from '../collector/record.mjs';
 
 const S = {
-  discovered: null,
+  discovered: null, tab: 'events',
   index: { events: [] }, indexAt: null, indexFrom: '',
   reviews: {}, pasted: {},
   // 새 행사 판독 결과(F-3): { '통신사/번호/시작일': {at, model, images[], result, confirmedAt} } — 폰에만
@@ -301,6 +303,44 @@ function renderList() {
     ));
   }));
   if (!events.length) $('eventList').replaceChildren(el('li', { class: 'empty', text: '조건에 맞는 행사가 없습니다.' }));
+}
+
+// ── 탭(행사·회선) ──
+function switchTab(tab) {
+  S.tab = tab === 'lines' ? 'lines' : 'events';
+  $('panes').hidden = S.tab !== 'events';
+  $('linePanes').hidden = S.tab !== 'lines';
+  for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-current', b.dataset.tab === S.tab ? 'page' : 'false');
+  if (S.tab === 'lines') { renderLines(); showLineDetail(lineDetailOpen()); $('topTitle').textContent = '내 회선'; }
+  else { showDetail($('panes').classList.contains('show-detail')); }
+  window.scrollTo(0, 0);
+}
+/** 쌀먹 행사 → 가입 기록(검토 화면에서 체크한 혜택과 요금제로) */
+function subFromEvent() {
+  if (!S.record) return;
+  const planIndex = Number($('plan').value || 0);
+  const plan = S.record.plans[planIndex];
+  const rv = S.reviews[S.key];
+  startSubFromEvent({
+    source: 'ssalmuk', eventKey: S.key, carrier: S.record.carrier, title: S.record.title, plan: plan?.name ?? '',
+    fee: plan?.priceRaw ? Number(String(plan.priceRaw).replace(/[^\d]/g, '')) || null : null, code: S.record.codes?.[0] ?? '',
+    activationDate: $('act').value || '', holdUntilYm: null,
+    build: (date) => { try { return payoutsFromMatch(computeMatch(S.record, planIndex, { activationDate: date, today: todayStr(), decisions: rv?.planIndex === planIndex ? rv.decisions : {}, usageDays: usageDaysValue(), kinds: S.kinds.map((k) => k.label) }).rows); } catch { return []; } },
+  });
+}
+/** 판독한 새 행사 → 가입 기록(월 평균이 가장 높은 요금제) */
+function subFromNew() {
+  const e = findNew(S.newKey);
+  const rd = e ? S.reads[S.newKey] : null;
+  if (!rd) { toast('먼저 "AI로 요금제·사은품 읽기"로 판독해 주세요'); return; }
+  let best = null;
+  try { best = holdAll(rd.result, { joinDate: rd.joinDate || todayStr(), threshold: S.prefs.threshold }).best; } catch { best = null; }
+  const plan = best ? rd.result.plans.find((p) => p.name === best.name) : rd.result.plans[0];
+  startSubFromEvent({
+    source: 'official', eventKey: S.newKey, carrier: e.carrier, title: e.title, plan: plan?.name ?? '', fee: plan?.fee ?? null, code: '',
+    activationDate: rd.joinDate || todayStr(), holdUntilYm: best?.recommend?.untilYm ?? null,
+    build: (date) => payoutsFromRead(rd.result, plan?.name ?? '', date),
+  });
 }
 
 // ── 오른쪽: 자세히 ──
@@ -635,7 +675,7 @@ function download(name, text) {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 function backupJson() {
-  return JSON.stringify({ app: 'mvno-app', kind: 'backup', version: 1, exportedAt: new Date().toISOString(), appVersion: APP_VERSION, reviews: S.reviews, pasted: S.pasted, reads: S.reads }, null, 1);
+  return JSON.stringify({ app: 'mvno-app', kind: 'backup', version: 1, exportedAt: new Date().toISOString(), appVersion: APP_VERSION, reviews: S.reviews, pasted: S.pasted, reads: S.reads, ...linesBackup() }, null, 1);
 }
 async function restoreFrom(text) {
   let data;
@@ -643,7 +683,7 @@ async function restoreFrom(text) {
   if (data?.app !== 'mvno-app' || data.kind !== 'backup' || typeof data.reviews !== 'object') { toast('이 앱의 백업 파일이 아닙니다'); return; }
   modal('백업 불러오기', `검토 ${Object.keys(data.reviews).length}건 · 붙여넣기 ${Object.keys(data.pasted || {}).length}건. 지금 폰에 있는 내용은 모두 이 백업으로 바뀝니다(합치기 아님).`, [
     { label: '취소' },
-    { label: '불러오기', cls: 'danger', fn: async () => { S.reviews = data.reviews; S.pasted = data.pasted || {}; S.reads = data.reads || {}; await saveReviews(); await savePasted(); await saveReads(); toast('불러왔습니다'); renderChips(); renderList(); if (S.key) openEvent(S.key); } },
+    { label: '불러오기', cls: 'danger', fn: async () => { S.reviews = data.reviews; S.pasted = data.pasted || {}; S.reads = data.reads || {}; await saveReviews(); await savePasted(); await saveReads(); await restoreLines(data); toast('불러왔습니다'); renderChips(); renderList(); if (S.key) openEvent(S.key); } },
   ]);
 }
 function thresholdRow() {
@@ -845,8 +885,16 @@ async function start() {
   $('unconfirmBtn').addEventListener('click', unconfirm);
   $('pasteBtn').addEventListener('click', pasteImport);
   $('settingsBtn').addEventListener('click', openSettings);
-  $('backBtn').addEventListener('click', () => { if (history.state?.detail) history.back(); else showDetail(false); });
-  window.addEventListener('popstate', () => { if (!WIDE.matches) showDetail(false); });
+  $('backBtn').addEventListener('click', () => {
+    if (S.tab === 'lines') { if (history.state?.line) history.back(); else showLineDetail(false); return; }
+    if (history.state?.detail) history.back(); else showDetail(false);
+  });
+  window.addEventListener('popstate', () => { if (WIDE.matches) return; if (S.tab === 'lines') showLineDetail(false); else showDetail(false); });
+  for (const b of document.querySelectorAll('#tabs button')) b.addEventListener('click', () => switchTab(b.dataset.tab));
+  $('subFromEventBtn').addEventListener('click', subFromEvent);
+  $('subFromNewBtn').addEventListener('click', subFromNew);
+  await loadLines();
+  initLines({ onSwitch: switchTab });
   WIDE.addEventListener('change', () => showDetail(Boolean(S.key) && (WIDE.matches || $('panes').classList.contains('show-detail'))));
 }
 start();
