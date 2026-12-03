@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { parseEventPage } from '../lib/parse-ssalmuk.mjs';
 import { interpretSummary, indexSummary, parseSigned, parseHold, readGiftLines, isNaverPay, mediumOfLine } from '../lib/interpret/profit.mjs';
 import { buildRecord, buildIndex } from '../collector/record.mjs';
-import { applyListView, ssBadges, ssOf, planNumbers, signed, DEFAULT_THRESHOLD } from '../js/view.mjs';
+import { applyListView, ssBadges, ssOf, planNumbers, bestPlanIndex, signed, DEFAULT_THRESHOLD } from '../js/view.mjs';
 
 const URL = 'https://ssalmuk.life/events/hellomobile/9999/2026-11-01';
 const tr = (cls, name, nums) => `<tr${cls ? ` class="${cls}"` : ''}><td class="plan-name" title="${name}">${name}</td>${nums.map((n) => `<td class="num"><span class="plan-metric">${n}</span></td>`).join('')}</tr>`;
@@ -222,4 +222,23 @@ test('ssOf: 목록의 ss 우선, 없으면 행사 기록에서 계산(붙여넣�
   const nums = planNumbers(rec);
   assert.equal(nums.rows.length, 2);
   assert.equal(planNumbers({ summary: null }), null);
+});
+
+test('진행 중만: 종료일이 오늘보다 앞이면 숨기고, 종료일 모르거나 확정·검토한 행사는 남김', () => {
+  const evs = [
+    { ...ev('x', '2026-11-01', ss(20000)), endDate: '2026-11-30' },
+    { ...ev('y', '2026-11-10', ss(20000)), endDate: '2026-12-03' },
+    { ...ev('z', '2026-11-20', ss(20000)), endDate: null },
+    { ...ev('w', '2026-12-01', ss(20000)), endDate: '2026-12-10' },
+  ];
+  const v = applyListView(evs, { activeOnly: true, today: '2026-12-03', keep: new Set() });
+  assert.deepEqual(v.events.map((e) => e.key).sort(), ['w', 'y', 'z']);
+  assert.equal(v.hiddenEnded, 1);
+  assert.equal(applyListView(evs, { activeOnly: true, today: '2026-12-03', keep: new Set(['x']) }).events.length, 4);
+  assert.equal(applyListView(evs, { activeOnly: false, today: '2026-12-03' }).events.length, 4);
+});
+
+test('bestPlanIndex: 쌀먹 1위 요금제가 plans 중 몇 번째인지, 숫자 없으면 null', () => {
+  assert.equal(bestPlanIndex({ plans: [{ name: 'A' }], summary: null, benefits: [] }), null);
+  assert.equal(bestPlanIndex(null), null);
 });

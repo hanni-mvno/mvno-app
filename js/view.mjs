@@ -233,13 +233,16 @@ export function ssBadges(ss, threshold = DEFAULT_THRESHOLD) {
  * - keep: 내가 검토·확정한 행사는 거르기에서 빼고 항상 보여 준다.
  * - sort 'avg': 친구초대 제외 월 평균 높은 순(숫자 없는 행사는 맨 뒤), 'date': 받은 순서 그대로.
  */
-export function applyListView(events, { minOnly = false, npayOnly = false, sort = 'date', threshold = DEFAULT_THRESHOLD, keep = new Set() } = {}) {
+export function applyListView(events, { minOnly = false, npayOnly = false, activeOnly = false, today = null, sort = 'date', threshold = DEFAULT_THRESHOLD, keep = new Set() } = {}) {
   let noNumber = 0;
+  let hiddenEnded = 0;
   let hiddenLow = 0;
   let hiddenNpay = 0;
   let out = events.filter((e) => {
     if (keep.has(e.key)) return true;
     const ss = e.ss ?? null;
+    // 종료일이 오늘보다 앞이면 끝난 행사. 종료일을 모르면 숨기지 않는다
+    if (activeOnly && today && e.endDate && e.endDate < today) { hiddenEnded++; return false; }
     if (minOnly) {
       if (!ss) noNumber++;
       else {
@@ -254,7 +257,14 @@ export function applyListView(events, { minOnly = false, npayOnly = false, sort 
     const val = (e) => e.ss?.monthly ?? e.ss?.monthlyFull ?? Number.NEGATIVE_INFINITY;
     out = [...out].sort((a, b) => val(b) - val(a) || b.startDate.localeCompare(a.startDate));
   }
-  return { events: out, noNumber, hiddenLow, hiddenNpay };
+  return { events: out, noNumber, hiddenLow, hiddenNpay, hiddenEnded };
+}
+
+/** 쌀먹 1위 요금제가 record.plans 중 몇 번째인지(이름 일치). 없으면 null */
+export function bestPlanIndex(record) {
+  const nums = planNumbers(record);
+  const i = nums?.best ? (record.plans ?? []).findIndex((p) => p.name === nums.best.name) : -1;
+  return i >= 0 ? i : null;
 }
 
 /** 행사 상세의 '요금제별 쌀먹 숫자' 표 자료. 숫자가 없으면 null */

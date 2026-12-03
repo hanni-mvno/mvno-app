@@ -2,7 +2,7 @@
 // 화면에 넣는 값은 모두 textContent(el 도우미)로 넣는다.
 import { Store } from './store.mjs';
 import { $, el, toast, modal, banner, registerSW, checkUpdate, APP_VERSION } from './shell.mjs';
-import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions, usageDaysDefault, benefitKind, officialBadge, applyListView, ssBadges, ssOf, planNumbers, signed, DEFAULT_THRESHOLD } from './view.mjs';
+import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions, usageDaysDefault, benefitKind, officialBadge, applyListView, ssBadges, ssOf, planNumbers, bestPlanIndex, signed, DEFAULT_THRESHOLD } from './view.mjs';
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { DEFAULT_MODELS, isKeyShape, maskKey, keyKind, testConnection, testImageUrl } from './ai.mjs';
 import { buildRecord } from '../collector/record.mjs';
@@ -13,7 +13,7 @@ const S = {
   records: new Map(),
   q: '', slug: '', onlyMine: false,
   // 행사 찾기 기준(F-1): 월 평균 15,000원 이상(친구초대 제외) 기본 켬. 폰 안(Store 'prefs')에 저장
-  prefs: { minOnly: true, npayOnly: false, sort: 'date', threshold: DEFAULT_THRESHOLD },
+  prefs: { minOnly: true, npayOnly: false, activeOnly: true, sort: 'date', threshold: DEFAULT_THRESHOLD },
   key: null, record: null, match: null,
 };
 const WIDE = matchMedia('(min-width: 700px)');
@@ -98,10 +98,11 @@ function renderList() {
   const { sort, threshold } = S.prefs;
   const minOnly = S.prefs.minOnly && anyNumbers;
   const npayOnly = S.prefs.npayOnly && anyNumbers;
-  const view = applyListView(found, { minOnly, npayOnly, sort, threshold, keep: new Set(Object.keys(S.reviews)) });
+  const view = applyListView(found, { minOnly, npayOnly, activeOnly: S.prefs.activeOnly, today: todayStr(), sort, threshold, keep: new Set(Object.keys(S.reviews)) });
   const events = view.events;
   const hidden = [
     minOnly && view.hiddenLow ? `기준 미만 ${view.hiddenLow}` : null,
+    S.prefs.activeOnly && view.hiddenEnded ? `종료 ${view.hiddenEnded}` : null,
     npayOnly && view.hiddenNpay ? `네이버페이 없음 ${view.hiddenNpay}` : null,
   ].filter(Boolean);
   const noNum = minOnly && view.noNumber ? ` · 쌀먹 숫자 없는 ${view.noNumber}건은 거르지 않고 표시` : '';
@@ -208,7 +209,7 @@ function renderEvent() {
 
   const plan = $('plan');
   plan.replaceChildren(...r.plans.map((p, i) => el('option', { value: String(i), text: `${p.name}${p.priceRaw ? ` · ${p.priceRaw}원` : ''}` })));
-  plan.value = String(rv?.planIndex ?? 0);
+  plan.value = String(rv?.planIndex ?? bestPlanIndex(r) ?? 0);
   $('act').value = rv?.activationDate || '';
   plan.disabled = confirmed;
   $('act').disabled = confirmed;
@@ -485,6 +486,7 @@ function thresholdRow() {
 function syncListControls() {
   $('minOnly').checked = S.prefs.minOnly;
   $('npayOnly').checked = S.prefs.npayOnly;
+  $('activeOnly').checked = S.prefs.activeOnly;
   $('sortSel').value = S.prefs.sort;
   $('minOnlyText').textContent = `월 평균 ${won(S.prefs.threshold)}원 이상만(친구초대 제외)`;
 }
@@ -639,6 +641,7 @@ async function start() {
   S.prefs = {
     minOnly: typeof savedPrefs.minOnly === 'boolean' ? savedPrefs.minOnly : S.prefs.minOnly,
     npayOnly: typeof savedPrefs.npayOnly === 'boolean' ? savedPrefs.npayOnly : S.prefs.npayOnly,
+    activeOnly: typeof savedPrefs.activeOnly === 'boolean' ? savedPrefs.activeOnly : S.prefs.activeOnly,
     sort: savedPrefs.sort === 'avg' ? 'avg' : 'date',
     threshold: Number.isFinite(savedPrefs.threshold) && savedPrefs.threshold >= 0 ? savedPrefs.threshold : DEFAULT_THRESHOLD,
   };
@@ -653,6 +656,7 @@ async function start() {
   $('q').addEventListener('input', () => { S.q = $('q').value; renderList(); });
   $('onlyMine').addEventListener('change', () => { S.onlyMine = $('onlyMine').checked; renderList(); });
   $('minOnly').addEventListener('change', () => { S.prefs.minOnly = $('minOnly').checked; savePrefs(); renderList(); });
+  $('activeOnly').addEventListener('change', () => { S.prefs.activeOnly = $('activeOnly').checked; savePrefs(); renderList(); });
   $('npayOnly').addEventListener('change', () => { S.prefs.npayOnly = $('npayOnly').checked; savePrefs(); renderList(); });
   $('sortSel').addEventListener('change', () => { S.prefs.sort = $('sortSel').value === 'avg' ? 'avg' : 'date'; savePrefs(); renderList(); });
   $('plan').addEventListener('change', onPlanOrDate);
