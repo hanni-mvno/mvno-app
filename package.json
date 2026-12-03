@@ -1,0 +1,14 @@
+{
+  "name": "mvno-app",
+  "version": "0.2.0",
+  "private": true,
+  "description": "알뜰폰 다회선 행사 혜택 관리 웹 앱 (개인용)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "collect": "node collector/collect.mjs"
+  }
+}

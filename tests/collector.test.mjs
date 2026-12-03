@@ -1,0 +1,112 @@
+// 수집기 단위 테스트 — 가짜 자료만 사용(실제 쌀먹 페이지 테스트는 비공개 저장소 mvno-archive에서).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { parseSitemap } from '../collector/sitemap.mjs';
+import { officialLinks } from '../collector/official-link.mjs';
+import { buildRecord, buildIndex } from '../collector/record.mjs';
+import { pickTargets, runCollect } from '../collector/collect.mjs';
+import { getOnce, FetchError } from '../collector/http.mjs';
+
+const SITEMAP = `<?xml version="1.0"?><urlset>
+<url><loc>https://ssalmuk.life/</loc></url>
+<url><loc>https://ssalmuk.life/events/ktmmobile/1001/2026-12-01</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://ssalmuk.life/events/sk7mobile/abc123/2026-11-20</loc><lastmod>2026-11-25</lastmod></url>
+<url><loc>https://ssalmuk.life/events/ktmmobile/1001/2026-12-01</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://ssalmuk.life/go/ktmmobile/1001</loc></url>
+<url><loc>https://example.com/events/ktmmobile/1/2026-01-01</loc></url>
+</urlset>`;
+
+test('sitemap: 행사 주소만, 중복 없이, lastmod 포함', () => {
+  const e = parseSitemap(SITEMAP);
+  assert.deepEqual(e.map((x) => [x.key, x.lastmod]), [['ktmmobile/1001/2026-12-01', '2026-12-02'], ['sk7mobile/abc123/2026-11-20', '2026-11-25']]);
+});
+
+test('공식 링크: 4개 통신사 규칙, 모듈 없는 통신사·이상한 번호는 빈 목록', () => {
+  assert.equal(officialLinks('ktmmobile', '1818')[0].url, 'https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1818');
+  assert.equal(officialLinks('sk7mobile', 'a88d').length, 2);
+  assert.match(officialLinks('hellomobile', '586')[0].url, /idxOfEvent=586$/);
+  assert.match(officialLinks('umobile', '12713')[0].url, /ongoing\/12713$/);
+  assert.deepEqual(officialLinks('wooriwon', 'EVT0015005'), []);
+  assert.deepEqual(officialLinks('ktmmobile', '1/../x'), []);
+});
+
+test('수집 대상: 새 행사, lastmod 바뀐 행사, 20시간 지난 실패만. 최신 lastmod 먼저, 상한 적용', () => {
+  const entries = parseSitemap(SITEMAP);
+  const nowMs = Date.parse('2026-12-03T10:00:00Z');
+  assert.equal(pickTargets(entries, { events: {} }, { max: 30, nowMs }).length, 2);
+  assert.equal(pickTargets(entries, { events: {} }, { max: 1, nowMs })[0].key, 'ktmmobile/1001/2026-12-01');
+  const same = { events: { 'ktmmobile/1001/2026-12-01': { lastmod: '2026-12-02', contentSha: 'x' }, 'sk7mobile/abc123/2026-11-20': { lastmod: '2026-11-25', contentSha: 'y' } } };
+  assert.equal(pickTargets(entries, same, { max: 30, nowMs }).length, 0);
+  const changed = { events: { ...same.events, 'sk7mobile/abc123/2026-11-20': { lastmod: '2026-11-21', contentSha: 'y' } } };
+  assert.deepEqual(pickTargets(entries, changed, { max: 30, nowMs }).map((x) => x.key), ['sk7mobile/abc123/2026-11-20']);
+  const failedRecent = { events: { ...same.events, 'sk7mobile/abc123/2026-11-20': { lastmod: '2026-11-25', error: 'http', triedAt: '2026-12-03T00:00:00Z' } } };
+  assert.equal(pickTargets(entries, failedRecent, { max: 30, nowMs }).length, 0);
+  const failedOld = { events: { ...same.events, 'sk7mobile/abc123/2026-11-20': { lastmod: '2026-11-25', error: 'http', triedAt: '2026-12-02T00:00:00Z' } } };
+  assert.equal(pickTargets(entries, failedOld, { max: 30, nowMs }).length, 1);
+});
+
+const PARSED = {
+  parserVersion: 'ssalmuk-1', key: 'sk7mobile/abc123/2026-11-20', url: 'https://ssalmuk.life/events/sk7mobile/abc123/2026-11-20',
+  slug: 'sk7mobile', extId: 'abc123', carrier: 'SK 7모바일', title: '테스트 행사', statusRaw: '진행', startDate: '2026-11-20', endDate: '2026-11-30',
+  codes: [{ code: '테스트코드', source: 'header' }],
+  plans: [{ name: '요금제 A', priceRaw: '10,000', holdingRaw: '7개월' }],
+  benefits: [{ name: '코드 사은품 (1,500명 이상)', payout: 'M+1', amount: '30,000', count: '6', total: '180,000', targets: ['10,000원 이상'], kind: '상품권' }],
+  notices: [
+    { heading: '사은품 받으려면', text: '개통 시 마케팅 정보 수집 및 이용 동의' },
+    { heading: '사은품 받으려면', text: '개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용' },
+  ],
+  warnings: [], contentText: '본문',
+};
+
+test('행사 기록: 원문 칸 값·조건 후보·공식 링크, 본문 전체(contentText)는 넣지 않음', () => {
+  const r = buildRecord(PARSED, { fetchedAt: '2026-12-03T00:00:00Z', lastmod: '2026-11-25', contentSha: 'abc' });
+  assert.equal(r.schema, 1);
+  assert.equal(r.official.length, 2);
+  assert.deepEqual(r.codes, ['테스트코드']);
+  assert.equal(r.benefits[0].total, '180,000');
+  assert.ok(r.conditions.some((c) => c.type === 'usage'));
+  assert.ok(r.conditions.some((c) => c.type === 'consent'));
+  assert.ok(r.conditions.some((c) => c.type === 'group_threshold' && c.spec.min_people === 1500));
+  assert.equal(JSON.stringify(r).includes('contentText'), false);
+  const idx = buildIndex([r], new Set([r.key]));
+  assert.equal(idx.events[0].path, 'events/sk7mobile/abc123/2026-11-20.json');
+  assert.equal(idx.events[0].inSitemap, true);
+});
+
+const fakeFetch = (routes) => async (url) => {
+  const r = routes[url];
+  if (!r) return new Response('not found', { status: 404, headers: { 'content-type': 'text/html' } });
+  return new Response(r.body, { status: r.status ?? 200, headers: { 'content-type': r.type ?? 'text/html; charset=utf-8' } });
+};
+
+test('요청: robots 제외 경로·http·이동은 요청하지 않거나 실패 처리', async () => {
+  await assert.rejects(getOnce('https://ssalmuk.life/go/x', { fetchImpl: fakeFetch({}) }), (e) => e instanceof FetchError && e.kind === 'blocked');
+  await assert.rejects(getOnce('http://ssalmuk.life/', { fetchImpl: fakeFetch({}) }), (e) => e.kind === 'blocked');
+  await assert.rejects(getOnce('https://ssalmuk.life/x', { fetchImpl: fakeFetch({}) }), (e) => e.kind === 'http' && e.status === 404);
+  const moved = async () => new Response('', { status: 301, headers: { location: '/' } });
+  await assert.rejects(getOnce('https://ssalmuk.life/x', { fetchImpl: moved }), (e) => e.kind === 'redirect');
+});
+
+test('수집 흐름: sitemap 실패·상세 실패는 기록만 하고 앱 데이터 목록은 만들어짐', async () => {
+  const app = mkdtempSync(join(tmpdir(), 'app-'));
+  const arc = mkdtempSync(join(tmpdir(), 'arc-'));
+  const log = () => {};
+  // 1) sitemap 실패
+  let r = await runCollect({ appDir: app, archiveDir: arc, fetchImpl: fakeFetch({}), gapMs: 0, log });
+  assert.match(r.sitemap, /실패/);
+  assert.equal(r.picked, 0);
+  // 2) sitemap 성공, 상세는 404
+  r = await runCollect({ appDir: app, archiveDir: arc, gapMs: 0, log, fetchImpl: fakeFetch({ 'https://ssalmuk.life/sitemap.xml': { body: SITEMAP, type: 'application/xml' } }) });
+  assert.equal(r.picked, 2);
+  assert.equal(r.failed.length, 2);
+  const state = JSON.parse(readFileSync(join(arc, 'state', 'ssalmuk.json'), 'utf8'));
+  assert.match(state.events['ktmmobile/1001/2026-12-01'].error, /HTTP 404/);
+  assert.ok(existsSync(join(app, 'data', 'index.json')));
+  assert.equal(JSON.parse(readFileSync(join(app, 'data', 'index.json'), 'utf8')).count, 0);
+  assert.deepEqual(r.privacy, []);
+  // 3) 수동 주소가 쌀먹 행사 주소가 아니면 거부
+  await assert.rejects(runCollect({ appDir: app, archiveDir: arc, url: 'https://example.com/x', fetchImpl: fakeFetch({}), gapMs: 0, log }));
+});
