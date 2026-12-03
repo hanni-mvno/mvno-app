@@ -4,6 +4,7 @@ import { Store } from './store.mjs';
 import { $, el, toast, modal, banner, registerSW, checkUpdate, APP_VERSION } from './shell.mjs';
 import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions, usageDaysDefault, benefitKind, officialBadge } from './view.mjs';
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
+import { DEFAULT_MODELS, isKeyShape, maskKey, testConnection, testImageUrl } from './ai.mjs';
 import { buildRecord } from '../collector/record.mjs';
 
 const S = {
@@ -435,6 +436,7 @@ async function openSettings() {
         const r = await checkUpdate();
         toast({ applying: '새 버전을 적용합니다', installing: '새 버전을 받는 중입니다', latest: '최신 버전입니다', offline: '인터넷 연결을 확인하세요', unsupported: '이 화면에서는 확인할 수 없습니다' }[r]);
       } })),
+    await aiSection(),
     el('div', { class: 'setsec' }, el('h3', { text: '저장' }),
       kv('저장 방식', { indexeddb: '폰 안(IndexedDB)', localstorage: '폰 안(localStorage)', memory: '임시(창 닫으면 사라짐)' }[Store.mode()]),
       kv('삭제 방지', persisted === true ? '켜짐' : persisted === false ? '꺼짐' : '확인 불가'),
@@ -450,6 +452,102 @@ async function openSettings() {
       el('p', { class: 'hint', text: '행사 자료는 공개 저장소(hanni-mvno/mvno-app)에서 받습니다. 개인 자료는 어디로도 보내지 않습니다.' })),
   );
   modal('설정', body, [{ label: '닫기' }]);
+}
+
+// ── 행사 이미지 AI 판독(선택) — 여행 가계부 '영수증 AI 인식'과 같은 방식 ──
+// 키는 폰 저장소 'ai'에만(백업 파일에 안 들어감). 보내는 것은 공개 행사 이미지 주소와 질문 글자뿐.
+const MODEL_AUTO = '자동';
+async function aiState() { return (await Store.get('ai')) || { key: '', model: MODEL_AUTO, last: null }; }
+const modelsOf = (st) => (st.model && st.model !== MODEL_AUTO ? [st.model, ...DEFAULT_MODELS.filter((m) => m !== st.model)] : DEFAULT_MODELS);
+
+/** 시험용 공식 이미지 주소: 통신사별 1장(KT·헬로·U+), 진행 중 회차 우선 */
+async function sampleImages() {
+  const out = [];
+  for (const slug of ['ktmmobile', 'hellomobile', 'umobile']) {
+    const evs = S.index.events.filter((e) => e.slug === slug).sort((a, b) => Number(Boolean(b.officialActive)) - Number(Boolean(a.officialActive)));
+    for (const e of evs) {
+      try {
+        const r = await loadRecord(e.key);
+        const u = r.officialRead?.images?.urls?.[0];
+        if (u) { out.push({ slug, carrier: e.carrier, url: u }); break; }
+      } catch { /* 다음 행사 */ }
+    }
+  }
+  return out;
+}
+
+async function aiSection() {
+  const st = await aiState();
+  const status = el('p', { class: 'hint' });
+  const showStatus = (s2) => {
+    const l = s2.last;
+    status.textContent = !s2.key ? '키 없음 — 이미지 판독을 쓰지 않습니다(무료 OCR 후보는 준비 중).'
+      : l ? `${l.ok ? '사용 중' : '확인 실패'} · ${maskKey(s2.key)} · ${l.model || ''} · ${fmtTime(l.at)}${l.ok ? '' : ` — ${l.msg}`}`
+        : `키 저장됨 ${maskKey(s2.key)} — [확인]을 눌러 연결을 시험하세요.`;
+    status.className = `hint${l && !l.ok ? ' warn' : ''}`;
+  };
+  showStatus(st);
+  const keyIn = el('input', { type: 'password', autocomplete: 'off', placeholder: st.key ? `저장됨 ${maskKey(st.key)} (바꾸려면 새로 입력)` : 'AIza로 시작하는 키', 'aria-label': 'Gemini API 키', spellcheck: 'false' });
+  const modelSel = el('select', { 'aria-label': '모델' }, ...[MODEL_AUTO, ...DEFAULT_MODELS].map((m) => el('option', { value: m, text: m === MODEL_AUTO ? `자동(${DEFAULT_MODELS.join(' → ')})` : m })));
+  modelSel.value = st.model || MODEL_AUTO;
+  modelSel.addEventListener('change', async () => { const s2 = await aiState(); s2.model = modelSel.value; await Store.set('ai', s2); toast('모델을 바꿨습니다'); });
+  const busy = (btn, on) => { btn.disabled = on; btn.textContent = on ? '확인 중…' : btn.dataset.label; };
+  const checkBtn = el('button', { type: 'button', class: 'btn ghost', text: '확인', 'data-label': '확인' });
+  checkBtn.addEventListener('click', async () => {
+    const s2 = await aiState();
+    const typed = keyIn.value.trim();
+    if (typed) {
+      if (!isKeyShape(typed)) { toast('키 모양이 아닙니다. 앞뒤 공백 없이 붙여 넣어 주세요.'); return; }
+      s2.key = typed;
+    }
+    if (!s2.key) { toast('키를 먼저 넣어 주세요'); return; }
+    busy(checkBtn, true);
+    try {
+      const r = await testConnection(s2.key, { models: modelsOf(s2) });
+      s2.last = { ok: true, model: r.model, at: new Date().toISOString(), msg: '' };
+      toast(`연결 성공(${r.model})`);
+    } catch (e) {
+      s2.last = { ok: false, model: '', at: new Date().toISOString(), msg: e.message };
+      toast('연결 실패 — 아래 상태를 확인하세요');
+    }
+    await Store.set('ai', s2);
+    keyIn.value = '';
+    keyIn.placeholder = `저장됨 ${maskKey(s2.key)} (바꾸려면 새로 입력)`;
+    busy(checkBtn, false);
+    showStatus(s2);
+  });
+  const results = el('ul', { class: 'hint aitest' });
+  const imgBtn = el('button', { type: 'button', class: 'btn ghost block', text: '이미지 주소 시험(KT·헬로·U+ 각 1장)', 'data-label': '이미지 주소 시험(KT·헬로·U+ 각 1장)' });
+  imgBtn.addEventListener('click', async () => {
+    const s2 = await aiState();
+    if (!s2.key) { toast('키를 먼저 넣고 [확인]을 눌러 주세요'); return; }
+    busy(imgBtn, true);
+    results.replaceChildren(el('li', { text: '공식 이미지 주소를 찾는 중…' }));
+    const samples = await sampleImages();
+    if (!samples.length) { results.replaceChildren(el('li', { text: '시험할 공식 이미지 주소가 없습니다(행사 자료를 먼저 받아 주세요).' })); busy(imgBtn, false); return; }
+    const lines = [];
+    for (const smp of samples) {
+      try {
+        const r = await testImageUrl(s2.key, smp.url, { models: modelsOf(s2) });
+        lines.push({ ok: true, text: `✔ ${smp.carrier}: 읽힘(${r.model}) — ${r.text.slice(0, 60)}` });
+      } catch (e) {
+        lines.push({ ok: false, text: `✖ ${smp.carrier}: ${e.message}` });
+      }
+      results.replaceChildren(...lines.map((l) => el('li', { class: l.ok ? '' : 'warn', text: l.text })));
+    }
+    s2.imageTest = { at: new Date().toISOString(), lines: lines.map((l) => l.text) };
+    await Store.set('ai', s2);
+    busy(imgBtn, false);
+  });
+  const delBtn = st.key ? el('button', { type: 'button', class: 'btn danger block', text: '키 삭제', onclick: () => modal('키 삭제', '이 폰에 저장된 Gemini 키를 지웁니다. 판독 결과는 남습니다.', [{ label: '취소' }, { label: '삭제', cls: 'danger', fn: async () => { await Store.del('ai'); toast('키를 지웠습니다'); openSettings(); } }]) }) : null;
+  if (st.imageTest?.lines?.length) results.replaceChildren(...st.imageTest.lines.map((t) => el('li', { class: t.startsWith('✖') ? 'warn' : '', text: t })));
+  return el('div', { class: 'setsec' }, el('h3', { text: '행사 이미지 AI 판독 (선택)' }),
+    el('p', { class: 'hint', text: 'Google AI Studio(aistudio.google.com)에서 무료로 받은 Gemini API 키를 넣으면, 통신사 공식 행사 이미지에서 요금제별 사은품 금액을 읽습니다. 키가 없으면 무료 OCR 후보만 씁니다(준비 중).' }),
+    el('p', { class: 'hint warn', text: '주의: 무료 등급에서는 보낸 이미지와 결과를 Google이 서비스 개선에 쓰고 사람이 검토할 수 있습니다. 이 앱은 공개된 행사 이미지 주소만 보내고 회선·명의 정보는 보내지 않습니다. 키는 이 기기에만 저장되고 백업 파일에는 들어가지 않습니다.' }),
+    el('label', { class: 'f', text: 'Gemini API 키' }),
+    el('div', { class: 'row keyrow' }, keyIn, checkBtn),
+    el('label', { class: 'f', text: '모델' }), modelSel,
+    status, imgBtn, results, delBtn);
 }
 
 // ── 시작 ──

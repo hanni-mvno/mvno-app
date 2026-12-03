@@ -116,6 +116,14 @@ input:disabled,select:disabled{background:#f1f3f6;color:var(--sub)}
 .kindbtn.edited{border-color:var(--accent);background:var(--soft)}
 .kindcands{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}
 
+/* AI 판독 설정 */
+.keyrow input{flex:1;min-width:0}
+.keyrow .btn{flex:none}
+.aitest{margin:.4rem 0 0;padding-left:1.1rem}
+.aitest li{overflow-wrap:anywhere;margin:.15rem 0}
+.aitest li.warn{color:var(--unk)}
+.btn:disabled{opacity:.6}
+
 /* 혜택 */
 .grp{font-size:.85rem;margin:.7rem 0 .2rem;padding:.15rem .5rem;border-radius:.4rem;display:inline-block}
 .grp.ok{background:var(--okbg);color:var(--ok)}

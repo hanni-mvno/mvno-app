@@ -26,7 +26,7 @@ test('서비스워커 캐시 목록의 파일이 모두 있음 + lib·js 모듈�
 test('index.html이 가리키는 파일이 있음, 화면 코드에 innerHTML·eval 없음', () => {
   const html = read('index.html');
   for (const m of html.matchAll(/(?:href|src)="([^"#:]+)"/g)) assert.ok(existsSync(join(ROOT, m[1])), m[1]);
-  for (const f of ['js/app.js', 'js/shell.mjs', 'js/view.mjs', 'js/store.mjs']) {
+  for (const f of ['js/app.js', 'js/shell.mjs', 'js/view.mjs', 'js/store.mjs', 'js/ai.mjs']) {
     const src = read(f);
     assert.equal(/innerHTML|outerHTML|insertAdjacentHTML|eval\(|new Function/.test(src), false, f);
   }

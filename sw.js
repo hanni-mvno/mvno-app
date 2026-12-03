@@ -1,12 +1,12 @@
 /* 서비스워커: 앱 파일을 폰에 저장해 인터넷 없이도 열리게 한다(여행 가계부 sw.js 구조).
    배포할 때마다 VERSION을 올려야 새 버전이 설치된다(js/shell.mjs의 APP_VERSION과 같게).
    행사 자료(data/)는 '인터넷 먼저, 안 되면 저장본'. 개인 자료(IndexedDB)는 건드리지 않는다. */
-const VERSION = 'w4.1.0';
+const VERSION = 'w4.2.0';
 const CACHE = 'mvno-app-' + VERSION;
 const DATA_CACHE = 'mvno-app-data';
 const FILES = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
-  './js/app.js', './js/shell.mjs', './js/store.mjs', './js/view.mjs',
+  './js/app.js', './js/shell.mjs', './js/store.mjs', './js/view.mjs', './js/ai.mjs',
   './lib/parse-ssalmuk.mjs', './lib/match.mjs', './lib/schedule.mjs',
   './lib/interpret/amount.mjs', './lib/interpret/benefit.mjs', './lib/interpret/conditions.mjs', './lib/interpret/count.mjs',
   './lib/interpret/payout.mjs', './lib/interpret/target.mjs', './lib/interpret/text.mjs', './lib/interpret/variable.mjs',
