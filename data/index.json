@@ -1,0 +1,462 @@
+{
+ "schema": 1,
+ "count": 29,
+ "events": [
+  {
+   "key": "ktmmobile/1764/2026-11-27",
+   "slug": "ktmmobile",
+   "carrier": "KT M모바일",
+   "title": "[라스트팡] 1만원대 요금제 6개월간 매월 4.5만원 혜택!",
+   "startDate": "2026-11-27",
+   "endDate": "2026-11-30",
+   "codes": [
+    "라스트팡"
+   ],
+   "plans": 6,
+   "benefits": 7,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:49:08.184Z",
+   "path": "events/ktmmobile/1764/2026-11-27.json"
+  },
+  {
+   "key": "hellomobile/9013/2026-11-19",
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "title": "[역대급 타임딜] 11월 블프기념 타임딜! 매월 4.5만원X6개월!",
+   "startDate": "2026-11-19",
+   "endDate": "2026-11-20",
+   "codes": [
+    "타임딜"
+   ],
+   "plans": 3,
+   "benefits": 5,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:49:23.107Z",
+   "path": "events/hellomobile/9013/2026-11-19.json"
+  },
+  {
+   "key": "ktmmobile/1764/2026-11-17",
+   "slug": "ktmmobile",
+   "carrier": "KT M모바일",
+   "title": "[블프] 1만원대 요금제 6개월 간 매월 4.5만원 혜택!",
+   "startDate": "2026-11-17",
+   "endDate": "2026-11-26",
+   "codes": [
+    "블프"
+   ],
+   "plans": 6,
+   "benefits": 7,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:49:11.968Z",
+   "path": "events/ktmmobile/1764/2026-11-17.json"
+  },
+  {
+   "key": "ktmmobile/1818/2026-11-11",
+   "slug": "ktmmobile",
+   "carrier": "KT M모바일",
+   "title": "🎁kt M모바일 새단장, 아이폰부터 N페이까지 혜택 팡팡",
+   "startDate": "2026-11-11",
+   "endDate": "2026-11-16",
+   "codes": [
+    "빅찬스"
+   ],
+   "plans": 14,
+   "benefits": 7,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:49:26.356Z",
+   "path": "events/ktmmobile/1818/2026-11-11.json"
+  },
+  {
+   "key": "wooriwon/EVT0015005/2026-11-11",
+   "slug": "wooriwon",
+   "carrier": "우리WON모바일",
+   "title": "[2차 수확 O.P.E.N!] 최대 23만원 받기!",
+   "startDate": "2026-11-11",
+   "endDate": "2026-11-12",
+   "codes": [],
+   "plans": 1,
+   "benefits": 3,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:49:29.691Z",
+   "path": "events/wooriwon/EVT0015005/2026-11-11.json"
+  },
+  {
+   "key": "hellomobile/586/2026-11-09",
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "title": "[알뜰폰, 알뜰요금제] 매월 5만원 네이버페이 혜택 데이터 추가 20GB 까지",
+   "startDate": "2026-11-09",
+   "endDate": "2026-11-30",
+   "codes": [
+    "셀프개통"
+   ],
+   "plans": 28,
+   "benefits": 8,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:49:18.797Z",
+   "path": "events/hellomobile/586/2026-11-09.json"
+  },
+  {
+   "key": "hellomobile/8231/2026-11-09",
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "title": "[알뜰폰요금제] 지금 현대홈쇼핑 요금제 가입 시 추가 5만원 일시증정!",
+   "startDate": "2026-11-09",
+   "endDate": "2026-11-30",
+   "codes": [
+    "셀프개통"
+   ],
+   "plans": 5,
+   "benefits": 13,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:49:15.373Z",
+   "path": "events/hellomobile/8231/2026-11-09.json"
+  },
+  {
+   "key": "sk7mobile/a88d103f286762d920008cd3d6fa5a9c/2026-11-06",
+   "slug": "sk7mobile",
+   "carrier": "SK 7모바일",
+   "title": "1,500명 모이면 최대 29만원 증정! 월 최대 4만원 혜택받자!",
+   "startDate": "2026-11-06",
+   "endDate": "2026-11-10",
+   "codes": [
+    "세븐타임딜"
+   ],
+   "plans": 3,
+   "benefits": 2,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:49:36.188Z",
+   "path": "events/sk7mobile/a88d103f286762d920008cd3d6fa5a9c/2026-11-06.json"
+  },
+  {
+   "key": "hellomobile/586/2026-11-02",
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "title": "[알뜰폰, 알뜰요금제] 매월 4만원 네이퍼페이 혜택 데이터 추가 20GB 까지",
+   "startDate": "2026-11-02",
+   "endDate": "2026-11-09",
+   "codes": [
+    "셀프개통"
+   ],
+   "plans": 8,
+   "benefits": 9,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:49:42.706Z",
+   "path": "events/hellomobile/586/2026-11-02.json"
+  },
+  {
+   "key": "hellomobile/8231/2026-11-02",
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "title": "[알뜰폰요금제] 지금 현대홈쇼핑 요금제 가입 시 추가 5만원 일시증정!",
+   "startDate": "2026-11-02",
+   "endDate": "2026-11-09",
+   "codes": [
+    "셀프개통"
+   ],
+   "plans": 5,
+   "benefits": 9,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:49:39.431Z",
+   "path": "events/hellomobile/8231/2026-11-02.json"
+  },
+  {
+   "key": "ktmmobile/1828/2026-11-01",
+   "slug": "ktmmobile",
+   "carrier": "KT M모바일",
+   "title": "22GB+ 맘껏 요금제 압도적 체감가💸 월 13,500원",
+   "startDate": "2026-11-01",
+   "endDate": "2026-11-16",
+   "codes": [
+    "M"
+   ],
+   "plans": 1,
+   "benefits": 6,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:49:46.003Z",
+   "path": "events/ktmmobile/1828/2026-11-01.json"
+  },
+  {
+   "key": "umobile/12684/2026-11-01",
+   "slug": "umobile",
+   "carrier": "유모바일",
+   "title": "[타임딜] 기간한정 타임딜 오픈!",
+   "startDate": "2026-11-01",
+   "endDate": "2026-11-16",
+   "codes": [
+    "타임딜"
+   ],
+   "plans": 3,
+   "benefits": 5,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:49:32.924Z",
+   "path": "events/umobile/12684/2026-11-01.json"
+  },
+  {
+   "key": "wooriwon/EVT0014805/2026-11-01",
+   "slug": "wooriwon",
+   "carrier": "우리WON모바일",
+   "title": "★ 블랙프라이데이 통신비 특가! 최종혜택가 0원",
+   "startDate": "2026-11-01",
+   "endDate": "2026-11-30",
+   "codes": [],
+   "plans": 7,
+   "benefits": 15,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:49:49.245Z",
+   "path": "events/wooriwon/EVT0014805/2026-11-01.json"
+  },
+  {
+   "key": "hellomobile/8871/2026-10-28",
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "title": "[알뜰폰, 타임딜] 10월 타임딜 오픈! 매월4만원X6개월 증정!",
+   "startDate": "2026-10-28",
+   "endDate": "2026-10-30",
+   "codes": [
+    "타임딜"
+   ],
+   "plans": 3,
+   "benefits": 4,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:50:05.605Z",
+   "path": "events/hellomobile/8871/2026-10-28.json"
+  },
+  {
+   "key": "umobile/12684/2026-10-27",
+   "slug": "umobile",
+   "carrier": "유모바일",
+   "title": "22GB+ 요금제 월 17,500원 -> 0원!",
+   "startDate": "2026-10-27",
+   "endDate": "2026-10-29",
+   "codes": [
+    "유모바윌"
+   ],
+   "plans": 3,
+   "benefits": 5,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:50:08.851Z",
+   "path": "events/umobile/12684/2026-10-27.json"
+  },
+  {
+   "key": "hellomobile/4071/2026-10-16",
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "title": "[체감가 0원] 최대 3만원 100% 페이백으로 2026년 한 달 통신비 0원!",
+   "startDate": "2026-10-16",
+   "endDate": "2026-11-02",
+   "codes": [
+    "셀프개통"
+   ],
+   "plans": 7,
+   "benefits": 8,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:49:52.525Z",
+   "path": "events/hellomobile/4071/2026-10-16.json"
+  },
+  {
+   "key": "hellomobile/586/2026-10-16",
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "title": "[알뜰폰, 알뜰요금제] 매월 4.7만원 혜택으로 8개월 통신비 0원!",
+   "startDate": "2026-10-16",
+   "endDate": "2026-11-02",
+   "codes": [
+    "셀프개통"
+   ],
+   "plans": 8,
+   "benefits": 9,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:50:02.312Z",
+   "path": "events/hellomobile/586/2026-10-16.json"
+  },
+  {
+   "key": "hellomobile/6691/2026-10-16",
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "title": "[알뜰폰, 알뜰요금제] 올리브영 부터 네이버페이까지 2년간 매월 쿠폰을 드려요!",
+   "startDate": "2026-10-16",
+   "endDate": "2026-11-02",
+   "codes": [
+    "셀프개통"
+   ],
+   "plans": 8,
+   "benefits": 5,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:49:55.781Z",
+   "path": "events/hellomobile/6691/2026-10-16.json"
+  },
+  {
+   "key": "ktmmobile/1818/2026-10-16",
+   "slug": "ktmmobile",
+   "carrier": "KT M모바일",
+   "title": "[가득찬스] 7개월 간 혜택 플렉스! 매월 최대 3.5만원!",
+   "startDate": "2026-10-16",
+   "endDate": "2026-10-20",
+   "codes": [
+    "가득찬스"
+   ],
+   "plans": 7,
+   "benefits": 6,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:50:12.113Z",
+   "path": "events/ktmmobile/1818/2026-10-16.json"
+  },
+  {
+   "key": "ktmmobile/1856/2026-10-16",
+   "slug": "ktmmobile",
+   "carrier": "KT M모바일",
+   "title": "[갤럭시자급제] 매월 3만원x8개월, 10월 최대 45만원!",
+   "startDate": "2026-10-16",
+   "endDate": "2026-10-31",
+   "codes": [
+    "M"
+   ],
+   "plans": 2,
+   "benefits": 6,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:49:59.063Z",
+   "path": "events/ktmmobile/1856/2026-10-16.json"
+  },
+  {
+   "key": "umobile/12684/2026-10-15",
+   "slug": "umobile",
+   "carrier": "유모바일",
+   "title": "22GB+ 요금제 월 17,500원 -> 0원!",
+   "startDate": "2026-10-15",
+   "endDate": "2026-10-19",
+   "codes": [
+    "해피할로윈"
+   ],
+   "plans": 3,
+   "benefits": 5,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:50:18.620Z",
+   "path": "events/umobile/12684/2026-10-15.json"
+  },
+  {
+   "key": "wooriwon/EVT0014405/2026-10-15",
+   "slug": "wooriwon",
+   "carrier": "우리WON모바일",
+   "title": "★선착순 1천명★최대 21만원 수확해가세요!",
+   "startDate": "2026-10-15",
+   "endDate": "2026-10-31",
+   "codes": [],
+   "plans": 1,
+   "benefits": 3,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:50:15.392Z",
+   "path": "events/wooriwon/EVT0014405/2026-10-15.json"
+  },
+  {
+   "key": "hellomobile/8791/2026-10-14",
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "title": "[타임딜] 10월 돌아온 타임딜 18만원 5GB+1Mbps 매월 최대 3만원!",
+   "startDate": "2026-10-14",
+   "endDate": "2026-10-15",
+   "codes": [
+    "타임딜"
+   ],
+   "plans": 2,
+   "benefits": 3,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:50:28.429Z",
+   "path": "events/hellomobile/8791/2026-10-14.json"
+  },
+  {
+   "key": "umobile/12684/2026-10-02",
+   "slug": "umobile",
+   "carrier": "유모바일",
+   "title": "22GB+ 요금제 월 17,500원 -> 0원!",
+   "startDate": "2026-10-02",
+   "endDate": "2026-10-12",
+   "codes": [
+    "유모바윌"
+   ],
+   "plans": 3,
+   "benefits": 4,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:50:21.868Z",
+   "path": "events/umobile/12684/2026-10-02.json"
+  },
+  {
+   "key": "hellomobile/4071/2026-10-01",
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "title": "[체감가 0원] 최대 3만원 100% 페이백으로 2026년 한 달 통신비 0원!",
+   "startDate": "2026-10-01",
+   "endDate": "2026-10-15",
+   "codes": [
+    "셀프개통"
+   ],
+   "plans": 7,
+   "benefits": 8,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:50:31.674Z",
+   "path": "events/hellomobile/4071/2026-10-01.json"
+  },
+  {
+   "key": "hellomobile/586/2026-10-01",
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "title": "[알뜰폰, 알뜰요금제] 매월 4.7만원 혜택으로 8개월 통신비 0원!",
+   "startDate": "2026-10-01",
+   "endDate": "2026-10-15",
+   "codes": [
+    "셀프개통"
+   ],
+   "plans": 8,
+   "benefits": 9,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:50:34.927Z",
+   "path": "events/hellomobile/586/2026-10-01.json"
+  },
+  {
+   "key": "ktmmobile/1818/2026-10-01",
+   "slug": "ktmmobile",
+   "carrier": "KT M모바일",
+   "title": "[황금연휴] BEST 9종, 매월 최대 3.5만원 혜택!",
+   "startDate": "2026-10-01",
+   "endDate": "2026-10-06",
+   "codes": [
+    "황금연휴"
+   ],
+   "plans": 9,
+   "benefits": 5,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:50:38.225Z",
+   "path": "events/ktmmobile/1818/2026-10-01.json"
+  },
+  {
+   "key": "wooriwon/EVT0013414/2026-10-01",
+   "slug": "wooriwon",
+   "carrier": "우리WON모바일",
+   "title": "다함께 혜택받는 모두의 통신",
+   "startDate": "2026-10-01",
+   "endDate": "2026-10-31",
+   "codes": [],
+   "plans": 10,
+   "benefits": 18,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:50:25.118Z",
+   "path": "events/wooriwon/EVT0013414/2026-10-01.json"
+  },
+  {
+   "key": "umobile/12662/2026-09-10",
+   "slug": "umobile",
+   "carrier": "유모바일",
+   "title": "타임딜, 매월 최대 5만원 혜택!",
+   "startDate": "2026-09-10",
+   "endDate": "2026-09-30",
+   "codes": [
+    "앵콜요청금지3"
+   ],
+   "plans": 4,
+   "benefits": 4,
+   "inSitemap": true,
+   "fetchedAt": "2026-12-03T09:50:41.489Z",
+   "path": "events/umobile/12662/2026-09-10.json"
+  }
+ ]
+}

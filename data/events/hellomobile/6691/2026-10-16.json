@@ -1,0 +1,196 @@
+{
+ "schema": 1,
+ "key": "hellomobile/6691/2026-10-16",
+ "slug": "hellomobile",
+ "extId": "6691",
+ "carrier": "헬로모바일",
+ "title": "[알뜰폰, 알뜰요금제] 올리브영 부터 네이버페이까지 2년간 매월 쿠폰을 드려요!",
+ "statusRaw": "만료",
+ "startDate": "2026-10-16",
+ "endDate": "2026-11-02",
+ "source": {
+  "kind": "ssalmuk",
+  "url": "https://ssalmuk.life/events/hellomobile/6691/2026-10-16",
+  "fetchedAt": "2026-12-03T09:49:55.781Z",
+  "lastmod": "2026-10-31",
+  "parserVersion": "ssalmuk-1",
+  "contentSha": "e1eb76d3687c19da06df5b32047bd50ed445d93987503185e1b7b13c993c5def"
+ },
+ "official": [
+  {
+   "label": "헬로모바일 공식",
+   "url": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=6691"
+  }
+ ],
+ "codes": [
+  "셀프개통"
+ ],
+ "plans": [
+  {
+   "name": "쿠폰팩 유심 7GB",
+   "priceRaw": "18,330",
+   "holdingRaw": "10개월"
+  },
+  {
+   "name": "쿠폰팩 유심 15GB 100분",
+   "priceRaw": "31,220",
+   "holdingRaw": "10개월"
+  },
+  {
+   "name": "쿠폰팩 유심 11GB",
+   "priceRaw": "35,730",
+   "holdingRaw": "10개월"
+  },
+  {
+   "name": "쿠폰팩 유심 일5GB",
+   "priceRaw": "41,390",
+   "holdingRaw": "10개월"
+  },
+  {
+   "name": "쿠폰팩 데이터 더주는 유심 7GB",
+   "priceRaw": "19,800",
+   "holdingRaw": "10개월"
+  },
+  {
+   "name": "쿠폰팩 데이터 더주는 유심 15GB 100분",
+   "priceRaw": "32,300",
+   "holdingRaw": "10개월"
+  },
+  {
+   "name": "쿠폰팩 데이터 더주는 유심 11GB",
+   "priceRaw": "37,330",
+   "holdingRaw": "10개월"
+  },
+  {
+   "name": "쿠폰팩 데이터 더주는 유심 일5GB",
+   "priceRaw": "43,050",
+   "holdingRaw": "10개월"
+  }
+ ],
+ "benefits": [
+  {
+   "name": "친구추천 사은품 #2",
+   "kind": "네이버페이 · 15,900원 이상",
+   "amount": "7,000",
+   "count": "8",
+   "total": "56,000",
+   "payout": "M+2 12월 부터 27년 7월까지 매월 23일",
+   "targets": [
+    "15,900원 이상"
+   ]
+  },
+  {
+   "name": "친구추천 사은품 #1",
+   "kind": "네이버페이 · 15,900원 미만",
+   "amount": "3,000",
+   "count": "8",
+   "total": "24,000",
+   "payout": "M+2 12월 부터 27년 7월까지 매월 23일",
+   "targets": [
+    "15,900원 미만"
+   ]
+  },
+  {
+   "name": "프로모션코드 셀프개통 사은품",
+   "kind": "네이버페이 · 15,900원 이상",
+   "amount": "25,000",
+   "count": "8",
+   "total": "200,000",
+   "payout": "M+2 12월 23일, 이후 매월 23일",
+   "targets": [
+    "15,900원 이상"
+   ]
+  },
+  {
+   "name": "쿠폰팩(PAY쿠폰)",
+   "kind": "네이버페이",
+   "amount": "5,000",
+   "count": "24",
+   "total": "120,000",
+   "payout": "M+1 19~22일경",
+   "targets": [
+    "공통"
+   ]
+  },
+  {
+   "name": "프레딧 할인쿠폰",
+   "kind": "쿠폰 · 현물보너스 · 28,820원 미만",
+   "amount": "—",
+   "count": "4",
+   "total": "—",
+   "payout": "M+1 11월 3주차",
+   "targets": [
+    "28,820원 미만"
+   ]
+  }
+ ],
+ "notices": [
+  {
+   "heading": "사은품 받으려면",
+   "text": "친구추천 링크를 통해 유심 요금제 개통"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "가입 신청서 내 프로모션 코드 '셀프개통' 입력 후 실제 셀프개통 진행"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "개통일 기준 D+5,6,7일 발송되는 알림톡에서 사은품 선택"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "쿠폰팩 선택 문자 수신 후 30일 내 쿠폰 선택"
+  },
+  {
+   "heading": "주의",
+   "text": "사은품마다 개통·신청 기한이 이벤트 기간과 다를 수 있습니다."
+  },
+  {
+   "heading": "주의",
+   "text": "프로모션 코드 [셀프개통] 입력 사은품 안내: 10/16~10/31 개통"
+  },
+  {
+   "heading": "주의",
+   "text": "갤럭시Z8 / 아이폰18 시리즈 출시기념 요금제 가입 사은품 안내: 10/1~10/31 개통"
+  },
+  {
+   "heading": "지급일",
+   "text": "추천인 신세계상품권: 27년 1월3주차 순차배송"
+  },
+  {
+   "heading": "지급일",
+   "text": "피추천인 친구추천 사은품: 12월 부터 27년 7월까지 매월 23일 지급"
+  },
+  {
+   "heading": "지급일",
+   "text": "프로모션 코드 셀프개통 사은품: 12월 23일, 이후 매월 23일 지급"
+  },
+  {
+   "heading": "지급일",
+   "text": "프레딧 할인쿠폰 1개월차 11월 3주차, 2~4개월차 매월 3주차 발송"
+  },
+  {
+   "heading": "지급일",
+   "text": "쿠폰팩(PAY쿠폰): 개통 익월 같은 날 MMS로 첫 지급, 이후 매월(M+1부터)"
+  }
+ ],
+ "conditions": [
+  {
+   "type": "code",
+   "spec": {
+    "code": "셀프개통"
+   },
+   "raw": "가입 신청서 내 프로모션 코드 '셀프개통' 입력 후 실제 셀프개통 진행",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "code",
+   "spec": {
+    "code": "셀프개통"
+   },
+   "raw": "프로모션 코드 [셀프개통] 입력 사은품 안내: 10/16~10/31 개통",
+   "heading": "주의"
+  }
+ ],
+ "warnings": []
+}

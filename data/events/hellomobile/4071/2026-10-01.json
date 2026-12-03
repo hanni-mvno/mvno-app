@@ -1,0 +1,197 @@
+{
+ "schema": 1,
+ "key": "hellomobile/4071/2026-10-01",
+ "slug": "hellomobile",
+ "extId": "4071",
+ "carrier": "헬로모바일",
+ "title": "[체감가 0원] 최대 3만원 100% 페이백으로 2026년 한 달 통신비 0원!",
+ "statusRaw": "만료",
+ "startDate": "2026-10-01",
+ "endDate": "2026-10-15",
+ "source": {
+  "kind": "ssalmuk",
+  "url": "https://ssalmuk.life/events/hellomobile/4071/2026-10-01",
+  "fetchedAt": "2026-12-03T09:50:31.674Z",
+  "lastmod": "2026-10-07",
+  "parserVersion": "ssalmuk-1",
+  "contentSha": "3d7df432eb7207d2ff215ab2f071d3f627a4bc569817920606147de2b134d663"
+ },
+ "official": [
+  {
+   "label": "헬로모바일 공식",
+   "url": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4071"
+  }
+ ],
+ "codes": [
+  "셀프개통"
+ ],
+ "plans": [
+  {
+   "name": "DATA 걱정없는 유심 15GB",
+   "priceRaw": "20,950",
+   "holdingRaw": "10개월"
+  },
+  {
+   "name": "DATA 걱정없는 유심 7GB",
+   "priceRaw": "15,900",
+   "holdingRaw": "10개월"
+  },
+  {
+   "name": "DATA 걱정없는 유심 1GB",
+   "priceRaw": "7,500",
+   "holdingRaw": "7개월"
+  },
+  {
+   "name": "DATA 걱정없는 유심 10GB",
+   "priceRaw": "18,900",
+   "holdingRaw": "10개월"
+  },
+  {
+   "name": "보편 안심 유심 15GB 100분",
+   "priceRaw": "28,820",
+   "holdingRaw": "10개월"
+  },
+  {
+   "name": "The 착한 데이터 유심 11GB",
+   "priceRaw": "32,990",
+   "holdingRaw": "10개월"
+  },
+  {
+   "name": "DATA 걱정없는 유심 일5GB",
+   "priceRaw": "38,990",
+   "holdingRaw": "10개월"
+  }
+ ],
+ "benefits": [
+  {
+   "name": "친구추천 사은품 (15,900원 이상)",
+   "kind": "네이버페이",
+   "amount": "17,000",
+   "count": "8",
+   "total": "136,000",
+   "payout": "M+2 12월 23일",
+   "targets": [
+    "15,900원 이상"
+   ]
+  },
+  {
+   "name": "친구추천 사은품 (5,000원 이상~15,900원 미만)",
+   "kind": "네이버페이",
+   "amount": "10,000",
+   "count": "8",
+   "total": "80,000",
+   "payout": "M+2 12월 23일",
+   "targets": [
+    "5,000원 이상",
+    "15,900원 미만"
+   ]
+  },
+  {
+   "name": "친구추천 사은품 (5,000원 미만)",
+   "kind": "네이버페이",
+   "amount": "5,000",
+   "count": "8",
+   "total": "40,000",
+   "payout": "M+2 12월 23일",
+   "targets": [
+    "5,000원 미만"
+   ]
+  },
+  {
+   "name": "프로모션코드 셀프개통 사은품",
+   "kind": "네이버페이 · 15,900원 이상",
+   "amount": "15,000",
+   "count": "8",
+   "total": "120,000",
+   "payout": "M+2 12월 23일",
+   "targets": [
+    "15,900원 이상"
+   ]
+  },
+  {
+   "name": "eSIM 비용 면제 (1회)",
+   "kind": "기타 · 현물보너스",
+   "amount": "—",
+   "count": "1회",
+   "total": "—",
+   "payout": "가입월",
+   "targets": [
+    "공통"
+   ]
+  },
+  {
+   "name": "프레딧 할인쿠폰",
+   "kind": "쿠폰 · 현물보너스",
+   "amount": "—",
+   "count": "4",
+   "total": "—",
+   "payout": "M+1 11월 3주차",
+   "targets": [
+    "공통"
+   ]
+  },
+  {
+   "name": "야쿠르트 X.0 무료교환쿠폰 (1회)",
+   "kind": "쿠폰 · 현물보너스",
+   "amount": "2개",
+   "count": "1회",
+   "total": "—",
+   "payout": "M+1 11월 3주차",
+   "targets": [
+    "공통"
+   ]
+  },
+  {
+   "name": "토스미·오픽미 AI 모의고사 응시권 및 할인쿠폰팩 (1회)",
+   "kind": "쿠폰 · 현물보너스",
+   "amount": "—",
+   "count": "1회",
+   "total": "—",
+   "payout": "가입월",
+   "targets": [
+    "공통"
+   ]
+  }
+ ],
+ "notices": [
+  {
+   "heading": "사은품 받으려면",
+   "text": "가입 시 가입신청서 내 프로모션 코드 '셀프개통' 입력 및 셀프개통 완료"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "개통일 기준 D+5~7일에 발송되는 피추천인 사은품 선택 알림톡 응답"
+  },
+  {
+   "heading": "주의",
+   "text": "사은품마다 개통·신청 기한이 이벤트 기간과 다를 수 있습니다."
+  },
+  {
+   "heading": "주의",
+   "text": "친구추천 피추천인 사은품 및 셀프개통 프로모션 코드 개통 기한: 10/1 ~ 10/15"
+  },
+  {
+   "heading": "주의",
+   "text": "갤럭시Z8 / 아이폰18 시리즈 출시기념 요금제 가입 사은품 안내: 10/1~10/31 개통"
+  },
+  {
+   "heading": "지급일",
+   "text": "피추천인 사은품 및 셀프개통 사은품: 12월 23일부터 매월 23일 지급"
+  },
+  {
+   "heading": "지급일",
+   "text": "프레딧 쿠폰: 1개월차 11월 3주차, 2~4개월차 매월 3주차 발송"
+  }
+ ],
+ "conditions": [
+  {
+   "type": "code",
+   "spec": {
+    "code": "셀프개통"
+   },
+   "raw": "가입 시 가입신청서 내 프로모션 코드 '셀프개통' 입력 및 셀프개통 완료",
+   "heading": "사은품 받으려면"
+  }
+ ],
+ "warnings": []
+}

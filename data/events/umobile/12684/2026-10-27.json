@@ -1,0 +1,167 @@
+{
+ "schema": 1,
+ "key": "umobile/12684/2026-10-27",
+ "slug": "umobile",
+ "extId": "12684",
+ "carrier": "유모바일",
+ "title": "22GB+ 요금제 월 17,500원 -> 0원!",
+ "statusRaw": "만료",
+ "startDate": "2026-10-27",
+ "endDate": "2026-10-29",
+ "source": {
+  "kind": "ssalmuk",
+  "url": "https://ssalmuk.life/events/umobile/12684/2026-10-27",
+  "fetchedAt": "2026-12-03T09:50:08.851Z",
+  "lastmod": "2026-10-27",
+  "parserVersion": "ssalmuk-1",
+  "contentSha": "877662375d4e8f7a6deffd286788b91a2578879e8d35616400f98cf8599c3d43"
+ },
+ "official": [
+  {
+   "label": "U+유모바일 공식",
+   "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12684"
+  }
+ ],
+ "codes": [
+  "유모바윌"
+ ],
+ "plans": [
+  {
+   "name": "플러스알파 (7GB+/통화기본)",
+   "priceRaw": "17,500",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "플러스알파 (4.5GB+/통화기본)",
+   "priceRaw": "15,500",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "플러스알파 (1GB+/통화기본)",
+   "priceRaw": "11,500",
+   "holdingRaw": "8개월"
+  }
+ ],
+ "benefits": [
+  {
+   "name": "네이버페이 #3",
+   "kind": "네이버페이",
+   "amount": "30,000",
+   "count": "6",
+   "total": "180,000",
+   "payout": "M+2 20일경",
+   "targets": [
+    "플러스알파 (7GB+/통화기본)"
+   ]
+  },
+  {
+   "name": "네이버페이 #1",
+   "kind": "네이버페이",
+   "amount": "25,000",
+   "count": "6",
+   "total": "150,000",
+   "payout": "M+2 20일경",
+   "targets": [
+    "플러스알파 (4.5GB+/통화기본)"
+   ]
+  },
+  {
+   "name": "네이버페이 #2",
+   "kind": "네이버페이",
+   "amount": "25,000",
+   "count": "6",
+   "total": "150,000",
+   "payout": "M+2 20일경",
+   "targets": [
+    "플러스알파 (1GB+/통화기본)"
+   ]
+  },
+  {
+   "name": "윌 야쿠르트",
+   "kind": "기타 · 추정가 7,000원",
+   "amount": "7,000",
+   "count": "24",
+   "total": "168,000",
+   "payout": "가입월",
+   "targets": [
+    "플러스알파 (7GB+/통화기본)",
+    "플러스알파 (4.5GB+/통화기본)",
+    "플러스알파 (1GB+/통화기본)"
+   ]
+  },
+  {
+   "name": "프레딧 할인쿠폰",
+   "kind": "쿠폰 · 현물보너스",
+   "amount": "—",
+   "count": "24",
+   "total": "—",
+   "payout": "가입월",
+   "targets": [
+    "플러스알파 (7GB+/통화기본)",
+    "플러스알파 (4.5GB+/통화기본)",
+    "플러스알파 (1GB+/통화기본)"
+   ]
+  }
+ ],
+ "notices": [
+  {
+   "heading": "사은품 받으려면",
+   "text": "이벤트코드 입력 후 개통"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "마케팅 수신 동의 (선택항목) 동의"
+  },
+  {
+   "heading": "주의",
+   "text": "사은품마다 개통·신청 기한이 이벤트 기간과 다를 수 있습니다."
+  },
+  {
+   "heading": "주의",
+   "text": "이벤트코드 유모바윌: 10/27~10/29 신청, 10/30까지 개통"
+  },
+  {
+   "heading": "지급일",
+   "text": "이벤트코드 사은품: 가입월 기준 M+2개월 후부터 매월 20일경 지급"
+  },
+  {
+   "heading": "지급일",
+   "text": "윌 야쿠르트 교환쿠폰: 익월 16일 발송 (주말/공휴일인 경우 다음 영업일)"
+  },
+  {
+   "heading": "지급일",
+   "text": "요금제 쿠폰 유효기간: 지급일 기준 익월 말까지"
+  }
+ ],
+ "conditions": [
+  {
+   "type": "code",
+   "spec": {},
+   "raw": "이벤트코드 입력 후 개통",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "consent",
+   "spec": {},
+   "raw": "마케팅 수신 동의 (선택항목) 동의",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "other",
+   "spec": {
+    "kind": "signup_deadline"
+   },
+   "raw": "이벤트코드 유모바윌: 10/27~10/29 신청, 10/30까지 개통",
+   "heading": "주의"
+  },
+  {
+   "type": "other",
+   "spec": {
+    "kind": "expiry"
+   },
+   "raw": "요금제 쿠폰 유효기간: 지급일 기준 익월 말까지",
+   "heading": "지급일"
+  }
+ ],
+ "warnings": []
+}

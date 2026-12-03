@@ -1,0 +1,139 @@
+{
+ "schema": 1,
+ "key": "umobile/12684/2026-10-02",
+ "slug": "umobile",
+ "extId": "12684",
+ "carrier": "유모바일",
+ "title": "22GB+ 요금제 월 17,500원 -> 0원!",
+ "statusRaw": "만료",
+ "startDate": "2026-10-02",
+ "endDate": "2026-10-12",
+ "source": {
+  "kind": "ssalmuk",
+  "url": "https://ssalmuk.life/events/umobile/12684/2026-10-02",
+  "fetchedAt": "2026-12-03T09:50:21.868Z",
+  "lastmod": "2026-10-15",
+  "parserVersion": "ssalmuk-1",
+  "contentSha": "77f9bdcc0b509d0ec488cce9c2cb3a2a8b53430878ab5271fa72f64808bb2f2b"
+ },
+ "official": [
+  {
+   "label": "U+유모바일 공식",
+   "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12684"
+  }
+ ],
+ "codes": [
+  "유모바윌"
+ ],
+ "plans": [
+  {
+   "name": "플러스알파 (7GB+/통화기본)",
+   "priceRaw": "17,500",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "플러스알파 (4.5GB+/통화기본)",
+   "priceRaw": "15,500",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "플러스알파 (1GB+/통화기본)",
+   "priceRaw": "11,500",
+   "holdingRaw": "8개월"
+  }
+ ],
+ "benefits": [
+  {
+   "name": "혜택 N페이 (7GB+)",
+   "kind": "네이버페이",
+   "amount": "35,000",
+   "count": "6",
+   "total": "210,000",
+   "payout": "M+2 20일경",
+   "targets": [
+    "플러스알파 (7GB+/통화기본)"
+   ]
+  },
+  {
+   "name": "혜택 N페이 (4.5GB+/1GB+)",
+   "kind": "네이버페이",
+   "amount": "30,000",
+   "count": "6",
+   "total": "180,000",
+   "payout": "M+2 20일경",
+   "targets": [
+    "플러스알파 (4.5GB+/통화기본)",
+    "플러스알파 (1GB+/통화기본)"
+   ]
+  },
+  {
+   "name": "윌 야쿠르트 교환쿠폰",
+   "kind": "기타 · 추정가 7,000원",
+   "amount": "7,000",
+   "count": "24",
+   "total": "168,000",
+   "payout": "M+1",
+   "targets": [
+    "플러스알파 (7GB+/통화기본)",
+    "플러스알파 (4.5GB+/통화기본)",
+    "플러스알파 (1GB+/통화기본)"
+   ]
+  },
+  {
+   "name": "프레딧 할인쿠폰",
+   "kind": "쿠폰 · 현물보너스",
+   "amount": "—",
+   "count": "24",
+   "total": "—",
+   "payout": "가입월",
+   "targets": [
+    "플러스알파 (7GB+/통화기본)",
+    "플러스알파 (4.5GB+/통화기본)",
+    "플러스알파 (1GB+/통화기본)"
+   ]
+  }
+ ],
+ "notices": [
+  {
+   "heading": "사은품 받으려면",
+   "text": "이벤트 기간 내 대상 이벤트코드 [유모바윌] 입력 후 대상 요금제 개통"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "혜택 안내를 위한 마케팅 수신 동의 (선택항목) 동의 필수"
+  },
+  {
+   "heading": "지급일",
+   "text": "이벤트코드 사은품: 가입월 기준 M+2개월 후부터 매월 20일경 지급"
+  },
+  {
+   "heading": "지급일",
+   "text": "윌 야쿠르트 교환쿠폰: 익월 16일 발송 (주말/공휴일인 경우 다음 영업일 지급), 유효기간은 지급일 기준 익월 말일"
+  }
+ ],
+ "conditions": [
+  {
+   "type": "code",
+   "spec": {
+    "code": "유모바윌"
+   },
+   "raw": "이벤트 기간 내 대상 이벤트코드 [유모바윌] 입력 후 대상 요금제 개통",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "consent",
+   "spec": {},
+   "raw": "혜택 안내를 위한 마케팅 수신 동의 (선택항목) 동의 필수",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "other",
+   "spec": {
+    "kind": "expiry"
+   },
+   "raw": "윌 야쿠르트 교환쿠폰: 익월 16일 발송 (주말/공휴일인 경우 다음 영업일 지급), 유효기간은 지급일 기준 익월 말일",
+   "heading": "지급일"
+  }
+ ],
+ "warnings": []
+}

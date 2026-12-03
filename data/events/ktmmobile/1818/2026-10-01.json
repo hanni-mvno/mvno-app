@@ -1,0 +1,173 @@
+{
+ "schema": 1,
+ "key": "ktmmobile/1818/2026-10-01",
+ "slug": "ktmmobile",
+ "extId": "1818",
+ "carrier": "KT M모바일",
+ "title": "[황금연휴] BEST 9종, 매월 최대 3.5만원 혜택!",
+ "statusRaw": "만료",
+ "startDate": "2026-10-01",
+ "endDate": "2026-10-06",
+ "source": {
+  "kind": "ssalmuk",
+  "url": "https://ssalmuk.life/events/ktmmobile/1818/2026-10-01",
+  "fetchedAt": "2026-12-03T09:50:38.225Z",
+  "lastmod": "2026-10-02",
+  "parserVersion": "ssalmuk-1",
+  "contentSha": "15195d75cbe574ba2c4c162bc77db0763cae23fb6338bf1bf1ae8860f2d423c6"
+ },
+ "official": [
+  {
+   "label": "KT M모바일 공식",
+   "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1818"
+  }
+ ],
+ "codes": [
+  "황금연휴"
+ ],
+ "plans": [
+  {
+   "name": "통화 맘껏 6.5GB",
+   "priceRaw": "8,400",
+   "holdingRaw": "9개월"
+  },
+  {
+   "name": "5G 데이터 충분 10GB/200분",
+   "priceRaw": "9,400",
+   "holdingRaw": "9개월"
+  },
+  {
+   "name": "통화 맘껏 10GB",
+   "priceRaw": "10,400",
+   "holdingRaw": "9개월"
+  },
+  {
+   "name": "5G 통화 맘껏 10GB",
+   "priceRaw": "11,400",
+   "holdingRaw": "9개월"
+  },
+  {
+   "name": "모두다 맘껏 안심 20GB Her",
+   "priceRaw": "16,400",
+   "holdingRaw": "9개월"
+  },
+  {
+   "name": "5G 통화 맘껏 30GB",
+   "priceRaw": "17,400",
+   "holdingRaw": "9개월"
+  },
+  {
+   "name": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+   "priceRaw": "18,500",
+   "holdingRaw": "9개월"
+  },
+  {
+   "name": "모두다 맘껏 10GB+(PAY쿠폰 5000P)",
+   "priceRaw": "21,200",
+   "holdingRaw": "9개월"
+  },
+  {
+   "name": "모두다 맘껏 15GB+(PAY쿠폰 5000P)",
+   "priceRaw": "23,700",
+   "holdingRaw": "9개월"
+  }
+ ],
+ "benefits": [
+  {
+   "name": "M마켓 포인트요금제) #1",
+   "kind": "상품권",
+   "amount": "25,000",
+   "count": "7",
+   "total": "175,000",
+   "payout": "M+2 12월",
+   "targets": [
+    "통화 맘껏 6.5GB",
+    "5G 데이터 충분 10GB/200분"
+   ]
+  },
+  {
+   "name": "M마켓 포인트요금제) #2",
+   "kind": "상품권",
+   "amount": "30,000",
+   "count": "7",
+   "total": "210,000",
+   "payout": "M+2 12월",
+   "targets": [
+    "통화 맘껏 10GB",
+    "5G 통화 맘껏 10GB"
+   ]
+  },
+  {
+   "name": "M마켓 포인트요금제) #3",
+   "kind": "상품권",
+   "amount": "35,000",
+   "count": "7",
+   "total": "245,000",
+   "payout": "M+2 12월",
+   "targets": [
+    "모두다 맘껏 안심 20GB Her",
+    "5G 통화 맘껏 30GB",
+    "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+    "모두다 맘껏 10GB+(PAY쿠폰 5000P)",
+    "모두다 맘껏 15GB+(PAY쿠폰 5000P)"
+   ]
+  },
+  {
+   "name": "바로배송/바로유심 혜택",
+   "kind": "상품권",
+   "amount": "10,000",
+   "count": "2",
+   "total": "20,000",
+   "payout": "10,000원 (27년 2월) 10,000원 (27년 5월)",
+   "targets": [
+    "공통"
+   ]
+  },
+  {
+   "name": "네이버페이 매월 5천원 쿠폰",
+   "kind": "네이버페이",
+   "amount": "5,000",
+   "count": "매월",
+   "total": "—",
+   "payout": "M+1",
+   "targets": [
+    "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+    "모두다 맘껏 10GB+(PAY쿠폰 5000P)",
+    "모두다 맘껏 15GB+(PAY쿠폰 5000P)"
+   ]
+  }
+ ],
+ "notices": [
+  {
+   "heading": "사은품 받으려면",
+   "text": "이벤트 대상 요금제 가입 시 이벤트코드 '황금연휴' 입력"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "셀프개통으로 가입"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "바로배송유심(퀵) 또는 편의점 바로유심으로 가입"
+  },
+  {
+   "heading": "지급일",
+   "text": "M마켓 포인트: 12월부터 7개월간 지급"
+  },
+  {
+   "heading": "지급일",
+   "text": "유심 혜택: 27년 2월, 27년 5월 각 1만원 지급"
+  }
+ ],
+ "conditions": [
+  {
+   "type": "code",
+   "spec": {
+    "code": "황금연휴"
+   },
+   "raw": "이벤트 대상 요금제 가입 시 이벤트코드 '황금연휴' 입력",
+   "heading": "사은품 받으려면"
+  }
+ ],
+ "warnings": []
+}

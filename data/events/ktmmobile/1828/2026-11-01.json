@@ -1,0 +1,150 @@
+{
+ "schema": 1,
+ "key": "ktmmobile/1828/2026-11-01",
+ "slug": "ktmmobile",
+ "extId": "1828",
+ "carrier": "KT M모바일",
+ "title": "22GB+ 맘껏 요금제 압도적 체감가💸 월 13,500원",
+ "statusRaw": "만료",
+ "startDate": "2026-11-01",
+ "endDate": "2026-11-16",
+ "source": {
+  "kind": "ssalmuk",
+  "url": "https://ssalmuk.life/events/ktmmobile/1828/2026-11-01",
+  "fetchedAt": "2026-12-03T09:49:46.003Z",
+  "lastmod": "2026-11-06",
+  "parserVersion": "ssalmuk-1",
+  "contentSha": "4d356bf03eada0e6809cd147fe8c06d57676de37ac41b419fc1d13452328a67a"
+ },
+ "official": [
+  {
+   "label": "KT M모바일 공식",
+   "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1828"
+  }
+ ],
+ "codes": [
+  "M"
+ ],
+ "plans": [
+  {
+   "name": "22GB+ 맘껏",
+   "priceRaw": "18,500",
+   "holdingRaw": "11개월"
+  }
+ ],
+ "benefits": [
+  {
+   "name": "매달 5천원 쿠폰",
+   "kind": "쿠폰",
+   "amount": "5,000",
+   "count": "매월",
+   "total": "—",
+   "payout": "가입월",
+   "targets": [
+    "22GB+ 맘껏"
+   ]
+  },
+  {
+   "name": "M 이벤트 코드 M마켓 포인트 #1",
+   "kind": "기타 · 5,000원 이상~10,000원 미만",
+   "amount": "10,000",
+   "count": "6",
+   "total": "60,000",
+   "payout": "M+2 말일",
+   "targets": [
+    "5,000원 이상",
+    "10,000원 미만"
+   ]
+  },
+  {
+   "name": "M 이벤트 코드 M마켓 포인트 #2",
+   "kind": "기타 · 10,000원 이상~16,000원 미만",
+   "amount": "15,000",
+   "count": "8",
+   "total": "120,000",
+   "payout": "M+2 말일",
+   "targets": [
+    "10,000원 이상",
+    "16,000원 미만"
+   ]
+  },
+  {
+   "name": "M 이벤트 코드 M마켓 포인트 #3",
+   "kind": "기타 · 16,000원 이상",
+   "amount": "20,000",
+   "count": "9",
+   "total": "190,000",
+   "payout": "M+2 말일",
+   "targets": [
+    "16,000원 이상"
+   ]
+  },
+  {
+   "name": "바로배송유심/바로유심 가입 사은품 (1회)",
+   "kind": "쿠폰",
+   "amount": "—",
+   "count": "1회",
+   "total": "20,000",
+   "payout": "10,000원 (27.3월 중순) 10,000원 (27.6월 중순)",
+   "targets": [
+    "공통"
+   ]
+  },
+  {
+   "name": "친구초대 피추천인 M마켓 포인트",
+   "kind": "기타 · 5,000원 이상",
+   "amount": "5,000",
+   "count": "6",
+   "total": "30,000",
+   "payout": "M+2 말일",
+   "targets": [
+    "5,000원 이상"
+   ]
+  }
+ ],
+ "notices": [
+  {
+   "heading": "사은품 받으려면",
+   "text": "다이렉트몰 가입신청 시 이벤트 코드란에 'M' 입력"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "가입 과정 마지막 단계에서 기본 사은품(매달 5천원 쿠폰 카테고리) 선택"
+  },
+  {
+   "heading": "주의",
+   "text": "사은품마다 개통·신청 기한이 이벤트 기간과 다를 수 있습니다."
+  },
+  {
+   "heading": "주의",
+   "text": "이벤트 기간 2026-11-01 ~ 2026-11-16"
+  },
+  {
+   "heading": "지급일",
+   "text": "매달 5천원 쿠폰: 생활/로켓/쇼핑/뷰티 중 선택 (체감가 월 13,500원)"
+  },
+  {
+   "heading": "지급일",
+   "text": "M 이벤트 코드 사은품: 가입월+2개월부터 매월 말 지급 (16,000원 이상 요금제 19만원)"
+  },
+  {
+   "heading": "지급일",
+   "text": "바로배송유심 사은품: 1만원(27.3월 중순), 1만원(27.6월 중순)"
+  },
+  {
+   "heading": "지급일",
+   "text": "친구초대 피추천인: 가입월+2개월부터 매월 말 지급 (월 5천원 x 6개월)"
+  }
+ ],
+ "conditions": [
+  {
+   "type": "code",
+   "spec": {
+    "code": "M"
+   },
+   "raw": "다이렉트몰 가입신청 시 이벤트 코드란에 'M' 입력",
+   "heading": "사은품 받으려면"
+  }
+ ],
+ "warnings": []
+}

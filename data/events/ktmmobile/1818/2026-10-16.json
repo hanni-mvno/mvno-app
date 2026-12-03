@@ -1,0 +1,182 @@
+{
+ "schema": 1,
+ "key": "ktmmobile/1818/2026-10-16",
+ "slug": "ktmmobile",
+ "extId": "1818",
+ "carrier": "KT M모바일",
+ "title": "[가득찬스] 7개월 간 혜택 플렉스! 매월 최대 3.5만원!",
+ "statusRaw": "만료",
+ "startDate": "2026-10-16",
+ "endDate": "2026-10-20",
+ "source": {
+  "kind": "ssalmuk",
+  "url": "https://ssalmuk.life/events/ktmmobile/1818/2026-10-16",
+  "fetchedAt": "2026-12-03T09:50:12.113Z",
+  "lastmod": "2026-10-19",
+  "parserVersion": "ssalmuk-1",
+  "contentSha": "f389bbc0e3c6c2108367cecc4842c01d37a3eac3a2abe94eca145f49902bfe0f"
+ },
+ "official": [
+  {
+   "label": "KT M모바일 공식",
+   "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1818"
+  }
+ ],
+ "codes": [
+  "가득찬스"
+ ],
+ "plans": [
+  {
+   "name": "모두다 맘껏 안심 6GB+",
+   "priceRaw": "9,400",
+   "holdingRaw": "9개월"
+  },
+  {
+   "name": "모두다 맘껏 안심 10GB+",
+   "priceRaw": "12,400",
+   "holdingRaw": "9개월"
+  },
+  {
+   "name": "5G 통화 맘껏 20GB",
+   "priceRaw": "15,400",
+   "holdingRaw": "9개월"
+  },
+  {
+   "name": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+   "priceRaw": "18,500",
+   "holdingRaw": "9개월"
+  },
+  {
+   "name": "모두다 맘껏 10GB+(PAY 쿠폰 5000P)",
+   "priceRaw": "21,200",
+   "holdingRaw": "9개월"
+  },
+  {
+   "name": "모두다 맘껏 15GB+(PAY쿠폰 5000P)",
+   "priceRaw": "23,700",
+   "holdingRaw": "9개월"
+  },
+  {
+   "name": "5G 통화 맘껏 30GB",
+   "priceRaw": "17,400",
+   "holdingRaw": "9개월"
+  }
+ ],
+ "benefits": [
+  {
+   "name": "M마켓 포인트쿠폰 #1",
+   "kind": "쿠폰",
+   "amount": "25,000",
+   "count": "7",
+   "total": "175,000",
+   "payout": "M+2 12월",
+   "targets": [
+    "모두다 맘껏 안심 6GB+"
+   ]
+  },
+  {
+   "name": "M마켓 포인트쿠폰 #2",
+   "kind": "쿠폰",
+   "amount": "30,000",
+   "count": "7",
+   "total": "210,000",
+   "payout": "M+2 12월",
+   "targets": [
+    "모두다 맘껏 안심 10GB+",
+    "5G 통화 맘껏 20GB"
+   ]
+  },
+  {
+   "name": "M마켓 포인트쿠폰 #3",
+   "kind": "쿠폰",
+   "amount": "35,000",
+   "count": "7",
+   "total": "245,000",
+   "payout": "M+2 12월",
+   "targets": [
+    "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+    "모두다 맘껏 10GB+(PAY 쿠폰 5000P)",
+    "모두다 맘껏 15GB+(PAY쿠폰 5000P)",
+    "5G 통화 맘껏 30GB"
+   ]
+  },
+  {
+   "name": "바로배송유심/바로유심 혜택 (1회)",
+   "kind": "상품권",
+   "amount": "—",
+   "count": "1회",
+   "total": "20,000",
+   "payout": "M+4 27년 2월",
+   "targets": [
+    "공통"
+   ]
+  },
+  {
+   "name": "네이버페이 쿠폰",
+   "kind": "네이버페이",
+   "amount": "5,000",
+   "count": "24",
+   "total": "120,000",
+   "payout": "M+1",
+   "targets": [
+    "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+    "모두다 맘껏 10GB+(PAY 쿠폰 5000P)",
+    "모두다 맘껏 15GB+(PAY쿠폰 5000P)"
+   ]
+  },
+  {
+   "name": "데이터 추가제공",
+   "kind": "기타 · 현물보너스",
+   "amount": "10GB",
+   "count": "24",
+   "total": "—",
+   "payout": "가입월",
+   "targets": [
+    "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+    "모두다 맘껏 10GB+(PAY 쿠폰 5000P)",
+    "모두다 맘껏 15GB+(PAY쿠폰 5000P)"
+   ]
+  }
+ ],
+ "notices": [
+  {
+   "heading": "사은품 받으려면",
+   "text": "가입 신청 단계에서 이벤트코드 '가득찬스' 입력"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "대상 요금제 7종 중 선택하여 셀프개통 완료"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "바로배송유심(퀵) 또는 편의점 바로유심으로 가입"
+  },
+  {
+   "heading": "지급일",
+   "text": "이벤트코드 혜택: 12월부터 매월 지급"
+  },
+  {
+   "heading": "지급일",
+   "text": "바로유심 혜택: 27년 2월, 27년 5월 분할 지급"
+  }
+ ],
+ "conditions": [
+  {
+   "type": "code",
+   "spec": {
+    "code": "가득찬스"
+   },
+   "raw": "가입 신청 단계에서 이벤트코드 '가득찬스' 입력",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "other",
+   "spec": {
+    "kind": "signup_deadline"
+   },
+   "raw": "대상 요금제 7종 중 선택하여 셀프개통 완료",
+   "heading": "사은품 받으려면"
+  }
+ ],
+ "warnings": []
+}

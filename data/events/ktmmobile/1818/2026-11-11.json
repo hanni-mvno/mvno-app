@@ -1,0 +1,349 @@
+{
+ "schema": 1,
+ "key": "ktmmobile/1818/2026-11-11",
+ "slug": "ktmmobile",
+ "extId": "1818",
+ "carrier": "KT M모바일",
+ "title": "🎁kt M모바일 새단장, 아이폰부터 N페이까지 혜택 팡팡",
+ "statusRaw": "만료",
+ "startDate": "2026-11-11",
+ "endDate": "2026-11-16",
+ "source": {
+  "kind": "ssalmuk",
+  "url": "https://ssalmuk.life/events/ktmmobile/1818/2026-11-11",
+  "fetchedAt": "2026-12-03T09:49:26.356Z",
+  "lastmod": "2026-11-13",
+  "parserVersion": "ssalmuk-1",
+  "contentSha": "d87ccf978f6521cb29e8101cadf096c67092f0d62990625cc42638d3080b947d"
+ },
+ "official": [
+  {
+   "label": "KT M모바일 공식",
+   "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1818"
+  }
+ ],
+ "codes": [
+  "빅찬스"
+ ],
+ "plans": [
+  {
+   "name": "모두다 맘껏 7GB+(밀리의 서재 FREE)",
+   "priceRaw": "16,300",
+   "holdingRaw": "3개월"
+  },
+  {
+   "name": "모두다 맘껏 10GB+(밀리의 서재 FREE)",
+   "priceRaw": "19,000",
+   "holdingRaw": "3개월"
+  },
+  {
+   "name": "모두다 맘껏 안심 30GB+",
+   "priceRaw": "20,400",
+   "holdingRaw": "3개월"
+  },
+  {
+   "name": "5G 데이터 충분 30GB/200분",
+   "priceRaw": "16,400",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "5G 통화 맘껏 30GB",
+   "priceRaw": "17,400",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+   "priceRaw": "18,500",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "통화 맘껏 10GB",
+   "priceRaw": "10,400",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "모두다 맘껏 안심 10GB+",
+   "priceRaw": "12,400",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "통화 맘껏 6.5GB",
+   "priceRaw": "8,400",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "모두다 맘껏 안심 6GB+",
+   "priceRaw": "9,400",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "5G 모두다 맘껏 70GB+(밀리의 서재 FREE)",
+   "priceRaw": "39,100",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "5G 모두다 맘껏 90GB+(밀리의 서재 FREE)",
+   "priceRaw": "40,300",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "5G 모두다 맘껏 110GB+(밀리의 서재 FREE)",
+   "priceRaw": "41,500",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "5G 모두다 맘껏 200GB+(밀리의 서재 FREE)",
+   "priceRaw": "47,700",
+   "holdingRaw": "8개월"
+  }
+ ],
+ "benefits": [
+  {
+   "name": "TOP 3 요금제 셀프개통 사은품 (1회)",
+   "kind": "네이버페이",
+   "amount": "30,000",
+   "count": "1회",
+   "total": "30,000",
+   "payout": "M+2 말",
+   "targets": [
+    "모두다 맘껏 7GB+(밀리의 서재 FREE)",
+    "모두다 맘껏 10GB+(밀리의 서재 FREE)",
+    "모두다 맘껏 안심 30GB+"
+   ]
+  },
+  {
+   "name": "빅찬스 이벤트코드 사은품 #1",
+   "kind": "M마켓 포인트",
+   "amount": "30,000",
+   "count": "6",
+   "total": "180,000",
+   "payout": "M+2",
+   "targets": [
+    "통화 맘껏 6.5GB",
+    "모두다 맘껏 안심 6GB+"
+   ]
+  },
+  {
+   "name": "빅찬스 이벤트코드 사은품 #2",
+   "kind": "M마켓 포인트",
+   "amount": "35,000",
+   "count": "6",
+   "total": "210,000",
+   "payout": "M+2",
+   "targets": [
+    "통화 맘껏 10GB",
+    "모두다 맘껏 안심 10GB+"
+   ]
+  },
+  {
+   "name": "빅찬스 이벤트코드 사은품 #3",
+   "kind": "M마켓 포인트",
+   "amount": "40,000",
+   "count": "6",
+   "total": "240,000",
+   "payout": "M+2",
+   "targets": [
+    "5G 데이터 충분 30GB/200분",
+    "5G 통화 맘껏 30GB",
+    "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
+   ]
+  },
+  {
+   "name": "PAY쿠폰",
+   "kind": "네이버페이",
+   "amount": "5,000",
+   "count": "매월",
+   "total": "—",
+   "payout": "M+1",
+   "targets": [
+    "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
+   ]
+  },
+  {
+   "name": "롱찬스 이벤트코드 사은품",
+   "kind": "M마켓 포인트",
+   "amount": "20,000",
+   "count": "24",
+   "total": "480,000",
+   "payout": "M+1",
+   "targets": [
+    "5G 모두다 맘껏 70GB+(밀리의 서재 FREE)",
+    "5G 모두다 맘껏 90GB+(밀리의 서재 FREE)",
+    "5G 모두다 맘껏 110GB+(밀리의 서재 FREE)",
+    "5G 모두다 맘껏 200GB+(밀리의 서재 FREE)"
+   ]
+  },
+  {
+   "name": "바로배송/바로유심 사은품",
+   "kind": "상품권",
+   "amount": "10,000",
+   "count": "2",
+   "total": "20,000",
+   "payout": "10,000원 (2027년 3월 중순) 10,000원 (2027년 6월 중순)",
+   "targets": [
+    "공통"
+   ]
+  }
+ ],
+ "notices": [
+  {
+   "heading": "사은품 받으려면",
+   "text": "TOP 3 요금제(7GB+/10GB+/안심 30GB+)는 상담·단말 개통 제외, 반드시 셀프개통 완료"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "빅찬스 대상 요금제는 가입 신청 시 이벤트코드에 '빅찬스' 정확히 입력 후 기간 내 셀프개통 완료"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "TOP 3 셀프개통 혜택과 빅찬스/롱찬스 코드 혜택은 대상 요금제가 달라 하나만 적용"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "바로배송유심 신청 개통 또는 이마트24/CU/GS25/세븐일레븐·쿠팡 KT 바로유심 구매 개통 시 상품권 2만원(3·6월 중순 각 1만원)"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "사은품 지급 전까지 요금제 변경·해지·정지·명의변경 시 혜택 제외"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "가입 마지막 단계에서 기본 사은품 선택 필수(미선택 시 미지급)"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "빅찬스 코드는 다른 이벤트코드(M 등)·친구초대 혜택과 중복 불가"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "외국인·미성년자는 셀프개통 불가(TOP 3 대상)"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "2012.11.1 이후 출생은 M마켓 포인트 대신 네이버페이 지급"
+  },
+  {
+   "heading": "주의",
+   "text": "사은품마다 개통·신청 기한이 이벤트 기간과 다를 수 있습니다."
+  },
+  {
+   "heading": "주의",
+   "text": "TOP 3 셀프개통·빅찬스·롱찬스: 11/11~11/16 가입 및 개통"
+  },
+  {
+   "heading": "주의",
+   "text": "퀴즈 이벤트: 11/11~11/30 응모·가입, 발표 12월 말"
+  },
+  {
+   "heading": "지급일",
+   "text": "TOP 3 요금제 셀프개통 네이버페이: 가입 월 시점+2개월 말 지급"
+  },
+  {
+   "heading": "지급일",
+   "text": "빅찬스 M마켓 포인트: 가입 월 시점+2개월부터 매월 지급"
+  },
+  {
+   "heading": "지급일",
+   "text": "롱찬스 M마켓 포인트: 가입 월 시점+1개월부터 매월 지급"
+  },
+  {
+   "heading": "지급일",
+   "text": "바로배송/바로유심 상품권: 1만원(27.3월 중순), 1만원(27.6월 중순) 지급"
+  },
+  {
+   "heading": "지급일",
+   "text": "EVENT 03 · 빅찬스: 코드 입력 후 가입 시 매달 최대 4만P! 대상 요금제 가입 시 M+2월부터 6개월간 매달 M마켓 포인트 지급, 최대 24만P 2026년 11월 11일(수)~11월 16일(월), 6일간 월 40,000원, 총 240,000"
+  },
+  {
+   "heading": "지급일",
+   "text": "EVENT 04 · 롱찬스: 코드 입력 후 가입 시 매달 2만P! 대상 요금제 가입 시 M+1월부터 24개월간 매달 M마켓 포인트 20,000P 지급 2026년 11월 11일(수)~11월 16일(월), 6일간 월 20,000원, 총 480,000P"
+  },
+  {
+   "heading": "지급일",
+   "text": "2012년 11월 1일 이후 출생 고객은 M마켓 포인트 대신 네이버페이로 지급됩니다."
+  }
+ ],
+ "conditions": [
+  {
+   "type": "other",
+   "spec": {
+    "kind": "signup_deadline"
+   },
+   "raw": "TOP 3 요금제(7GB+/10GB+/안심 30GB+)는 상담·단말 개통 제외, 반드시 셀프개통 완료",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "other",
+   "spec": {
+    "kind": "channel"
+   },
+   "raw": "TOP 3 요금제(7GB+/10GB+/안심 30GB+)는 상담·단말 개통 제외, 반드시 셀프개통 완료",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "code",
+   "spec": {
+    "code": "빅찬스"
+   },
+   "raw": "빅찬스 대상 요금제는 가입 신청 시 이벤트코드에 '빅찬스' 정확히 입력 후 기간 내 셀프개통 완료",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "other",
+   "spec": {
+    "kind": "exclusive"
+   },
+   "raw": "TOP 3 셀프개통 혜택과 빅찬스/롱찬스 코드 혜택은 대상 요금제가 달라 하나만 적용",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "retention",
+   "spec": {
+    "kind": "no_change_until_paid"
+   },
+   "raw": "사은품 지급 전까지 요금제 변경·해지·정지·명의변경 시 혜택 제외",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "other",
+   "spec": {
+    "kind": "choose_gift"
+   },
+   "raw": "가입 마지막 단계에서 기본 사은품 선택 필수(미선택 시 미지급)",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "other",
+   "spec": {
+    "kind": "exclusive"
+   },
+   "raw": "빅찬스 코드는 다른 이벤트코드(M 등)·친구초대 혜택과 중복 불가",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "other",
+   "spec": {
+    "kind": "medium_exception"
+   },
+   "raw": "2012.11.1 이후 출생은 M마켓 포인트 대신 네이버페이 지급",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "other",
+   "spec": {
+    "kind": "signup_deadline"
+   },
+   "raw": "TOP 3 셀프개통·빅찬스·롱찬스: 11/11~11/16 가입 및 개통",
+   "heading": "주의"
+  },
+  {
+   "type": "other",
+   "spec": {
+    "kind": "medium_exception"
+   },
+   "raw": "2012년 11월 1일 이후 출생 고객은 M마켓 포인트 대신 네이버페이로 지급됩니다.",
+   "heading": "지급일"
+  }
+ ],
+ "warnings": []
+}

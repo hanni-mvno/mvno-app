@@ -1,0 +1,325 @@
+{
+ "schema": 1,
+ "key": "wooriwon/EVT0014805/2026-11-01",
+ "slug": "wooriwon",
+ "extId": "EVT0014805",
+ "carrier": "우리WON모바일",
+ "title": "★ 블랙프라이데이 통신비 특가! 최종혜택가 0원",
+ "statusRaw": "만료",
+ "startDate": "2026-11-01",
+ "endDate": "2026-11-30",
+ "source": {
+  "kind": "ssalmuk",
+  "url": "https://ssalmuk.life/events/wooriwon/EVT0014805/2026-11-01",
+  "fetchedAt": "2026-12-03T09:49:49.245Z",
+  "lastmod": "2026-11-02",
+  "parserVersion": "ssalmuk-1",
+  "contentSha": "819dc4b301b024e3d0b7b166fd8cd8aea34cef87f97e9923438a660da5bd97a0"
+ },
+ "official": [],
+ "codes": [],
+ "plans": [
+  {
+   "name": "우리WON 청년드림 5G 125GB+",
+   "priceRaw": "37,800",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "우리WON 청년드림 LTE 71GB+",
+   "priceRaw": "28,600",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "우리 WON 더블쿠폰 LTE 71GB+",
+   "priceRaw": "34,400",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "우리 WON 더블쿠폰 LTE 15GB+",
+   "priceRaw": "21,600",
+   "holdingRaw": "5개월"
+  },
+  {
+   "name": "우리 멤버십 데이터 업 LTE 17GB+",
+   "priceRaw": "18,400",
+   "holdingRaw": "5개월"
+  },
+  {
+   "name": "우리 멤버십 데이터 업 LTE 10GB+",
+   "priceRaw": "16,900",
+   "holdingRaw": "5개월"
+  },
+  {
+   "name": "LTE 500MB / 50분",
+   "priceRaw": "1,000",
+   "holdingRaw": "5개월"
+  }
+ ],
+ "benefits": [
+  {
+   "name": "웰컴 리워드 Npay 포인트 #2 (1회)",
+   "kind": "네이버페이",
+   "amount": "50,000",
+   "count": "1회",
+   "total": "50,000",
+   "payout": "M+4 2027-03-18",
+   "targets": [
+    "LTE 500MB / 50분",
+    "우리 멤버십 데이터 업 LTE 17GB+",
+    "우리 멤버십 데이터 업 LTE 10GB+"
+   ]
+  },
+  {
+   "name": "웰컴 리워드 Npay 포인트 #1 (1회)",
+   "kind": "네이버페이",
+   "amount": "30,000",
+   "count": "1회",
+   "total": "30,000",
+   "payout": "M+4 2027-03-18",
+   "targets": [
+    "우리WON 청년드림 5G 125GB+",
+    "우리WON 청년드림 LTE 71GB+",
+    "우리 WON 더블쿠폰 LTE 71GB+",
+    "우리 WON 더블쿠폰 LTE 15GB+"
+   ]
+  },
+  {
+   "name": "통신비 꿀머니 지원 #6",
+   "kind": "기타",
+   "amount": "29,500",
+   "count": "6",
+   "total": "177,000",
+   "payout": "M+2 말일이내",
+   "targets": [
+    "우리WON 청년드림 5G 125GB+"
+   ]
+  },
+  {
+   "name": "통신비 꿀머니 지원 #4",
+   "kind": "기타",
+   "amount": "21,400",
+   "count": "6",
+   "total": "128,400",
+   "payout": "M+2 말일이내",
+   "targets": [
+    "우리WON 청년드림 LTE 71GB+"
+   ]
+  },
+  {
+   "name": "통신비 꿀머니 지원 #5",
+   "kind": "기타",
+   "amount": "22,200",
+   "count": "6",
+   "total": "133,200",
+   "payout": "M+2 말일이내",
+   "targets": [
+    "우리 WON 더블쿠폰 LTE 71GB+"
+   ]
+  },
+  {
+   "name": "통신비 꿀머니 지원 #1",
+   "kind": "기타",
+   "amount": "10,500",
+   "count": "6",
+   "total": "63,000",
+   "payout": "M+2 말일이내",
+   "targets": [
+    "우리 WON 더블쿠폰 LTE 15GB+"
+   ]
+  },
+  {
+   "name": "통신비 꿀머니 지원 #3",
+   "kind": "기타",
+   "amount": "12,300",
+   "count": "6",
+   "total": "73,800",
+   "payout": "M+2 말일이내",
+   "targets": [
+    "우리 멤버십 데이터 업 LTE 17GB+"
+   ]
+  },
+  {
+   "name": "통신비 꿀머니 지원 #2",
+   "kind": "기타",
+   "amount": "10,800",
+   "count": "6",
+   "total": "64,800",
+   "payout": "M+2 말일이내",
+   "targets": [
+    "우리 멤버십 데이터 업 LTE 10GB+"
+   ]
+  },
+  {
+   "name": "친구추천 피추천인 꿀머니 (1회)",
+   "kind": "기타",
+   "amount": "—",
+   "count": "1회",
+   "total": "10,000",
+   "payout": "M+4 2027-03-18",
+   "targets": [
+    "공통"
+   ]
+  },
+  {
+   "name": "eSIM 다운로드 비용 지원 (1회)",
+   "kind": "기타",
+   "amount": "—",
+   "count": "1회",
+   "total": "2,750",
+   "payout": "가입월",
+   "targets": [
+    "공통"
+   ]
+  },
+  {
+   "name": "멤버십 쿠폰",
+   "kind": "쿠폰",
+   "amount": "5,000",
+   "count": "매월",
+   "total": "—",
+   "payout": "가입월 1일 1일",
+   "targets": [
+    "우리WON 청년드림 5G 125GB+",
+    "우리WON 청년드림 LTE 71GB+",
+    "우리 WON 더블쿠폰 LTE 71GB+",
+    "우리 WON 더블쿠폰 LTE 15GB+",
+    "우리 멤버십 데이터 업 LTE 17GB+",
+    "우리 멤버십 데이터 업 LTE 10GB+",
+    "LTE 500MB / 50분"
+   ]
+  },
+  {
+   "name": "bhc 뿌링클+콜라 1.25L 모바일 쿠폰 (1회)",
+   "kind": "쿠폰 · 현물보너스",
+   "amount": "1개",
+   "count": "1회",
+   "total": "—",
+   "payout": "M+3 2027-02-19",
+   "targets": [
+    "우리WON 청년드림 5G 125GB+",
+    "우리WON 청년드림 LTE 71GB+"
+   ]
+  },
+  {
+   "name": "WON 데이터 쿠폰 20GB",
+   "kind": "기타 · 현물보너스",
+   "amount": "20GB",
+   "count": "24",
+   "total": "—",
+   "payout": "M+4 2027-03-18",
+   "targets": [
+    "우리WON 청년드림 5G 125GB+",
+    "우리WON 청년드림 LTE 71GB+",
+    "우리 WON 더블쿠폰 LTE 71GB+"
+   ]
+  },
+  {
+   "name": "WON 데이터 쿠폰 10GB",
+   "kind": "기타 · 현물보너스",
+   "amount": "10GB",
+   "count": "24",
+   "total": "—",
+   "payout": "M+4 2027-03-18",
+   "targets": [
+    "우리 WON 더블쿠폰 LTE 15GB+"
+   ]
+  },
+  {
+   "name": "WON 데이터 쿠폰 5GB",
+   "kind": "기타 · 현물보너스",
+   "amount": "5GB",
+   "count": "24",
+   "total": "—",
+   "payout": "M+4 2027-03-18",
+   "targets": [
+    "우리 멤버십 데이터 업 LTE 17GB+",
+    "우리 멤버십 데이터 업 LTE 10GB+"
+   ]
+  }
+ ],
+ "notices": [
+  {
+   "heading": "사은품 받으려면",
+   "text": "이벤트 페이지에서 응모 완료"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "개통 시점부터 혜택 지급 종료 시점까지 마케팅 활용 동의 및 SMS 수신동의 유지"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "친구추천 혜택 수령시 개통 신청서에 추천코드 입력"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "꿀머니 지급을 위해 혜택 지급 전 우리WON멤버스 가입 유지"
+  },
+  {
+   "heading": "주의",
+   "text": "사은품마다 개통·신청 기한이 이벤트 기간과 다를 수 있습니다."
+  },
+  {
+   "heading": "주의",
+   "text": "신규 가입(번호이동 포함) 가입월 포함 2개월 요금할인 최대 1,100원(일할). 기본 할인 종료 후는 동일명의 우리WON모바일 추가 회선 보유 여부에 따라 요금할인 제공"
+  },
+  {
+   "heading": "지급일",
+   "text": "Npay 포인트 30,000원 / 50,000원: 2027.03.18 이내 발송 (우리WON뱅킹 내 쿠폰함)"
+  },
+  {
+   "heading": "지급일",
+   "text": "bhc 뿌링클+콜라 1.25L 모바일 쿠폰: 2027.02.19 이내 발송 (우리WON뱅킹 내 쿠폰함)"
+  },
+  {
+   "heading": "지급일",
+   "text": "통신비 꿀머니 지원: 개통 익익월(2027년 1월)부터 매월 말일 이내 지급 (6개월간)"
+  },
+  {
+   "heading": "지급일",
+   "text": "친구추천 피추천인 꿀머니: 2027.03.18 지급 예정"
+  },
+  {
+   "heading": "지급일",
+   "text": "멤버십 쿠폰 5천원: 가입월부터 매월 1일 발급 (멤버십 페이지에서 직접 발급)"
+  }
+ ],
+ "conditions": [
+  {
+   "type": "other",
+   "spec": {
+    "kind": "apply"
+   },
+   "raw": "이벤트 페이지에서 응모 완료",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "retention",
+   "spec": {
+    "kind": "keep"
+   },
+   "raw": "개통 시점부터 혜택 지급 종료 시점까지 마케팅 활용 동의 및 SMS 수신동의 유지",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "consent",
+   "spec": {},
+   "raw": "개통 시점부터 혜택 지급 종료 시점까지 마케팅 활용 동의 및 SMS 수신동의 유지",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "code",
+   "spec": {},
+   "raw": "친구추천 혜택 수령시 개통 신청서에 추천코드 입력",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "retention",
+   "spec": {
+    "kind": "keep"
+   },
+   "raw": "꿀머니 지급을 위해 혜택 지급 전 우리WON멤버스 가입 유지",
+   "heading": "사은품 받으려면"
+  }
+ ],
+ "warnings": []
+}

@@ -1,0 +1,108 @@
+{
+ "schema": 1,
+ "key": "hellomobile/8791/2026-10-14",
+ "slug": "hellomobile",
+ "extId": "8791",
+ "carrier": "헬로모바일",
+ "title": "[타임딜] 10월 돌아온 타임딜 18만원 5GB+1Mbps 매월 최대 3만원!",
+ "statusRaw": "만료",
+ "startDate": "2026-10-14",
+ "endDate": "2026-10-15",
+ "source": {
+  "kind": "ssalmuk",
+  "url": "https://ssalmuk.life/events/hellomobile/8791/2026-10-14",
+  "fetchedAt": "2026-12-03T09:50:28.429Z",
+  "lastmod": "2026-10-14",
+  "parserVersion": "ssalmuk-1",
+  "contentSha": "cf4e5fec48fc2c5cbffa6a7519482791198e693265ebbb2bb7470666e842325a"
+ },
+ "official": [
+  {
+   "label": "헬로모바일 공식",
+   "url": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8791"
+  }
+ ],
+ "codes": [
+  "타임딜"
+ ],
+ "plans": [
+  {
+   "name": "보편 안심 유심 5GB 100분",
+   "priceRaw": "13,500",
+   "holdingRaw": "7개월"
+  },
+  {
+   "name": "The 착한 데이터 유심 300MB",
+   "priceRaw": "14,900",
+   "holdingRaw": "7개월"
+  }
+ ],
+ "benefits": [
+  {
+   "name": "프로모션코드 타임딜 사은품",
+   "kind": "네이버페이",
+   "amount": "30,000",
+   "count": "6",
+   "total": "180,000",
+   "payout": "30,000원 (26년 11월 23일) 30,000원 (12월 23일) 30,000원 (27년 1월 23일) 30,000원 (27년 2월 23일) 30,000원 (27년 3월 23일) 30,000원 (27년 4월 23일)",
+   "targets": [
+    "공통"
+   ]
+  },
+  {
+   "name": "hy프레딧 할인쿠폰 (1회)",
+   "kind": "쿠폰 · 현물보너스",
+   "amount": "4장",
+   "count": "1회",
+   "total": "—",
+   "payout": "가입월",
+   "targets": [
+    "공통"
+   ]
+  },
+  {
+   "name": "야쿠르트X.O 무료교환쿠폰 (1회)",
+   "kind": "쿠폰 · 현물보너스",
+   "amount": "2개",
+   "count": "1회",
+   "total": "—",
+   "payout": "가입월",
+   "targets": [
+    "공통"
+   ]
+  }
+ ],
+ "notices": [
+  {
+   "heading": "사은품 받으려면",
+   "text": "가입 신청서 내 프로모션 코드 [타임딜] 입력"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "기간 내 개통 진행"
+  },
+  {
+   "heading": "주의",
+   "text": "사은품마다 개통·신청 기한이 이벤트 기간과 다를 수 있습니다."
+  },
+  {
+   "heading": "주의",
+   "text": "기간 내 개통 진행"
+  },
+  {
+   "heading": "지급일",
+   "text": "네이버페이 타임딜 사은품: 1회차 26년 11월 23일, 2~6회차 매월 23일 지급"
+  }
+ ],
+ "conditions": [
+  {
+   "type": "code",
+   "spec": {
+    "code": "타임딜"
+   },
+   "raw": "가입 신청서 내 프로모션 코드 [타임딜] 입력",
+   "heading": "사은품 받으려면"
+  }
+ ],
+ "warnings": []
+}

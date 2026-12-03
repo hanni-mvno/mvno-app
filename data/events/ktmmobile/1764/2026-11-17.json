@@ -1,0 +1,174 @@
+{
+ "schema": 1,
+ "key": "ktmmobile/1764/2026-11-17",
+ "slug": "ktmmobile",
+ "extId": "1764",
+ "carrier": "KT M모바일",
+ "title": "[블프] 1만원대 요금제 6개월 간 매월 4.5만원 혜택!",
+ "statusRaw": "만료",
+ "startDate": "2026-11-17",
+ "endDate": "2026-11-26",
+ "source": {
+  "kind": "ssalmuk",
+  "url": "https://ssalmuk.life/events/ktmmobile/1764/2026-11-17",
+  "fetchedAt": "2026-12-03T09:49:11.968Z",
+  "lastmod": "2026-11-23",
+  "parserVersion": "ssalmuk-1",
+  "contentSha": "312c899834aeb7b835f8339b6cde19a3adf1b2a6894da1bfd3805bc39389e8b9"
+ },
+ "official": [
+  {
+   "label": "KT M모바일 공식",
+   "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1764"
+  }
+ ],
+ "codes": [
+  "블프"
+ ],
+ "plans": [
+  {
+   "name": "5G 데이터 충분 3GB/200분",
+   "priceRaw": "5,400",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "모두다 맘껏 안심 2.5GB+",
+   "priceRaw": "6,400",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "통화 맘껏 10GB",
+   "priceRaw": "10,400",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "5G 데이터 충분 20GB/200분",
+   "priceRaw": "14,400",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+   "priceRaw": "18,500",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "5G 통화 맘껏 30GB",
+   "priceRaw": "17,400",
+   "holdingRaw": "8개월"
+  }
+ ],
+ "benefits": [
+  {
+   "name": "블프 이벤트코드 사은품 #1",
+   "kind": "기타",
+   "amount": "30,000",
+   "count": "6",
+   "total": "180,000",
+   "payout": "M+2 2027-01",
+   "targets": [
+    "5G 데이터 충분 3GB/200분",
+    "모두다 맘껏 안심 2.5GB+"
+   ]
+  },
+  {
+   "name": "블프 이벤트코드 사은품 #2",
+   "kind": "기타",
+   "amount": "35,000",
+   "count": "6",
+   "total": "210,000",
+   "payout": "M+2 2027-01",
+   "targets": [
+    "통화 맘껏 10GB"
+   ]
+  },
+  {
+   "name": "블프 이벤트코드 사은품 #3",
+   "kind": "기타",
+   "amount": "40,000",
+   "count": "6",
+   "total": "240,000",
+   "payout": "M+2 2027-01",
+   "targets": [
+    "5G 데이터 충분 20GB/200분",
+    "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
+   ]
+  },
+  {
+   "name": "블프 이벤트코드 사은품 #4",
+   "kind": "기타",
+   "amount": "45,000",
+   "count": "6",
+   "total": "270,000",
+   "payout": "M+2 2027-01",
+   "targets": [
+    "5G 통화 맘껏 30GB"
+   ]
+  },
+  {
+   "name": "바로유심 사은품",
+   "kind": "상품권",
+   "amount": "10,000",
+   "count": "2",
+   "total": "20,000",
+   "payout": "10,000원 (2027-03) 10,000원 (2027-06)",
+   "targets": [
+    "공통"
+   ]
+  },
+  {
+   "name": "PAY쿠폰 5000P",
+   "kind": "네이버페이",
+   "amount": "5,000",
+   "count": "매월",
+   "total": "—",
+   "payout": "M+1",
+   "targets": [
+    "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
+   ]
+  },
+  {
+   "name": "추가 데이터",
+   "kind": "기타 · 현물보너스",
+   "amount": "10GB",
+   "count": "24",
+   "total": "—",
+   "payout": "가입월",
+   "targets": [
+    "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
+   ]
+  }
+ ],
+ "notices": [
+  {
+   "heading": "사은품 받으려면",
+   "text": "이벤트코드 '블프' 입력"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "셀프개통으로 가입"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "바로배송유심(퀵) 또는 편의점 KT바로유심으로 가입"
+  },
+  {
+   "heading": "지급일",
+   "text": "M마켓 포인트: 2027년 1월부터 6개월간 매월 지급"
+  },
+  {
+   "heading": "지급일",
+   "text": "유심 혜택: 2027년 3월 10,000원, 2027년 6월 10,000원 분할 지급"
+  }
+ ],
+ "conditions": [
+  {
+   "type": "code",
+   "spec": {
+    "code": "블프"
+   },
+   "raw": "이벤트코드 '블프' 입력",
+   "heading": "사은품 받으려면"
+  }
+ ],
+ "warnings": []
+}

@@ -1,0 +1,174 @@
+{
+ "schema": 1,
+ "key": "sk7mobile/a88d103f286762d920008cd3d6fa5a9c/2026-11-06",
+ "slug": "sk7mobile",
+ "extId": "a88d103f286762d920008cd3d6fa5a9c",
+ "carrier": "SK 7모바일",
+ "title": "1,500명 모이면 최대 29만원 증정! 월 최대 4만원 혜택받자!",
+ "statusRaw": "만료",
+ "startDate": "2026-11-06",
+ "endDate": "2026-11-10",
+ "source": {
+  "kind": "ssalmuk",
+  "url": "https://ssalmuk.life/events/sk7mobile/a88d103f286762d920008cd3d6fa5a9c/2026-11-06",
+  "fetchedAt": "2026-12-03T09:49:36.188Z",
+  "lastmod": "2026-11-06",
+  "parserVersion": "ssalmuk-1",
+  "contentSha": "0e7170c0ee1cd0daf854c958d14fde819a558703b2a8527328c0f2d6dc612572"
+ },
+ "official": [
+  {
+   "label": "SK세븐모바일 공식(진행 중)",
+   "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=a88d103f286762d920008cd3d6fa5a9c"
+  },
+  {
+   "label": "SK세븐모바일 공식(종료)",
+   "url": "https://www.sk7mobile.com/bnef/event/eventEndView.do?cntId=a88d103f286762d920008cd3d6fa5a9c"
+  }
+ ],
+ "codes": [
+  "세븐타임딜"
+ ],
+ "plans": [
+  {
+   "name": "LTE 유심 (10GB/100분)",
+   "priceRaw": "10,200",
+   "holdingRaw": "7개월"
+  },
+  {
+   "name": "[셀프] LTE 유심 (8GB/2000분)",
+   "priceRaw": "11,000",
+   "holdingRaw": "7개월"
+  },
+  {
+   "name": "LTE 안심 (5GB+/1000분)",
+   "priceRaw": "10,120",
+   "holdingRaw": "7개월"
+  }
+ ],
+ "benefits": [
+  {
+   "name": "세븐타임딜 코드 사은품 (1,500명 이상)",
+   "kind": "상품권 · 10,000원 이상",
+   "amount": "30,000",
+   "count": "6",
+   "total": "180,000",
+   "payout": "M+1 2026-12 셋째주 중",
+   "targets": [
+    "10,000원 이상"
+   ]
+  },
+  {
+   "name": "친구초대 피추천인 사은품 (1회)",
+   "kind": "상품권 · 10,000원 이상",
+   "amount": "10,000",
+   "count": "1회",
+   "total": "10,000",
+   "payout": "가입월",
+   "targets": [
+    "10,000원 이상"
+   ]
+  }
+ ],
+ "notices": [
+  {
+   "heading": "사은품 받으려면",
+   "text": "가입신청서 '코드이벤트'란에 [세븐타임딜] 입력"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "개통 시 마케팅 정보 수집 및 이용 동의, 회선 가입 고객 혜택 정보 및 광고 수신 동의"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "친구초대 혜택 적용 시 가입신청서에 추천인 초대코드 기입"
+  },
+  {
+   "heading": "주의",
+   "text": "사은품마다 개통·신청 기한이 이벤트 기간과 다를 수 있습니다."
+  },
+  {
+   "heading": "주의",
+   "text": "11/6(금)~11/10(화) 이벤트 대상 요금제 접수 후 11/14(토)까지 개통 완료"
+  },
+  {
+   "heading": "지급일",
+   "text": "세븐타임딜 사은품: 2026년 12월부터 매월 셋째주 중 발송"
+  },
+  {
+   "heading": "지급일",
+   "text": "모바일 상품권 유효기간: 발송일로부터 30일 이내"
+  }
+ ],
+ "conditions": [
+  {
+   "type": "code",
+   "spec": {
+    "code": "세븐타임딜"
+   },
+   "raw": "가입신청서 '코드이벤트'란에 [세븐타임딜] 입력",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "consent",
+   "spec": {},
+   "raw": "개통 시 마케팅 정보 수집 및 이용 동의, 회선 가입 고객 혜택 정보 및 광고 수신 동의",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "usage",
+   "spec": {
+    "any_of": [
+     {
+      "metric": "voice",
+      "min": 15,
+      "unit": "분"
+     },
+     {
+      "metric": "data",
+      "min": 100,
+      "unit": "MB"
+     }
+    ],
+    "from_round": 2
+   },
+   "raw": "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "code",
+   "spec": {},
+   "raw": "친구초대 혜택 적용 시 가입신청서에 추천인 초대코드 기입",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "other",
+   "spec": {
+    "kind": "signup_deadline"
+   },
+   "raw": "11/6(금)~11/10(화) 이벤트 대상 요금제 접수 후 11/14(토)까지 개통 완료",
+   "heading": "주의"
+  },
+  {
+   "type": "other",
+   "spec": {
+    "kind": "expiry"
+   },
+   "raw": "모바일 상품권 유효기간: 발송일로부터 30일 이내",
+   "heading": "지급일"
+  },
+  {
+   "type": "group_threshold",
+   "spec": {
+    "min_people": 1500
+   },
+   "raw": "세븐타임딜 코드 사은품 (1,500명 이상)",
+   "heading": "혜택 이름"
+  }
+ ],
+ "warnings": []
+}

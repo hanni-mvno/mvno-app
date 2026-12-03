@@ -1,0 +1,175 @@
+{
+ "schema": 1,
+ "key": "ktmmobile/1856/2026-10-16",
+ "slug": "ktmmobile",
+ "extId": "1856",
+ "carrier": "KT M모바일",
+ "title": "[갤럭시자급제] 매월 3만원x8개월, 10월 최대 45만원!",
+ "statusRaw": "만료",
+ "startDate": "2026-10-16",
+ "endDate": "2026-10-31",
+ "source": {
+  "kind": "ssalmuk",
+  "url": "https://ssalmuk.life/events/ktmmobile/1856/2026-10-16",
+  "fetchedAt": "2026-12-03T09:49:59.063Z",
+  "lastmod": "2026-10-31",
+  "parserVersion": "ssalmuk-1",
+  "contentSha": "bf947884cfa23be3c71258c590c73cdf0cc3cbaea5f8078024423881ce0176d5"
+ },
+ "official": [
+  {
+   "label": "KT M모바일 공식",
+   "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1856"
+  }
+ ],
+ "codes": [
+  "M"
+ ],
+ "plans": [
+  {
+   "name": "모두다 맘껏 7GB+(밀리의서재FREE)",
+   "priceRaw": "16,300",
+   "holdingRaw": "10개월"
+  },
+  {
+   "name": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+   "priceRaw": "18,500",
+   "holdingRaw": "10개월"
+  }
+ ],
+ "benefits": [
+  {
+   "name": "자급제 등록 사은품",
+   "kind": "라이프케어 · 5,000원 이상",
+   "amount": "30,000",
+   "count": "8",
+   "total": "240,000",
+   "payout": "M+2 월부터 매월 말",
+   "targets": [
+    "5,000원 이상"
+   ]
+  },
+  {
+   "name": "프로모션코드 셀프개통 사은품",
+   "kind": "라이프케어 · 5,000원 이상",
+   "amount": "20,000",
+   "count": "8",
+   "total": "160,000",
+   "payout": "M+2 월부터 매월 말",
+   "targets": [
+    "5,000원 이상"
+   ]
+  },
+  {
+   "name": "친구추천 사은품",
+   "kind": "라이프케어 · 5,000원 이상",
+   "amount": "5,000",
+   "count": "6",
+   "total": "30,000",
+   "payout": "M+2 월부터 매월 말",
+   "targets": [
+    "5,000원 이상"
+   ]
+  },
+  {
+   "name": "KT인터넷 추가 가입 사은품 (1회)",
+   "kind": "라이프케어",
+   "amount": "—",
+   "count": "1회",
+   "total": "50,000",
+   "payout": "M+2 월 말",
+   "targets": [
+    "공통"
+   ]
+  },
+  {
+   "name": "바로배송유심 / 바로유심 가입 사은품",
+   "kind": "네이버페이",
+   "amount": "10,000",
+   "count": "2",
+   "total": "20,000",
+   "payout": "10,000원 (2027-02 중순) 10,000원 (2027-05 중순)",
+   "targets": [
+    "공통"
+   ]
+  },
+  {
+   "name": "PAY쿠폰",
+   "kind": "네이버페이",
+   "amount": "5,000",
+   "count": "12",
+   "total": "60,000",
+   "payout": "M+1",
+   "targets": [
+    "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
+   ]
+  }
+ ],
+ "notices": [
+  {
+   "heading": "사은품 받으려면",
+   "text": "가입 신청 단계에서 이벤트 코드 M 입력"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "사은품 지급 전까지 프로모션 대상 자급제 단말 등록 및 유지"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "가입 신청 시 마지막 단계의 추천인 ID 정확히 입력"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "기본 사은품은 가입 과정 마지막 단계에서 반드시 선택"
+  },
+  {
+   "heading": "지급일",
+   "text": "자급제 등록 및 이벤트코드 사은품: M+2월부터 매월 말 지급"
+  },
+  {
+   "heading": "지급일",
+   "text": "친구추천 사은품: M+2월부터 매월 말 지급"
+  },
+  {
+   "heading": "지급일",
+   "text": "KT인터넷 및 키즈/시니어 추가 혜택: M+2월 말 일괄 지급"
+  },
+  {
+   "heading": "지급일",
+   "text": "모바일 상품권은 유효기간이 30일"
+  },
+  {
+   "heading": "지급일",
+   "text": "PAY쿠폰 5,000원: M+1부터 12개월"
+  },
+  {
+   "heading": "지급일",
+   "text": "바로배송유심/바로유심 사은품: 1만원(2027년 2월 중순), 1만원(2027년 5월 중순)"
+  }
+ ],
+ "conditions": [
+  {
+   "type": "code",
+   "spec": {},
+   "raw": "가입 신청 단계에서 이벤트 코드 M 입력",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "retention",
+   "spec": {
+    "kind": "keep"
+   },
+   "raw": "사은품 지급 전까지 프로모션 대상 자급제 단말 등록 및 유지",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "other",
+   "spec": {
+    "kind": "expiry"
+   },
+   "raw": "모바일 상품권은 유효기간이 30일",
+   "heading": "지급일"
+  }
+ ],
+ "warnings": []
+}

@@ -1,0 +1,158 @@
+{
+ "schema": 1,
+ "key": "wooriwon/EVT0014405/2026-10-15",
+ "slug": "wooriwon",
+ "extId": "EVT0014405",
+ "carrier": "우리WON모바일",
+ "title": "★선착순 1천명★최대 21만원 수확해가세요!",
+ "statusRaw": "만료",
+ "startDate": "2026-10-15",
+ "endDate": "2026-10-31",
+ "source": {
+  "kind": "ssalmuk",
+  "url": "https://ssalmuk.life/events/wooriwon/EVT0014405/2026-10-15",
+  "fetchedAt": "2026-12-03T09:50:15.392Z",
+  "lastmod": "2026-10-18",
+  "parserVersion": "ssalmuk-1",
+  "contentSha": "6ce8b95cdf446a2ec507784e8df657ef589bca6ddf41a594f92d92f99daaab2f"
+ },
+ "official": [],
+ "codes": [],
+ "plans": [
+  {
+   "name": "청년드림 5GB+",
+   "priceRaw": "8,100",
+   "holdingRaw": "8개월"
+  }
+ ],
+ "benefits": [
+  {
+   "name": "꿀머니",
+   "kind": "기타",
+   "amount": "30,000",
+   "count": "6",
+   "total": "180,000",
+   "payout": "M+2 말일",
+   "targets": [
+    "청년드림 5GB+"
+   ]
+  },
+  {
+   "name": "웰컴리워드 네이버페이 (1회)",
+   "kind": "네이버페이",
+   "amount": "30,000",
+   "count": "1회",
+   "total": "30,000",
+   "payout": "M+4 2027-02-18",
+   "targets": [
+    "청년드림 5GB+"
+   ]
+  },
+  {
+   "name": "멤버십 쿠폰",
+   "kind": "쿠폰",
+   "amount": "5,000",
+   "count": "6",
+   "total": "30,000",
+   "payout": "가입월 1일 1일",
+   "targets": [
+    "청년드림 5GB+"
+   ]
+  }
+ ],
+ "notices": [
+  {
+   "heading": "사은품 받으려면",
+   "text": "청년드림 5GB+ 신규개통 또는 번호이동"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "이 이벤트 페이지에서 응모"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "만 19세 이상 39세 이하"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "응모부터 혜택지급 종료까지 마케팅·SMS 수신동의 3항목 유지"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "지급 전까지 우리WON멤버스 가입 유지"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "지급 시점까지 요금제 유지(정지·해지·명의변경·요금제변경 제외)"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "1회선만"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "네이버페이 3만원은 모두의 통신 이벤트 별도 응모"
+  },
+  {
+   "heading": "주의",
+   "text": "사은품마다 개통·신청 기한이 이벤트 기간과 다를 수 있습니다."
+  },
+  {
+   "heading": "주의",
+   "text": "선착순 1천명 조기마감 시 이후 개통은 혜택 제외"
+  },
+  {
+   "heading": "지급일",
+   "text": "꿀머니: 개통 익익월부터 매월 말일 이내 6개월 (10월 개통 → 12월~27년 5월)"
+  },
+  {
+   "heading": "지급일",
+   "text": "꿀머니 이월·소급 없음"
+  },
+  {
+   "heading": "지급일",
+   "text": "네이버페이 3만원은 10월 모두의 통신 웰컴리워드, 2027-02-18(M+4) 지급, 별도 응모"
+  },
+  {
+   "heading": "지급일",
+   "text": "멤버십 쿠폰 5천원: 매월 1일 발급, 당해 연 3회(10·11·12월) 후 다음 해 3회, 합계 6회"
+  },
+  {
+   "heading": "지급일",
+   "text": "추가할인 1,500원은 요금제 유지 시 제공"
+  }
+ ],
+ "conditions": [
+  {
+   "type": "retention",
+   "spec": {
+    "kind": "keep"
+   },
+   "raw": "응모부터 혜택지급 종료까지 마케팅·SMS 수신동의 3항목 유지",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "consent",
+   "spec": {},
+   "raw": "응모부터 혜택지급 종료까지 마케팅·SMS 수신동의 3항목 유지",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "retention",
+   "spec": {
+    "kind": "keep"
+   },
+   "raw": "지급 전까지 우리WON멤버스 가입 유지",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "retention",
+   "spec": {
+    "kind": "no_change_until_paid"
+   },
+   "raw": "지급 시점까지 요금제 유지(정지·해지·명의변경·요금제변경 제외)",
+   "heading": "사은품 받으려면"
+  }
+ ],
+ "warnings": []
+}

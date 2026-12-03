@@ -1,0 +1,145 @@
+{
+ "schema": 1,
+ "key": "umobile/12684/2026-10-15",
+ "slug": "umobile",
+ "extId": "12684",
+ "carrier": "유모바일",
+ "title": "22GB+ 요금제 월 17,500원 -> 0원!",
+ "statusRaw": "만료",
+ "startDate": "2026-10-15",
+ "endDate": "2026-10-19",
+ "source": {
+  "kind": "ssalmuk",
+  "url": "https://ssalmuk.life/events/umobile/12684/2026-10-15",
+  "fetchedAt": "2026-12-03T09:50:18.620Z",
+  "lastmod": "2026-10-15",
+  "parserVersion": "ssalmuk-1",
+  "contentSha": "8e96930c3a9993b5b95559af6caa45c107b0377b9b16181b3fcabffb6ff72bc9"
+ },
+ "official": [
+  {
+   "label": "U+유모바일 공식",
+   "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12684"
+  }
+ ],
+ "codes": [
+  "해피할로윈"
+ ],
+ "plans": [
+  {
+   "name": "플러스알파 (7GB+/통화기본)",
+   "priceRaw": "17,500",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "플러스알파 (4.5GB+/통화기본)",
+   "priceRaw": "15,500",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "플러스알파 (1GB+/통화기본)",
+   "priceRaw": "11,500",
+   "holdingRaw": "8개월"
+  }
+ ],
+ "benefits": [
+  {
+   "name": "N페이 #3",
+   "kind": "네이버페이",
+   "amount": "25,000",
+   "count": "6",
+   "total": "150,000",
+   "payout": "M+2 20일경",
+   "targets": [
+    "플러스알파 (7GB+/통화기본)"
+   ]
+  },
+  {
+   "name": "N페이 #1",
+   "kind": "네이버페이",
+   "amount": "20,000",
+   "count": "6",
+   "total": "120,000",
+   "payout": "M+2 20일경",
+   "targets": [
+    "플러스알파 (4.5GB+/통화기본)"
+   ]
+  },
+  {
+   "name": "N페이 #2",
+   "kind": "네이버페이",
+   "amount": "20,000",
+   "count": "6",
+   "total": "120,000",
+   "payout": "M+2 20일경",
+   "targets": [
+    "플러스알파 (1GB+/통화기본)"
+   ]
+  },
+  {
+   "name": "윌 야쿠르트 교환쿠폰",
+   "kind": "기타 · 추정가 7,000원",
+   "amount": "7,000",
+   "count": "24",
+   "total": "168,000",
+   "payout": "익월 16일",
+   "targets": [
+    "공통"
+   ]
+  },
+  {
+   "name": "프레딧 할인쿠폰",
+   "kind": "쿠폰 · 현물보너스",
+   "amount": "6장",
+   "count": "24",
+   "total": "—",
+   "payout": "가입월",
+   "targets": [
+    "공통"
+   ]
+  }
+ ],
+ "notices": [
+  {
+   "heading": "사은품 받으려면",
+   "text": "이벤트 기간 내 이벤트코드 [해피할로윈] 입력 후 대상 요금제 개통"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "마케팅 수신 동의 유지"
+  },
+  {
+   "heading": "지급일",
+   "text": "이벤트코드 사은품: 가입월 기준 M+2개월 후부터 매월 20일경 지급"
+  },
+  {
+   "heading": "지급일",
+   "text": "hy 윌 야쿠르트 교환쿠폰: 익월 16일 발송 (주말/공휴일인 경우 다음 영업일 지급, 유효기간 지급일 기준 익월 말일)"
+  }
+ ],
+ "conditions": [
+  {
+   "type": "code",
+   "spec": {
+    "code": "해피할로윈"
+   },
+   "raw": "이벤트 기간 내 이벤트코드 [해피할로윈] 입력 후 대상 요금제 개통",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "consent",
+   "spec": {},
+   "raw": "마케팅 수신 동의 유지",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "other",
+   "spec": {
+    "kind": "expiry"
+   },
+   "raw": "hy 윌 야쿠르트 교환쿠폰: 익월 16일 발송 (주말/공휴일인 경우 다음 영업일 지급, 유효기간 지급일 기준 익월 말일)",
+   "heading": "지급일"
+  }
+ ],
+ "warnings": []
+}
