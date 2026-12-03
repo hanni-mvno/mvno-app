@@ -1,0 +1,226 @@
+{
+ "version": 1,
+ "checkedAt": "2026-12-03T13:32:26.590Z",
+ "sources": [
+  {
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "ok": true,
+   "listed": 13,
+   "notInSsalmuk": 12,
+   "windowDays": 30,
+   "at": "2026-12-03T13:32:22.063Z"
+  },
+  {
+   "slug": "umobile",
+   "carrier": "유모바일",
+   "ok": true,
+   "listed": 33,
+   "notInSsalmuk": 8,
+   "windowDays": 30,
+   "at": "2026-12-03T13:32:26.584Z"
+  }
+ ],
+ "items": [
+  {
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "extId": "9151",
+   "title": "[타임딜] 12월 타임딜 진행! 지금 가입 시 Npay 매월 3.5만원X6개월!",
+   "startDate": "2026-12-03",
+   "endDate": "2026-12-04",
+   "url": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=9151",
+   "firstSeen": "2026-12-03T13:32:22.063Z"
+  },
+  {
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "extId": "8954",
+   "title": "[LG 알뜰폰 헬로모바일] 외국인 전용 요금제 출시 외국인도 스스로 가입 가능!",
+   "startDate": "2026-12-02",
+   "endDate": "2026-12-10",
+   "url": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8954",
+   "firstSeen": "2026-12-03T13:32:22.063Z"
+  },
+  {
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "extId": "586",
+   "title": "[알뜰폰, 알뜰요금제] 매월 5만원 네이버페이 혜택 12월 최대 혜택!",
+   "startDate": "2026-12-02",
+   "endDate": "2026-12-10",
+   "url": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=586",
+   "firstSeen": "2026-12-03T13:32:22.063Z"
+  },
+  {
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "extId": "8231",
+   "title": "[알뜰폰요금제] 지금 현대홈쇼핑 요금제 가입 시 추가 5만원 일시증정!",
+   "startDate": "2026-12-02",
+   "endDate": "2026-12-10",
+   "url": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8231",
+   "firstSeen": "2026-12-03T13:32:22.063Z"
+  },
+  {
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "extId": "8515",
+   "title": "[제휴요금제]교보문고 sam으로 매월 샘나는 독서 혜택 1만원!",
+   "startDate": "2026-12-02",
+   "endDate": "2026-12-10",
+   "url": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8515",
+   "firstSeen": "2026-12-03T13:32:22.063Z"
+  },
+  {
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "extId": "7711",
+   "title": "[12월 프로모션, 기간한정] 프로모션 코드 입력만 해도 누구나 18만원 증정!",
+   "startDate": "2026-12-02",
+   "endDate": "2026-12-10",
+   "url": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=7711",
+   "firstSeen": "2026-12-03T13:32:22.063Z"
+  },
+  {
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "extId": "2018",
+   "title": "[알뜰폰, 알뜰요금제]웨이팅 없는 개통맛집! eSIM으로 바로 개통!",
+   "startDate": "2026-12-02",
+   "endDate": "2026-12-10",
+   "url": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=2018",
+   "firstSeen": "2026-12-03T13:32:22.063Z"
+  },
+  {
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "extId": "2193",
+   "title": "[알뜰폰] 5G 요금제 요즘 대세인거 아시죠? 빠른만큼 혜택도 빠르게 받아가세요!",
+   "startDate": "2026-12-02",
+   "endDate": "2026-12-10",
+   "url": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=2193",
+   "firstSeen": "2026-12-03T13:32:22.063Z"
+  },
+  {
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "extId": "6691",
+   "title": "[알뜰폰, 알뜰요금제] 올리브영 부터 네이버페이까지 2년간 매월 쿠폰을 드려요!",
+   "startDate": "2026-12-02",
+   "endDate": "2026-12-10",
+   "url": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=6691",
+   "firstSeen": "2026-12-03T13:32:22.063Z"
+  },
+  {
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "extId": "4071",
+   "title": "[체감가 0원] 최대 3만원 100% 페이백으로 2026년 한 달 통신비 0원!",
+   "startDate": "2026-12-02",
+   "endDate": "2026-12-10",
+   "url": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4071",
+   "firstSeen": "2026-12-03T13:32:22.063Z"
+  },
+  {
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "extId": "4631",
+   "title": "[최저가, 알뜰요금제] 하루 커피 가격으로 월 통신비를? 1천원대 초저가 요금제!",
+   "startDate": "2026-12-02",
+   "endDate": "2026-12-10",
+   "url": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4631",
+   "firstSeen": "2026-12-03T13:32:22.063Z"
+  },
+  {
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "extId": "8012",
+   "title": "[알뜰폰]두두둥장! 매월 1.5만원 Npay 받는 요금제! 총 36만원 받아가세요!",
+   "startDate": "2026-12-01",
+   "endDate": "2026-12-31",
+   "url": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8012",
+   "firstSeen": "2026-12-03T13:32:22.063Z"
+  },
+  {
+   "slug": "umobile",
+   "carrier": "유모바일",
+   "extId": "12711",
+   "title": "[역대급] 24개월간 N페이 받는 요금제 출시!",
+   "startDate": "2026-12-01",
+   "endDate": "2026-12-08",
+   "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
+   "firstSeen": "2026-12-03T13:32:26.584Z"
+  },
+  {
+   "slug": "umobile",
+   "carrier": "유모바일",
+   "extId": "12713",
+   "title": "[타임딜] 기간한정 타임딜 오픈!",
+   "startDate": "2026-12-01",
+   "endDate": "2026-12-08",
+   "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12713",
+   "firstSeen": "2026-12-03T13:32:26.584Z"
+  },
+  {
+   "slug": "umobile",
+   "carrier": "유모바일",
+   "extId": "12503",
+   "title": "요금은 줄이고, 데이터는 10GB 더!",
+   "startDate": "2026-12-01",
+   "endDate": "2026-12-08",
+   "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12503",
+   "firstSeen": "2026-12-03T13:32:26.584Z"
+  },
+  {
+   "slug": "umobile",
+   "carrier": "유모바일",
+   "extId": "10314",
+   "title": "✨ 무제한 요금제 월 체감가 0원!",
+   "startDate": "2026-12-01",
+   "endDate": "2026-12-08",
+   "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/10314",
+   "firstSeen": "2026-12-03T13:32:26.584Z"
+  },
+  {
+   "slug": "umobile",
+   "carrier": "유모바일",
+   "extId": "12419",
+   "title": "쓰던 폰 판매하고 추가보상 받으세요!",
+   "startDate": "2026-12-01",
+   "endDate": "2026-12-31",
+   "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12419",
+   "firstSeen": "2026-12-03T13:32:26.584Z"
+  },
+  {
+   "slug": "umobile",
+   "carrier": "유모바일",
+   "extId": "11406",
+   "title": "중고폰 판매하고 100% 추가보상!",
+   "startDate": "2026-12-01",
+   "endDate": "2035-12-31",
+   "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/11406",
+   "firstSeen": "2026-12-03T13:32:26.584Z"
+  },
+  {
+   "slug": "umobile",
+   "carrier": "유모바일",
+   "extId": "12422",
+   "title": "고정비 고민 끝! 티머니 K-패스 요금제",
+   "startDate": "2026-11-17",
+   "endDate": "2027-12-31",
+   "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12422",
+   "firstSeen": "2026-12-03T13:32:26.584Z"
+  },
+  {
+   "slug": "umobile",
+   "carrier": "유모바일",
+   "extId": "12641",
+   "title": "약정없는 휴대폰, 유픽 전격 론칭",
+   "startDate": "2026-11-10",
+   "endDate": "2026-12-31",
+   "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12641",
+   "firstSeen": "2026-12-03T13:32:26.584Z"
+  }
+ ]
+}
