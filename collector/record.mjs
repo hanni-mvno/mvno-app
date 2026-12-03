@@ -43,7 +43,7 @@ export function buildIndex(records, inSitemap = new Set(), { today = null, revs 
       key: r.key, slug: r.slug, carrier: r.carrier, title: r.title, startDate: r.startDate, endDate: r.endDate,
       codes: r.codes, plans: r.plans.length, benefits: r.benefits.length,
       inSitemap: inSitemap.has(r.key), fetchedAt: r.source.fetchedAt,
-      ...(r.officialRead ? { official: r.officialRead.status, officialActive: Boolean(today && r.officialRead.status === 'ok' && r.officialRead.end && r.officialRead.end >= today), officialMatch: r.officialRead.periodMatch ?? null } : {}),
+      ...(r.officialRead ? { official: r.officialRead.status, officialActive: Boolean(today && r.officialRead.status === 'ok' && (r.officialRead.currentEnd ?? r.officialRead.end) && (r.officialRead.currentEnd ?? r.officialRead.end) >= today), officialMatch: r.officialRead.periodMatch ?? null, officialCurrent: r.officialRead.currentStart ? `${r.officialRead.currentStart}~${r.officialRead.currentEnd ?? ''}` : null } : {}),
       ...(revs?.get(r.key) ? { rev: revs.get(r.key) } : {}),
       path: `events/${r.slug}/${r.extId}/${r.startDate}.json`,
     }))
@@ -62,18 +62,27 @@ const line = (l) => ({ raw: safe(l.raw), heading: safe(l.heading, 80) });
  * @param {object|null} result archive/official/{통신사}/{번호}.json (없으면 null)
  * @returns {object} officialRead 요지
  */
-export function officialSummary(record, result) {
+export function officialSummary(record, rawResult) {
   if (!hasOfficialModule(record.slug)) return { status: 'none', reason: '공식 모듈 없음' };
-  if (!result) return { status: 'pending', reason: '아직 공식 페이지를 읽지 않음' };
-  const ex = result.extracted;
-  const rd = result.read;
+  if (!rawResult) return { status: 'pending', reason: '아직 공식 페이지를 읽지 않음' };
+  // schema 1(번호당 1개) → 회차별 모양으로 맞춘다
+  const result = rawResult.editions ? rawResult : { ...rawResult, editions: rawResult.extracted && rawResult.read ? { [rawResult.extracted.start || 'nodate']: { extracted: rawResult.extracted, read: rawResult.read, readAt: rawResult.readAt, images: rawResult.images } } : {}, latest: rawResult.extracted?.start || (rawResult.extracted ? 'nodate' : null) };
+  const eds = Object.values(result.editions || {}).filter((e) => e.extracted && e.read);
+  const latestEd = result.editions?.[result.latest] ?? eds.at(-1) ?? null;
+  // 쌀먹 기간과 겹치는 회차가 있으면 그것, 없으면 지금(최신) 회차를 '다른 회차'로
+  const matched = eds.find((e) => periodMatch(e.extracted, record) === 'same') ?? null;
+  const ed = matched ?? latestEd;
   const out = {
-    status: ex && rd ? 'ok' : result.status,
+    status: ed ? 'ok' : result.status,
     lastStatus: result.lastStatus,
     lastError: result.lastError ? safe(result.lastError, 200) : null,
-    page: result.page, url: result.url, triedAt: result.triedAt, readAt: result.readAt,
+    page: result.page, url: result.url, triedAt: result.triedAt, readAt: ed?.readAt ?? null,
+    editions: eds.length,
+    ...(latestEd ? { currentStart: latestEd.extracted.start, currentEnd: latestEd.extracted.end } : {}),
   };
-  if (!ex || !rd) return out;
+  if (!ed) return out;
+  const ex = ed.extracted;
+  const rd = ed.read;
   return {
     ...out,
     title: safe(ex.title, 120), periodRaw: safe(ex.periodRaw, 60), start: ex.start, end: ex.end,
@@ -81,7 +90,7 @@ export function officialSummary(record, result) {
     conditions: rd.conditions.map((c) => ({ type: c.type, spec: c.spec, raw: safe(c.raw), heading: safe(c.heading, 80), related: (c.related || []).map(line) })),
     payouts: rd.payouts.map(line), targets: (rd.targets || []).map(line), expiries: rd.expiries.map((e) => ({ days: e.days, ...line(e) })),
     sectionBrands: rd.sectionBrands.map((s) => ({ heading: safe(s.heading, 80), brands: s.brands })),
-    images: { found: ex.imagesFound ?? ex.images.length, saved: (result.images || []).filter((i) => i.sha).length, urls: ex.images },
+    images: { found: ex.imagesFound ?? ex.images.length, saved: (ed.images || []).filter((i) => i.sha).length, urls: ex.images },
     version: rd.version,
   };
 }

@@ -5,13 +5,18 @@
 // 원칙: 요청 간격 지킴, 재시도 없음, 실패는 기록만. 회선·명의 등 개인정보는 어떤 요청에도 넣지 않는다.
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
-import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { getOnce, FetchError } from './http.mjs';
 import { officialRequests, extractOfficial, hasOfficialModule, OfficialReadError, MAX_IMAGES } from '../lib/official/carriers.mjs';
 import { readOfficial } from '../lib/official/read.mjs';
 
 export const RECHECK_AFTER_MS = 20 * 60 * 60 * 1000;
+/** 끝난 행사 번호도 이 기간 동안은 RECHECK_IDLE_MS마다 다시 봐서 같은 번호의 새 회차를 놓치지 않는다(헬로·KT는 같은 주소를 덮어씀) */
+export const WATCH_ENDED_DAYS = 210;
+export const RECHECK_IDLE_MS = 72 * 60 * 60 * 1000;
+/** 원문 보관 기간: 회차가 끝난 뒤 12개월(하니 님 결정 12-03). 지난 것은 삭제 '후보'로 보고만 한다 */
+export const ORIGINAL_KEEP_MONTHS = 12;
 export const IMAGE_MAX_BYTES = 5 * 1024 * 1024;
 export const IMAGE_RUN_BUDGET = 80 * 1024 * 1024;
 
@@ -34,8 +39,9 @@ export function pickOfficialTargets(records, state, { forced = new Set(), max = 
   for (const r of records) {
     if (!hasOfficialModule(r.slug)) continue;
     const k = officialKey(r.slug, r.extId);
-    const cur = byId.get(k) ?? { key: k, slug: r.slug, extId: r.extId, latestStart: '', active: false };
+    const cur = byId.get(k) ?? { key: k, slug: r.slug, extId: r.extId, latestStart: '', latestEnd: '', active: false };
     if (r.startDate > cur.latestStart) cur.latestStart = r.startDate;
+    if ((r.endDate ?? r.startDate) > cur.latestEnd) cur.latestEnd = r.endDate ?? r.startDate;
     if ((r.endDate ?? r.startDate) >= today) cur.active = true;
     byId.set(k, cur);
   }
@@ -43,10 +49,15 @@ export function pickOfficialTargets(records, state, { forced = new Set(), max = 
     if (forced.has(t.key)) return true;
     const s = state.ids[t.key];
     if (!s) return true;
-    if (nowMs - Date.parse(s.triedAt) < RECHECK_AFTER_MS) return false;
-    return t.active || Boolean(s.end && s.end >= today);
+    const since = nowMs - Date.parse(s.triedAt);
+    if (since < RECHECK_AFTER_MS) return false;
+    if (t.active || Boolean(s.end && s.end >= today)) return true;
+    // 끝난 번호: 최근 7개월 안에 쌀먹·공식 기간이 있었으면 3일마다 새 회차 확인
+    const lastEnd = [t.latestEnd, s.end].filter(Boolean).sort().at(-1);
+    const recent = lastEnd && (Date.parse(today) - Date.parse(lastEnd)) / 864e5 <= WATCH_ENDED_DAYS;
+    return Boolean(recent) && since >= RECHECK_IDLE_MS;
   });
-  const rank = (t) => (forced.has(t.key) ? 0 : !state.ids[t.key] ? 1 : 2);
+  const rank = (t) => (forced.has(t.key) ? 0 : !state.ids[t.key] ? 1 : t.active ? 2 : 3);
   due.sort((a, b) => rank(a) - rank(b) || b.latestStart.localeCompare(a.latestStart) || a.key.localeCompare(b.key));
   return due.slice(0, max);
 }
@@ -171,21 +182,83 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
   }
   state.lastRunAt = now().toISOString();
   writeJson(statePath, state);
+  Object.assign(report, retentionReport(archiveDir, records, kstDate(now())));
   log(officialSummaryText(report));
   return report;
 }
 
-/** archive/official/{통신사}/{번호}.json — 읽기에 성공한 적 있으면 그 내용은 남기고 상태만 갱신 */
+const dirBytes = (d) => {
+  if (!existsSync(d)) return 0;
+  let n = 0;
+  for (const e of readdirSync(d, { withFileTypes: true })) n += e.isDirectory() ? dirBytes(join(d, e.name)) : statSync(join(d, e.name)).size;
+  return n;
+};
+/** 'YYYY-MM-DD'에서 n개월 뺀 날짜 */
+export function monthsBefore(ymdStr, n) {
+  const [y, m, d] = ymdStr.split('-').map(Number);
+  const t = new Date(Date.UTC(y, m - 1 - n, 1));
+  const last = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate();
+  return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, '0')}-${String(Math.min(d, last)).padStart(2, '0')}`;
+}
+
+/** 원문 용량 + 보관 기간 지난 것(삭제 후보) 목록. 지우지는 않는다(하니 님 확인 후 별도 작업). */
+export function retentionReport(archiveDir, records, today) {
+  const cut = monthsBefore(today, ORIGINAL_KEEP_MONTHS);
+  const purgeCandidates = [];
+  const offDir = join(archiveDir, 'official');
+  if (existsSync(offDir)) {
+    for (const slug of readdirSync(offDir)) {
+      for (const f of readdirSync(join(offDir, slug))) {
+        const res = migrateResult(readJson(join(offDir, slug, f), null));
+        for (const [k, ed] of Object.entries(res?.editions || {})) {
+          const end = ed.extracted?.end ?? ed.extracted?.start;
+          if (end && end < cut) purgeCandidates.push(`공식 ${slug}/${f.replace(/\.json$/, '')} 회차 ${k}~${end} (이미지 ${(ed.images || []).filter((i) => i.sha).length}장)`);
+        }
+      }
+    }
+  }
+  for (const r of records) if ((r.endDate ?? r.startDate) < cut) purgeCandidates.push(`쌀먹 ${r.key} (~${r.endDate ?? '?'})`);
+  const mb = (d) => (dirBytes(join(archiveDir, ...d)) / 1048576).toFixed(1);
+  return { purgeCandidates, storage: `쌀먹 ${mb(['snapshots', 'ssalmuk'])}MB · 공식 원문 ${mb(['snapshots', 'official'])}MB · 공식 이미지 ${mb(['snapshots', 'official-img'])}MB` };
+}
+
+export const editionKey = (ex) => ex?.start || 'nodate';
+
+/** 옛 모양(schema 1: 번호당 읽기 1개) → 회차별(schema 2) */
+export function migrateResult(old) {
+  if (!old) return null;
+  if (old.editions) return old;
+  const editions = {};
+  if (old.extracted && old.read) editions[editionKey(old.extracted)] = { extracted: old.extracted, read: old.read, readAt: old.readAt, lastSeenAt: old.triedAt, contentSha: old.contentSha, images: old.images || [] };
+  const { extracted, read, readAt, ...rest } = old;
+  return { ...rest, schema: 2, editions, latest: extracted ? editionKey(extracted) : null };
+}
+
+/**
+ * archive/official/{통신사}/{번호}.json — 회차별로 쌓는다(같은 번호에 새 회차가 덮어써져도 지난 회차 읽기 결과가 남음).
+ * 같은 시작일 회차를 다시 읽으면 그 회차만 최신으로 바꾼다. 실패해도 지난 회차들은 지우지 않는다.
+ */
 function writeResult(archiveDir, t, plan, entry, fresh) {
   const p = officialResultPath(archiveDir, t.slug, t.extId);
-  const old = readJson(p, null);
-  const base = fresh ? { extracted: fresh.extracted, read: fresh.read, readAt: entry.fetchedAt } : { extracted: old?.extracted ?? null, read: old?.read ?? null, readAt: old?.readAt ?? null };
+  const old = migrateResult(readJson(p, null));
+  const editions = { ...(old?.editions || {}) };
+  let latest = old?.latest ?? null;
+  if (fresh) {
+    latest = editionKey(fresh.extracted);
+    const prevEd = editions[latest];
+    editions[latest] = {
+      extracted: fresh.extracted, read: fresh.read,
+      readAt: prevEd?.contentSha === entry.contentSha ? prevEd.readAt : entry.fetchedAt,
+      firstSeenAt: prevEd?.firstSeenAt ?? prevEd?.readAt ?? entry.fetchedAt,
+      lastSeenAt: entry.fetchedAt, contentSha: entry.contentSha,
+      images: (entry.images || []).map((i) => ({ url: i.url, sha: i.sha ?? null, bytes: i.bytes ?? null, file: i.file ?? null, error: i.error ?? null })),
+    };
+  }
   writeJson(p, {
-    schema: 1, slug: t.slug, extId: t.extId, page: plan.page,
+    schema: 2, slug: t.slug, extId: t.extId, page: plan.page,
     status: entry.status, lastStatus: entry.lastStatus, lastError: entry.lastStatus === 'ok' ? null : entry.lastError ?? null,
     triedAt: entry.triedAt, url: entry.url ?? null, contentSha: entry.contentSha ?? null,
-    images: (entry.images || []).map((i) => ({ url: i.url, sha: i.sha ?? null, bytes: i.bytes ?? null, error: i.error ?? null })),
-    ...base,
+    latest, editions,
   });
 }
 
@@ -194,5 +267,7 @@ export function officialSummaryText(r) {
     `- 이미지: 새로 보관 ${r.images.saved}장(${(r.images.bytes / 1048576).toFixed(1)}MB) · 실패 ${r.images.failed} · 용량 상한으로 건너뜀 ${r.images.skipped}`];
   const sec = (title, list) => (list.length ? ['', `### ${title}`, ...list.map((x) => `- ${x}`)] : []);
   lines.push(...sec('내용 바뀜', r.changed), ...sec('읽기 실패', r.readFail), ...sec('접속 실패', r.fetchFail));
+  if (r.storage) lines.push('', `- 비공개 저장소 원문 용량: ${r.storage}`);
+  if (r.purgeCandidates?.length) lines.push('', `### 보관 기간(회차 종료 후 ${ORIGINAL_KEEP_MONTHS}개월) 지난 원문 — 삭제 후보(아직 지우지 않음)`, ...r.purgeCandidates.slice(0, 30).map((x) => `- ${x}`));
   return lines.join('\n');
 }

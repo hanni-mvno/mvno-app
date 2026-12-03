@@ -70,10 +70,15 @@ async function prefetchRecords() {
 }
 
 function allEvents() {
+  const known = new Set(S.index.events.map((e) => e.key));
   const pastedItems = Object.values(S.pasted)
-    .filter((r) => !S.index.events.some((e) => e.key === r.key))
+    .filter((r) => !known.has(r.key))
     .map((r) => ({ key: r.key, slug: r.slug, carrier: r.carrier, title: r.title, startDate: r.startDate, endDate: r.endDate, codes: r.codes, pasted: true, inSitemap: false, fetchedAt: r.source.fetchedAt }));
-  return [...pastedItems, ...S.index.events].sort((a, b) => b.startDate.localeCompare(a.startDate));
+  // 공개 목록에서 빠진(종료 후 7개월 지난) 행사라도 확정한 것은 폰의 확정본으로 계속 보여 준다
+  const kept = Object.values(S.reviews)
+    .filter((v) => v.status === 'confirmed' && v.record && !known.has(v.key) && !S.pasted[v.key])
+    .map((v) => ({ key: v.key, slug: v.record.slug, carrier: v.record.carrier, title: v.record.title, startDate: v.record.startDate, endDate: v.record.endDate, codes: v.record.codes, archived: true, inSitemap: true, fetchedAt: v.record.source?.fetchedAt }));
+  return [...pastedItems, ...kept, ...S.index.events].sort((a, b) => b.startDate.localeCompare(a.startDate));
 }
 
 // ── 왼쪽: 목록 ──
@@ -92,7 +97,8 @@ function renderList() {
     if (rv?.status === 'confirmed') badges.push(el('span', { class: 'badge okb', text: '✔ 확정' }));
     else if (rv) badges.push(el('span', { class: 'badge gray', text: '검토 중' }));
     else if (e.fetchedAt && now - Date.parse(e.fetchedAt) < 2 * 864e5) badges.push(el('span', { class: 'badge new', text: '새로' }));
-    if (e.officialActive) badges.push(el('span', { class: 'badge okb', text: e.officialMatch === 'different' ? '공식: 새 회차 진행 중' : '공식 진행 중' }));
+    if (e.officialActive) badges.push(el('span', { class: 'badge okb', text: e.officialMatch === 'different' && e.officialCurrent ? `공식에 새 회차 진행 중(${e.officialCurrent.replace(/\d{4}-/g, '')})` : '공식 진행 중' }));
+    if (e.archived) badges.push(el('span', { class: 'badge gray', text: '목록 보관 기간 지남 — 확정본' }));
     if (e.pasted) badges.push(el('span', { class: 'badge gray', text: '붙여넣기' }));
     else if (!e.inSitemap) badges.push(el('span', { class: 'badge gray', text: '목록에서 빠짐' }));
     return el('li', {}, el('button', { type: 'button', 'aria-current': String(e.key === S.key), onclick: () => openEvent(e.key, true) },
@@ -112,8 +118,8 @@ function showDetail(on) {
 
 async function openEvent(key, fromList = false) {
   try {
-    const live = await loadRecord(key);
     const rv = S.reviews[key];
+    const live = rv?.status === 'confirmed' && rv.record && !S.index.events.some((e) => e.key === key) && !S.pasted[key] ? rv.record : await loadRecord(key);
     S.key = key;
     // 확정본은 그대로 쓰되, 공식 요지가 없는 확정본(W3 이전 확정)은 지금 받은 공식 요지를 참고로 붙인다
     S.record = rv?.status === 'confirmed' && rv.record ? (rv.record.officialRead ? rv.record : { ...rv.record, officialRead: live.officialRead }) : live;
@@ -248,7 +254,8 @@ function renderOfficial() {
   $('offSum').textContent = `공식 페이지 내용 — 지급 시기 ${o.payouts?.length ?? 0} · 유효기간 ${o.expiries?.length ?? 0} · 이미지 ${o.images?.found ?? 0}장`;
   $('offBody').replaceChildren(...[
     el('p', { class: 'hint' }, `공식 제목: ${o.title || '-'} · 기간 ${o.start ?? '?'} ~ ${o.end ?? '?'}`),
-    o.periodMatch === 'different' ? el('p', { class: 'hint warn', text: '공식 페이지는 지금 다른 회차(기간이 쌀먹과 안 겹침)를 보여 줍니다. 같은 번호의 새 회차일 수 있으니 조건·금액은 참고만 하세요.' }) : null,
+    o.periodMatch === 'different' ? el('p', { class: 'hint warn', text: '통신사가 같은 행사 주소에 다음 회차 내용을 덮어써서, 공식 페이지는 지금 위 기간의 회차를 보여 줍니다. 이 행사(쌀먹 기간) 당시의 공식 내용은 받아 둔 것이 없어 조건·금액은 참고만 하세요.' }) : null,
+    o.periodMatch === 'same' && o.editions > 1 ? el('p', { class: 'hint', text: `이 번호의 공식 회차 ${o.editions}개를 보관 중 — 이 행사 기간에 맞는 회차를 보여 줍니다.` }) : null,
     sec('지급 시기(공식 글자)', o.payouts, ln),
     sec('상품권 유효기간', o.expiries, (e) => el('li', { text: `${e.days}일 — ${e.raw}` })),
     sec('대상 요금제 단서', o.targets, ln),

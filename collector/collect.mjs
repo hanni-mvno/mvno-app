@@ -12,7 +12,10 @@ import { pathToFileURL } from 'node:url';
 import { parseEventPage, validateEventUrl, ParseError } from '../lib/parse-ssalmuk.mjs';
 import { parseSitemap } from './sitemap.mjs';
 import { buildRecord, buildIndex, officialSummary } from './record.mjs';
-import { runOfficial, officialResultPath, officialKey, officialSummaryText, kstDate } from './official.mjs';
+import { runOfficial, officialResultPath, officialKey, officialSummaryText, kstDate, monthsBefore } from './official.mjs';
+
+/** 앱 목록 보관 기간: 행사 종료 후 7개월(하니 님 결정 12-03). 지나면 공개 data에서 빠짐(비공개 records는 그대로) */
+export const LIST_KEEP_MONTHS = 7;
 import { getOnce, FetchError } from './http.mjs';
 import { scanDir } from './privacy-scan.mjs';
 
@@ -134,7 +137,10 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
   const dataDir = join(appDir, 'data');
   const want = new Set();
   const revs = new Map();
-  const pubs = records.map((r) => ({ ...r, officialRead: officialSummary(r, readJson(officialResultPath(archiveDir, r.slug, r.extId), null)) }));
+  const listCut = monthsBefore(kstDate(now()), LIST_KEEP_MONTHS);
+  const kept = records.filter((r) => (r.endDate ?? r.startDate) >= listCut);
+  report.listDropped = records.length - kept.length;
+  const pubs = kept.map((r) => ({ ...r, officialRead: officialSummary(r, readJson(officialResultPath(archiveDir, r.slug, r.extId), null)) }));
   for (const r of pubs) {
     const p = recordPath(join(dataDir, 'events'), r);
     want.add(p);
@@ -158,6 +164,7 @@ export function summaryText(r) {
   ];
   const sec = (title, list) => (list.length ? ['', `### ${title}`, ...list.map((x) => `- ${x}`)] : []);
   lines.push(...sec('새로 저장', r.created), ...sec('내용 바뀜', r.updated), ...sec('실패', r.failed));
+  if (r.listDropped) lines.push(`- 앱 목록 보관 기간(종료 후 ${LIST_KEEP_MONTHS}개월) 지나 목록에서 뺀 행사: ${r.listDropped}건(비공개 기록은 그대로)`);
   if (r.official) lines.push(officialSummaryText(r.official));
   if (r.privacy.length) lines.push('', '### ⚠️ 개인정보 모양 글자 발견 — 공개 저장소에 올리지 않음', ...r.privacy.map((h) => `- ${h.file}:${h.line} ${h.name}`));
   return lines.join('\n');

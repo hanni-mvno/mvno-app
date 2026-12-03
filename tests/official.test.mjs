@@ -8,7 +8,7 @@ import { officialRequests, extractOfficial, OfficialReadError, parsePeriod, hasO
 import { readOfficial, suggestKind, periodMatch, brandsIn } from '../lib/official/read.mjs';
 import { htmlToLines, decodeEntities, sliceBetween } from '../lib/official/html.mjs';
 import { officialSummary, buildRecord, buildIndex } from '../collector/record.mjs';
-import { pickOfficialTargets, runOfficial, kstDate } from '../collector/official.mjs';
+import { pickOfficialTargets, runOfficial, kstDate, migrateResult, monthsBefore, retentionReport } from '../collector/official.mjs';
 import { mergeConditions, usageDaysDefault, benefitKind, computeMatch, buildMonths, conditionTitle, officialBadge } from '../js/view.mjs';
 
 // ── 가짜 공식 페이지 ──
@@ -174,7 +174,7 @@ test('공개 요지: 번호 모양 가리기, 모듈 없음·아직 안 읽음 �
   assert.ok(JSON.stringify(sum).includes('[번호 가림]'));
   assert.equal(officialSummary({ ...SS, slug: 'wooriwon' }, null).status, 'none');
   assert.equal(officialSummary(SS, null).status, 'pending');
-  const idx = buildIndex([{ ...SS, officialRead: { ...sum, end: '2026-12-31' } }], new Set(), { today: '2026-12-03' });
+  const idx = buildIndex([{ ...SS, officialRead: { ...sum, currentEnd: '2026-12-31' } }], new Set(), { today: '2026-12-03' });
   assert.equal(idx.events[0].officialActive, true);
 });
 
@@ -255,7 +255,8 @@ test('수집: SK세븐 진행(302) → 종료 페이지, 원문·이미지 보�
   const res = JSON.parse(readFileSync(join(arc, 'official', 'sk7mobile', 'abc.json'), 'utf8'));
   assert.equal(res.status, 'ok');
   assert.equal(res.url, SK_END);
-  assert.equal(res.read.conditions.find((c) => c.type === 'usage').spec.window_days, 90);
+  assert.equal(res.schema, 2);
+  assert.equal(res.editions[res.latest].read.conditions.find((c) => c.type === 'usage').spec.window_days, 90);
   assert.equal(readdirSync(join(arc, 'snapshots', 'official', 'sk7mobile', 'abc')).length, 1);
   assert.ok(existsSync(join(arc, 'snapshots', 'official-img', 'sk7mobile')));
   calls.length = 0;
@@ -279,7 +280,7 @@ test('수집: 접속 실패는 지난 읽기 결과를 지우지 않음, 읽기 
   const res = JSON.parse(readFileSync(join(arc, 'official', 'sk7mobile', 'abc.json'), 'utf8'));
   assert.equal(res.status, 'ok');
   assert.equal(res.lastStatus, 'fetch_fail');
-  assert.ok(res.read);
+  assert.ok(res.editions['2026-12-01'].read);
   const sum = officialSummary({ slug: 'sk7mobile', startDate: '2026-12-01', endDate: '2026-12-31' }, res);
   assert.match(officialBadge({ officialRead: sum }).text, /최근 재시도 실패/);
 
@@ -307,7 +308,7 @@ test('수집: 형식 없는 이미지는 파일 앞부분으로 확인, 실패�
   const r2 = await runOfficial({ archiveDir: arc, records: recs, gapMs: 0, imageGapMs: 0, fetchImpl, now: () => new Date('2026-12-04T08:00:00Z') });
   assert.equal(r2.images.saved, 1);
   const res = JSON.parse(readFileSync(join(arc, 'official', 'sk7mobile', 'abc.json'), 'utf8'));
-  assert.equal(res.images.filter((i) => i.sha).length, 1);
+  assert.equal(res.editions[res.latest].images.filter((i) => i.sha).length, 1);
 });
 
 test('수집: 헬로는 JSON을 POST로(행사 번호만 보냄)', async () => {
@@ -323,4 +324,71 @@ test('수집: 헬로는 JSON을 POST로(행사 번호만 보냄)', async () => {
   assert.equal(seen[0].method, 'POST');
   assert.equal(seen[0].body, 'idxOfEvent=586&newPage=&eventGubun=00&status=Y');
   assert.equal(r.images.failed, 1); // 이미지 실패는 기록만
+});
+
+// ── W4.1: 회차별 보관·보관 기간 ──
+test('회차별 보관: 같은 번호에 새 회차가 덮어써져도 지난 회차가 남고, 쌀먹 기간에 맞는 회차가 붙음', async () => {
+  const arc = mkdtempSync(join(tmpdir(), 'arc-'));
+  const recs = [{ slug: 'sk7mobile', extId: 'abc', startDate: '2026-12-01', endDate: '2026-12-31' }];
+  const page = (a, b) => SK7_HTML.replace('2026-11-06 ~ 2026-11-10', `${a} ~ ${b}`);
+  const run = (html, at) => runOfficial({ archiveDir: arc, records: recs, gapMs: 0, imageBudget: 0, forced: new Set(['sk7mobile/abc']), fetchImpl: fakeFetch({ [SK_ING]: { body: html, type: 'text/html' } }, []), now: () => new Date(at) });
+  await run(page('2026-12-01', '2026-12-31'), '2026-12-03T10:00:00Z');
+  await run(page('2027-01-01', '2027-01-15'), '2027-01-02T10:00:00Z');
+  const res = JSON.parse(readFileSync(join(arc, 'official', 'sk7mobile', 'abc.json'), 'utf8'));
+  assert.deepEqual(Object.keys(res.editions).sort(), ['2026-12-01', '2027-01-01']);
+  assert.equal(res.latest, '2027-01-01');
+  const dec = officialSummary({ slug: 'sk7mobile', startDate: '2026-12-01', endDate: '2026-12-31' }, res);
+  assert.equal(dec.periodMatch, 'same');
+  assert.equal(dec.start, '2026-12-01');
+  assert.equal(dec.currentStart, '2027-01-01');
+  assert.equal(dec.editions, 2);
+  const nov = officialSummary({ slug: 'sk7mobile', startDate: '2026-11-01', endDate: '2026-11-10' }, res);
+  assert.equal(nov.periodMatch, 'different');
+  assert.equal(nov.start, '2027-01-01'); // 맞는 회차가 없으면 지금 회차를 '다른 회차'로
+});
+
+test('옛 모양(schema 1) 결과도 그대로 읽힘', () => {
+  const res = resultFor(SK7_HTML);
+  const sum = officialSummary(SS, res);
+  assert.equal(sum.status, 'ok');
+  assert.equal(sum.periodMatch, 'same');
+  assert.equal(sum.currentStart, '2026-11-06');
+  assert.equal(migrateResult(res).editions['2026-11-06'].read.version, 'official-read-1');
+});
+
+test('끝난 번호도 7개월 안이면 3일마다 새 회차 확인, 그보다 오래되면 안 봄', () => {
+  const recs = [{ slug: 'ktmmobile', extId: 'k', startDate: '2026-11-11', endDate: '2026-11-16' }];
+  const st = (triedAt) => ({ ids: { 'ktmmobile/k': { triedAt, end: '2026-11-30' } } });
+  const now = Date.parse('2026-12-10T00:00:00Z');
+  assert.equal(pickOfficialTargets(recs, st('2026-12-08T00:00:00Z'), { nowMs: now }).length, 0); // 2일 전
+  assert.equal(pickOfficialTargets(recs, st('2026-12-06T00:00:00Z'), { nowMs: now }).length, 1); // 4일 전
+  assert.equal(pickOfficialTargets(recs, st('2027-07-01T00:00:00Z'), { nowMs: Date.parse('2027-07-20T00:00:00Z') }).length, 0); // 7개월 넘음
+});
+
+test('보관 기간: 월 빼기, 원문 12개월 삭제 후보는 보고만(파일 그대로)', async () => {
+  assert.equal(monthsBefore('2026-12-03', 7), '2026-05-03');
+  assert.equal(monthsBefore('2027-03-31', 1), '2027-02-28');
+  const arc = mkdtempSync(join(tmpdir(), 'arc-'));
+  const recs = [{ key: 'sk7mobile/abc/2025-10-01', slug: 'sk7mobile', extId: 'abc', startDate: '2025-10-01', endDate: '2025-10-10' }];
+  await runOfficial({ archiveDir: arc, records: recs, gapMs: 0, imageBudget: 0, fetchImpl: fakeFetch({ [SK_ING]: { body: SK7_HTML.replace('2026-11-06 ~ 2026-11-10', '2025-10-01 ~ 2025-10-10'), type: 'text/html' } }, []), now: () => new Date('2026-12-03T10:00:00Z') });
+  const rep = retentionReport(arc, recs, '2026-12-03');
+  assert.equal(rep.purgeCandidates.length, 2);
+  assert.match(rep.purgeCandidates[0], /공식 sk7mobile\/abc 회차 2025-10-01~2025-10-10/);
+  assert.match(rep.storage, /공식 원문 [\d.]+MB/);
+  assert.ok(existsSync(join(arc, 'official', 'sk7mobile', 'abc.json'))); // 지우지 않음
+});
+
+test('앱 목록: 종료 후 7개월 지난 행사는 공개 data에서 빠짐(비공개 records는 그대로)', async () => {
+  const { runCollect } = await import('../collector/collect.mjs');
+  const { mkdirSync, writeFileSync } = await import('node:fs');
+  const app = mkdtempSync(join(tmpdir(), 'app-'));
+  const arc = mkdtempSync(join(tmpdir(), 'arc-'));
+  const put = (r) => { const p = join(arc, 'records', r.slug, r.extId); mkdirSync(p, { recursive: true }); writeFileSync(join(p, `${r.startDate}.json`), JSON.stringify(r)); };
+  put({ ...SS, key: 'sk7mobile/abc/2026-04-01', startDate: '2026-04-01', endDate: '2026-04-30' });
+  put(SS);
+  const r = await runCollect({ appDir: app, archiveDir: arc, fetchImpl: fakeFetch({}, []), gapMs: 0, official: false, now: () => new Date('2026-12-03T10:00:00Z'), log: () => {} });
+  assert.equal(r.listDropped, 1);
+  const idx = JSON.parse(readFileSync(join(app, 'data', 'index.json'), 'utf8'));
+  assert.deepEqual(idx.events.map((e) => e.key), ['sk7mobile/abc/2026-11-06']);
+  assert.ok(existsSync(join(arc, 'records', 'sk7mobile', 'abc', '2026-04-01.json')));
 });

@@ -194,6 +194,8 @@ export function officialBadge(record, fmtTime = (x) => x) {
   if (o.status === 'pending') return { text: '공식: 아직 안 읽음', cls: 'gray' };
   if (o.status !== 'ok') return { text: `공식: ${o.status === 'read_fail' ? '읽기 실패' : '접속 실패'}${o.lastError ? ` — ${o.lastError}` : ''}`, cls: 'warnb' };
   const fail = o.lastStatus && o.lastStatus !== 'ok' ? ` · 최근 재시도 실패(${o.lastError || o.lastStatus})` : '';
-  if (o.periodMatch === 'different') return { text: `공식: 다른 회차(${o.start ?? '?'}~${o.end ?? '?'}) ${fmtTime(o.readAt)} 읽음${fail}`, cls: 'warnb' };
-  return { text: `공식 ✔ ${fmtTime(o.readAt)} 읽음${fail}`, cls: fail ? 'warnb' : 'okb' };
+  const md = (d) => (d ? d.slice(5) : '?');
+  if (o.periodMatch === 'different') return { text: `공식 페이지는 같은 주소에 지금 ${md(o.start)}~${md(o.end)} 회차를 보여 줌(지난 내용은 덮어써짐) — 이 행사(${md(record.startDate)}~${md(record.endDate)})와 기간이 달라 참고만${fail}`, cls: 'warnb' };
+  const newer = o.currentStart && o.currentStart !== o.start ? ` · 공식에 새 회차 ${md(o.currentStart)}~${md(o.currentEnd)} 있음` : '';
+  return { text: `공식 ✔ 이 회차 ${fmtTime(o.readAt)} 읽음${newer}${fail}`, cls: fail ? 'warnb' : 'okb' };
 }
