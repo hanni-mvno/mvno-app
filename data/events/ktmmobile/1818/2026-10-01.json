@@ -169,5 +169,148 @@
    "heading": "사은품 받으려면"
   }
  ],
- "warnings": []
+ "warnings": [],
+ "officialRead": {
+  "status": "ok",
+  "lastStatus": "ok",
+  "lastError": null,
+  "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1818",
+  "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1818",
+  "triedAt": "2026-12-03T11:12:12.707Z",
+  "readAt": "2026-12-03T11:12:12.707Z",
+  "title": "🎁kt M모바일 새단장 기념 퀴즈 이벤트 팡팡",
+  "periodRaw": "2026.11.17~2026.11.30",
+  "start": "2026-11-17",
+  "end": "2026-11-30",
+  "periodMatch": "different",
+  "conditions": [
+   {
+    "type": "code",
+    "spec": {
+     "code": "빅찬스 OR 롱찬스"
+    },
+    "raw": "A 빅찬스·롱찬스 대상 요금제: 가입 신청 단계 이벤트 코드란에 [빅찬스 OR 롱찬스] 정확히 입력",
+    "heading": "본문",
+    "related": []
+   },
+   {
+    "type": "other",
+    "spec": {
+     "kind": "channel"
+    },
+    "raw": "B TOP 3 요금제: 반드시 셀프개통으로 가입",
+    "heading": "본문",
+    "related": []
+   },
+   {
+    "type": "other",
+    "spec": {
+     "kind": "channel"
+    },
+    "raw": "상담사 개통 및 단말 개통은 이벤트 대상이 아닙니다. (반드시 셀프개통)",
+    "heading": "본문",
+    "related": []
+   },
+   {
+    "type": "other",
+    "spec": {
+     "kind": "choose_gift"
+    },
+    "raw": "기본 사은품은 가입 과정 마지막 단계에서 반드시 선택해야 하며, 미선택 시 지급되지 않습니다.",
+    "heading": "공통",
+    "related": []
+   },
+   {
+    "type": "retention",
+    "spec": {
+     "kind": "no_change_until_paid",
+     "events": [
+      "요금제 변경",
+      "해지",
+      "일시정지",
+      "명의변경"
+     ]
+    },
+    "raw": "개통 후 사은품 지급 전, 요금제 변경·해지·정지·명의 변경 시 혜택 제공 대상에서 제외됩니다.",
+    "heading": "공통",
+    "related": [
+     {
+      "raw": "요금제 변경·해지·일시정지 시 제공되던 평생할인 혜택은 종료되며, 할인금액은 일할 계산으로 적용됩니다.",
+      "heading": "공통"
+     },
+     {
+      "raw": "사은품 지급 조건: 사은품 지급 시점까지 정지, 해지, 명의변경 시 혜택 지급이 중단될 수 있습니다.",
+      "heading": "다이렉트몰 리뉴얼 기념 퀴즈 이벤트"
+     }
+    ]
+   }
+  ],
+  "payouts": [
+   {
+    "raw": "바로배송유심/바로유심 사은품을 제외한 모든 사은품(상품권 등)은 월 말경에 지급됩니다.",
+    "heading": "공통"
+   }
+  ],
+  "targets": [
+   {
+    "raw": "제외 요금제 : 월 5천원 미만 요금제, 데이터 년 9GB, LTE 스마트워치, 데이터 쉐어링, 데이터 전용 요금제",
+    "heading": "다이렉트몰 리뉴얼 기념 퀴즈 이벤트"
+   }
+  ],
+  "expiries": [
+   {
+    "days": 30,
+    "raw": "모바일 상품권은 유효기간이 30일이며, 기간 내 미사용 시 재발송이 불가합니다.",
+    "heading": "공통"
+   },
+   {
+    "days": 60,
+    "raw": "포인트 수령 후 2개월 이내에 회원가입을 완료해야 하며, 가입 익일부터 1년간 사용 가능합니다.",
+    "heading": "공통"
+   }
+  ],
+  "sectionBrands": [
+   {
+    "heading": "본문",
+    "brands": [
+     "네이버페이",
+     "M마켓 포인트",
+     "쿠팡캐시",
+     "GS25"
+    ]
+   },
+   {
+    "heading": "공통",
+    "brands": [
+     "네이버페이",
+     "M마켓 포인트",
+     "요금 면제"
+    ]
+   },
+   {
+    "heading": "다이렉트몰 리뉴얼 기념 퀴즈 이벤트",
+    "brands": [
+     "네이버페이",
+     "쿠팡캐시"
+    ]
+   }
+  ],
+  "images": {
+   "found": 10,
+   "saved": 0,
+   "urls": [
+    "https://img.ktmmobile.com/resources/upload/editor/202611161356180574/20261116135618659bd40605e64e6d8259c370aaff5645.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202611161356180256/202611161356189894f215ca8f4128bee96eb4d2a570a4.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202611161356180401/20261116135618a167bcb1d2a14eafb03870d60fd1f873.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202611161356180258/2026111613561879703335a44d47cca3bee05da4bb8ba2.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202611161356180209/20261116135618b15851e9ad5240499c839b611671da45.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202611161356180214/202611161356182ec7282205e244f1af3a3e9c3d8ccd87.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202611161356180218/2026111613561882bdf5e3c6cf4c13ac177115bf196aee.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202611161356180384/20261116135618f63ba63dd83d4372bf6be60de01a2ec9.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202611161356180436/2026111613561800139400c9b94ba4b1fd741dd33f22b3.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202611161356180224/20261116135618d86b374505294443866f49a15522a4ca.png"
+   ]
+  },
+  "version": "official-read-1"
+ }
 }

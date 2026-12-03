@@ -171,5 +171,57 @@
    "heading": "지급일"
   }
  ],
- "warnings": []
+ "warnings": [],
+ "officialRead": {
+  "status": "ok",
+  "lastStatus": "ok",
+  "lastError": null,
+  "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1856",
+  "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1856",
+  "triedAt": "2026-12-03T11:14:02.308Z",
+  "readAt": "2026-12-03T11:14:02.308Z",
+  "title": "[갤럭시자급제] 매월 3만원x8개월, 10월 최대 45만원!",
+  "periodRaw": "2026.10.16~2026.10.31",
+  "start": "2026-10-16",
+  "end": "2026-10-31",
+  "periodMatch": "same",
+  "conditions": [],
+  "payouts": [
+   {
+    "raw": "매월 최대 20GB 추가 증정",
+    "heading": "본문"
+   }
+  ],
+  "targets": [],
+  "expiries": [],
+  "sectionBrands": [
+   {
+    "heading": "본문",
+    "brands": [
+     "네이버페이",
+     "M마켓 포인트",
+     "추가 데이터"
+    ]
+   }
+  ],
+  "images": {
+   "found": 16,
+   "saved": 0,
+   "urls": [
+    "https://img.ktmmobile.com/resources/upload/editor/202610151411280946/202610151411281ab54025a148423880938ed7ac387d40.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202610151411280915/20261015141128acf86e59b34a4348853bc98d8ac99a88.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202610151411290166/20261015141129bc6bf9a6400a4167b34cfb0ed9e9227f.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202610151411290225/202610151411291bf571761ace42bbb5e6a994b49265ff.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202610151411280913/20261015141128b62357f8c9e94096aa93c85368d6c2e7.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202610151411290182/202610151411295f714a54743b4d5f98459ce4b8a0e488.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202610151411280554/20261015141128f3bf6e323d8046e386a3f289bc1befd5.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202610151411280540/20261015141128a075558506fd4e178869006b8847144e.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202610151411280862/20261015141128362ee4be2d114610b541ce3fd6646d2d.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202610151411280770/20261015141128c676d080e6b142cc8f4b6b4f1a9d22b8.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202610151411290198/2026101514112921bb0c2230524343bf5d3273fdb7beaf.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202610151411280546/20261015141128d724630065964e0d9ab6944b3555b627.png"
+   ]
+  },
+  "version": "official-read-1"
+ }
 }

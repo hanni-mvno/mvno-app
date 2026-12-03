@@ -186,5 +186,94 @@
    "heading": "지급일"
   }
  ],
- "warnings": []
+ "warnings": [],
+ "officialRead": {
+  "status": "ok",
+  "lastStatus": "ok",
+  "lastError": null,
+  "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1764",
+  "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1764",
+  "triedAt": "2026-12-03T11:12:07.208Z",
+  "readAt": "2026-12-03T11:12:07.208Z",
+  "title": "[보너스] 1만원대 요금제 6개월간 매월 4만원 혜택!",
+  "periodRaw": "2026.11.26~2026.11.26",
+  "start": "2026-11-26",
+  "end": "2026-11-26",
+  "periodMatch": "different",
+  "conditions": [
+   {
+    "type": "code",
+    "spec": {
+     "code": "라스트팡"
+    },
+    "raw": "이벤트코드 ‘라스트팡’ 입력 시",
+    "heading": "본문",
+    "related": []
+   }
+  ],
+  "payouts": [
+   {
+    "raw": "11월 라스트 혜택! 최대 26만원 증정",
+    "heading": "본문"
+   },
+   {
+    "raw": "지급 월: 27년 1월, 총 혜택: 40,000, 이벤트코드: 40,000",
+    "heading": "본문"
+   },
+   {
+    "raw": "지급 월: 27년 2월, 총 혜택: 40,000, 이벤트코드: 40,000",
+    "heading": "본문"
+   },
+   {
+    "raw": "지급 월: 27년 3월, 총 혜택: 50,000, 이벤트코드: 40,000, 유심 혜택: 10,000",
+    "heading": "본문"
+   },
+   {
+    "raw": "지급 월: 27년 4월, 총 혜택: 40,000, 이벤트코드: 40,000",
+    "heading": "본문"
+   },
+   {
+    "raw": "지급 월: 27년 5월, 총 혜택: 40,000, 이벤트코드: 40,000",
+    "heading": "본문"
+   },
+   {
+    "raw": "지급 월: 27년 6월, 총 혜택: 50,000, 이벤트코드: 40,000, 유심 혜택: 10,000",
+    "heading": "본문"
+   }
+  ],
+  "targets": [],
+  "expiries": [],
+  "sectionBrands": [
+   {
+    "heading": "본문",
+    "brands": [
+     "네이버페이",
+     "M마켓 포인트",
+     "쿠팡캐시",
+     "GS25",
+     "배달의민족",
+     "추가 데이터"
+    ]
+   }
+  ],
+  "images": {
+   "found": 30,
+   "saved": 0,
+   "urls": [
+    "https://img.ktmmobile.com/resources/upload/editor/202611270019420170/202611270019425dd6dd18f61e41949eb9080528223c5d.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202611270019410181/202611270019413bab75455d884954a13cb8998e8c1c4d.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202611270019410238/20261127001941f4866b3411a546d194e2aa979538c795.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202611270019410553/20261127001941ac00ccb8a18f4e40a58e67f0723f1d77.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202611270019410230/2026112700194123813daed4cd4cf08f87f42faa39f6ee.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202611270019410217/20261127001941cb39b8b1052d4af788fa7982390382dc.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202611270836280524/20261127083628832e4f2e23484fffac3acc6b94726791.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202611270019410291/202611270019415adfc41f7571476e82e8c2978fbc5f07.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202611270019410640/20261127001941093bd19c96864ed3b2afd24b00b5a0a2.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202611270019410614/20261127001941928381c9e6e342f89fc2a1bbc6a288f8.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202611270019410623/20261127001941911260130fe349658ee850c7dce69508.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202611270019410704/202611270019413bf30ad1225d4f008984a1a84f3c9a70.png"
+   ]
+  },
+  "version": "official-read-1"
+ }
 }

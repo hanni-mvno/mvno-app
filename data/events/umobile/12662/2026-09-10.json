@@ -145,5 +145,115 @@
    "heading": "사은품 받으려면"
   }
  ],
- "warnings": []
+ "warnings": [],
+ "officialRead": {
+  "status": "ok",
+  "lastStatus": "ok",
+  "lastError": null,
+  "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12662",
+  "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12662",
+  "triedAt": "2026-12-03T11:14:10.539Z",
+  "readAt": "2026-12-03T11:14:10.539Z",
+  "title": "(300명 돌파) 타임딜, 매월 최대 5만원 혜택!",
+  "periodRaw": "2026-09-10 ~ 2026-09-29",
+  "start": "2026-09-10",
+  "end": "2026-09-29",
+  "periodMatch": "same",
+  "conditions": [
+   {
+    "type": "other",
+    "spec": {
+     "kind": "signup_deadline"
+    },
+    "raw": "- 이벤트 기간 : 9월 10일 ~ 9월 29일 16시까지 (9월 30일까지 개통인정) (※ 당사 사정으로 인해 조기종료될 수 있습니다.)",
+    "heading": "이벤트코드 혜택 유의사항",
+    "related": []
+   },
+   {
+    "type": "consent",
+    "spec": {
+     "kind": "marketing",
+     "required": true
+    },
+    "raw": "※ 혜택 안내를 위한 마케팅 수신 동의 (선택항목)에 미동의 시 사은품 및 경품 혜택을 받을 수 없습니다. (25년 8월 13일 이후 개통 고객부터 적용됩니다. 홈페이지 회원가입 하시는 경우 가입신청서와 동일하게 마케팅 수신 동의를 하셔야 적용됩니다. ) 사은품 발송일로부터 7일 전까지 회원정보 '광고 수신 동의' 미동의한 경우, 지급 대상에서 제외됩니다.",
+    "heading": "이벤트 공통사항",
+    "related": []
+   },
+   {
+    "type": "retention",
+    "spec": {
+     "kind": "no_change_until_paid",
+     "events": [
+      "요금제 변경",
+      "해지",
+      "일시정지",
+      "회선정지",
+      "명의변경"
+     ],
+     "suspension_once_excluded": true
+    },
+    "raw": "가입한 요금제를 변경(개통 시점의 요금제에서 다른 요금제로 변경 시), 해지, 일시정지, 부정가입 방지를 위한 회선정지, 명의변경 시 상품권 증정 대상에서 제외됩니다.",
+    "heading": "이벤트 공통사항",
+    "related": [
+     {
+      "raw": "※ 가입일 이후 사은품 지급 시점 이전에 일시정지 / 부정가입 방지를 위한 회선정지 1회 발생 시 사은품 대상에서 제외됩니다.",
+      "heading": "이벤트 공통사항"
+     }
+    ]
+   }
+  ],
+  "payouts": [
+   {
+    "raw": "사은품은 개통일 기준으로 지급되며, 사은품은 당사 사정에 의해 예고 없이 변경될 수 있습니다.",
+    "heading": "이벤트 공통사항"
+   },
+   {
+    "raw": "- 라이프케어몰 포인트 지급일 : 가입월 기준 M+2개월 후부터 매월 7일경 지급됩니다. (가입월 기준 익월 내 라이프케어몰 회원가입 필수)",
+    "heading": "이벤트코드 혜택 유의사항"
+   },
+   {
+    "raw": "- 프레딧상품권 지급일 : 가입월 기준 M+2개월 후부터 매월 20일경 지급됩니다.",
+    "heading": "이벤트코드 혜택 유의사항"
+   }
+  ],
+  "targets": [
+   {
+    "raw": "요금제를 신규 가입/ 번호 이동으로 가입한 고객님 대상으로 조건에 따라 증정됩니다. (휴대폰 요금제/ 선불 요금제 개통 건 제외)",
+    "heading": "이벤트 공통사항"
+   },
+   {
+    "raw": "※ S Plus 요금제는 사은품 대상에서 제외됩니다.",
+    "heading": "이벤트 공통사항"
+   }
+  ],
+  "expiries": [
+   {
+    "days": 60,
+    "raw": "모바일 상품권 유효기간은 발송 일부터 60일이며 유효기간 연장은 불가합니다.",
+    "heading": "이벤트 공통사항"
+   }
+  ],
+  "sectionBrands": [
+   {
+    "heading": "이벤트코드 혜택 유의사항",
+    "brands": [
+     "hy 프레딧"
+    ]
+   }
+  ],
+  "images": {
+   "found": 7,
+   "saved": 0,
+   "urls": [
+    "https://www.uplusumobile.com/upload/direct/img/evnt/%EC%9D%B4%EB%B2%A4%ED%8A%B8%ED%8E%98%EC%9D%B4%EC%A7%80%20%EC%83%81%EB%8B%A8%20%EB%9D%A0%20%EB%B0%B0%EB%84%88.png",
+    "https://www.uplusumobile.com/upload/direct/img/evnt/Slice%204%20(10)(1).png",
+    "https://www.uplusumobile.com/upload/direct/img/evnt/Frame%202085666268(1).png",
+    "https://www.uplusumobile.com/upload/direct/img/evnt/set_2(9).png",
+    "https://www.uplusumobile.com/upload/direct/img/evnt/set_2%20(1)(4).png",
+    "https://www.uplusumobile.com/upload/direct/img/evnt/set_2(10).png",
+    "https://www.uplusumobile.com/upload/direct/img/evnt/set_2%20(3)(1).png"
+   ]
+  },
+  "version": "official-read-1"
+ }
 }

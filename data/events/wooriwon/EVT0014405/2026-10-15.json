@@ -154,5 +154,9 @@
    "heading": "사은품 받으려면"
   }
  ],
- "warnings": []
+ "warnings": [],
+ "officialRead": {
+  "status": "none",
+  "reason": "공식 모듈 없음"
+ }
 }

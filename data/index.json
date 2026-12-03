@@ -16,6 +16,10 @@
    "benefits": 7,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:08.184Z",
+   "official": "ok",
+   "officialActive": false,
+   "officialMatch": "different",
+   "rev": "11f42242c3d6",
    "path": "events/ktmmobile/1764/2026-11-27.json"
   },
   {
@@ -32,6 +36,10 @@
    "benefits": 5,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:23.107Z",
+   "official": "read_fail",
+   "officialActive": false,
+   "officialMatch": null,
+   "rev": "4503de809e19",
    "path": "events/hellomobile/9013/2026-11-19.json"
   },
   {
@@ -48,6 +56,10 @@
    "benefits": 7,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:11.968Z",
+   "official": "ok",
+   "officialActive": false,
+   "officialMatch": "same",
+   "rev": "76b573b27b8b",
    "path": "events/ktmmobile/1764/2026-11-17.json"
   },
   {
@@ -64,6 +76,10 @@
    "benefits": 7,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:26.356Z",
+   "official": "ok",
+   "officialActive": false,
+   "officialMatch": "different",
+   "rev": "e7b807497d63",
    "path": "events/ktmmobile/1818/2026-11-11.json"
   },
   {
@@ -78,6 +94,10 @@
    "benefits": 3,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:29.691Z",
+   "official": "none",
+   "officialActive": false,
+   "officialMatch": null,
+   "rev": "ded365894e03",
    "path": "events/wooriwon/EVT0015005/2026-11-11.json"
   },
   {
@@ -94,6 +114,10 @@
    "benefits": 8,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:18.797Z",
+   "official": "ok",
+   "officialActive": true,
+   "officialMatch": "different",
+   "rev": "ac6e9adbbb98",
    "path": "events/hellomobile/586/2026-11-09.json"
   },
   {
@@ -110,6 +134,10 @@
    "benefits": 13,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:15.373Z",
+   "official": "ok",
+   "officialActive": true,
+   "officialMatch": "different",
+   "rev": "db7c68cb991c",
    "path": "events/hellomobile/8231/2026-11-09.json"
   },
   {
@@ -126,6 +154,10 @@
    "benefits": 2,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:36.188Z",
+   "official": "ok",
+   "officialActive": false,
+   "officialMatch": "same",
+   "rev": "9135f3d156d8",
    "path": "events/sk7mobile/a88d103f286762d920008cd3d6fa5a9c/2026-11-06.json"
   },
   {
@@ -142,6 +174,10 @@
    "benefits": 9,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:42.706Z",
+   "official": "ok",
+   "officialActive": true,
+   "officialMatch": "different",
+   "rev": "429c33fc46e7",
    "path": "events/hellomobile/586/2026-11-02.json"
   },
   {
@@ -158,6 +194,10 @@
    "benefits": 9,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:39.431Z",
+   "official": "ok",
+   "officialActive": true,
+   "officialMatch": "different",
+   "rev": "4030bfc956e7",
    "path": "events/hellomobile/8231/2026-11-02.json"
   },
   {
@@ -174,6 +214,10 @@
    "benefits": 6,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:46.003Z",
+   "official": "ok",
+   "officialActive": true,
+   "officialMatch": "different",
+   "rev": "f06c27883054",
    "path": "events/ktmmobile/1828/2026-11-01.json"
   },
   {
@@ -190,6 +234,10 @@
    "benefits": 5,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:32.924Z",
+   "official": "ok",
+   "officialActive": false,
+   "officialMatch": "different",
+   "rev": "4efc8b59bc78",
    "path": "events/umobile/12684/2026-11-01.json"
   },
   {
@@ -204,6 +252,10 @@
    "benefits": 15,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:49.245Z",
+   "official": "none",
+   "officialActive": false,
+   "officialMatch": null,
+   "rev": "dcf259bccad2",
    "path": "events/wooriwon/EVT0014805/2026-11-01.json"
   },
   {
@@ -220,6 +272,10 @@
    "benefits": 4,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:05.605Z",
+   "official": "read_fail",
+   "officialActive": false,
+   "officialMatch": null,
+   "rev": "664c83340b44",
    "path": "events/hellomobile/8871/2026-10-28.json"
   },
   {
@@ -236,6 +292,10 @@
    "benefits": 5,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:08.851Z",
+   "official": "ok",
+   "officialActive": false,
+   "officialMatch": "different",
+   "rev": "cb65981dca53",
    "path": "events/umobile/12684/2026-10-27.json"
   },
   {
@@ -252,6 +312,10 @@
    "benefits": 8,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:52.525Z",
+   "official": "ok",
+   "officialActive": true,
+   "officialMatch": "different",
+   "rev": "d464296bd0b5",
    "path": "events/hellomobile/4071/2026-10-16.json"
   },
   {
@@ -268,6 +332,10 @@
    "benefits": 9,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:02.312Z",
+   "official": "ok",
+   "officialActive": true,
+   "officialMatch": "different",
+   "rev": "051857536027",
    "path": "events/hellomobile/586/2026-10-16.json"
   },
   {
@@ -284,6 +352,10 @@
    "benefits": 5,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:55.781Z",
+   "official": "fetch_fail",
+   "officialActive": false,
+   "officialMatch": null,
+   "rev": "84b7b6777ecd",
    "path": "events/hellomobile/6691/2026-10-16.json"
   },
   {
@@ -300,6 +372,10 @@
    "benefits": 6,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:12.113Z",
+   "official": "ok",
+   "officialActive": false,
+   "officialMatch": "different",
+   "rev": "8ecf8e6363af",
    "path": "events/ktmmobile/1818/2026-10-16.json"
   },
   {
@@ -316,6 +392,10 @@
    "benefits": 6,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:59.063Z",
+   "official": "ok",
+   "officialActive": false,
+   "officialMatch": "same",
+   "rev": "8a4cb1e34017",
    "path": "events/ktmmobile/1856/2026-10-16.json"
   },
   {
@@ -332,6 +412,10 @@
    "benefits": 5,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:18.620Z",
+   "official": "ok",
+   "officialActive": false,
+   "officialMatch": "different",
+   "rev": "56c7c7e0c0c7",
    "path": "events/umobile/12684/2026-10-15.json"
   },
   {
@@ -346,6 +430,10 @@
    "benefits": 3,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:15.392Z",
+   "official": "none",
+   "officialActive": false,
+   "officialMatch": null,
+   "rev": "25fe0308ae86",
    "path": "events/wooriwon/EVT0014405/2026-10-15.json"
   },
   {
@@ -362,6 +450,10 @@
    "benefits": 3,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:28.429Z",
+   "official": "read_fail",
+   "officialActive": false,
+   "officialMatch": null,
+   "rev": "cb98e5bab33c",
    "path": "events/hellomobile/8791/2026-10-14.json"
   },
   {
@@ -378,6 +470,10 @@
    "benefits": 4,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:21.868Z",
+   "official": "ok",
+   "officialActive": false,
+   "officialMatch": "different",
+   "rev": "0e620c859556",
    "path": "events/umobile/12684/2026-10-02.json"
   },
   {
@@ -394,6 +490,10 @@
    "benefits": 8,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:31.674Z",
+   "official": "ok",
+   "officialActive": true,
+   "officialMatch": "different",
+   "rev": "643cdf277599",
    "path": "events/hellomobile/4071/2026-10-01.json"
   },
   {
@@ -410,6 +510,10 @@
    "benefits": 9,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:34.927Z",
+   "official": "ok",
+   "officialActive": true,
+   "officialMatch": "different",
+   "rev": "740584714828",
    "path": "events/hellomobile/586/2026-10-01.json"
   },
   {
@@ -426,6 +530,10 @@
    "benefits": 5,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:38.225Z",
+   "official": "ok",
+   "officialActive": false,
+   "officialMatch": "different",
+   "rev": "a5534faaed53",
    "path": "events/ktmmobile/1818/2026-10-01.json"
   },
   {
@@ -440,6 +548,10 @@
    "benefits": 18,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:25.118Z",
+   "official": "none",
+   "officialActive": false,
+   "officialMatch": null,
+   "rev": "c1e8aef885d4",
    "path": "events/wooriwon/EVT0013414/2026-10-01.json"
   },
   {
@@ -456,6 +568,10 @@
    "benefits": 4,
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:41.489Z",
+   "official": "ok",
+   "officialActive": false,
+   "officialMatch": "same",
+   "rev": "054d40e054e0",
    "path": "events/umobile/12662/2026-09-10.json"
   }
  ]

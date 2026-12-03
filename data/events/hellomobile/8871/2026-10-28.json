@@ -120,5 +120,14 @@
    "heading": "사은품 받으려면"
   }
  ],
- "warnings": []
+ "warnings": [],
+ "officialRead": {
+  "status": "read_fail",
+  "lastStatus": "read_fail",
+  "lastError": "헬로: 행사 내용(list) 없음 — 없는 번호이거나 종료",
+  "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8871",
+  "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
+  "triedAt": "2026-12-03T11:13:23.933Z",
+  "readAt": null
+ }
 }

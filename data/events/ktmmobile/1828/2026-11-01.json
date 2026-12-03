@@ -146,5 +146,40 @@
    "heading": "사은품 받으려면"
   }
  ],
- "warnings": []
+ "warnings": [],
+ "officialRead": {
+  "status": "ok",
+  "lastStatus": "ok",
+  "lastError": null,
+  "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1828",
+  "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1828",
+  "triedAt": "2026-12-03T11:13:00.926Z",
+  "readAt": "2026-12-03T11:13:00.926Z",
+  "title": "22GB+ 맘껏 요금제 압도적 체감가💸 월 13,500원",
+  "periodRaw": "2026.12.01~2026.12.15",
+  "start": "2026-12-01",
+  "end": "2026-12-15",
+  "periodMatch": "different",
+  "conditions": [],
+  "payouts": [],
+  "targets": [],
+  "expiries": [],
+  "sectionBrands": [],
+  "images": {
+   "found": 9,
+   "saved": 9,
+   "urls": [
+    "https://img.ktmmobile.com/resources/upload/editor/202609141844520276/20260914184452a72d5716306b43f1a31b1ec7cb86e31c.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202609141844520498/20260914184452204e4aa59a6d44d7acae8f5f96d56ae9.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202609141844520246/2026091418445209334623aea742f68b3ea68908bf4960.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202609141844520234/20260914184452d3bfd1d8afb149e9b6e4107da6d1daca.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202609141844520270/20260914184452e111c623bcc14eab917c25289bf416e5.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202609141844520268/202609141844521eb1c265e40d4fd082ee0175b8957b5c.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202609141844520273/20260914184452153ac99cb3984966b27cb2983eac2488.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202609141844520469/20260914184452bf222baa7fba4942a2a75b03f00a2da7.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202609141844520483/2026091418445254aef0fa690e44daa5966006d4dcd39e.png"
+   ]
+  },
+  "version": "official-read-1"
+ }
 }

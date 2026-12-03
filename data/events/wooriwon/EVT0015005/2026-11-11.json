@@ -146,5 +146,9 @@
    "heading": "주의"
   }
  ],
- "warnings": []
+ "warnings": [],
+ "officialRead": {
+  "status": "none",
+  "reason": "공식 모듈 없음"
+ }
 }

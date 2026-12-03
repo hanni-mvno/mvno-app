@@ -192,5 +192,14 @@
    "heading": "주의"
   }
  ],
- "warnings": []
+ "warnings": [],
+ "officialRead": {
+  "status": "fetch_fail",
+  "lastStatus": "fetch_fail",
+  "lastError": "network: 연결 실패: UND_ERR_CONNECT_TIMEOUT",
+  "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=6691",
+  "url": null,
+  "triedAt": "2026-12-03T11:13:49.253Z",
+  "readAt": null
+ }
 }
