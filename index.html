@@ -18,7 +18,6 @@
     <button type="button" id="backBtn" class="iconbtn back" aria-label="목록으로" hidden>←</button>
     <h1 id="topTitle">알뜰폰 행사</h1>
     <span id="topStatus" class="small"></span>
-    <button type="button" id="settingsBtn" class="iconbtn" aria-label="설정">⚙</button>
   </header>
 
   <div id="banners" class="banners"></div>
@@ -203,8 +202,9 @@
   </main>
 
   <nav id="tabs" class="tabbar" aria-label="화면">
-    <button type="button" data-tab="events" aria-current="page">행사</button>
-    <button type="button" data-tab="lines">회선</button>
+    <button type="button" data-tab="events" aria-current="page"><span class="ti" aria-hidden="true">🎁</span><span class="tl">행사</span></button>
+    <button type="button" data-tab="lines"><span class="ti" aria-hidden="true">📱</span><span class="tl">회선</span></button>
+    <button type="button" data-tab="settings"><span class="ti" aria-hidden="true">⚙️</span><span class="tl">설정</span></button>
   </nav>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

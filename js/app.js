@@ -884,13 +884,12 @@ async function start() {
   $('confirmBtn').addEventListener('click', confirmNow);
   $('unconfirmBtn').addEventListener('click', unconfirm);
   $('pasteBtn').addEventListener('click', pasteImport);
-  $('settingsBtn').addEventListener('click', openSettings);
   $('backBtn').addEventListener('click', () => {
     if (S.tab === 'lines') { if (history.state?.line) history.back(); else showLineDetail(false); return; }
     if (history.state?.detail) history.back(); else showDetail(false);
   });
   window.addEventListener('popstate', () => { if (WIDE.matches) return; if (S.tab === 'lines') showLineDetail(false); else showDetail(false); });
-  for (const b of document.querySelectorAll('#tabs button')) b.addEventListener('click', () => switchTab(b.dataset.tab));
+  for (const b of document.querySelectorAll('#tabs button')) b.addEventListener('click', () => (b.dataset.tab === 'settings' ? openSettings() : switchTab(b.dataset.tab)));
   $('subFromEventBtn').addEventListener('click', subFromEvent);
   $('subFromNewBtn').addEventListener('click', subFromNew);
   await loadLines();
