@@ -115,7 +115,8 @@ async function openEvent(key, fromList = false) {
     const live = await loadRecord(key);
     const rv = S.reviews[key];
     S.key = key;
-    S.record = rv?.status === 'confirmed' && rv.record ? rv.record : live;
+    // 확정본은 그대로 쓰되, 공식 요지가 없는 확정본(W3 이전 확정)은 지금 받은 공식 요지를 참고로 붙인다
+    S.record = rv?.status === 'confirmed' && rv.record ? (rv.record.officialRead ? rv.record : { ...rv.record, officialRead: live.officialRead }) : live;
     $('evChanged').hidden = !(rv?.status === 'confirmed' && rv.record && live.source?.contentSha && rv.record.source?.contentSha !== live.source.contentSha);
     renderEvent();
     renderList();
