@@ -1,0 +1,19 @@
+name: W1 접속 시험
+
+on:
+  workflow_dispatch: {}   # 수동 실행만 (Actions 탭 → 'W1 접속 시험' → Run workflow)
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 쌀먹·통신사 접속 시험
+        run: node collector/probe.mjs
