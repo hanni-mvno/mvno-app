@@ -118,3 +118,43 @@ export function discoverSummaryText(r) {
   const s = r.sources.map((x) => `${x.carrier} ${x.ok ? `목록 ${x.listed}건 중 쌀먹에 없음 ${x.notInSsalmuk}건` : `확인 실패(${x.error})`}`).join(' · ');
   return `새 행사 찾기: ${s}`;
 }
+
+// ── 새 행사에 공식 읽기 결과 붙이기(F-3 판독 재료) ──
+const PHONE_RE = /(?<!\d)01[016789][-. ]?\d{3,4}[-. ]?\d{4}(?!\d)/g;
+const READ_LINE_RE = /원|개월|요금제|사은품|증정|지급|네이버\s*페이|n\s*pay|n페이|상품권|코드|기간|대상/i;
+export const MAX_READ_LINES = 40;
+
+/**
+ * 공식 원문 섹션에서 판독에 쓸 줄만 골라 낸다(금액·요금제·사은품·지급·코드 단어가 있는 줄, 최대 40줄, 줄당 200자).
+ * 공개 저장소에 들어가므로 전화번호 모양은 가린다.
+ */
+export function pickReadLines(extracted) {
+  const out = [];
+  for (const s of extracted?.sections ?? []) {
+    for (const raw of s.lines ?? []) {
+      const l = String(raw).replace(PHONE_RE, '[번호 가림]').replace(/\s+/g, ' ').trim().slice(0, 200);
+      if (l.length < 4 || !READ_LINE_RE.test(l) || out.includes(l)) continue;
+      out.push(l);
+      if (out.length >= MAX_READ_LINES) return out;
+    }
+  }
+  return out;
+}
+
+/**
+ * discovered 항목마다 공식 읽기 요지(official)와 판독용 글자(readLines)를 붙인다.
+ * @param {(record: object, result: object|null) => object} summarize record.mjs의 officialSummary
+ * @param {(slug: string, extId: string) => object|null} readResult 비공개 저장소 official/{통신사}/{번호}.json 읽기
+ */
+export function enrichDiscovered(discovered, summarize, readResult) {
+  return {
+    ...discovered,
+    items: discovered.items.map((e) => {
+      const res = readResult(e.slug, e.extId);
+      const official = summarize({ slug: e.slug, extId: e.extId, startDate: e.startDate ?? '', endDate: e.endDate ?? null }, res);
+      const eds = res?.editions ? Object.values(res.editions) : [];
+      const ed = eds.find((x) => x.extracted?.start && x.extracted.start === e.startDate) ?? res?.editions?.[res?.latest] ?? null;
+      return { ...e, official, readLines: ed ? pickReadLines(ed.extracted) : [] };
+    }),
+  };
+}

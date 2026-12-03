@@ -39,7 +39,7 @@ function explain(status, bodyText) {
  * @param {{key: string, models?: string[], parts: object[], maxTokens?: number, fetchImpl?: typeof fetch, timeoutMs?: number}} opt
  * @returns {Promise<{model: string, text: string, raw: object}>}
  */
-export async function generate({ key, models = DEFAULT_MODELS, parts, maxTokens = 512, fetchImpl = globalThis.fetch, timeoutMs = 60000 }) {
+export async function generate({ key, models = DEFAULT_MODELS, parts, maxTokens = 512, json = false, fetchImpl = globalThis.fetch, timeoutMs = 60000 }) {
   if (!isKeyShape(key)) throw new AiError('key', '키 형식이 아닙니다(설정에서 다시 넣어 주세요)');
   let lastErr = null;
   for (const model of models) {
@@ -48,12 +48,12 @@ export async function generate({ key, models = DEFAULT_MODELS, parts, maxTokens 
       res = await fetchImpl(`${GEMINI_BASE}/${encodeURIComponent(model)}:generateContent`, {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-goog-api-key': key.trim() },
-        body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { maxOutputTokens: maxTokens, temperature: 0 } }),
+        body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { maxOutputTokens: maxTokens, temperature: 0, ...(json ? { responseMimeType: 'application/json' } : {}) } }),
         signal: AbortSignal.timeout ? AbortSignal.timeout(timeoutMs) : undefined,
         referrerPolicy: 'no-referrer',
       });
     } catch (e) {
-      if (e?.name === 'TimeoutError') throw new AiError('timeout', '시간 초과(60초) — 구글이 이미지를 받는 데 오래 걸림');
+      if (e?.name === 'TimeoutError') throw new AiError('timeout', `시간 초과(${Math.round(timeoutMs / 1000)}초) — 구글이 이미지를 받는 데 오래 걸림`);
       // 브라우저의 'Failed to fetch': 응답이 중간에 끊김. 인터넷 문제이거나, 구글이 이미지 주소를 받지 못해 오류를 낸 경우
       throw new AiError('network', `응답이 중간에 끊김(${e?.message || e}) — 인터넷이 되면 구글이 이 이미지 주소를 받지 못했을 수 있음`);
     }
@@ -90,4 +90,17 @@ export async function testImageUrl(key, url, opt = {}) {
     ],
   });
   return { model: r.model, text: r.text };
+}
+
+/**
+ * 행사 판독(F-3): 공식 이미지 주소(최대 6장) + 공식 글자 → 요금제·사은품 JSON 글자.
+ * 검사·정리는 lib/interpret/reading.mjs의 parseReadResponse가 한다.
+ * @param {string} key
+ * @param {{prompt: string, images: string[]}} req
+ */
+export async function readEventImages(key, { prompt, images }, opt = {}) {
+  const urls = (images ?? []).filter((u) => /^https:\/\//.test(u));
+  const parts = [{ text: prompt }, ...urls.map((u) => ({ file_data: { mime_type: mimeOf(u), file_uri: u } }))];
+  const r = await generate({ key, parts, maxTokens: 4096, json: true, timeoutMs: 120000, ...opt });
+  return { model: r.model, text: r.text, images: urls };
 }

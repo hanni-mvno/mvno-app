@@ -66,6 +66,28 @@
         <p class="hint">요금제를 고르면 받을 혜택과 월별 예정이 정리됩니다.</p>
       </div>
 
+      <!-- 쌀먹에 없는 새 행사(F-2·F-3): 공식 목록 정보 + 이미지 판독 -->
+      <div id="newDetail" hidden>
+        <div class="card">
+          <div id="ndBadges" class="row wrap"></div>
+          <h2 id="ndTitle" class="evtitle"></h2>
+          <p id="ndMeta" class="hint"></p>
+          <div id="ndLinks" class="links"></div>
+        </div>
+        <div class="card">
+          <h3>요금제·사은품 판독 <span id="ndReadBadge" class="badge gray"></span></h3>
+          <p id="ndReadHint" class="hint"></p>
+          <div id="ndImages" class="links"></div>
+          <div id="ndReadBtns" class="row wrap"></div>
+          <p id="ndReadStatus" class="hint" role="status"></p>
+          <div id="ndResult"></div>
+        </div>
+        <details class="card">
+          <summary>공식 페이지 글자(사은품·요금제·지급 줄)</summary>
+          <ul id="ndLines" class="plain"></ul>
+        </details>
+      </div>
+
       <div id="detail" hidden>
         <div class="card">
           <div class="row wrap">

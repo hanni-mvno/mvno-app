@@ -4,13 +4,16 @@ import { Store } from './store.mjs';
 import { $, el, toast, modal, banner, registerSW, checkUpdate, APP_VERSION } from './shell.mjs';
 import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions, usageDaysDefault, benefitKind, officialBadge, applyListView, ssBadges, ssOf, planNumbers, bestPlanIndex, discoveredView, signed, DEFAULT_THRESHOLD } from './view.mjs';
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
-import { DEFAULT_MODELS, isKeyShape, maskKey, keyKind, testConnection, testImageUrl } from './ai.mjs';
+import { DEFAULT_MODELS, isKeyShape, maskKey, keyKind, testConnection, testImageUrl, readEventImages } from './ai.mjs';
+import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES } from '../lib/interpret/reading.mjs';
 import { buildRecord } from '../collector/record.mjs';
 
 const S = {
   discovered: null,
   index: { events: [] }, indexAt: null, indexFrom: '',
   reviews: {}, pasted: {},
+  // 새 행사 판독 결과(F-3): { '통신사/번호/시작일': {at, model, images[], result, confirmedAt} } — 폰에만
+  reads: {}, newKey: null,
   records: new Map(),
   q: '', slug: '', onlyMine: false,
   // 행사 찾기 기준(F-1): 월 평균 15,000원 이상(친구초대 제외) 기본 켬. 폰 안(Store 'prefs')에 저장
@@ -23,6 +26,7 @@ const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${Stri
 const fmtTime = (iso) => (iso ? new Date(iso).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '');
 
 // ── 저장 ──
+const saveReads = () => Store.set('reads', S.reads).catch(() => toast('저장 실패 — 저장 공간을 확인하세요'));
 const saveReviews = () => Store.set('reviews', S.reviews).catch(() => toast('저장 실패 — 저장 공간을 확인하세요'));
 const savePasted = () => Store.set('pasted', S.pasted).catch(() => toast('저장 실패 — 저장 공간을 확인하세요'));
 const savePrefs = () => Store.set('prefs', S.prefs).catch(() => toast('저장 실패 — 저장 공간을 확인하세요'));
@@ -69,16 +73,112 @@ function renderDiscovered() {
   $('discNote').textContent = notes.join(' · ');
   $('discList').replaceChildren(...v.items.map((e) => {
     const left = e.daysLeft === null ? '' : e.daysLeft <= 0 ? '오늘 마감' : `D-${e.daysLeft}`;
-    return el('li', {},
+    const rd = S.reads[newKeyOf(e)];
+    const tot = rd ? planTotals(rd.result) : null;
+    const best = tot ? Math.max(...tot.map((t) => t.total)) : 0;
+    return el('li', { 'aria-current': String(newKeyOf(e) === S.newKey) }, el('button', { type: 'button', onclick: () => openNew(e, true) },
       el('div', { class: 't', text: e.title || `행사 ${e.extId}` }),
       el('div', { class: 's' },
+        rd ? el('span', { class: `badge ${rd.confirmedAt ? 'okb' : 'warnb'}`, text: rd.confirmedAt ? `✔ 판독 확인${best ? ` · 사은품 ${won(best)}원` : ''}` : `판독 확인 전${best ? ` · 사은품 ${won(best)}원?` : ''}` }) : null,
         el('span', { class: 'badge', text: e.carrier }),
         el('span', { class: 'badge gray', text: '쌀먹에 없음' }),
         left ? el('span', { class: `badge ${e.daysLeft <= 2 ? 'warnb' : 'gray'}`, text: left }) : null,
         e.npayTitle ? el('span', { class: 'badge okb', text: '제목에 네이버페이', title: '제목 글자 기준 — 금액·조건은 공식 페이지에서 확인' }) : null,
         el('span', { text: `${e.startDate ?? '?'} ~ ${e.endDate ?? '?'}` }),
-        el('a', { href: e.url, target: '_blank', rel: 'noopener noreferrer', text: '공식 페이지 ↗' })));
+        el('span', { text: '자세히 ›' }))));
   }));
+}
+
+// ── 새 행사 자세히 + 판독(F-3) ──
+const newKeyOf = (e) => `${e.slug}/${e.extId}/${e.startDate ?? ''}`;
+function findNew(key) { return (S.discovered?.items ?? []).find((e) => newKeyOf(e) === key) ?? null; }
+function openNew(e, fromList = false) {
+  S.newKey = newKeyOf(e);
+  S.key = null;
+  S.record = null;
+  $('detail').hidden = true;
+  $('emptyDetail').hidden = true;
+  $('newDetail').hidden = false;
+  renderNew();
+  renderDiscovered();
+  renderList();
+  if (fromList && !WIDE.matches) { history.pushState({ detail: S.newKey }, ''); window.scrollTo(0, 0); }
+  showDetail(true);
+  $('topTitle').textContent = !WIDE.matches ? e.carrier : '알뜰폰 행사';
+}
+function newImages(e) { return (e.official?.images?.urls ?? []).slice(0, MAX_READ_IMAGES); }
+async function renderNew() {
+  const e = findNew(S.newKey);
+  if (!e) { $('newDetail').hidden = true; $('emptyDetail').hidden = false; return; }
+  const today = todayStr();
+  const left = e.endDate ? Math.round((Date.parse(`${e.endDate}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 864e5) : null;
+  $('ndBadges').replaceChildren(el('span', { class: 'badge', text: e.carrier }), el('span', { class: 'badge gray', text: '쌀먹에 없음' }),
+    left !== null ? el('span', { class: `badge ${left <= 2 ? 'warnb' : 'gray'}`, text: left <= 0 ? '오늘 마감' : `D-${left}` }) : null);
+  $('ndTitle').textContent = e.title || `행사 ${e.extId}`;
+  $('ndMeta').textContent = `기간 ${e.startDate ?? '?'} ~ ${e.endDate ?? '?'} · 공식 행사 번호 ${e.extId} · 처음 발견 ${fmtTime(e.firstSeen)}`;
+  $('ndLinks').replaceChildren(el('a', { href: e.url, target: '_blank', rel: 'noopener noreferrer', text: '공식 페이지 열기 ↗' }));
+  const imgs = newImages(e);
+  const found = e.official?.images?.found ?? imgs.length;
+  $('ndImages').replaceChildren(...imgs.map((u, i) => el('a', { href: u, target: '_blank', rel: 'noopener noreferrer', text: `이미지 ${i + 1} ↗` })));
+  const lines = e.readLines ?? [];
+  $('ndLines').replaceChildren(...(lines.length ? lines : ['(아직 공식 페이지를 읽지 않음 — 다음 수집 때 채워짐)']).map((l) => el('li', { text: l })));
+  const st = await aiState();
+  const rd = S.reads[S.newKey];
+  $('ndReadBadge').textContent = rd ? (rd.confirmedAt ? `✔ 확인 ${fmtTime(rd.confirmedAt)}` : '확인 전') : '판독 안 함';
+  $('ndReadBadge').className = `badge ${rd?.confirmedAt ? 'okb' : rd ? 'warnb' : 'gray'}`;
+  $('ndReadHint').textContent = st.key
+    ? `Gemini가 공식 이미지 ${imgs.length}장${found > imgs.length ? `(전체 ${found}장 중 앞 ${imgs.length}장)` : ''}과 공식 글자를 읽어 요금제·사은품 표를 만듭니다. 결과는 '확인 전'이며, 이미지와 맞춰 보고 '맞음'을 눌러 주세요. 보내는 것은 공개 이미지 주소와 공식 글자뿐입니다.`
+    : '설정에서 Gemini 키를 넣으면 공식 이미지를 읽어 요금제·사은품 표를 만들 수 있습니다. 키가 없으면 위 이미지 링크를 직접 열어 확인하세요.';
+  const btns = [];
+  if (!st.key) btns.push(el('button', { type: 'button', class: 'btn ghost', text: '설정 열기', onclick: () => openSettings() }));
+  else btns.push(el('button', { type: 'button', class: `btn${rd ? ' ghost' : ''}`, id: 'ndReadBtn', text: rd ? '다시 읽기' : `AI로 요금제·사은품 읽기${imgs.length ? ` (이미지 ${imgs.length}장)` : ' (글자만)'}`, disabled: !imgs.length && !lines.length, onclick: () => runRead(e) }));
+  if (rd && !rd.confirmedAt) btns.push(el('button', { type: 'button', class: 'btn', text: '맞음(확인)', onclick: () => { rd.confirmedAt = new Date().toISOString(); saveReads(); renderNew(); renderDiscovered(); toast('판독을 확인으로 표시했습니다'); } }));
+  if (rd?.confirmedAt) btns.push(el('button', { type: 'button', class: 'btn ghost', text: '확인 취소', onclick: () => { rd.confirmedAt = null; saveReads(); renderNew(); renderDiscovered(); } }));
+  if (rd) btns.push(el('button', { type: 'button', class: 'btn danger', text: '판독 지우기', onclick: () => modal('판독 지우기', '이 행사의 판독 결과를 폰에서 지웁니다.', [{ label: '취소' }, { label: '지우기', cls: 'danger', fn: () => { delete S.reads[S.newKey]; saveReads(); renderNew(); renderDiscovered(); } }]) }));
+  $('ndReadBtns').replaceChildren(...btns);
+  renderReadResult(rd);
+}
+function renderReadResult(rd) {
+  const box = $('ndResult');
+  if (!rd) { box.replaceChildren(); return; }
+  const r = rd.result;
+  const th = (t) => el('th', { text: t });
+  const td = (t, cls = '') => el('td', { text: t ?? '', class: cls });
+  const tot = planTotals(r);
+  const planTab = el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
+    el('thead', {}, el('tr', {}, th('요금제'), th('월 요금'), th('사은품 합(친구초대 제외)'), th('네이버페이'), th('최대 지급 횟수'), th('친구초대'))),
+    el('tbody', {}, ...tot.map((t) => el('tr', {}, td(t.name), td(t.fee === null ? '?' : `${won(t.fee)}원`), td(`${won(t.total)}원${t.unknown ? ` (+금액 모름 ${t.unknown})` : ''}`), td(t.naverPay ? `${won(t.naverPay)}원` : '—'), td(t.maxMonths ? `${t.maxMonths}회` : '?'), td(t.friend ? `${won(t.friend)}원` : '—'))))));
+  const fmtPlans = (p) => (p === 'all' ? '전체' : p.join(', '));
+  const benTab = el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
+    el('thead', {}, el('tr', {}, th('사은품'), th('종류'), th('1회'), th('횟수'), th('총액'), th('대상'), th('지급 시기'))),
+    el('tbody', {}, ...r.benefits.map((b) => el('tr', { class: b.friend ? 'gray' : '' }, td(`${b.friend ? '(친구초대) ' : ''}${b.name}`), td(b.medium), td(b.perMonth === null ? '?' : won(b.perMonth)), td(b.months === null ? '?' : `${b.months}`), td(b.total === null ? '?' : won(b.total)), td(fmtPlans(b.plans)), td(b.when ?? ''))))));
+  const feeNotes = r.plans.filter((p) => p.feeNote).map((p) => `${p.name}: ${p.feeNote}`);
+  box.replaceChildren(
+    el('p', { class: 'hint', text: `${fmtTime(rd.at)} · ${rd.model} · 이미지 ${rd.images.length}장 판독. 월 평균(요금 빼기)은 아직 계산하지 않습니다(F-4). 현물·요금할인은 합계에서 뺌.` }),
+    planTab, benTab,
+    ...feeNotes.map((t) => el('p', { class: 'hint', text: `요금 표기: ${t}` })),
+    ...r.warnings.map((w) => el('p', { class: 'warn', text: `⚠ ${w}` })),
+    ...r.notes.map((n) => el('p', { class: 'hint', text: `AI 메모: ${n}` })));
+}
+async function runRead(e) {
+  const st = await aiState();
+  if (!st.key) { openSettings(); return; }
+  const btn = $('ndReadBtn');
+  if (btn) btn.disabled = true;
+  const imgs = newImages(e);
+  $('ndReadStatus').textContent = `읽는 중… 이미지 ${imgs.length}장 — 30초~2분 걸릴 수 있습니다`;
+  try {
+    const prompt = buildReadPrompt({ carrier: e.carrier, title: e.title, startDate: e.startDate, endDate: e.endDate, lines: e.readLines ?? [] });
+    const got = await readEventImages(st.key, { prompt, images: imgs }, { models: modelsOf(st) });
+    const result = parseReadResponse(got.text);
+    S.reads[newKeyOf(e)] = { at: new Date().toISOString(), model: got.model, images: got.images, result, confirmedAt: null };
+    await saveReads();
+    $('ndReadStatus').textContent = `완료 — 요금제 ${result.plans.length}개 · 사은품 ${result.benefits.length}줄${result.warnings.length ? ` · 확인할 점 ${result.warnings.length}` : ''}`;
+  } catch (err) {
+    $('ndReadStatus').textContent = `판독 실패: ${err.message}`;
+  }
+  if (S.newKey === newKeyOf(e)) renderNew();
+  renderDiscovered();
 }
 
 async function loadRecord(key) {
@@ -176,6 +276,8 @@ async function openEvent(key, fromList = false) {
     const rv = S.reviews[key];
     const live = rv?.status === 'confirmed' && rv.record && !S.index.events.some((e) => e.key === key) && !S.pasted[key] ? rv.record : await loadRecord(key);
     S.key = key;
+    S.newKey = null;
+    $('newDetail').hidden = true;
     // 확정본은 그대로 쓰되, 공식 요지가 없는 확정본(W3 이전 확정)은 지금 받은 공식 요지를 참고로 붙인다
     S.record = rv?.status === 'confirmed' && rv.record ? (rv.record.officialRead ? rv.record : { ...rv.record, officialRead: live.officialRead }) : live;
     if (!S.record.summary && live.summary) S.record = { ...S.record, summary: live.summary };
@@ -494,7 +596,7 @@ function download(name, text) {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 function backupJson() {
-  return JSON.stringify({ app: 'mvno-app', kind: 'backup', version: 1, exportedAt: new Date().toISOString(), appVersion: APP_VERSION, reviews: S.reviews, pasted: S.pasted }, null, 1);
+  return JSON.stringify({ app: 'mvno-app', kind: 'backup', version: 1, exportedAt: new Date().toISOString(), appVersion: APP_VERSION, reviews: S.reviews, pasted: S.pasted, reads: S.reads }, null, 1);
 }
 async function restoreFrom(text) {
   let data;
@@ -502,7 +604,7 @@ async function restoreFrom(text) {
   if (data?.app !== 'mvno-app' || data.kind !== 'backup' || typeof data.reviews !== 'object') { toast('이 앱의 백업 파일이 아닙니다'); return; }
   modal('백업 불러오기', `검토 ${Object.keys(data.reviews).length}건 · 붙여넣기 ${Object.keys(data.pasted || {}).length}건. 지금 폰에 있는 내용은 모두 이 백업으로 바뀝니다(합치기 아님).`, [
     { label: '취소' },
-    { label: '불러오기', cls: 'danger', fn: async () => { S.reviews = data.reviews; S.pasted = data.pasted || {}; await saveReviews(); await savePasted(); toast('불러왔습니다'); renderChips(); renderList(); if (S.key) openEvent(S.key); } },
+    { label: '불러오기', cls: 'danger', fn: async () => { S.reviews = data.reviews; S.pasted = data.pasted || {}; S.reads = data.reads || {}; await saveReviews(); await savePasted(); await saveReads(); toast('불러왔습니다'); renderChips(); renderList(); if (S.key) openEvent(S.key); } },
   ]);
 }
 function thresholdRow() {
@@ -672,6 +774,7 @@ async function start() {
   const mode = await Store.init();
   if (mode === 'memory') banner('store', '이 브라우저에서는 저장이 되지 않습니다. 창을 닫으면 검토 내용이 사라집니다.');
   S.reviews = (await Store.get('reviews')) || {};
+  S.reads = (await Store.get('reads')) || {};
   S.pasted = (await Store.get('pasted')) || {};
   const savedPrefs = (await Store.get('prefs')) || {};
   S.prefs = {

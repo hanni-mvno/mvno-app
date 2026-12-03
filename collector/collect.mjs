@@ -12,7 +12,7 @@ import { pathToFileURL } from 'node:url';
 import { parseEventPage, validateEventUrl, ParseError, PARSER_VERSION } from '../lib/parse-ssalmuk.mjs';
 import { parseSitemap } from './sitemap.mjs';
 import { buildRecord, buildIndex, officialSummary } from './record.mjs';
-import { runDiscover, discoverSummaryText } from './discover.mjs';
+import { runDiscover, discoverSummaryText, enrichDiscovered } from './discover.mjs';
 import { runOfficial, officialResultPath, officialKey, officialSummaryText, kstDate, monthsBefore } from './official.mjs';
 
 /** 앱 목록 보관 기간: 행사 종료 후 7개월(하니 님 결정 12-03). 지나면 공개 data에서 빠짐(비공개 records는 그대로) */
@@ -192,6 +192,7 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
 
   // 새 행사 목록(공개 정보만). 내용이 같으면 파일을 건드리지 않아 불필요한 커밋을 막는다
   if (discovered) {
+    discovered = enrichDiscovered(discovered, officialSummary, (slug, extId) => readJson(officialResultPath(archiveDir, slug, extId), null));
     const strip = (d) => JSON.stringify({ items: d.items.map(({ firstSeen, ...x }) => x), sources: d.sources.map(({ at, ...x }) => x) });
     const dp = join(dataDir, 'discovered.json');
     const prev = readJson(dp, null);

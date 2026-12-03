@@ -1,0 +1,88 @@
+// 새 행사 판독(F-3) 시험 — 가짜 Gemini 답으로 검사·합계·요청 모양 확인
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { buildReadPrompt, parseReadResponse, planTotals, officialLines } from '../lib/interpret/reading.mjs';
+import { readEventImages } from '../js/ai.mjs';
+import { pickReadLines, enrichDiscovered } from '../collector/discover.mjs';
+
+// 헬로 9151(12월 타임딜) 공식 이미지에 실제로 보이는 값을 옮긴 가짜 답
+const ANSWER = '```json\n' + JSON.stringify({
+  plans: [
+    { name: '보편 안심 유심 10GB 100분', fee: 18500, feeNote: '월 통신비 18,500원' },
+    { name: 'The 착한 데이터 유심 9GB 3000분', fee: '16,900', feeNote: null },
+    { name: 'The 착한 데이터 유심 300MB', fee: 14900 },
+  ],
+  benefits: [
+    { name: '타임딜 네이버페이', medium: '네이버페이', perMonth: 35000, months: 6, total: 210000, plans: 'all', friend: false, when: '가입 다음 달부터 매월' },
+    { name: '친구추천 상품권', medium: '상품권', perMonth: 10000, months: 1, total: null, plans: 'all' },
+    { name: '데이터 쿠폰', medium: '현물', perMonth: null, months: null, total: null, plans: ['보편 안심 유심 10GB 100분'] },
+    { name: '이상한 금액', medium: '이상한종류', perMonth: 5000, months: 3, total: 20000, plans: 'all' },
+  ],
+  notes: ['요금 표 아래 글자가 작음'],
+}) + '\n```';
+
+test('판독 답 검사: 코드 울타리 제거, 금액 숫자화, 총액 채움·불일치 경고, 친구초대·종류 정리', () => {
+  const r = parseReadResponse(ANSWER);
+  assert.equal(r.plans.length, 3);
+  assert.equal(r.plans[1].fee, 16900);
+  assert.equal(r.benefits[1].friend, true); // 이름에 친구추천 → 모델이 false여도 친구초대로
+  assert.equal(r.benefits[1].total, 10000); // 1회×1 = 총액 채움
+  assert.equal(r.benefits[3].medium, '기타');
+  assert.ok(r.warnings.some((w) => /이상한 금액.*20,000원 ≠ 5,000원×3회/.test(w)));
+  assert.deepEqual(r.notes, ['요금 표 아래 글자가 작음']);
+  assert.throws(() => parseReadResponse('죄송합니다'), /JSON이 없음/);
+  assert.throws(() => parseReadResponse('{"plans":[],"benefits":[]}'), /하나도 없음/);
+  assert.throws(() => parseReadResponse('{"plans":[{"name":"a"'), /JSON/);
+  const odd = parseReadResponse('{"plans":[{"name":"x","fee":9999999}],"benefits":[{"name":"y","months":99,"perMonth":1000}]}');
+  assert.equal(odd.plans[0].fee, null);
+  assert.equal(odd.benefits[0].months, null);
+  assert.equal(odd.warnings.length, 2);
+});
+
+test('요금제별 합계: 친구초대·현물 제외, 네이버페이 따로, 금액 모르는 줄 개수', () => {
+  const t = planTotals(parseReadResponse(ANSWER));
+  assert.equal(t[0].name, '보편 안심 유심 10GB 100분');
+  assert.equal(t[0].total, 210000 + 20000);
+  assert.equal(t[0].naverPay, 210000);
+  assert.equal(t[0].friend, 10000);
+  assert.equal(t[0].maxMonths, 6);
+  assert.deepEqual(t[0].inKind, ['데이터 쿠폰']);
+  assert.deepEqual(t[1].inKind, []);
+  assert.equal(t[2].fee, 14900);
+});
+
+test('판독 질문: 행사 정보·공식 글자만, 추측 금지 문구, 글자 길이 제한', () => {
+  const p = buildReadPrompt({ carrier: '헬로모바일', title: '12월 타임딜', startDate: '2026-12-03', endDate: '2026-12-04', lines: ['4. 사은품 : 네이버페이 21만원(3.5만원X6개월)', 'x'.repeat(5000)] });
+  assert.match(p, /헬로모바일 · 12월 타임딜 · 기간 2026-12-03~2026-12-04/);
+  assert.match(p, /네이버페이 21만원/);
+  assert.match(p, /추측·계산으로 채우지 마세요/);
+  assert.ok(p.length < 6000);
+});
+
+test('Gemini 요청: JSON 모드, 이미지 주소는 file_uri로(https만), 키는 헤더로', async () => {
+  let seen = null;
+  const fake = async (url, init) => { seen = { url, init, body: JSON.parse(init.body) }; return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"plans":[{"name":"a","fee":1}],"benefits":[]}' }] } }] }), { status: 200 }); };
+  const key = 'AQ.' + 'x'.repeat(40);
+  const r = await readEventImages(key, { prompt: '질문', images: ['https://cdn.example/a.png', 'http://bad/b.jpg', 'https://cdn.example/c.jpg'] }, { fetchImpl: fake, models: ['m1'] });
+  assert.deepEqual(r.images, ['https://cdn.example/a.png', 'https://cdn.example/c.jpg']);
+  assert.equal(seen.body.generationConfig.responseMimeType, 'application/json');
+  assert.equal(seen.body.contents[0].parts.length, 3);
+  assert.deepEqual(seen.body.contents[0].parts[2], { file_data: { mime_type: 'image/jpeg', file_uri: 'https://cdn.example/c.jpg' } });
+  assert.equal(seen.init.headers['x-goog-api-key'], key);
+  assert.ok(!seen.url.includes(key));
+});
+
+test('판독용 공식 글자: 금액·요금제 줄만, 전화번호 가림, 40줄 제한 / 새 행사에 공식 요지 붙이기', () => {
+  const ex = { sections: [{ heading: 'h', lines: ['4. 사은품 : 네이버페이 21만원(3.5만원X6개월)', `문의 ${'010'}-1234-5678 요금제 상담`, '단순 안내 문장', ...Array.from({ length: 60 }, (_, i) => `요금제 ${i}`)] }] };
+  const l = pickReadLines(ex);
+  assert.equal(l.length, 40);
+  assert.equal(l[0], '4. 사은품 : 네이버페이 21만원(3.5만원X6개월)');
+  assert.match(l[1], /\[번호 가림\]/);
+  assert.ok(!l.includes('단순 안내 문장'));
+  const d = enrichDiscovered({ items: [{ slug: 'hellomobile', extId: '9151', startDate: '2026-12-03', endDate: '2026-12-04' }] },
+    (rec, res) => ({ status: res ? 'ok' : 'pending', images: { urls: ['https://x/1.png'] } }),
+    () => ({ latest: '2026-12-03', editions: { '2026-12-03': { extracted: { start: '2026-12-03', sections: ex.sections } } } }));
+  assert.equal(d.items[0].official.status, 'ok');
+  assert.equal(d.items[0].readLines.length, 40);
+  assert.deepEqual(officialLines({ status: 'pending' }), []);
+});
