@@ -2,6 +2,8 @@
 // 해석(금액·대상·지급 시기)은 앱이 lib/interpret로 다시 계산하므로 원문 칸 값만 담는다.
 import { conditionsFromNotices, detectGroupThreshold } from '../lib/interpret/conditions.mjs';
 import { officialLinks } from './official-link.mjs';
+import { periodMatch } from '../lib/official/read.mjs';
+import { hasOfficialModule } from '../lib/official/carriers.mjs';
 
 export const RECORD_SCHEMA = 1;
 
@@ -35,14 +37,51 @@ export function buildRecord(parsed, meta) {
 }
 
 /** 행사 기록 목록 → 앱 첫 화면용 목록(작게) */
-export function buildIndex(records, inSitemap = new Set()) {
+export function buildIndex(records, inSitemap = new Set(), { today = null, revs = null } = {}) {
   const events = records
     .map((r) => ({
       key: r.key, slug: r.slug, carrier: r.carrier, title: r.title, startDate: r.startDate, endDate: r.endDate,
       codes: r.codes, plans: r.plans.length, benefits: r.benefits.length,
       inSitemap: inSitemap.has(r.key), fetchedAt: r.source.fetchedAt,
+      ...(r.officialRead ? { official: r.officialRead.status, officialActive: Boolean(today && r.officialRead.status === 'ok' && r.officialRead.end && r.officialRead.end >= today), officialMatch: r.officialRead.periodMatch ?? null } : {}),
+      ...(revs?.get(r.key) ? { rev: revs.get(r.key) } : {}),
       path: `events/${r.slug}/${r.extId}/${r.startDate}.json`,
     }))
     .sort((a, b) => (b.startDate.localeCompare(a.startDate)) || a.key.localeCompare(b.key));
   return { schema: RECORD_SCHEMA, count: events.length, events };
+}
+
+// ── 공식 페이지 읽기 결과 → 공개 기록에 붙일 요지(W4) ──
+// 원문 전체·이미지는 넣지 않는다(비공개 저장소에만). 조건·지급·유효기간 근거 줄과 공식 주소만.
+const PHONE_RE = /(?<!\d)01[016789][-. ]?\d{3,4}[-. ]?\d{4}(?!\d)/g;
+const safe = (s, n = 300) => String(s ?? '').replace(PHONE_RE, '[번호 가림]').slice(0, n);
+const line = (l) => ({ raw: safe(l.raw), heading: safe(l.heading, 80) });
+
+/**
+ * @param {object} record 쌀먹 기록
+ * @param {object|null} result archive/official/{통신사}/{번호}.json (없으면 null)
+ * @returns {object} officialRead 요지
+ */
+export function officialSummary(record, result) {
+  if (!hasOfficialModule(record.slug)) return { status: 'none', reason: '공식 모듈 없음' };
+  if (!result) return { status: 'pending', reason: '아직 공식 페이지를 읽지 않음' };
+  const ex = result.extracted;
+  const rd = result.read;
+  const out = {
+    status: ex && rd ? 'ok' : result.status,
+    lastStatus: result.lastStatus,
+    lastError: result.lastError ? safe(result.lastError, 200) : null,
+    page: result.page, url: result.url, triedAt: result.triedAt, readAt: result.readAt,
+  };
+  if (!ex || !rd) return out;
+  return {
+    ...out,
+    title: safe(ex.title, 120), periodRaw: safe(ex.periodRaw, 60), start: ex.start, end: ex.end,
+    periodMatch: periodMatch(ex, record),
+    conditions: rd.conditions.map((c) => ({ type: c.type, spec: c.spec, raw: safe(c.raw), heading: safe(c.heading, 80), related: (c.related || []).map(line) })),
+    payouts: rd.payouts.map(line), targets: (rd.targets || []).map(line), expiries: rd.expiries.map((e) => ({ days: e.days, ...line(e) })),
+    sectionBrands: rd.sectionBrands.map((s) => ({ heading: safe(s.heading, 80), brands: s.brands })),
+    images: { found: ex.imagesFound ?? ex.images.length, saved: (result.images || []).filter((i) => i.sha).length, urls: ex.images },
+    version: rd.version,
+  };
 }

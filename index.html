@@ -62,6 +62,7 @@
           </div>
           <h2 id="evTitle" class="evtitle"></h2>
           <p id="evMeta" class="hint"></p>
+          <div id="evSources" class="srcs"></div>
           <div id="evLinks" class="links"></div>
           <div class="grid2">
             <div>
@@ -76,10 +77,22 @@
         </div>
 
         <div class="card">
-          <h2>받기 위한 조건</h2>
+          <h2>받기 위한 조건 <span class="hint inline">— 쌀먹·공식 글자에서 찾은 후보</span></h2>
           <ul id="condMain" class="clist"></ul>
+          <div id="usageBox" class="usagebox" hidden>
+            <label class="f" for="usageDays">사용량 기간(개통일부터 며칠 안에)</label>
+            <div class="row"><input id="usageDays" type="number" inputmode="numeric" min="1" max="400" step="1" placeholder="예: 90"><span class="unit">일</span></div>
+            <p id="usageFrom" class="hint"></p>
+          </div>
           <details id="condMoreBox" hidden><summary id="condMoreSum"></summary><ul id="condMore" class="clist"></ul></details>
           <p id="deadlines" class="hint warn"></p>
+        </div>
+
+        <div class="card" id="offCard" hidden>
+          <details id="offBox">
+            <summary id="offSum">공식 페이지 내용</summary>
+            <div id="offBody"></div>
+          </details>
         </div>
 
         <div class="card">

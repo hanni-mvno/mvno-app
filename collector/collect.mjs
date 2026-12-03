@@ -11,7 +11,8 @@ import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { parseEventPage, validateEventUrl, ParseError } from '../lib/parse-ssalmuk.mjs';
 import { parseSitemap } from './sitemap.mjs';
-import { buildRecord, buildIndex } from './record.mjs';
+import { buildRecord, buildIndex, officialSummary } from './record.mjs';
+import { runOfficial, officialResultPath, officialKey, officialSummaryText, kstDate } from './official.mjs';
 import { getOnce, FetchError } from './http.mjs';
 import { scanDir } from './privacy-scan.mjs';
 
@@ -56,10 +57,11 @@ export function pickTargets(entries, state, { max, nowMs }) {
   return due.slice(0, max);
 }
 
-export async function runCollect({ appDir, archiveDir, url = null, max = 30, gapMs = 3000, fetchImpl, now = () => new Date(), log = console.log }) {
+export async function runCollect({ appDir, archiveDir, url = null, max = 30, gapMs = 3000, official = true, officialMax = 16, imageGapMs = 1500, fetchImpl, now = () => new Date(), log = console.log }) {
   const statePath = join(archiveDir, 'state', 'ssalmuk.json');
   const state = readJson(statePath, { version: 1, events: {}, sitemap: null });
-  const report = { sitemap: null, picked: 0, created: [], updated: [], unchanged: [], failed: [], privacy: [] };
+  const report = { sitemap: null, picked: 0, created: [], updated: [], unchanged: [], failed: [], privacy: [], official: null };
+  const touchedIds = new Set();
   let entries;
 
   if (url) {
@@ -103,6 +105,7 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
         writeFileSync(snap, gzipSync(got.body, { level: 9 }));
         writeJson(recordPath(join(archiveDir, 'records'), parsed), buildRecord(parsed, { fetchedAt: triedAt, lastmod: t.lastmod, contentSha }));
         (prev?.contentSha ? report.updated : report.created).push(`${t.key} ${parsed.title}`);
+        touchedIds.add(officialKey(t.slug, t.extId));
       } else {
         report.unchanged.push(t.key);
       }
@@ -119,17 +122,28 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
   state.lastRunAt = now().toISOString();
   writeJson(statePath, state);
 
-  // archive/records → app/data 동기화(앱 쪽이 한 번 실패해도 다음 실행에서 맞춰짐)
   const records = listJson(join(archiveDir, 'records')).map((p) => JSON.parse(readFileSync(p, 'utf8')));
+
+  // 공식 페이지(W4): 이번에 새로 받거나 바뀐 행사 + 아직 안 읽은 행사 + 진행 중 회차(20시간마다)
+  if (official) {
+    if (url) for (const r of records) if (url.includes(`/${r.slug}/${r.extId}/`)) touchedIds.add(officialKey(r.slug, r.extId));
+    report.official = await runOfficial({ archiveDir, records, forced: touchedIds, max: officialMax, gapMs, imageGapMs, fetchImpl, now, log: () => {} });
+  }
+
+  // archive/records(+공식 요지) → app/data 동기화(앱 쪽이 한 번 실패해도 다음 실행에서 맞춰짐)
   const dataDir = join(appDir, 'data');
   const want = new Set();
-  for (const r of records) {
+  const revs = new Map();
+  const pubs = records.map((r) => ({ ...r, officialRead: officialSummary(r, readJson(officialResultPath(archiveDir, r.slug, r.extId), null)) }));
+  for (const r of pubs) {
     const p = recordPath(join(dataDir, 'events'), r);
     want.add(p);
-    writeIfChanged(p, JSON.stringify(r, null, 1) + '\n');
+    const text = JSON.stringify(r, null, 1) + '\n';
+    revs.set(r.key, sha256(text).slice(0, 12));
+    writeIfChanged(p, text);
   }
   for (const p of listJson(join(dataDir, 'events'))) if (!want.has(p)) rmSync(p);
-  writeIfChanged(join(dataDir, 'index.json'), JSON.stringify(buildIndex(records, new Set(state.sitemap?.keys || [])), null, 1) + '\n');
+  writeIfChanged(join(dataDir, 'index.json'), JSON.stringify(buildIndex(pubs, new Set(state.sitemap?.keys || []), { today: kstDate(now()), revs }), null, 1) + '\n');
 
   report.privacy = existsSync(dataDir) ? scanDir(dataDir) : [];
   log(summaryText(report));
@@ -144,17 +158,19 @@ export function summaryText(r) {
   ];
   const sec = (title, list) => (list.length ? ['', `### ${title}`, ...list.map((x) => `- ${x}`)] : []);
   lines.push(...sec('새로 저장', r.created), ...sec('내용 바뀜', r.updated), ...sec('실패', r.failed));
+  if (r.official) lines.push(officialSummaryText(r.official));
   if (r.privacy.length) lines.push('', '### ⚠️ 개인정보 모양 글자 발견 — 공개 저장소에 올리지 않음', ...r.privacy.map((h) => `- ${h.file}:${h.line} ${h.name}`));
   return lines.join('\n');
 }
 
 // 명령줄 실행
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { values } = parseArgs({ options: { app: { type: 'string' }, archive: { type: 'string' }, url: { type: 'string' }, max: { type: 'string', default: '30' }, gap: { type: 'string', default: '3000' } } });
+  const { values } = parseArgs({ options: { app: { type: 'string' }, archive: { type: 'string' }, url: { type: 'string' }, max: { type: 'string', default: '30' }, gap: { type: 'string', default: '3000' }, 'no-official': { type: 'boolean', default: false }, 'official-max': { type: 'string', default: '16' } } });
   if (!values.app || !values.archive) { console.error('--app 과 --archive 폴더를 지정하세요.'); process.exit(64); }
   const max = Math.min(Math.max(Number.parseInt(values.max, 10) || 30, 1), 60);
   const gapMs = Math.max(Number.parseInt(values.gap, 10) || 3000, 2000);
-  const report = await runCollect({ appDir: values.app, archiveDir: values.archive, url: values.url?.trim() || null, max, gapMs });
+  const officialMax = Math.min(Math.max(Number.parseInt(values['official-max'], 10) || 16, 1), 40);
+  const report = await runCollect({ appDir: values.app, archiveDir: values.archive, url: values.url?.trim() || null, max, gapMs, official: !values['no-official'], officialMax });
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summaryText(report) + '\n');
   if (report.privacy.length) process.exit(2); // 공개 저장소에 올리는 단계를 막는다
 }

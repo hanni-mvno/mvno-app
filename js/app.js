@@ -2,7 +2,7 @@
 // 화면에 넣는 값은 모두 textContent(el 도우미)로 넣는다.
 import { Store } from './store.mjs';
 import { $, el, toast, modal, banner, registerSW, checkUpdate, APP_VERSION } from './shell.mjs';
-import { computeMatch, buildMonths, conditionTitle, isMainCondition, filterIndex } from './view.mjs';
+import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions, usageDaysDefault, benefitKind, officialBadge } from './view.mjs';
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { buildRecord } from '../collector/record.mjs';
 
@@ -22,8 +22,11 @@ const fmtTime = (iso) => (iso ? new Date(iso).toLocaleString('ko-KR', { month: '
 const saveReviews = () => Store.set('reviews', S.reviews).catch(() => toast('저장 실패 — 저장 공간을 확인하세요'));
 const savePasted = () => Store.set('pasted', S.pasted).catch(() => toast('저장 실패 — 저장 공간을 확인하세요'));
 function reviewOf(key) {
-  if (!S.reviews[key]) S.reviews[key] = { key, status: 'draft', planIndex: 0, activationDate: '', decisions: {}, condChecks: {}, groupStatus: {}, updatedAt: null };
-  return S.reviews[key];
+  if (!S.reviews[key]) S.reviews[key] = { key, status: 'draft', planIndex: 0, activationDate: '', decisions: {}, condChecks: {}, groupStatus: {}, kinds: {}, usageDays: '', updatedAt: null };
+  const rv = S.reviews[key];
+  rv.kinds ??= {};
+  rv.usageDays ??= '';
+  return rv;
 }
 function touch(rv) { rv.updatedAt = new Date().toISOString(); saveReviews(); if (rv.key === S.key) renderStatus(); }
 
@@ -56,10 +59,11 @@ async function prefetchRecords() {
   const done = (await Store.get('prefetched')) || {};
   let n = 0;
   for (const e of S.index.events) {
-    if (done[e.key] === e.fetchedAt) continue;
+    const rev = e.rev ?? e.fetchedAt;
+    if (done[e.key] === rev) continue;
     try {
       const res = await fetch(`data/${e.path}`, { cache: 'no-cache' });
-      if (res.ok) { S.records.set(e.key, await res.json()); done[e.key] = e.fetchedAt; n++; }
+      if (res.ok) { S.records.set(e.key, await res.json()); done[e.key] = rev; n++; }
     } catch { break; }
   }
   if (n) await Store.set('prefetched', done);
@@ -88,6 +92,7 @@ function renderList() {
     if (rv?.status === 'confirmed') badges.push(el('span', { class: 'badge okb', text: '✔ 확정' }));
     else if (rv) badges.push(el('span', { class: 'badge gray', text: '검토 중' }));
     else if (e.fetchedAt && now - Date.parse(e.fetchedAt) < 2 * 864e5) badges.push(el('span', { class: 'badge new', text: '새로' }));
+    if (e.officialActive) badges.push(el('span', { class: 'badge okb', text: e.officialMatch === 'different' ? '공식: 새 회차 진행 중' : '공식 진행 중' }));
     if (e.pasted) badges.push(el('span', { class: 'badge gray', text: '붙여넣기' }));
     else if (!e.inSitemap) badges.push(el('span', { class: 'badge gray', text: '목록에서 빠짐' }));
     return el('li', {}, el('button', { type: 'button', 'aria-current': String(e.key === S.key), onclick: () => openEvent(e.key, true) },
@@ -136,6 +141,12 @@ function renderEvent() {
   renderStatus();
   $('evTitle').textContent = r.title || r.key;
   $('evMeta').textContent = [`기간 ${r.startDate} ~ ${r.endDate ?? '?'}`, r.codes.length ? `코드 ${r.codes.join(', ')}` : null, `요금제 ${r.plans.length} · 혜택 ${r.benefits.length}`, `쌀먹 ${fmtTime(r.source?.fetchedAt)} 받음`].filter(Boolean).join(' · ');
+  const ob = officialBadge(r, fmtTime);
+  $('evSources').replaceChildren(
+    el('span', { class: 'badge', text: `${r.source?.kind === 'paste' ? '붙여넣기' : '쌀먹'} ${fmtTime(r.source?.fetchedAt)} 받음` }),
+    el('span', { class: `badge ${ob.cls}`, text: ob.text }),
+    el('span', { class: 'badge gray', text: 'AI 판독: 다음 단계(W5)' }),
+  );
   const links = [el('a', { href: r.source.url, target: '_blank', rel: 'noopener noreferrer', text: '쌀먹 원문' })];
   for (const o of r.official || []) if (/^https:\/\//.test(o.url)) links.push(el('a', { href: o.url, target: '_blank', rel: 'noopener noreferrer', text: o.label }));
   if (!(r.official || []).length) links.push(el('span', { class: 'hint', text: '공식 페이지 연결 규칙 없음' }));
@@ -150,35 +161,101 @@ function renderEvent() {
   $('confirmBtn').hidden = confirmed;
   $('unconfirmBtn').hidden = !confirmed;
   renderConditions();
+  renderOfficial();
   runMatch();
 }
 
-function condItem(c, idx) {
+function condItem(it) {
+  const c = it.cond;
   const rv = S.reviews[S.key];
   const confirmed = rv?.status === 'confirmed';
-  const checked = Boolean(rv?.condChecks?.[idx]);
+  const checked = Boolean(rv?.condChecks?.[it.key]);
   const box = el('input', { type: 'checkbox', checked, disabled: confirmed, 'aria-label': `${conditionTitle(c)} 확인함` });
-  box.addEventListener('change', () => { const v = reviewOf(S.key); v.condChecks[idx] = box.checked; touch(v); renderList(); });
-  const kids = [el('div', { class: 'r1' }, box, el('span', { class: 'name', text: conditionTitle(c) }), el('span', { class: 'badge gray', text: c.heading || '' }))];
+  box.addEventListener('change', () => { const v = reviewOf(S.key); v.condChecks[it.key] = box.checked; touch(v); renderList(); });
+  const srcText = it.otherEdition ? '공식(다른 회차)' : it.source;
+  const srcCls = it.otherEdition ? 'warnb' : it.source === '둘 다' ? 'okb' : it.source === '공식' ? '' : 'gray';
+  const kids = [el('div', { class: 'r1' }, box, el('span', { class: 'name', text: conditionTitle(c) }), el('span', { class: `badge src ${srcCls}`, text: srcText }))];
   if (c.type === 'group_threshold') {
     const s = el('select', { 'aria-label': '인원 조건 상태', disabled: confirmed }, ...['미확인', '달성', '미달'].map((v) => el('option', { text: v })));
-    s.value = rv?.groupStatus?.[idx] ?? '미확인';
-    s.addEventListener('change', () => { const v = reviewOf(S.key); v.groupStatus[idx] = s.value; touch(v); });
+    s.value = rv?.groupStatus?.[it.key] ?? '미확인';
+    s.addEventListener('change', () => { const v = reviewOf(S.key); v.groupStatus[it.key] = s.value; touch(v); });
     kids.push(s);
   }
-  if (c.raw && c.raw !== c.heading) kids.push(el('div', { class: 'raw', text: c.raw }));
+  const rawLine = (r) => el('div', { class: 'raw' }, el('b', { text: `${r.from}${r.heading ? `·${r.heading}` : ''}` }), r.raw);
+  const firstOf = (from) => it.raws.find((r) => r.from === from && r.raw && r.raw !== r.heading);
+  const shown = [firstOf('쌀먹'), firstOf('공식')].filter(Boolean);
+  kids.push(...shown.map(rawLine));
+  const more = it.raws.filter((r) => !shown.includes(r) && r.raw);
+  if (more.length) kids.push(el('details', {}, el('summary', { text: `근거 ${more.length}줄 더` }), ...more.map(rawLine)));
   return el('li', {}, kids);
 }
 
 function renderConditions() {
-  const conds = (S.record.conditions || []).map((c, i) => [c, i]);
-  const main = conds.filter(([c]) => isMainCondition(c));
-  const rest = conds.filter(([c]) => !isMainCondition(c));
-  $('condMain').replaceChildren(...(main.length ? main.map(([c, i]) => condItem(c, i))
-    : [el('li', { class: 'hint', text: '사용량 발생·마케팅 동의·회선 유지 조건을 쌀먹 유의사항에서 찾지 못했습니다. 조건이 없다고 단정하지 말고 원문을 확인하세요.' })]));
+  const items = mergeConditions(S.record);
+  S.condItems = items;
+  const main = items.filter((it) => it.main);
+  const rest = items.filter((it) => !it.main);
+  $('condMain').replaceChildren(...(main.length ? main.map(condItem)
+    : [el('li', { class: 'hint', text: '사용량 발생·마케팅 동의·회선 유지 조건을 쌀먹·공식 글자에서 찾지 못했습니다. 조건이 없다고 단정하지 말고 원문을 확인하세요.' })]));
   $('condMoreBox').hidden = !rest.length;
   $('condMoreSum').textContent = `참고 조건 ${rest.length}개 (기한·코드·유효기간 등)`;
-  $('condMore').replaceChildren(...rest.map(([c, i]) => condItem(c, i)));
+  $('condMore').replaceChildren(...rest.map(condItem));
+  // 사용량 기간(일): 저장값 > 쌀먹 > 같은 회차 공식
+  const def = usageDaysDefault(items);
+  const rv = S.reviews[S.key];
+  const saved = rv?.usageDays !== undefined && rv?.usageDays !== '' ? Number(rv.usageDays) : null;
+  $('usageBox').hidden = !def.hasUsage && saved === null;
+  $('usageDays').value = saved ?? def.days ?? '';
+  $('usageFrom').textContent = saved !== null
+    ? `직접 입력한 값${def.days && def.days !== saved ? ` (자동: ${def.from} ${def.days}일)` : ''}`
+    : def.days ? `${def.from} 글자에서 읽음 — 다르면 고쳐 쓰세요` : def.hint ? `${def.hint} — 이번 회차 값은 원문에서 확인 후 입력` : '원문에서 기간을 찾지 못했습니다. 알면 입력하세요(사용량 마감일 계산에 씀).';
+}
+
+function usageDaysValue() {
+  const v = Number.parseInt($('usageDays').value, 10);
+  return Number.isInteger(v) && v > 0 && v <= 400 ? v : null;
+}
+function onUsageDays() {
+  const v = reviewOf(S.key);
+  const n = usageDaysValue();
+  const def = usageDaysDefault(S.condItems || []).days;
+  v.usageDays = n === null || n === def ? '' : n; // 자동값과 같으면 저장하지 않음(나중에 자동값이 바뀌면 따라감)
+  touch(v);
+  renderConditions();
+  runMatch();
+}
+
+// ── 공식 페이지 내용(요지) ──
+function renderOfficial() {
+  const o = S.record.officialRead;
+  if (!o || o.status === 'none' || o.status === 'pending') {
+    $('offCard').hidden = !o;
+    $('offSum').textContent = o?.status === 'none' ? '공식 페이지: 이 통신사는 웹 행사 페이지가 없음(쌀먹·직접 확인)' : '공식 페이지: 다음 수집 때 읽습니다';
+    $('offBody').replaceChildren();
+    return;
+  }
+  $('offCard').hidden = false;
+  if (o.status !== 'ok') {
+    $('offSum').textContent = `공식 페이지: ${o.status === 'read_fail' ? '읽기 실패' : '접속 실패'}`;
+    $('offBody').replaceChildren(...[el('p', { class: 'hint warn', text: `${o.lastError || ''} — 쌀먹 내용으로만 보여 줍니다. 원문은 비공개 저장소에 보관됩니다.` }),
+      o.page ? el('p', {}, el('a', { href: o.page, target: '_blank', rel: 'noopener noreferrer', text: '공식 페이지 열기' })) : null].filter(Boolean));
+    return;
+  }
+  const sec = (title, list, fn) => (list?.length ? el('div', { class: 'offsec' }, el('h3', { text: title }), el('ul', {}, ...list.map(fn))) : null);
+  const ln = (l) => el('li', { text: `${l.raw}${l.heading ? ` (${l.heading})` : ''}` });
+  const imgs = o.images?.urls || [];
+  $('offSum').textContent = `공식 페이지 내용 — 지급 시기 ${o.payouts?.length ?? 0} · 유효기간 ${o.expiries?.length ?? 0} · 이미지 ${o.images?.found ?? 0}장`;
+  $('offBody').replaceChildren(...[
+    el('p', { class: 'hint' }, `공식 제목: ${o.title || '-'} · 기간 ${o.start ?? '?'} ~ ${o.end ?? '?'}`),
+    o.periodMatch === 'different' ? el('p', { class: 'hint warn', text: '공식 페이지는 지금 다른 회차(기간이 쌀먹과 안 겹침)를 보여 줍니다. 같은 번호의 새 회차일 수 있으니 조건·금액은 참고만 하세요.' }) : null,
+    sec('지급 시기(공식 글자)', o.payouts, ln),
+    sec('상품권 유효기간', o.expiries, (e) => el('li', { text: `${e.days}일 — ${e.raw}` })),
+    sec('대상 요금제 단서', o.targets, ln),
+    sec('종류 단서(섹션별)', o.sectionBrands, (b) => el('li', { text: `${b.heading}: ${b.brands.join(', ')}` })),
+    imgs.length ? el('div', { class: 'offsec' }, el('h3', { text: `공식 이미지 ${o.images.found}장${o.images.found > imgs.length ? `(앞 ${imgs.length}장)` : ''} — 금액·종류는 대부분 이미지 안` }),
+      el('ul', { class: 'imgs' }, ...imgs.map((u, i) => el('li', {}, el('a', { href: u, target: '_blank', rel: 'noopener noreferrer', text: `이미지 ${i + 1}` }))))) : null,
+    el('p', { class: 'hint' }, `읽은 시각 ${fmtTime(o.readAt)} · `, el('a', { href: o.page, target: '_blank', rel: 'noopener noreferrer', text: '공식 페이지 열기' })),
+  ].filter(Boolean));
 }
 
 function amountText(a) {
@@ -193,8 +270,11 @@ function benefitItem(r) {
     const v = reviewOf(S.key); v.decisions[r.index] = box.checked; touch(v);
     r.checked = box.checked; renderMonths(); renderList();
   });
+  const k = S.kinds?.[r.index];
+  const kindBtn = el('button', { type: 'button', class: `kindbtn${k?.edited ? ' edited' : ''}`, text: `${k?.label ?? '종류'} ✎`, 'aria-label': `${r.name} 종류 고치기`, onclick: () => editKind(r.index, r.name) });
   const tags = [];
-  if (r.kindRaw) tags.push(el('span', { class: 'badge', text: r.kindRaw }));
+  if (r.kindRaw) tags.push(el('span', { class: 'badge gray', text: `쌀먹 종류: ${r.kindRaw}` }));
+  if (k && !k.edited && k.source !== '쌀먹 이름') tags.push(el('span', { class: 'badge gray', text: `종류 출처: ${k.source}` }));
   if (r.basis) tags.push(el('span', { class: `badge ${r.basis === '가격 기준' ? 'warnb' : 'gray'}`, text: r.basis }));
   if (r.variable) tags.push(el('span', { class: 'badge warnb', text: '변동 혜택' }));
   const sched = r.schedule?.rounds?.length
@@ -202,8 +282,9 @@ function benefitItem(r) {
     : `지급 ${r.payoutRaw || '?'} · ${r.countRaw || '?'}`;
   const warns = [...r.notes.filter((n) => !/^가격 기준 판정/.test(n)), ...(r.schedule?.warnings ?? []).filter((w) => !/개통일 없음/.test(w)), ...r.warnings];
   return el('li', {},
-    el('div', { class: 'r1' }, box, el('span', { class: 'name', text: r.name }), el('span', { class: 'amt', text: amountText(r.amount) })),
+    el('div', { class: 'r1' }, box, el('span', { class: 'name', text: r.name }), kindBtn, el('span', { class: 'amt', text: amountText(r.amount) })),
     tags.length ? el('div', { class: 'tags' }, tags) : null,
+    k?.officialOther?.length ? el('div', { class: 'w', text: `⚠ 공식 글자(관련 섹션)에는: ${k.officialOther.join(', ')} — 확인 후 종류를 고치세요` }) : null,
     el('div', { class: 'sub', text: sched }),
     ...warns.map((w) => el('div', { class: 'w', text: `⚠ ${w}` })),
     r.basis === '가격 기준' ? el('div', { class: 'sub', text: '가격 기준 판정 — 쌀먹 표시 요금으로 비교, 공식 미확인' }) : null,
@@ -213,8 +294,9 @@ function benefitItem(r) {
 function runMatch() {
   const rv = S.reviews[S.key];
   const planIndex = Number($('plan').value || 0);
+  S.kinds = S.record.benefits.map((_, i) => benefitKind(S.record, i, rv?.kinds));
   try {
-    S.match = computeMatch(S.record, planIndex, { activationDate: $('act').value || null, today: todayStr(), decisions: rv?.planIndex === planIndex ? rv.decisions : {} });
+    S.match = computeMatch(S.record, planIndex, { activationDate: $('act').value || null, today: todayStr(), decisions: rv?.planIndex === planIndex ? rv.decisions : {}, usageDays: usageDaysValue(), kinds: S.kinds.map((k) => k.label) });
   } catch (e) { toast(`계산 실패: ${e.message}`); return; }
   const s = S.match.summary;
   $('benSummary').textContent = `적용 ${s['적용']}(가격 기준 ${s['가격기준']}) · 판단 불가 ${s['판단 불가']} · 미적용 ${s['미적용']}`;
@@ -223,7 +305,7 @@ function runMatch() {
   $('listUnk').replaceChildren(...(by('판단 불가').length ? by('판단 불가').map(benefitItem) : [el('li', { class: 'hint', text: '없음' })]));
   $('noCount').textContent = `(${by('미적용').length})`;
   $('listNo').replaceChildren(...by('미적용').map(benefitItem));
-  $('deadlines').textContent = S.match.deadlines.map((d) => `사용량 기한 ${d.deadline}${d.remaining !== null && d.remaining !== undefined ? ` (D-${d.remaining})` : ''}`).join(' · ');
+  $('deadlines').textContent = S.match.deadlines.map((d) => `사용량 기한 ${d.deadline}${d.days ? `(${d.days}일)` : ''}${d.remaining !== null && d.remaining !== undefined ? ` (D-${d.remaining})` : ''}`).join(' · ');
   renderMonths();
 }
 
@@ -245,6 +327,28 @@ function onPlanOrDate() {
   touch(v);
   runMatch();
   renderList();
+}
+
+// ── 혜택 종류 고치기(확정 뒤에도 가능 — 확정 잠금 대상 아님) ──
+function editKind(index, name) {
+  const k = S.kinds[index];
+  const input = el('input', { type: 'text', value: k.label, maxlength: '30', 'aria-label': '종류 이름', autocomplete: 'off' });
+  const save = (val) => {
+    const v = reviewOf(S.key);
+    const t = String(val ?? '').trim().slice(0, 30);
+    if (!t || t === k.suggested) delete v.kinds[index]; else v.kinds[index] = t;
+    touch(v);
+    runMatch();
+    toast(t && t !== k.suggested ? `종류를 '${t}'(으)로 저장했습니다` : '자동 제안으로 되돌렸습니다');
+  };
+  const cands = [...new Set([k.suggested, ...(k.candidates || [])])].filter(Boolean).slice(0, 10);
+  const body = el('div', {},
+    el('p', { class: 'hint', text: `${name} — 자동 제안: ${k.suggested} (${k.edited ? '지금은 직접 수정값' : k.source})` }),
+    input,
+    el('div', { class: 'kindcands' }, ...cands.map((c) => el('button', { type: 'button', class: 'chip', text: c, onclick: () => { input.value = c; } }))),
+    el('p', { class: 'hint', text: '확정한 행사도 종류는 고칠 수 있습니다. 비우면 자동 제안으로 돌아갑니다.' }));
+  modal('혜택 종류', body, [{ label: '취소' }, { label: '저장', cls: 'primary', fn: () => save(input.value) }]);
+  setTimeout(() => input.focus(), 50);
 }
 
 function confirmNow() {
@@ -358,6 +462,7 @@ async function start() {
   $('onlyMine').addEventListener('change', () => { S.onlyMine = $('onlyMine').checked; renderList(); });
   $('plan').addEventListener('change', onPlanOrDate);
   $('act').addEventListener('change', onPlanOrDate);
+  $('usageDays').addEventListener('change', onUsageDays);
   $('confirmBtn').addEventListener('click', confirmNow);
   $('unconfirmBtn').addEventListener('click', unconfirm);
   $('pasteBtn').addEventListener('click', pasteImport);

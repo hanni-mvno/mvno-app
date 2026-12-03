@@ -1,0 +1,307 @@
+// W4 공식 페이지 모듈 테스트 — 모두 가짜 자료(실제 통신사 페이지는 비공개 저장소 테스트에서).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, existsSync, readFileSync, readdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { officialRequests, extractOfficial, OfficialReadError, parsePeriod, hasOfficialModule } from '../lib/official/carriers.mjs';
+import { readOfficial, suggestKind, periodMatch, brandsIn } from '../lib/official/read.mjs';
+import { htmlToLines, decodeEntities, sliceBetween } from '../lib/official/html.mjs';
+import { officialSummary, buildRecord, buildIndex } from '../collector/record.mjs';
+import { pickOfficialTargets, runOfficial, kstDate } from '../collector/official.mjs';
+import { mergeConditions, usageDaysDefault, benefitKind, computeMatch, buildMonths, conditionTitle, officialBadge } from '../js/view.mjs';
+
+// ── 가짜 공식 페이지 ──
+const SK7_HTML = `<html><body><div class="view-head"><strong class="title">세븐 가짜 행사</strong><p class="date">기간 2026-11-06 ~ 2026-11-10</p></div>
+<div class="view-body"><div class="eventCont"><img src="/telink/upload/event/1/main.png"><img src="/telink/upload/banner/9/b.png"><img src="/telink/upload/event/1/share_icon_url.jpg"></div>
+<div class="noticeContainer evt"><h3 class="title">유의사항</h3>
+<dl class="acc-item"><dt class="acc-head"><button>이벤트 공통 유의 사항</button></dt><dd class="acc-body"><ul>
+<li>개통 후부터 사은품 지급까지 해지, 명의변경 또는 이벤트 대상 외 요금제로 변경한 이력이 1회라도 있는 경우 사은품이 지급되지 않습니다.</li>
+<li>대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외됩니다.</li>
+<li>개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용 시 사은품 혜택이 지급됩니다.</li>
+<li>개통일로부터 90일이 지난 시점까지 사용량 조건을 충족하지 못한 경우 남은 회차는 모두 지급되지 않습니다.</li>
+<li>정지 기간도 90일 계산에 포함</li><li>사용량은 90일 이내 발생분을 합산하여 판단</li>
+<li>모바일 상품권은 발송일로부터 30일간 사용할 수 있습니다.</li></ul></dd></dl>
+<dl class="acc-item"><dt class="acc-head"><button>[11월] 세븐가짜 코드 프로모션 이벤트 유의사항</button></dt><dd class="acc-body"><ul>
+<li>사은품: 1,500명 이상 : 신세계 상품권 18만원 (3만원 X 6개월)</li><li>사은품 발송일 : <strong>2026년 12월부터 매월 셋째주 중 발송</strong></li></ul></dd></dl>
+</div></div></section></body></html>`;
+
+const KT_HTML = `<div class="c-board__head"><strong class="c-board__title"><span class="c-board__title__sub"></span>KT 가짜 행사</strong>
+<div class="c-board__sub"><span class="c-board__sub__item"><span class="sr-only">기간</span>2026.11.17~2026.11.30</span><span class="c-board__sub__item"><span class="c-board__sub__title">조회</span>1</span></div></div>
+<div class="c-board__content"><article class="c-editor"><img src="https://img.example-kt.test/resources/upload/editor/1/a.png" alt=""><p>이벤트코드 ‘가짜찬스’ 입력 시</p>
+<div class="attention-box"><h3>유의사항</h3><ul class="c-accordion__box"><li class="c-accordion__item"><div class="c-accordion__head"><strong class="c-accordion__title">공통</strong></div>
+<div class="c-accordion__panel"><ul><li>개통 후 사은품 지급 전, 요금제 변경·해지·정지·명의 변경 시 혜택 제공 대상에서 제외됩니다.</li><li>모든 사은품(상품권 등)은 월 말경에 지급됩니다.</li></ul></div></li></ul></div></article></div>`;
+
+const UPLUS_HTML = `<section class="template-tit"><div class="title-wrap"><h2 class="tit evnt_title_">[타임딜] 가짜 타임딜</h2><p class="period"><span>2026-12-01</span> ~ <span>2026-12-08</span></p></div></section>
+<section class="template-info unit-wide evt-cms-img"><img src="https://www.uplusumobile.com/upload/direct/img/evnt/Slice 1.png"></section>
+<section class="template-info"><ul class="accordian-list"><li class="accordian type-01"><button class="title acc-trigger">이벤트 공통 유의사항</button><div class="acc-conts"><ul class="notification">
+<li>가입한 요금제를 변경, 해지, 일시정지, 부정가입 방지를 위한 회선정지, 명의변경 시 상품권 증정 대상에서 제외됩니다.</li>
+<li>모바일 상품권 유효기간은 발송 일부터 60일이며 유효기간 연장은 불가합니다.</li></ul>
+<div class="notice_txtbox"><strong class="title">※ 혜택 안내를 위한 마케팅 수신 동의 (선택항목)에 미동의 시 사은품 및 경품 혜택을 받을 수 없습니다.</strong></div>
+<div class="notice_txtbox"><strong class="title">※ 가입일 이후 사은품 지급 시점 이전에 일시정지 / 부정가입 방지를 위한 회선정지 1회 발생 시 사은품 대상에서 제외됩니다.</strong></div></div></li>
+<li class="accordian type-01"><button class="title acc-trigger">이벤트코드 혜택 유의사항</button><div class="acc-conts"><ul><li>- 지급일 : 가입월 기준 M+2개월 후부터 매월 20일경 지급됩니다.</li></ul></div></li></ul></section>
+<section><h2 class="tit">다른 이벤트도 살펴보세요.</h2></section>`;
+
+const HELLO_JSON = JSON.stringify({
+  list: [{ title: '가짜 헬로 행사 <br> 12월', sDate: '2026.12.02', eDate: '2026.12.10', mobileDetail: JSON.stringify({ attachFiles: [{ fileName: '20261022110235053.jpg', txtAlt: '띠배너' }, { fileName: '202612020811.png', txtAlt: '상단' }] }) }],
+  noticeList: [{ noticeTitle: '프로모션 코드 입력 사은품 안내', noticeContent: '<p>①15,900원 이상 요금제 가입 시 : 네이버페이 18만원(3만원*6개월 증정)</p><p>27년 2월 23일 이후 매월 23일 발송</p><p>- 요금제변경/명의변경/일시정지/해지 시 사은품 지급 대상에서 제외됩니다.</p>' }],
+  viewNotice: '<p>&nbsp;</p>',
+});
+
+test('HTML 도구: 엔티티·줄 나누기·태그 가운데에서 자르기', () => {
+  assert.equal(decodeEntities('A&amp;B &#40;1&#41; &nbsp;x'), 'A&B (1)  x');
+  assert.deepEqual(htmlToLines('<ul><li>가<b>나</b></li><li>다<br>라</li></ul><script>x()</script>'), ['가나', '다', '라']);
+  assert.equal(sliceBetween('<div class="a">본문</div>', /class="a"/, /<\/div>/), '<div class="a">본문');
+  assert.deepEqual(parsePeriod('2026.11.17~2026.11.30'), { start: '2026-11-17', end: '2026-11-30' });
+});
+
+test('§9-1 공식 주소: 4개 통신사 규칙, 우리WON은 모듈 없음, 이상한 번호 거부', () => {
+  assert.equal(officialRequests('ktmmobile', '1818').requests[0].url, 'https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1818');
+  const sk = officialRequests('sk7mobile', 'abc123');
+  assert.deepEqual(sk.requests.map((r) => r.url.match(/event(\w+)\.do/)[1]), ['IngView', 'EndView']);
+  const h = officialRequests('hellomobile', '586');
+  assert.equal(h.requests[0].method, 'POST');
+  assert.deepEqual(h.requests[0].form, { idxOfEvent: '586', newPage: '', eventGubun: '00', status: 'Y' });
+  assert.match(h.page, /viewEventDetailGuest\.do\?idxOfEvent=586$/);
+  assert.equal(officialRequests('umobile', '12713').requests[0].url, 'https://www.uplusumobile.com/event-benefit/event/ongoing/12713');
+  assert.equal(officialRequests('wooriwon', 'EVT1'), null);
+  assert.equal(hasOfficialModule('wooriwon'), false);
+  assert.equal(officialRequests('ktmmobile', '../x'), null);
+});
+
+test('공식 글자 꺼내기: 4개 통신사 가짜 페이지', () => {
+  const sk = extractOfficial('sk7mobile', SK7_HTML, 'https://www.sk7mobile.com/bnef/event/eventEndView.do?cntId=a');
+  assert.equal(sk.title, '세븐 가짜 행사');
+  assert.equal(sk.start, '2026-11-06');
+  assert.deepEqual(sk.images, ['https://www.sk7mobile.com/telink/upload/event/1/main.png']); // 배너·공유 아이콘 제외
+  assert.deepEqual(sk.sections.map((s) => s.heading), ['이벤트 공통 유의 사항', '[11월] 세븐가짜 코드 프로모션 이벤트 유의사항']);
+  const kt = extractOfficial('ktmmobile', KT_HTML, 'https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1');
+  assert.equal(kt.title, 'KT 가짜 행사');
+  assert.deepEqual([kt.start, kt.end], ['2026-11-17', '2026-11-30']);
+  assert.equal(kt.images.length, 1);
+  assert.ok(kt.sections.some((s) => s.heading === '공통'));
+  const u = extractOfficial('umobile', UPLUS_HTML, 'https://www.uplusumobile.com/');
+  assert.equal(u.title, '[타임딜] 가짜 타임딜');
+  assert.equal(u.images[0], 'https://www.uplusumobile.com/upload/direct/img/evnt/Slice%201.png');
+  const h = extractOfficial('hellomobile', HELLO_JSON, 'https://direct.lghellovision.net/');
+  assert.equal(h.title, '가짜 헬로 행사 12월');
+  assert.deepEqual(h.images, ['https://directcdn.lghellovision.net/upload/atcfile/board/202612020811.png']); // 띠배너 제외
+});
+
+test('§9-5 구조가 바뀐 페이지 → OfficialReadError', () => {
+  assert.throws(() => extractOfficial('sk7mobile', '<html>점검 중</html>', 'https://x.test/'), OfficialReadError);
+  assert.throws(() => extractOfficial('hellomobile', '{"list":[]}', 'https://x.test/'), OfficialReadError);
+  assert.throws(() => extractOfficial('hellomobile', '<html>', 'https://x.test/'), OfficialReadError);
+});
+
+test('§9-2 SK세븐형 글자 → 사용량(15분/100MB, M+2, 90일, 정지 포함) + 마케팅 동의 필수 + 회선 유지', () => {
+  const r = readOfficial(extractOfficial('sk7mobile', SK7_HTML, 'https://www.sk7mobile.com/'));
+  const usage = r.conditions.find((c) => c.type === 'usage');
+  assert.deepEqual(usage.spec.any_of.map((i) => `${i.min}${i.unit}`), ['15분', '100MB']);
+  assert.equal(usage.spec.from_round, 2);
+  assert.equal(usage.spec.window_days, 90);
+  assert.equal(usage.spec.includes_suspension, true);
+  assert.ok(usage.related.length >= 2);
+  const mk = r.conditions.find((c) => c.type === 'consent');
+  assert.deepEqual(mk.spec, { kind: 'marketing', required: true });
+  const rt = r.conditions.find((c) => c.type === 'retention');
+  assert.ok(rt.spec.events.includes('해지') && rt.spec.events.includes('명의변경'));
+  assert.ok(r.payouts.some((p) => /매월 셋째주/.test(p.raw)));
+  assert.equal(r.expiries[0].days, 30);
+  assert.ok(r.sectionBrands.some((s) => s.brands.includes('신세계상품권')));
+});
+
+test('§9-3 U+형 글자 → 마케팅 동의 필수, 회선정지 1회 제외, 지급 M+2개월 후부터 매월 20일경', () => {
+  const r = readOfficial(extractOfficial('umobile', UPLUS_HTML, 'https://www.uplusumobile.com/'));
+  assert.ok(r.conditions.some((c) => c.type === 'consent' && c.spec.kind === 'marketing'));
+  const rt = r.conditions.find((c) => c.type === 'retention');
+  assert.equal(rt.spec.suspension_once_excluded, true);
+  assert.ok(rt.spec.events.includes('회선정지'));
+  assert.ok(r.payouts.some((p) => /M\+2개월 후부터 매월 20일경/.test(p.raw)));
+  assert.equal(r.expiries[0].days, 60);
+});
+
+test('§9-4 헬로형 JSON → 대상 15,900원 이상, 지급 27년 2월 23일 이후 매월 23일, 변경·해지 시 제외', () => {
+  const r = readOfficial(extractOfficial('hellomobile', HELLO_JSON, 'https://direct.lghellovision.net/'));
+  assert.ok(r.payouts.some((p) => p.raw === '27년 2월 23일 이후 매월 23일 발송'));
+  assert.ok(r.targets.some((t) => /15,900원 이상 요금제/.test(t.raw)));
+  assert.ok(r.conditions.some((c) => c.type === 'retention' && c.spec.events.includes('해지')));
+});
+
+test('종류 사전·제안: 이름 > 쌀먹 종류 > 관련 공식 섹션', () => {
+  assert.deepEqual(brandsIn('Npay 포인트와 hy 프레딧'), ['네이버페이', 'hy 프레딧']);
+  const off = { sectionBrands: [{ heading: '[11월] 세븐가짜 코드 프로모션 이벤트 유의사항', brands: ['신세계상품권'] }] };
+  assert.equal(suggestKind({ name: '세븐가짜 코드 사은품', kind: '상품권 · 10,000원 이상' }, off).label, '신세계상품권');
+  assert.equal(suggestKind({ name: '세븐가짜 코드 사은품', kind: '상품권' }, null).label, '상품권');
+  assert.equal(suggestKind({ name: '네이버페이 #1', kind: '기타' }, off).label, '네이버페이');
+  assert.equal(suggestKind({ name: '이상한 혜택', kind: '기타' }, null).label, '기타');
+  const other = suggestKind({ name: '세븐가짜 코드 사은품', kind: '네이버페이' }, off);
+  assert.equal(other.label, '네이버페이');
+  assert.deepEqual(other.officialOther, ['신세계상품권']);
+});
+
+test('기간 비교: 겹치면 same, 아니면 different', () => {
+  assert.equal(periodMatch({ start: '2025-11-06', end: '2026-11-10' }, { startDate: '2026-11-06', endDate: '2026-11-10' }), 'same');
+  assert.equal(periodMatch({ start: '2026-11-17', end: '2026-11-30' }, { startDate: '2026-11-11', endDate: '2026-11-16' }), 'different');
+  assert.equal(periodMatch({ start: null }, { startDate: '2026-11-11' }), 'unknown');
+});
+
+// ── 쌀먹 기록(가짜) ──
+const PARSED = {
+  parserVersion: 'ssalmuk-1', key: 'sk7mobile/abc/2026-11-06', url: 'https://ssalmuk.life/events/sk7mobile/abc/2026-11-06',
+  slug: 'sk7mobile', extId: 'abc', carrier: 'SK 7모바일', title: '테스트', statusRaw: '', startDate: '2026-11-06', endDate: '2026-11-10',
+  codes: [{ code: '세븐가짜' }], plans: [{ name: 'LTE 유심', priceRaw: '10,200' }],
+  benefits: [{ name: '세븐가짜 코드 사은품', payout: 'M+1 2026-12 셋째주 중', amount: '30,000', count: '6', total: '180,000', targets: ['10,000원 이상'], kind: '상품권 · 10,000원 이상' }],
+  notices: [
+    { heading: '사은품 받으려면', text: '개통 시 마케팅 정보 수집 및 이용 동의, 회선 가입 고객 혜택 정보 및 광고 수신 동의' },
+    { heading: '사은품 받으려면', text: '개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용' },
+  ],
+  warnings: [], contentText: 'x',
+};
+const SS = buildRecord(PARSED, { fetchedAt: '2026-12-03T00:00:00Z', lastmod: null, contentSha: 'x' });
+const resultFor = (html, slug = 'sk7mobile') => {
+  const extracted = extractOfficial(slug, html, 'https://www.sk7mobile.com/');
+  return { status: 'ok', lastStatus: 'ok', page: 'https://www.sk7mobile.com/p', url: 'https://www.sk7mobile.com/p', triedAt: '2026-12-03T10:00:00Z', readAt: '2026-12-03T10:00:00Z', extracted, read: readOfficial(extracted), images: [] };
+};
+
+test('공개 요지: 번호 모양 가리기, 모듈 없음·아직 안 읽음 표시', () => {
+  const phone = ['01', '0-', '9999-', '8888'].join('');
+  const res = resultFor(SK7_HTML.replace('정지 기간도 90일 계산에 포함', `정지 기간도 90일 계산에 포함(문의 ${phone})`));
+  const sum = officialSummary(SS, res);
+  assert.equal(sum.status, 'ok');
+  assert.equal(sum.periodMatch, 'same');
+  assert.equal(JSON.stringify(sum).includes(phone), false);
+  assert.ok(JSON.stringify(sum).includes('[번호 가림]'));
+  assert.equal(officialSummary({ ...SS, slug: 'wooriwon' }, null).status, 'none');
+  assert.equal(officialSummary(SS, null).status, 'pending');
+  const idx = buildIndex([{ ...SS, officialRead: { ...sum, end: '2026-12-31' } }], new Set(), { today: '2026-12-03' });
+  assert.equal(idx.events[0].officialActive, true);
+});
+
+test('화면: 쌀먹+공식 조건 합치기(둘 다), 사용량 90일은 공식에서, 종류는 신세계상품권', () => {
+  const rec = { ...SS, officialRead: officialSummary(SS, resultFor(SK7_HTML)) };
+  const items = mergeConditions(rec);
+  const usage = items.find((it) => it.cond.type === 'usage');
+  assert.equal(usage.source, '둘 다');
+  assert.equal(usage.cond.spec.window_days, 90);
+  assert.match(conditionTitle(usage.cond), /90일 이내\(정지 기간 포함\)/);
+  assert.equal(items.find((it) => it.cond.type === 'consent').source, '둘 다');
+  assert.ok(items.some((it) => it.cond.type === 'retention' && it.source === '공식' && it.key.startsWith('o') && it.main));
+  assert.deepEqual(usageDaysDefault(items), { days: 90, from: '공식', hint: null, hasUsage: true });
+  const k = benefitKind(rec, 0, {});
+  assert.equal(k.label, '신세계상품권');
+  assert.equal(benefitKind(rec, 0, { 0: '롯데상품권' }).label, '롯데상품권'); // 하니 님 수정값 우선
+  assert.equal(officialBadge(rec).cls, 'okb');
+  const m = computeMatch(rec, 0, { activationDate: '2026-11-08', today: '2026-12-03', usageDays: 90, kinds: ['신세계상품권'] });
+  assert.equal(m.deadlines[0].days, 90);
+  assert.equal(m.deadlines[0].deadline, '2027-02-05');
+  assert.match(buildMonths(m.rows)[0].entries[0], /^신세계상품권 · 세븐가짜 코드 사은품/);
+});
+
+test('화면: 공식이 다른 회차면 합치지 않고 따로(공식 다른 회차), 사용량 기본값은 비움', () => {
+  const res = resultFor(SK7_HTML.replace('2026-11-06 ~ 2026-11-10', '2026-12-01 ~ 2026-12-08'));
+  const rec = { ...SS, conditions: SS.conditions.filter((c) => c.type !== 'usage' || true), officialRead: officialSummary(SS, res) };
+  assert.equal(rec.officialRead.periodMatch, 'different');
+  const items = mergeConditions(rec);
+  assert.ok(items.filter((it) => it.otherEdition).length >= 2);
+  assert.equal(items.find((it) => it.key === '1').source, '쌀먹'); // 쌀먹 사용량 조건은 그대로
+  const d = usageDaysDefault(items);
+  assert.equal(d.days, null);
+  assert.match(d.hint, /다른 회차 공식 글자: 90일/);
+  assert.equal(benefitKind(rec, 0).label, '상품권'); // 다른 회차 공식 글자는 종류 제안에 안 씀
+  assert.equal(officialBadge(rec).cls, 'warnb');
+});
+
+// ── 수집기(가짜 fetch) ──
+function fakeFetch(routes, calls) {
+  return async (url, init = {}) => {
+    calls.push(`${init.method || 'GET'} ${url}`);
+    const r = routes[url];
+    if (!r) return new Response('없음', { status: 404, headers: { 'content-type': 'text/html' } });
+    if (r.status && r.status !== 200) return new Response('', { status: r.status, headers: { location: 'https://x.test/' } });
+    return new Response(r.body, { headers: { 'content-type': r.type } });
+  };
+}
+const SK_ING = 'https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=abc';
+const SK_END = 'https://www.sk7mobile.com/bnef/event/eventEndView.do?cntId=abc';
+const SK_IMG = 'https://www.sk7mobile.com/telink/upload/event/1/main.png';
+const ACTIVE_SK7 = SK7_HTML.replace('2026-11-06 ~ 2026-11-10', '2026-12-01 ~ 2026-12-31');
+
+test('대상 고르기: 새 것·바뀐 것 먼저, 20시간 안 지난 것은 건너뜀, 끝난 행사는 다시 안 봄', () => {
+  const now = Date.parse('2026-12-03T10:00:00Z');
+  const recs = [
+    { slug: 'sk7mobile', extId: 'a', startDate: '2026-11-01', endDate: '2026-11-10' },
+    { slug: 'ktmmobile', extId: 'b', startDate: '2026-12-01', endDate: '2026-12-10' },
+    { slug: 'wooriwon', extId: 'c', startDate: '2026-12-01', endDate: '2026-12-10' },
+    { slug: 'umobile', extId: 'd', startDate: '2026-10-01', endDate: '2026-10-10' },
+  ];
+  const state = { ids: { 'ktmmobile/b': { triedAt: '2026-12-03T00:00:00Z' }, 'umobile/d': { triedAt: '2026-12-01T00:00:00Z', end: '2026-10-10' } } };
+  assert.deepEqual(pickOfficialTargets(recs, state, { nowMs: now }).map((t) => t.key), ['sk7mobile/a']);
+  assert.deepEqual(pickOfficialTargets(recs, state, { nowMs: now, forced: new Set(['ktmmobile/b']) }).map((t) => t.key), ['ktmmobile/b', 'sk7mobile/a']);
+  assert.equal(kstDate(new Date('2026-12-03T16:00:00Z')), '2026-12-04');
+});
+
+test('수집: SK세븐 진행(302) → 종료 페이지, 원문·이미지 보관, 다시 실행하면 요청 없음', async () => {
+  const arc = mkdtempSync(join(tmpdir(), 'arc-'));
+  const calls = [];
+  const routes = { [SK_ING]: { status: 302 }, [SK_END]: { body: ACTIVE_SK7, type: 'text/html;charset=UTF-8' }, [SK_IMG]: { body: new Uint8Array([137, 80, 78, 71, 1, 2, 3]), type: 'image/png' } };
+  const now = () => new Date('2026-12-03T10:00:00Z');
+  const recs = [{ slug: 'sk7mobile', extId: 'abc', startDate: '2026-11-06', endDate: '2026-11-10' }];
+  const r1 = await runOfficial({ archiveDir: arc, records: recs, gapMs: 0, imageGapMs: 0, fetchImpl: fakeFetch(routes, calls), now });
+  assert.deepEqual(calls, [`GET ${SK_ING}`, `GET ${SK_END}`, `GET ${SK_IMG}`]);
+  assert.equal(r1.ok.length, 1);
+  assert.equal(r1.images.saved, 1);
+  const res = JSON.parse(readFileSync(join(arc, 'official', 'sk7mobile', 'abc.json'), 'utf8'));
+  assert.equal(res.status, 'ok');
+  assert.equal(res.url, SK_END);
+  assert.equal(res.read.conditions.find((c) => c.type === 'usage').spec.window_days, 90);
+  assert.equal(readdirSync(join(arc, 'snapshots', 'official', 'sk7mobile', 'abc')).length, 1);
+  assert.ok(existsSync(join(arc, 'snapshots', 'official-img', 'sk7mobile')));
+  calls.length = 0;
+  const r2 = await runOfficial({ archiveDir: arc, records: recs, gapMs: 0, imageGapMs: 0, fetchImpl: fakeFetch(routes, calls), now });
+  assert.equal(r2.picked, 0);
+  assert.deepEqual(calls, []);
+  // 21시간 뒤: 진행 중 회차라 다시 확인, 내용 같으면 원문 새로 저장 안 함, 이미지도 다시 안 받음
+  const r3 = await runOfficial({ archiveDir: arc, records: recs, gapMs: 0, imageGapMs: 0, fetchImpl: fakeFetch(routes, calls), now: () => new Date('2026-12-04T07:00:00Z') });
+  assert.equal(r3.picked, 1);
+  assert.equal(calls.filter((c) => c.includes('.png')).length, 0);
+  assert.equal(readdirSync(join(arc, 'snapshots', 'official', 'sk7mobile', 'abc')).length, 1);
+});
+
+test('수집: 접속 실패는 지난 읽기 결과를 지우지 않음, 읽기 실패는 원문 보관 + 사유', async () => {
+  const arc = mkdtempSync(join(tmpdir(), 'arc-'));
+  const calls = [];
+  const recs = [{ slug: 'sk7mobile', extId: 'abc', startDate: '2026-12-01', endDate: '2026-12-31' }];
+  await runOfficial({ archiveDir: arc, records: recs, gapMs: 0, imageGapMs: 0, imageBudget: 0, fetchImpl: fakeFetch({ [SK_ING]: { body: ACTIVE_SK7, type: 'text/html' } }, calls), now: () => new Date('2026-12-03T10:00:00Z') });
+  const r2 = await runOfficial({ archiveDir: arc, records: recs, gapMs: 0, fetchImpl: fakeFetch({}, calls), now: () => new Date('2026-12-04T10:00:00Z') });
+  assert.equal(r2.fetchFail.length, 1);
+  const res = JSON.parse(readFileSync(join(arc, 'official', 'sk7mobile', 'abc.json'), 'utf8'));
+  assert.equal(res.status, 'ok');
+  assert.equal(res.lastStatus, 'fetch_fail');
+  assert.ok(res.read);
+  const sum = officialSummary({ slug: 'sk7mobile', startDate: '2026-12-01', endDate: '2026-12-31' }, res);
+  assert.match(officialBadge({ officialRead: sum }).text, /최근 재시도 실패/);
+
+  const arc2 = mkdtempSync(join(tmpdir(), 'arc-'));
+  const r3 = await runOfficial({ archiveDir: arc2, records: recs, gapMs: 0, fetchImpl: fakeFetch({ [SK_ING]: { body: '<html>점검 중</html>', type: 'text/html' } }, []), now: () => new Date('2026-12-03T10:00:00Z') });
+  assert.equal(r3.readFail.length, 1);
+  const res3 = JSON.parse(readFileSync(join(arc2, 'official', 'sk7mobile', 'abc.json'), 'utf8'));
+  assert.equal(res3.status, 'read_fail');
+  assert.equal(readdirSync(join(arc2, 'snapshots', 'official', 'sk7mobile', 'abc')).length, 1);
+  assert.equal(officialSummary({ slug: 'sk7mobile' }, res3).status, 'read_fail');
+});
+
+test('수집: 헬로는 JSON을 POST로(행사 번호만 보냄)', async () => {
+  const arc = mkdtempSync(join(tmpdir(), 'arc-'));
+  const seen = [];
+  const fetchImpl = async (url, init) => {
+    seen.push({ url, method: init.method, body: init.body });
+    if (url.endsWith('ajaxEventDetail.do')) return new Response(HELLO_JSON, { headers: { 'content-type': 'application/json;charset=UTF-8' } });
+    return new Response('x', { status: 404, headers: { 'content-type': 'image/png' } });
+  };
+  const r = await runOfficial({ archiveDir: arc, records: [{ slug: 'hellomobile', extId: '586', startDate: '2026-12-02', endDate: '2026-12-10' }], gapMs: 0, imageGapMs: 0, fetchImpl, now: () => new Date('2026-12-03T10:00:00Z') });
+  assert.equal(r.ok.length, 1);
+  assert.equal(seen[0].method, 'POST');
+  assert.equal(seen[0].body, 'idxOfEvent=586&newPage=&eventGubun=00&status=Y');
+  assert.equal(r.images.failed, 1); // 이미지 실패는 기록만
+});

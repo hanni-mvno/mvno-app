@@ -95,6 +95,27 @@ input:disabled,select:disabled{background:#f1f3f6;color:var(--sub)}
 .clist .raw{font-size:.8rem;color:var(--sub);margin:.15rem 0 0 1.65rem;overflow-wrap:anywhere}
 .clist select{margin:.35rem 0 0 1.65rem;width:auto;min-width:8rem;font-size:.9rem;padding:.35rem 2.3rem .35rem .6rem}
 
+/* 출처·공식(W4) */
+.srcs{display:flex;flex-wrap:wrap;gap:.3rem;margin:.35rem 0 .1rem}
+.srcs .badge{white-space:normal;text-align:left}
+.clist .src{flex:none}
+.clist .raw b{font-weight:650;color:var(--ink);margin-right:.25rem}
+.clist details{margin:.15rem 0 0 1.65rem}
+.clist details summary{min-height:1.8rem;font-size:.8rem;font-weight:600}
+.clist details .raw{margin-left:0}
+.usagebox{border-top:1px solid var(--line);padding-top:.2rem;margin-top:.2rem}
+.usagebox .row input{max-width:8rem}
+.usagebox .unit{font-weight:650}
+.offsec{margin-top:.6rem}
+.offsec h3{font-size:.85rem;margin:0 0 .2rem}
+.offsec ul{margin:0;padding-left:1.1rem;font-size:.82rem;color:var(--sub)}
+.offsec li{overflow-wrap:anywhere;margin:.1rem 0}
+.offsec .imgs{display:flex;flex-wrap:wrap;gap:.35rem;padding:0;list-style:none}
+.offsec .imgs a{font-size:.8rem;padding:.25rem .6rem;border:1px solid #bccbdc;border-radius:.5rem;text-decoration:none;background:#f6f9fd}
+.kindbtn{border:1px solid #bccbdc;background:#f6f9fd;color:var(--accent-d);border-radius:.5rem;padding:.1rem .5rem;font-size:.82rem;font-weight:700;white-space:nowrap;min-height:1.9rem}
+.kindbtn.edited{border-color:var(--accent);background:var(--soft)}
+.kindcands{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}
+
 /* 혜택 */
 .grp{font-size:.85rem;margin:.7rem 0 .2rem;padding:.15rem .5rem;border-radius:.4rem;display:inline-block}
 .grp.ok{background:var(--okbg);color:var(--ok)}

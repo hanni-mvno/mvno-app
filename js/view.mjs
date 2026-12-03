@@ -3,6 +3,7 @@
 import { parseWon, clean } from '../lib/interpret/text.mjs';
 import { matchPlan } from '../lib/match.mjs';
 import { buildSchedule, windowDeadline } from '../lib/schedule.mjs';
+import { suggestKind } from '../lib/official/read.mjs';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -20,7 +21,7 @@ export function toMatchEvent(record) {
  * @param {number} planIndex
  * @param {{activationDate?: string|null, today?: string|null, decisions?: Record<string, boolean>}} [opt]
  */
-export function computeMatch(record, planIndex, { activationDate = null, today = null, decisions = {} } = {}) {
+export function computeMatch(record, planIndex, { activationDate = null, today = null, decisions = {}, usageDays = null, kinds = null } = {}) {
   const act = activationDate && DATE_RE.test(activationDate) ? activationDate : null;
   const m = matchPlan(toMatchEvent(record), planIndex);
   const rows = m.rows.map((r) => {
@@ -32,14 +33,17 @@ export function computeMatch(record, planIndex, { activationDate = null, today =
       autoChecked: r.checked, checked: saved === null ? r.checked : saved, decided: saved !== null,
       amount: { raw: r.benefit.amount.raw, value: r.benefit.amount.value, unit: r.benefit.amount.unit, medium: r.benefit.amount.medium, total: r.benefit.amount.totalValue },
       kindRaw: record.benefits[r.index]?.kind || '',
+      kind: kinds ? kinds[r.index] ?? null : null,
       payoutRaw: r.benefit.payout.raw, countRaw: r.benefit.count.raw, variable: r.benefit.variable,
       schedule,
     };
   });
   const deadlines = [];
   if (act) {
-    for (const c of record.conditions || []) {
-      if (c.type === 'usage' && c.spec?.window_days) deadlines.push({ raw: c.raw, ...windowDeadline(act, c.spec.window_days, { today }) });
+    const days = Number(usageDays);
+    if (Number.isInteger(days) && days > 0) deadlines.push({ raw: `사용량 기간 ${days}일`, days, ...windowDeadline(act, days, { today }) });
+    else for (const c of record.conditions || []) {
+      if (c.type === 'usage' && c.spec?.window_days) deadlines.push({ raw: c.raw, days: c.spec.window_days, ...windowDeadline(act, c.spec.window_days, { today }) });
     }
   }
   return { plan: m.plan, summary: m.summary, rows, deadlines };
@@ -65,9 +69,9 @@ export function buildMonths(rows) {
   const lastClosed = picked.filter((r) => !r.schedule.open).flatMap((r) => r.schedule.rounds.map((rd) => rd.month)).filter(Boolean).sort().at(-1);
   for (const r of picked) {
     for (const rd of r.schedule.rounds) {
-      add(rd.month ?? rd.rel ?? '미상', `${r.name} — ${rd.text}`, rd.amount, rd.unit);
+      add(rd.month ?? rd.rel ?? '미상', `${r.kind ? `${r.kind} · ` : ''}${r.name} — ${rd.text}`, rd.amount, rd.unit);
       if (r.schedule.open && rd.month && lastClosed) {
-        for (let mo = nextMonth(rd.month); mo <= lastClosed; mo = nextMonth(mo)) add(mo, `${r.name} — 매월 계속(종료 미정)`, rd.amount, rd.unit);
+        for (let mo = nextMonth(rd.month); mo <= lastClosed; mo = nextMonth(mo)) add(mo, `${r.kind ? `${r.kind} · ` : ''}${r.name} — 매월 계속(종료 미정)`, rd.amount, rd.unit);
       }
     }
   }
@@ -78,7 +82,7 @@ export function buildMonths(rows) {
 const OTHER_LABEL = { exclusive: '중복 불가', signup_deadline: '가입·개통 기한', expiry: '유효기간', medium_exception: '지급수단 예외', channel: '개통 경로', apply: '응모', choose_gift: '사은품 선택' };
 
 /** 마케팅 동의 문장인지(동의 후보 중 사은품 지급과 직결되는 것) */
-export const isMarketingConsent = (c) => c.type === 'consent' && /마케팅|광고\s*수신|혜택\s*정보/.test(clean(c.raw || ''));
+export const isMarketingConsent = (c) => c.type === 'consent' && (c.spec?.kind === 'marketing' || /마케팅|광고\s*수신|혜택\s*정보/.test(clean(c.raw || '')));
 
 /** 펼쳐 둘 핵심 조건: 사용량 발생·마케팅 동의·회선 유지(+코드·인원 조건) */
 export const isMainCondition = (c) => c.type === 'usage' || isMarketingConsent(c) || ['retention', 'code', 'group_threshold'].includes(c.type);
@@ -88,11 +92,14 @@ export function conditionTitle(c) {
     const s = c.spec || {};
     const items = (s.any_of || s.all_of || s.unknown || []).map((i) => (i.metric === 'voice' ? `음성 ${i.min}분` : `데이터 ${i.min}${i.unit}`));
     const join = s.any_of ? ' 또는 ' : s.all_of ? ' 그리고 ' : ' ? ';
-    return `사용량 발생: ${items.join(join)}${s.from_round ? ` (M+${s.from_round}회차부터)` : ''}${s.window_days ? `, ${s.window_days}일 이내` : ''}`;
+    return `사용량 발생: ${items.join(join)}${s.from_round ? ` (M+${s.from_round}회차부터)` : ''}${s.window_days ? `, ${s.window_days}일 이내` : ''}${s.includes_suspension ? '(정지 기간 포함)' : ''}`;
   }
   if (isMarketingConsent(c)) return '마케팅 수신 동의';
   if (c.type === 'consent') return '동의';
-  if (c.type === 'retention') return '회선 유지';
+  if (c.type === 'retention') {
+    const ev = c.spec?.events?.length ? `: ${c.spec.events.join('·')} 시 제외` : '';
+    return `회선 유지${ev}${c.spec?.suspension_once_excluded ? '(정지 1회도 제외)' : ''}`;
+  }
   if (c.type === 'code') return c.spec?.code ? `코드 입력: ${c.spec.code}` : '코드 입력';
   if (c.type === 'group_threshold') return `인원 조건: ${Number(c.spec?.min_people).toLocaleString('ko-KR')}명`;
   if (c.type === 'other') return OTHER_LABEL[c.spec?.kind] ?? '기타';
@@ -108,4 +115,85 @@ export function filterIndex(events, { q = '', slug = '', onlyKeys = null } = {})
     const hay = clean(`${e.title} ${e.carrier} ${(e.codes || []).join(' ')}`).toLowerCase();
     return words.every((w) => hay.includes(w));
   });
+}
+
+// ── 쌀먹 + 공식 조건 합치기(W4) ──
+/** 같은 종류끼리 짝짓는 열쇠. 짝이 없으면 null */
+export function conditionCategory(c) {
+  if (c.type === 'usage') return 'usage';
+  if (isMarketingConsent(c)) return 'marketing';
+  if (c.type === 'retention') return 'retention';
+  if (c.type === 'code' && c.spec?.code) return `code:${clean(c.spec.code).replace(/\s+/g, '')}`;
+  return null;
+}
+
+/** 공식 읽기 결과가 쓸 만한지: 'ok'(같은 기간) | 'other'(다른 회차) | null */
+export function officialState(record) {
+  const o = record.officialRead;
+  if (!o || o.status !== 'ok' || !Array.isArray(o.conditions)) return null;
+  return o.periodMatch === 'different' ? 'other' : 'ok';
+}
+
+/**
+ * 받기 위한 조건 목록: 쌀먹 조건과 공식 조건을 같은 종류끼리 합친다.
+ * key: 쌀먹은 기존과 같은 순번('0','1'…, 저장된 체크 유지), 공식만 있는 것은 'o0','o1'…
+ * 공식이 다른 회차(기간이 안 겹침)면 합치지 않고 '공식(다른 회차)'로 따로 보여 준다.
+ * @returns {{key: string, cond: object, source: '쌀먹'|'공식'|'둘 다', otherEdition: boolean, main: boolean, raws: {from: string, raw: string, heading: string}[]}[]}
+ */
+export function mergeConditions(record) {
+  const items = (record.conditions || []).map((c, i) => ({ key: String(i), cond: c, source: '쌀먹', otherEdition: false, raws: [{ from: '쌀먹', raw: c.raw, heading: c.heading || '' }] }));
+  const st = officialState(record);
+  if (st) {
+    (record.officialRead.conditions || []).forEach((c, j) => {
+      const cat = conditionCategory(c);
+      const raws = [{ from: '공식', raw: c.raw, heading: c.heading || '' }, ...(c.related || []).map((r) => ({ from: '공식', raw: r.raw, heading: r.heading || '' }))];
+      const mate = st === 'ok' && cat ? items.find((it) => it.source === '쌀먹' && conditionCategory(it.cond) === cat) : null;
+      if (mate) {
+        mate.source = '둘 다';
+        mate.raws.push(...raws);
+        if (cat === 'usage') mate.daysFrom = mate.cond.spec?.window_days ? '쌀먹' : c.spec?.window_days ? '공식' : null;
+        if (cat === 'usage') mate.cond = { ...mate.cond, spec: { ...c.spec, ...mate.cond.spec, ...(mate.cond.spec?.window_days ? {} : c.spec?.window_days ? { window_days: c.spec.window_days } : {}), ...(c.spec?.includes_suspension ? { includes_suspension: true } : {}) } };
+        if (cat === 'retention') mate.cond = { ...mate.cond, spec: { ...mate.cond.spec, ...c.spec } };
+        if (cat === 'marketing') mate.cond = { ...mate.cond, spec: { ...mate.cond.spec, kind: 'marketing', required: true } };
+      } else {
+        items.push({ key: `o${j}`, cond: c, source: '공식', otherEdition: st === 'other', raws });
+      }
+    });
+  }
+  return items.map((it) => ({ ...it, main: isMainCondition(it.cond) }));
+}
+
+/** 사용량 기간(일) 기본값: 쌀먹 → 같은 회차 공식 순. 다른 회차 공식 값은 hint로만 */
+export function usageDaysDefault(items) {
+  const u = items.filter((it) => it.cond.type === 'usage');
+  const own = u.find((it) => !it.otherEdition && it.cond.spec?.window_days);
+  const other = u.find((it) => it.otherEdition && it.cond.spec?.window_days);
+  return {
+    days: own ? own.cond.spec.window_days : null,
+    from: own ? own.daysFrom ?? (own.source === '공식' ? '공식' : '쌀먹') : null,
+    hint: !own && other ? `다른 회차 공식 글자: ${other.cond.spec.window_days}일` : null,
+    hasUsage: u.length > 0,
+  };
+}
+
+/** 혜택 종류: 하니 님이 고친 값 > 자동 제안(공식 글자는 같은 회차일 때만 씀) */
+export function benefitKind(record, index, edited = {}) {
+  const b = record.benefits[index];
+  if (!b) return { label: '기타', source: '기본', candidates: [], officialOther: [], edited: false };
+  const st = officialState(record);
+  const sug = suggestKind(b, st === 'ok' ? record.officialRead : null);
+  const own = edited && Object.prototype.hasOwnProperty.call(edited, index) ? String(edited[index] || '').trim() : '';
+  return own ? { ...sug, label: own, source: '직접 수정', edited: true, suggested: sug.label } : { ...sug, edited: false, suggested: sug.label };
+}
+
+/** 공식 출처 표시 한 줄 */
+export function officialBadge(record, fmtTime = (x) => x) {
+  const o = record.officialRead;
+  if (!o) return { text: '공식: 아직 안 읽음', cls: 'gray' };
+  if (o.status === 'none') return { text: '공식: 웹 페이지 없음(모듈 없음)', cls: 'gray' };
+  if (o.status === 'pending') return { text: '공식: 아직 안 읽음', cls: 'gray' };
+  if (o.status !== 'ok') return { text: `공식: ${o.status === 'read_fail' ? '읽기 실패' : '접속 실패'}${o.lastError ? ` — ${o.lastError}` : ''}`, cls: 'warnb' };
+  const fail = o.lastStatus && o.lastStatus !== 'ok' ? ` · 최근 재시도 실패(${o.lastError || o.lastStatus})` : '';
+  if (o.periodMatch === 'different') return { text: `공식: 다른 회차(${o.start ?? '?'}~${o.end ?? '?'}) ${fmtTime(o.readAt)} 읽음${fail}`, cls: 'warnb' };
+  return { text: `공식 ✔ ${fmtTime(o.readAt)} 읽음${fail}`, cls: fail ? 'warnb' : 'okb' };
 }

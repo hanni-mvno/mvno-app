@@ -19,7 +19,7 @@ test('sw.js VERSION = shell.mjs APP_VERSION', () => {
 test('서비스워커 캐시 목록의 파일이 모두 있음 + lib·js 모듈이 빠짐없이 들어 있음', () => {
   const files = [...read('sw.js').matchAll(/'\.\/([^']*)'/g)].map((m) => m[1]).filter(Boolean);
   for (const f of files) assert.ok(existsSync(join(ROOT, f)), f);
-  const need = ['js', 'lib', 'lib/interpret'].flatMap((d) => readdirSync(join(ROOT, d)).filter((n) => /\.m?js$/.test(n)).map((n) => `${d}/${n}`));
+  const need = ['js', 'lib', 'lib/interpret', 'lib/official'].flatMap((d) => readdirSync(join(ROOT, d)).filter((n) => /\.m?js$/.test(n)).map((n) => `${d}/${n}`));
   for (const f of need) assert.ok(files.includes(f), `캐시 목록에 없음: ${f}`);
 });
 
