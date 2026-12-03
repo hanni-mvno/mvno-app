@@ -1,0 +1,225 @@
+// 쌀먹 계산 숫자(F-1): 파서가 표·요약·사은품 줄을 읽고, 해석기가 월 평균(쌀먹/친구초대 제외)·네이버페이를 계산한다.
+// 실제 쌀먹 페이지 보관본(29건·175행)으로 하는 검사는 비공개 저장소 tests/profit-real.test.mjs에 있다.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { parseEventPage } from '../lib/parse-ssalmuk.mjs';
+import { interpretSummary, indexSummary, parseSigned, parseHold, readGiftLines, isNaverPay, mediumOfLine } from '../lib/interpret/profit.mjs';
+import { buildRecord, buildIndex } from '../collector/record.mjs';
+import { applyListView, ssBadges, ssOf, planNumbers, signed, DEFAULT_THRESHOLD } from '../js/view.mjs';
+
+const URL = 'https://ssalmuk.life/events/hellomobile/9999/2026-11-01';
+const tr = (cls, name, nums) => `<tr${cls ? ` class="${cls}"` : ''}><td class="plan-name" title="${name}">${name}</td>${nums.map((n) => `<td class="num"><span class="plan-metric">${n}</span></td>`).join('')}</tr>`;
+
+/** 쌀먹 상세 페이지 모양(요약 칸·요금제 표·내장 계산 자료)을 줄인 가짜 페이지 */
+function page({ rows, sumHold = '8', giftTotal = '300,000원', lines, profit = '+100,000원 · 쌀먹', monthly = '+12,500원', options = null, catalog = '' }) {
+  return `<!doctype html><html><head><title>쌀먹 테스트</title></head><body>
+  <article class="event"><div class="event-top"><strong>테스트 행사</strong><span class="badge">헬로모바일 · 만료</span></div>
+  <div class="meta">2026-11-01 ~ 2026-11-16</div></article>
+  <table class="catalog"><tbody>${catalog}</tbody></table>
+  <div class="summary" id="summary"><div>유지</div><div><strong id="sum-hold">${sumHold}</strong>개월</div>
+    <div class="num" id="sum-fee">200,000원</div>
+    <div class="num" id="sum-gift">${giftTotal}<div class="gift-note">${lines.map((l) => `<div>${l}</div>`).join('')}</div></div>
+    <div class="profit verdict-ssalmeok" id="sum-profit">${profit}</div>
+    <div class="num profit" id="sum-monthly">${monthly}</div></div>
+  <table class="plan-peak" id="plan-peak-table"><thead><tr><th class="plan-name">요금제</th><th class="num">월요금</th><th class="num">유지</th><th class="num">총요금</th><th class="num">총사은품</th><th class="num">순이익</th></tr></thead><tbody>${rows.join('\n')}</tbody></table>
+  ${options ? `<script>\n(function () {\n const optionsByPlan = ${JSON.stringify(options)};\n const x = 1;\n})();\n</script>` : ''}
+  </body></html>`;
+}
+const cat = (name, kind, amount = '10,000', count = '6') => `<tr><td>${name}</td><td>M+1</td><td>${amount}</td><td>${count}</td><td>—</td><td>공통</td><td>${kind}</td></tr>`;
+
+const LINES_A = ['공통 가입 사은품 (1회) 10,000원 x 2개월', '요금제 타임딜 프로모션코드 사은품 #3 45,000원 x 6개월', '요금제 친구추천 피추천인 사은품 (1회) 10,000원 x 1개월'];
+const FULL = page({
+  rows: [
+    tr('plan-best', 'A 요금제', ['25,000', '8개월', '200,000', '300,000', '+100,000']),
+    tr('', 'B 요금제', ['30,000', '6개월', '180,000', '210,000', '+30,000']),
+  ],
+  lines: LINES_A,
+  options: {
+    'A 요금제': { 8: { gift_monthly_lines: LINES_A, monthly_profit: 12500, profit: 100000 } },
+    'B 요금제': { 6: { gift_monthly_lines: ['공통 가입 사은품 (1회) 10,000원 x 2개월', '요금제 친구추천 피추천인 사은품 (1회) 10,000원 x 1개월'], monthly_profit: 5000, profit: 30000 } },
+  },
+  catalog: cat('가입 사은품 (1회)', '상품권') + cat('타임딜 프로모션코드 사은품 #3', '네이버페이', '45,000') + cat('친구추천 피추천인 사은품 (1회)', '상품권'),
+});
+
+test('파서: 요금제별 표 전체 행·1위 표시·요약 칸·사은품 줄을 원문 글자로 읽음', () => {
+  const p = parseEventPage(FULL, URL);
+  assert.equal(p.parserVersion, 'ssalmuk-2');
+  assert.deepEqual(p.warnings.filter((w) => !/유의사항/.test(w)), []); // 가짜 페이지에는 유의사항이 없어 그 경고만 남음
+  assert.equal(p.summary.rows.length, 2);
+  assert.equal(p.summary.rows[0].best, true);
+  assert.equal(p.summary.rows[1].best, false);
+  assert.equal(p.summary.rows[0].profitRaw, '+100,000');
+  assert.equal(p.summary.holdRaw, '8');
+  assert.equal(p.summary.giftTotalRaw, '300,000원');
+  assert.equal(p.summary.monthlyRaw, '+12,500원');
+  assert.deepEqual(p.summary.giftLines, LINES_A);
+  // 1위는 화면의 사은품 줄, 다른 요금제는 내장 계산 자료의 줄
+  assert.deepEqual(p.summary.rows[0].giftLines, LINES_A);
+  assert.equal(p.summary.rows[1].giftLines.length, 2);
+});
+
+test('해석: 쌀먹 월 평균 12,500 / 친구초대 제외 11,250 / 네이버페이는 종류 칸으로 알아봄(이름에는 없음)', () => {
+  const p = parseEventPage(FULL, URL);
+  const r = interpretSummary(p.summary, p.benefits);
+  assert.deepEqual(r.warnings, []);
+  assert.equal(r.best.name, 'A 요금제');
+  assert.equal(r.best.hold, 8);
+  assert.equal(r.best.monthlyFull, 12500);
+  assert.equal(r.best.friend, 10000);
+  assert.equal(r.best.monthly, 11250); // (100,000 − 10,000) ÷ 8
+  assert.equal(r.best.naverPay, 270000); // 45,000 × 6 — '타임딜 프로모션코드 사은품 #3'은 종류 칸이 네이버페이
+  const b = r.rows[1];
+  assert.equal(b.monthlyFull, 5000);
+  assert.equal(b.monthly, 3333); // (30,000 − 10,000) ÷ 6 = 3,333.3
+  assert.equal(b.naverPay, 0);
+});
+
+test('기록·목록: record.summary에 원문 글자, index.ss에 작은 숫자', () => {
+  const p = parseEventPage(FULL, URL);
+  const rec = buildRecord(p, { fetchedAt: '2026-12-03T00:00:00Z', lastmod: null, contentSha: 'x' });
+  assert.equal(rec.source.parserVersion, 'ssalmuk-2');
+  assert.equal(rec.summary.rows.length, 2);
+  assert.equal(rec.summary.rows[0].giftLines.length, 3);
+  const idx = buildIndex([rec]);
+  assert.deepEqual(idx.events[0].ss, { plan: 'A 요금제', hold: 8, profit: 100000, monthlyFull: 12500, monthly: 11250, friend: 10000, naverPay: 270000, warn: 0 });
+  // 개인정보·원문 전체는 기록에 없음(숫자 글자와 사은품 줄뿐)
+  assert.equal(JSON.stringify(rec).includes('<table'), false);
+});
+
+test('쌀먹 표시 월 평균과 우리 나눗셈이 다르면 쌀먹 표시값을 쓰고 경고', () => {
+  const p = parseEventPage(page({ rows: [tr('plan-best', 'A 요금제', ['25,000', '8개월', '200,000', '300,000', '+100,000'])], lines: LINES_A, monthly: '+12,400원' }), URL);
+  const r = interpretSummary(p.summary, p.benefits);
+  assert.equal(r.best.monthlyFull, 12400);
+  assert.ok(r.warnings.some((w) => /쌀먹 표시 월 평균/.test(w)));
+});
+
+test('사은품 줄 합계가 총사은품과 다르면 값은 그대로 두고 경고(KT 1828 사례: 10,000원 차이)', () => {
+  const p = parseEventPage(page({ rows: [tr('plan-best', 'A 요금제', ['25,000', '8개월', '200,000', '310,000', '+110,000'])], lines: LINES_A, giftTotal: '310,000원', profit: '+110,000원 · 쌀먹', monthly: '+13,750원' }), URL);
+  const r = interpretSummary(p.summary, p.benefits);
+  assert.equal(r.best.monthlyFull, 13750);
+  assert.equal(r.best.monthly, 12500); // (110,000 − 10,000) ÷ 8
+  assert.ok(r.warnings.some((w) => /10,000원 다름/.test(w)));
+});
+
+test('친구초대로 보이는 줄을 읽지 못하면 제외 계산을 하지 않음(monthly=null), 쌀먹 값은 유지', () => {
+  const p = parseEventPage(page({ rows: [tr('plan-best', 'A 요금제', ['25,000', '8개월', '200,000', '300,000', '+100,000'])], lines: [...LINES_A.slice(0, 2), '요금제 친구초대 피추천인 사은품 (월 최대 만원)'] }), URL);
+  const r = interpretSummary(p.summary, p.benefits);
+  assert.equal(r.best.monthlyFull, 12500);
+  assert.equal(r.best.monthly, null);
+  assert.ok(r.warnings.some((w) => /제외 계산을 못 함/.test(w)));
+  const b = ssBadges(indexSummary({ summary: p.summary, benefits: p.benefits }));
+  assert.equal(b[0].cls, 'warnb');
+});
+
+test('요금제 표·요약이 없으면 summary=null + 경고(없는 숫자를 지어내지 않음)', () => {
+  const p = parseEventPage('<html><body><article class="event"><div class="event-top"><strong>제목</strong></div></article></body></html>', URL);
+  assert.equal(p.summary, null);
+  assert.ok(p.warnings.some((w) => /쌀먹 계산 숫자를 읽지 못함/.test(w)));
+  assert.equal(interpretSummary(null).ok, false);
+  assert.equal(indexSummary({ summary: null, benefits: [] }), null);
+});
+
+test('내장 계산 자료가 깨졌거나 모양이 다르면: 1위 요금제만 계산, 나머지는 제외 계산 불가', () => {
+  const html = FULL.replace(/const optionsByPlan = [\s\S]*?\};\n/, 'const optionsByPlan = {깨짐;\n');
+  const p = parseEventPage(html, URL);
+  assert.ok(p.warnings.some((w) => /내장 계산 자료/.test(w)));
+  const r = interpretSummary(p.summary, p.benefits);
+  assert.equal(r.best.monthly, 11250);
+  assert.equal(r.rows[1].giftLines === null || r.rows[1].monthly === null, true);
+  assert.equal(r.rows[1].monthly, null);
+});
+
+test('숫자·줄 해석 도구', () => {
+  assert.equal(parseSigned('+91,500원 · 쌀먹'), 91500);
+  assert.equal(parseSigned('-13,500'), -13500);
+  assert.equal(parseSigned('−5,000'), -5000);
+  assert.equal(parseSigned('—'), null);
+  assert.equal(parseHold('11개월'), 11);
+  assert.equal(parseHold('0개월'), null);
+  const g = readGiftLines(['공통 가입 사은품 (1회) 10,000원 x 2개월', '요금제 친구초대 피추천인 M마켓 포인트 5,000원 x 6개월', '요금제 이상한 줄']);
+  assert.equal(g.sum, 50000);
+  assert.equal(g.friend, 30000);
+  assert.deepEqual(g.unparsed, ['요금제 이상한 줄']);
+  assert.equal(g.friendUnknown, false);
+});
+
+test('네이버페이 판별: 이름(Npay·N페이 포함)과 종류 칸, KT PAY쿠폰 이름만으로는 아님', () => {
+  assert.equal(isNaverPay('웰컴 리워드 Npay 포인트 #2 (1회)'), true);
+  assert.equal(isNaverPay('혜택 N페이 (7GB+)'), true);
+  assert.equal(isNaverPay('블랙프라이데이 네이버페이 (1회)'), true);
+  assert.equal(isNaverPay('PAY쿠폰 5000P'), false);
+  assert.equal(isNaverPay('Hmall 적립금'), false);
+  const benefits = [{ name: '타임딜 프로모션코드 사은품 #3', kind: '네이버페이' }, { name: '같은 이름', kind: '쿠폰' }, { name: '같은 이름', kind: '네이버페이' }];
+  assert.equal(mediumOfLine('타임딜 프로모션코드 사은품 #3', benefits), '네이버페이');
+  assert.equal(mediumOfLine('같은 이름', benefits), null); // 종류가 갈리면 단정하지 않음
+  assert.equal(mediumOfLine('없는 이름', benefits), null);
+});
+
+test('친구초대 네이버페이는 네이버페이 합계에서도 뺌', () => {
+  const g = readGiftLines(['요금제 친구추천 피추천인 네이버페이 #2 10,000원 x 6개월', '요금제 네이버페이 #1 20,000원 x 6개월']);
+  assert.equal(g.naverPay, 120000);
+  assert.equal(g.friend, 60000);
+});
+
+// ── 화면: 거르기·정렬·표시 ──
+const ev = (key, startDate, ss) => ({ key, startDate, ...(ss ? { ss } : {}) });
+const ss = (monthly, monthlyFull = monthly, naverPay = 0, extra = {}) => ({ plan: 'p', hold: 8, profit: 0, monthlyFull, monthly, friend: monthlyFull - monthly, naverPay, warn: 0, ...extra });
+const EVS = [
+  ev('a', '2026-11-01', ss(20000, 25000, 100000)),
+  ev('b', '2026-11-05', ss(14999, 20000)),
+  ev('c', '2026-11-09', ss(15000)),
+  ev('d', '2026-11-12'), // 숫자 없음
+  ev('e', '2026-11-15', ss(null, 16000, 0)), // 친구초대 제외 계산 못 함 — 쌀먹 표시값이 기준 이상
+  ev('f', '2026-11-20', ss(30000, 30000, 50000)),
+];
+
+test('거르기: 기준은 친구초대 제외 월 평균 이상(경계 15,000 포함), 숫자 없는 행사는 판단 불가라 숨기지 않고 개수를 알림', () => {
+  const v = applyListView(EVS, { minOnly: true });
+  assert.deepEqual(v.events.map((e) => e.key), ['a', 'c', 'd', 'e', 'f']);
+  assert.equal(v.hiddenLow, 1);
+  assert.equal(v.noNumber, 1);
+  assert.equal(applyListView(EVS, { minOnly: true, threshold: 20000 }).events.map((e) => e.key).join(''), 'adf');
+  assert.equal(applyListView(EVS, {}).events.length, 6);
+});
+
+test('거르기: 내가 검토·확정한 행사는 기준과 관계없이 항상 보임', () => {
+  const v = applyListView(EVS, { minOnly: true, npayOnly: true, keep: new Set(['b', 'd']) });
+  assert.deepEqual(v.events.map((e) => e.key), ['a', 'b', 'd', 'f']);
+  assert.equal(applyListView(EVS, { minOnly: true, keep: new Set(['b']) }).events.some((e) => e.key === 'b'), true);
+});
+
+test('거르기: 네이버페이만', () => {
+  assert.deepEqual(applyListView(EVS, { npayOnly: true }).events.map((e) => e.key), ['a', 'f']);
+});
+
+test('정렬: 월 평균 높은 순(친구초대 제외), 숫자 없는 행사는 맨 뒤', () => {
+  const keys = applyListView(EVS, { sort: 'avg' }).events.map((e) => e.key);
+  assert.deepEqual(keys, ['f', 'a', 'e', 'c', 'b', 'd']);
+  assert.deepEqual(applyListView(EVS, { sort: 'date' }).events.map((e) => e.key), ['a', 'b', 'c', 'd', 'e', 'f']);
+});
+
+test('표시: 기준 이상이면 초록, 쌀먹 값과 다르면 쌀먹 값도, 네이버페이·경고 표시', () => {
+  const b = ssBadges(ss(20000, 25000, 100000, { warn: 1 }), DEFAULT_THRESHOLD);
+  assert.equal(b[0].text, '월 +20,000원');
+  assert.equal(b[0].cls, 'okb');
+  assert.equal(b[1].text, '쌀먹 +25,000 · 8개월');
+  assert.equal(b[2].text, '네이버페이 100,000원');
+  assert.equal(b[3].text, '⚠ 숫자 확인');
+  assert.equal(ssBadges(ss(9000, 9000), DEFAULT_THRESHOLD)[0].cls, 'gray');
+  assert.equal(ssBadges(ss(9000, 9000), 8000)[0].cls, 'okb');
+  assert.equal(ssBadges(ss(-1830, 11770))[0].text, '월 −1,830원');
+  assert.deepEqual(ssBadges(null), []);
+  assert.equal(signed(0), '0');
+  assert.equal(signed(null), '');
+});
+
+test('ssOf: 목록의 ss 우선, 없으면 행사 기록에서 계산(붙여넣기·확정본)', () => {
+  const p = parseEventPage(FULL, URL);
+  const rec = buildRecord(p, { fetchedAt: 'x', lastmod: null, contentSha: 'x' });
+  assert.equal(ssOf({ ss: { monthly: 1 } }, rec).monthly, 1);
+  assert.equal(ssOf({}, rec).monthly, 11250);
+  assert.equal(ssOf({}, null), null);
+  const nums = planNumbers(rec);
+  assert.equal(nums.rows.length, 2);
+  assert.equal(planNumbers({ summary: null }), null);
+});

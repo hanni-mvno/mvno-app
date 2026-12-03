@@ -85,6 +85,19 @@ input:disabled,select:disabled{background:#f1f3f6;color:var(--sub)}
 .links{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 .2rem}
 .links a{font-size:.82rem;padding:.3rem .65rem;border:1px solid #bccbdc;border-radius:.5rem;text-decoration:none;background:#f6f9fd}
 
+/* 쌀먹 숫자(F-1) */
+.numbox{margin-top:.6rem;padding:.2rem .1rem;border-top:1px dashed var(--line)}
+.numbox>summary{font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ntab{border-collapse:collapse;width:100%;font-size:.78rem;font-variant-numeric:tabular-nums}
+.ntab th,.ntab td{padding:.3rem .4rem;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.ntab th:first-child,.ntab td:first-child{text-align:left;white-space:normal;min-width:9rem}
+.ntab tr.sel td{background:var(--soft);font-weight:650}
+.ntab td.pos{color:var(--ok);font-weight:650}
+.ntab td.neg{color:var(--sub)}
+.listctl{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+input.num{width:7.5rem;text-align:right}
+
 /* 조건 */
 .clist,.blist,.mlist{list-style:none;margin:0;padding:0}
 .clist li{padding:.55rem 0;border-top:1px solid var(--line)}

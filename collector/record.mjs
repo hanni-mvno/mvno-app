@@ -4,6 +4,7 @@ import { conditionsFromNotices, detectGroupThreshold } from '../lib/interpret/co
 import { officialLinks } from './official-link.mjs';
 import { periodMatch } from '../lib/official/read.mjs';
 import { hasOfficialModule } from '../lib/official/carriers.mjs';
+import { indexSummary } from '../lib/interpret/profit.mjs';
 
 export const RECORD_SCHEMA = 1;
 
@@ -28,6 +29,12 @@ export function buildRecord(parsed, meta) {
     plans: parsed.plans.map((p) => ({ name: p.name, priceRaw: p.priceRaw || '', holdingRaw: p.holdingRaw || '' })),
     benefits: parsed.benefits.map((b) => ({ name: b.name, kind: b.kind || '', amount: b.amount || '', count: b.count || '', total: b.total || '', payout: b.payout || '', targets: b.targets || [] })),
     notices: parsed.notices.map((n) => ({ heading: n.heading, text: n.text })),
+    // 쌀먹 계산 숫자(F-1): 요금제별 표·요약 칸·사은품 줄의 원문 글자. 숫자 해석은 lib/interpret/profit.mjs. 읽지 못했으면 null
+    summary: parsed.summary ? {
+      rows: parsed.summary.rows.map((r) => ({ name: r.name, feeRaw: r.feeRaw, holdRaw: r.holdRaw, feeTotalRaw: r.feeTotalRaw, giftTotalRaw: r.giftTotalRaw, profitRaw: r.profitRaw, best: Boolean(r.best), giftLines: r.giftLines ?? null })),
+      holdRaw: parsed.summary.holdRaw, feeTotalRaw: parsed.summary.feeTotalRaw, giftTotalRaw: parsed.summary.giftTotalRaw,
+      giftLines: parsed.summary.giftLines, profitRaw: parsed.summary.profitRaw, monthlyRaw: parsed.summary.monthlyRaw,
+    } : null,
     conditions: [
       ...conditionsFromNotices(parsed.notices).map((c) => ({ type: c.type, spec: c.spec, raw: c.raw, heading: c.heading })),
       ...parsed.benefits.map((b) => detectGroupThreshold(b.name)).filter(Boolean).map((g) => ({ type: g.type, spec: g.spec, raw: g.raw, heading: '혜택 이름' })),
@@ -39,9 +46,11 @@ export function buildRecord(parsed, meta) {
 /** 행사 기록 목록 → 앱 첫 화면용 목록(작게) */
 export function buildIndex(records, inSitemap = new Set(), { today = null, revs = null } = {}) {
   const events = records
-    .map((r) => ({
+    .map((r) => ({ r, ss: indexSummary(r) }))
+    .map(({ r, ss }) => ({
       key: r.key, slug: r.slug, carrier: r.carrier, title: r.title, startDate: r.startDate, endDate: r.endDate,
       codes: r.codes, plans: r.plans.length, benefits: r.benefits.length,
+      ...(ss ? { ss } : {}),
       inSitemap: inSitemap.has(r.key), fetchedAt: r.source.fetchedAt,
       ...(r.officialRead ? { official: r.officialRead.status, officialActive: Boolean(today && r.officialRead.status === 'ok' && (r.officialRead.currentEnd ?? r.officialRead.end) && (r.officialRead.currentEnd ?? r.officialRead.end) >= today), officialMatch: r.officialRead.periodMatch ?? null, officialCurrent: r.officialRead.currentStart ? `${r.officialRead.currentStart}~${r.officialRead.currentEnd ?? ''}` : null } : {}),
       ...(revs?.get(r.key) ? { rev: revs.get(r.key) } : {}),

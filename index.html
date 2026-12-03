@@ -30,6 +30,13 @@
         <input id="q" type="search" placeholder="행사 이름·통신사·코드 검색" autocomplete="off" aria-label="검색">
         <div id="carrierChips" class="chips" role="group" aria-label="통신사"></div>
         <label class="check"><input id="onlyMine" type="checkbox"> 내가 검토·확정한 행사만</label>
+        <label class="check"><input id="minOnly" type="checkbox"> <span id="minOnlyText">월 평균 15,000원 이상만</span></label>
+        <label class="check"><input id="npayOnly" type="checkbox"> 네이버페이 주는 행사만</label>
+        <label class="f" for="sortSel">정렬</label>
+        <select id="sortSel" aria-label="정렬">
+          <option value="date">최신 행사 순</option>
+          <option value="avg">월 평균 높은 순(친구초대 제외)</option>
+        </select>
       </div>
       <p id="listInfo" class="hint pad"></p>
       <ul id="eventList" class="elist"></ul>
@@ -64,6 +71,11 @@
           <p id="evMeta" class="hint"></p>
           <div id="evSources" class="srcs"></div>
           <div id="evLinks" class="links"></div>
+          <details id="numBox" class="numbox" hidden>
+            <summary id="numSum"></summary>
+            <p id="numNote" class="hint"></p>
+            <div class="tablewrap"><table id="numTable" class="ntab"></table></div>
+          </details>
           <div class="grid2">
             <div>
               <label class="f" for="plan">가입한 요금제</label>

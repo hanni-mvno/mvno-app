@@ -2,7 +2,7 @@
 // 화면에 넣는 값은 모두 textContent(el 도우미)로 넣는다.
 import { Store } from './store.mjs';
 import { $, el, toast, modal, banner, registerSW, checkUpdate, APP_VERSION } from './shell.mjs';
-import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions, usageDaysDefault, benefitKind, officialBadge } from './view.mjs';
+import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions, usageDaysDefault, benefitKind, officialBadge, applyListView, ssBadges, ssOf, planNumbers, signed, DEFAULT_THRESHOLD } from './view.mjs';
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { DEFAULT_MODELS, isKeyShape, maskKey, keyKind, testConnection, testImageUrl } from './ai.mjs';
 import { buildRecord } from '../collector/record.mjs';
@@ -12,6 +12,8 @@ const S = {
   reviews: {}, pasted: {},
   records: new Map(),
   q: '', slug: '', onlyMine: false,
+  // 행사 찾기 기준(F-1): 월 평균 15,000원 이상(친구초대 제외) 기본 켬. 폰 안(Store 'prefs')에 저장
+  prefs: { minOnly: true, npayOnly: false, sort: 'date', threshold: DEFAULT_THRESHOLD },
   key: null, record: null, match: null,
 };
 const WIDE = matchMedia('(min-width: 700px)');
@@ -22,6 +24,7 @@ const fmtTime = (iso) => (iso ? new Date(iso).toLocaleString('ko-KR', { month: '
 // ── 저장 ──
 const saveReviews = () => Store.set('reviews', S.reviews).catch(() => toast('저장 실패 — 저장 공간을 확인하세요'));
 const savePasted = () => Store.set('pasted', S.pasted).catch(() => toast('저장 실패 — 저장 공간을 확인하세요'));
+const savePrefs = () => Store.set('prefs', S.prefs).catch(() => toast('저장 실패 — 저장 공간을 확인하세요'));
 function reviewOf(key) {
   if (!S.reviews[key]) S.reviews[key] = { key, status: 'draft', planIndex: 0, activationDate: '', decisions: {}, condChecks: {}, groupStatus: {}, kinds: {}, usageDays: '', updatedAt: null };
   const rv = S.reviews[key];
@@ -74,11 +77,11 @@ function allEvents() {
   const known = new Set(S.index.events.map((e) => e.key));
   const pastedItems = Object.values(S.pasted)
     .filter((r) => !known.has(r.key))
-    .map((r) => ({ key: r.key, slug: r.slug, carrier: r.carrier, title: r.title, startDate: r.startDate, endDate: r.endDate, codes: r.codes, pasted: true, inSitemap: false, fetchedAt: r.source.fetchedAt }));
+    .map((r) => ({ key: r.key, slug: r.slug, carrier: r.carrier, title: r.title, startDate: r.startDate, endDate: r.endDate, codes: r.codes, ss: ssOf({}, r), pasted: true, inSitemap: false, fetchedAt: r.source.fetchedAt }));
   // 공개 목록에서 빠진(종료 후 7개월 지난) 행사라도 확정한 것은 폰의 확정본으로 계속 보여 준다
   const kept = Object.values(S.reviews)
     .filter((v) => v.status === 'confirmed' && v.record && !known.has(v.key) && !S.pasted[v.key])
-    .map((v) => ({ key: v.key, slug: v.record.slug, carrier: v.record.carrier, title: v.record.title, startDate: v.record.startDate, endDate: v.record.endDate, codes: v.record.codes, archived: true, inSitemap: true, fetchedAt: v.record.source?.fetchedAt }));
+    .map((v) => ({ key: v.key, slug: v.record.slug, carrier: v.record.carrier, title: v.record.title, startDate: v.record.startDate, endDate: v.record.endDate, codes: v.record.codes, ss: ssOf({}, v.record), archived: true, inSitemap: true, fetchedAt: v.record.source?.fetchedAt }));
   return [...pastedItems, ...kept, ...S.index.events].sort((a, b) => b.startDate.localeCompare(a.startDate));
 }
 
@@ -89,8 +92,20 @@ function renderChips() {
   $('carrierChips').replaceChildren(chip('', '전체'), ...slugs.map(([s, c]) => chip(s, c)));
 }
 function renderList() {
-  const events = filterIndex(allEvents(), { q: S.q, slug: S.slug, onlyKeys: S.onlyMine ? new Set(Object.keys(S.reviews)) : null });
-  $('listInfo').textContent = `행사 ${events.length}건 · 목록 ${S.indexFrom}${S.indexAt ? ` (${fmtTime(S.indexAt)} 확인)` : ''}`;
+  const found = filterIndex(allEvents(), { q: S.q, slug: S.slug, onlyKeys: S.onlyMine ? new Set(Object.keys(S.reviews)) : null });
+  // 목록 어디에도 쌀먹 숫자가 없으면(수집기가 아직 채우기 전) 거르지 않고 모두 보여 준다
+  const anyNumbers = S.index.events.some((e) => e.ss);
+  const { sort, threshold } = S.prefs;
+  const minOnly = S.prefs.minOnly && anyNumbers;
+  const npayOnly = S.prefs.npayOnly && anyNumbers;
+  const view = applyListView(found, { minOnly, npayOnly, sort, threshold, keep: new Set(Object.keys(S.reviews)) });
+  const events = view.events;
+  const hidden = [
+    minOnly && view.hiddenLow ? `기준 미만 ${view.hiddenLow}` : null,
+    npayOnly && view.hiddenNpay ? `네이버페이 없음 ${view.hiddenNpay}` : null,
+  ].filter(Boolean);
+  const noNum = minOnly && view.noNumber ? ` · 쌀먹 숫자 없는 ${view.noNumber}건은 거르지 않고 표시` : '';
+  $('listInfo').textContent = `행사 ${events.length}건${hidden.length ? ` (숨김: ${hidden.join(' · ')})` : ''}${noNum}${anyNumbers ? '' : ' · 쌀먹 숫자는 다음 수집 때 채워집니다'} · 목록 ${S.indexFrom}${S.indexAt ? ` (${fmtTime(S.indexAt)} 확인)` : ''}`;
   const now = Date.now();
   $('eventList').replaceChildren(...events.map((e) => {
     const rv = S.reviews[e.key];
@@ -98,6 +113,8 @@ function renderList() {
     if (rv?.status === 'confirmed') badges.push(el('span', { class: 'badge okb', text: '✔ 확정' }));
     else if (rv) badges.push(el('span', { class: 'badge gray', text: '검토 중' }));
     else if (e.fetchedAt && now - Date.parse(e.fetchedAt) < 2 * 864e5) badges.push(el('span', { class: 'badge new', text: '새로' }));
+    if (!e.ss && anyNumbers) badges.push(el('span', { class: 'badge gray', text: '쌀먹 숫자 없음', title: '이 행사는 쌀먹 숫자를 읽지 못했습니다 — 행사 상세·쌀먹 원문에서 확인' }));
+    for (const b of ssBadges(e.ss, threshold)) badges.push(el('span', { class: `badge ${b.cls}`, text: b.text, title: b.title }));
     if (e.officialActive) badges.push(el('span', { class: 'badge okb', text: e.officialMatch === 'different' && e.officialCurrent ? `공식에 새 회차 진행 중(${e.officialCurrent.replace(/\d{4}-/g, '')})` : '공식 진행 중' }));
     if (e.archived) badges.push(el('span', { class: 'badge gray', text: '목록 보관 기간 지남 — 확정본' }));
     if (e.pasted) badges.push(el('span', { class: 'badge gray', text: '붙여넣기' }));
@@ -124,6 +141,7 @@ async function openEvent(key, fromList = false) {
     S.key = key;
     // 확정본은 그대로 쓰되, 공식 요지가 없는 확정본(W3 이전 확정)은 지금 받은 공식 요지를 참고로 붙인다
     S.record = rv?.status === 'confirmed' && rv.record ? (rv.record.officialRead ? rv.record : { ...rv.record, officialRead: live.officialRead }) : live;
+    if (!S.record.summary && live.summary) S.record = { ...S.record, summary: live.summary };
     $('evChanged').hidden = !(rv?.status === 'confirmed' && rv.record && live.source?.contentSha && rv.record.source?.contentSha !== live.source.contentSha);
     renderEvent();
     renderList();
@@ -137,6 +155,34 @@ function renderStatus() {
   const confirmed = rv?.status === 'confirmed';
   $('evStatus').textContent = confirmed ? `✔ 확정 ${fmtTime(rv.confirmedAt)}` : rv ? '검토 중(자동 저장)' : '미검토';
   $('evStatus').className = `badge ${confirmed ? 'okb' : 'gray'}`;
+}
+
+/** 요금제별 쌀먹 숫자(1위 요금제 + 표). 선택한 요금제 행을 강조 */
+function renderNumbers() {
+  const box = $('numBox');
+  const nums = planNumbers(S.record);
+  if (!nums) { box.hidden = false; box.open = false; $('numSum').textContent = '쌀먹 숫자: 읽지 못함 — 쌀먹 원문에서 직접 확인'; $('numNote').textContent = ''; $('numTable').replaceChildren(); return; }
+  box.hidden = false;
+  const b = nums.best;
+  const selName = S.record.plans[Number($('plan').value || 0)]?.name ?? null;
+  $('numSum').textContent = b
+    ? `쌀먹 1위 ${b.name} · ${b.hold}개월 · 월 ${signed(b.monthly ?? b.monthlyFull)}원${b.monthly !== null && b.friend > 0 ? ` (친구초대 제외 · 쌀먹 ${signed(b.monthlyFull)})` : ''}${b.naverPay > 0 ? ` · 네이버페이 ${won(b.naverPay)}원` : ''}`
+    : '쌀먹 1위 요금제를 찾지 못함';
+  const notes = ['월 평균 = 순이익 ÷ 유지 개월(쌀먹과 같은 방식). 친구초대·추천 혜택은 실제로 받기 어려워 뺀 값을 따로 보여 줍니다.', ...nums.warnings];
+  $('numNote').textContent = notes.join(' / ');
+  const th = (t) => el('th', { text: t });
+  const head = el('tr', {}, th('요금제'), th('월요금'), th('유지'), th('쌀먹 월 평균'), th('친구초대 제외'), th('네이버페이'));
+  const rows = nums.rows.map((x) => {
+    const m = x.monthly;
+    return el('tr', { class: selName !== null && x.name === selName ? 'sel' : '' },
+      el('td', { text: `${x.best ? '★ ' : ''}${x.name}` }),
+      el('td', { text: won(x.fee) }),
+      el('td', { text: x.hold ? `${x.hold}개월` : '' }),
+      el('td', { class: x.monthlyFull >= S.prefs.threshold ? 'pos' : 'neg', text: signed(x.monthlyFull) }),
+      el('td', { class: m === null ? '' : m >= S.prefs.threshold ? 'pos' : 'neg', text: m === null ? '계산 불가' : signed(m) }),
+      el('td', { text: x.naverPay > 0 ? won(x.naverPay) : x.naverPay === 0 ? '—' : '?' }));
+  });
+  $('numTable').replaceChildren(el('thead', {}, head), el('tbody', {}, rows));
 }
 
 function renderEvent() {
@@ -168,6 +214,7 @@ function renderEvent() {
   $('act').disabled = confirmed;
   $('confirmBtn').hidden = confirmed;
   $('unconfirmBtn').hidden = !confirmed;
+  renderNumbers();
   renderConditions();
   renderOfficial();
   runMatch();
@@ -334,6 +381,7 @@ function onPlanOrDate() {
   if (v.planIndex !== planIndex) { v.planIndex = planIndex; v.decisions = {}; }
   v.activationDate = $('act').value || '';
   touch(v);
+  renderNumbers();
   runMatch();
   renderList();
 }
@@ -420,6 +468,26 @@ async function restoreFrom(text) {
     { label: '불러오기', cls: 'danger', fn: async () => { S.reviews = data.reviews; S.pasted = data.pasted || {}; await saveReviews(); await savePasted(); toast('불러왔습니다'); renderChips(); renderList(); if (S.key) openEvent(S.key); } },
   ]);
 }
+function thresholdRow() {
+  const inp = el('input', { id: 'thr', type: 'number', class: 'num', inputmode: 'numeric', min: '0', step: '1000', value: String(S.prefs.threshold), 'aria-label': '월 평균 기준(원)' });
+  inp.addEventListener('change', () => {
+    const n = Math.round(Number(inp.value));
+    if (!Number.isFinite(n) || n < 0 || n > 1000000) { inp.value = String(S.prefs.threshold); toast('0 이상 숫자로 입력하세요'); return; }
+    S.prefs.threshold = n;
+    savePrefs();
+    syncListControls();
+    renderList();
+    if (S.record) renderNumbers();
+    toast(`기준을 ${won(n)}원으로 바꿨습니다`);
+  });
+  return el('div', { class: 'row' }, el('label', { class: 'f', for: 'thr', text: '월 평균 기준' }), inp, el('span', { class: 'unit', text: '원' }));
+}
+function syncListControls() {
+  $('minOnly').checked = S.prefs.minOnly;
+  $('npayOnly').checked = S.prefs.npayOnly;
+  $('sortSel').value = S.prefs.sort;
+  $('minOnlyText').textContent = `월 평균 ${won(S.prefs.threshold)}원 이상만(친구초대 제외)`;
+}
 async function openSettings() {
   const persisted = await Store.persisted();
   const kv = (k, v) => el('div', { class: 'kv' }, el('span', { text: k }), el('b', { text: v }));
@@ -436,6 +504,8 @@ async function openSettings() {
         const r = await checkUpdate();
         toast({ applying: '새 버전을 적용합니다', installing: '새 버전을 받는 중입니다', latest: '최신 버전입니다', offline: '인터넷 연결을 확인하세요', unsupported: '이 화면에서는 확인할 수 없습니다' }[r]);
       } })),
+    el('div', { class: 'setsec' }, el('h3', { text: '행사 찾기 기준' }), thresholdRow(),
+      el('p', { class: 'hint', text: '쌀먹 1위 요금제의 월 평균(순이익 ÷ 유지 개월)에서 친구초대·추천 혜택을 뺀 값으로 비교합니다. 내가 검토·확정한 행사는 기준과 관계없이 항상 보입니다.' })),
     await aiSection(),
     el('div', { class: 'setsec' }, el('h3', { text: '저장' }),
       kv('저장 방식', { indexeddb: '폰 안(IndexedDB)', localstorage: '폰 안(localStorage)', memory: '임시(창 닫으면 사라짐)' }[Store.mode()]),
@@ -565,8 +635,16 @@ async function start() {
   if (mode === 'memory') banner('store', '이 브라우저에서는 저장이 되지 않습니다. 창을 닫으면 검토 내용이 사라집니다.');
   S.reviews = (await Store.get('reviews')) || {};
   S.pasted = (await Store.get('pasted')) || {};
+  const savedPrefs = (await Store.get('prefs')) || {};
+  S.prefs = {
+    minOnly: typeof savedPrefs.minOnly === 'boolean' ? savedPrefs.minOnly : S.prefs.minOnly,
+    npayOnly: typeof savedPrefs.npayOnly === 'boolean' ? savedPrefs.npayOnly : S.prefs.npayOnly,
+    sort: savedPrefs.sort === 'avg' ? 'avg' : 'date',
+    threshold: Number.isFinite(savedPrefs.threshold) && savedPrefs.threshold >= 0 ? savedPrefs.threshold : DEFAULT_THRESHOLD,
+  };
   Store.persist();
   await loadIndex();
+  syncListControls();
   renderChips();
   renderList();
   $('topStatus').textContent = S.indexFrom.startsWith('불러오기 실패') ? '목록 오류' : '';
@@ -574,6 +652,9 @@ async function start() {
 
   $('q').addEventListener('input', () => { S.q = $('q').value; renderList(); });
   $('onlyMine').addEventListener('change', () => { S.onlyMine = $('onlyMine').checked; renderList(); });
+  $('minOnly').addEventListener('change', () => { S.prefs.minOnly = $('minOnly').checked; savePrefs(); renderList(); });
+  $('npayOnly').addEventListener('change', () => { S.prefs.npayOnly = $('npayOnly').checked; savePrefs(); renderList(); });
+  $('sortSel').addEventListener('change', () => { S.prefs.sort = $('sortSel').value === 'avg' ? 'avg' : 'date'; savePrefs(); renderList(); });
   $('plan').addEventListener('change', onPlanOrDate);
   $('act').addEventListener('change', onPlanOrDate);
   $('usageDays').addEventListener('change', onUsageDays);

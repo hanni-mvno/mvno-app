@@ -4,12 +4,12 @@
 //       → archive/records 전체를 app/data로 동기화 + 목록(index.json) → 공개 데이터 개인정보 검사
 // 원칙: 요청 간격 지킴, 재시도 없음, 실패는 기록만(다음 정기 실행에서 20시간 지난 실패만 다시 시도).
 import { createHash } from 'node:crypto';
-import { gzipSync } from 'node:zlib';
+import { gzipSync, gunzipSync } from 'node:zlib';
 import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, appendFileSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
-import { parseEventPage, validateEventUrl, ParseError } from '../lib/parse-ssalmuk.mjs';
+import { parseEventPage, validateEventUrl, ParseError, PARSER_VERSION } from '../lib/parse-ssalmuk.mjs';
 import { parseSitemap } from './sitemap.mjs';
 import { buildRecord, buildIndex, officialSummary } from './record.mjs';
 import { runOfficial, officialResultPath, officialKey, officialSummaryText, kstDate, monthsBefore } from './official.mjs';
@@ -44,6 +44,33 @@ function listJson(dir) {
     const abs = join(dir, name.name);
     if (name.isDirectory()) out.push(...listJson(abs));
     else if (name.name.endsWith('.json')) out.push(abs);
+  }
+  return out;
+}
+
+/**
+ * 파서 버전이 바뀌었을 때(예: ssalmuk-1 → 2): 비공개 저장소에 보관한 쌀먹 원문(HTML)에서 기록을 다시 만든다.
+ * 쌀먹에 다시 요청하지 않는다. 원문이 없거나 본문 해시가 다르거나 읽지 못하면 옛 기록을 그대로 둔다(건너뜀 사유를 돌려줌).
+ * fetchedAt·lastmod·contentSha는 옛 기록 값을 유지한다(같은 원문이므로).
+ */
+export function reparseRecords(archiveDir) {
+  const out = { redone: [], skipped: [] };
+  for (const p of listJson(join(archiveDir, 'records'))) {
+    const rec = readJson(p, null);
+    if (!rec?.source || rec.source.parserVersion === PARSER_VERSION) continue;
+    const dir = join(archiveDir, 'snapshots', 'ssalmuk', rec.slug, rec.extId, rec.startDate);
+    const names = existsSync(dir) ? readdirSync(dir).filter((n) => n.endsWith('.html.gz')).sort() : [];
+    const want = names.find((n) => rec.source.contentSha && n.endsWith(`_${rec.source.contentSha.slice(0, 8)}.html.gz`));
+    if (!want) { out.skipped.push(`${rec.key} — 이 기록에 맞는 보관 원문이 없음`); continue; }
+    try {
+      const parsed = parseEventPage(gunzipSync(readFileSync(join(dir, want))).toString('utf8'), rec.source.url);
+      if (sha256(parsed.contentText ?? '') !== rec.source.contentSha) { out.skipped.push(`${rec.key} — 본문 해시가 달라 건너뜀`); continue; }
+      writeJson(p, buildRecord(parsed, { fetchedAt: rec.source.fetchedAt, lastmod: rec.source.lastmod, contentSha: rec.source.contentSha }));
+      out.redone.push(rec.key);
+    } catch (e) {
+      if (!(e instanceof ParseError)) throw e;
+      out.skipped.push(`${rec.key} — 읽기 실패: ${e.message}`);
+    }
   }
   return out;
 }
@@ -125,6 +152,8 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
   state.lastRunAt = now().toISOString();
   writeJson(statePath, state);
 
+  // 파서 버전이 바뀌었으면 보관 원문으로 기록을 다시 만든다(재수집 아님)
+  report.reparsed = reparseRecords(archiveDir);
   const records = listJson(join(archiveDir, 'records')).map((p) => JSON.parse(readFileSync(p, 'utf8')));
 
   // 공식 페이지(W4): 이번에 새로 받거나 바뀐 행사 + 아직 안 읽은 행사 + 진행 중 회차(20시간마다)
@@ -164,6 +193,8 @@ export function summaryText(r) {
   ];
   const sec = (title, list) => (list.length ? ['', `### ${title}`, ...list.map((x) => `- ${x}`)] : []);
   lines.push(...sec('새로 저장', r.created), ...sec('내용 바뀜', r.updated), ...sec('실패', r.failed));
+  if (r.reparsed?.redone.length) lines.push(`- 파서 버전이 바뀌어 보관 원문으로 기록을 다시 만든 행사: ${r.reparsed.redone.length}건(쌀먹 재요청 없음)`);
+  if (r.reparsed?.skipped.length) lines.push(...sec('다시 만들지 못한 기록(옛 기록 유지)', r.reparsed.skipped));
   if (r.listDropped) lines.push(`- 앱 목록 보관 기간(종료 후 ${LIST_KEEP_MONTHS}개월) 지나 목록에서 뺀 행사: ${r.listDropped}건(비공개 기록은 그대로)`);
   if (r.official) lines.push(officialSummaryText(r.official));
   if (r.privacy.length) lines.push('', '### ⚠️ 개인정보 모양 글자 발견 — 공개 저장소에 올리지 않음', ...r.privacy.map((h) => `- ${h.file}:${h.line} ${h.name}`));

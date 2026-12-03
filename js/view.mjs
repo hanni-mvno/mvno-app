@@ -4,6 +4,7 @@ import { parseWon, clean } from '../lib/interpret/text.mjs';
 import { matchPlan } from '../lib/match.mjs';
 import { buildSchedule, windowDeadline } from '../lib/schedule.mjs';
 import { suggestKind } from '../lib/official/read.mjs';
+import { indexSummary, interpretSummary } from '../lib/interpret/profit.mjs';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -198,4 +199,66 @@ export function officialBadge(record, fmtTime = (x) => x) {
   if (o.periodMatch === 'different') return { text: `공식 페이지는 같은 주소에 지금 ${md(o.start)}~${md(o.end)} 회차를 보여 줌(지난 내용은 덮어써짐) — 이 행사(${md(record.startDate)}~${md(record.endDate)})와 기간이 달라 참고만${fail}`, cls: 'warnb' };
   const newer = o.currentStart && o.currentStart !== o.start ? ` · 공식에 새 회차 ${md(o.currentStart)}~${md(o.currentEnd)} 있음` : '';
   return { text: `공식 ✔ 이 회차 ${fmtTime(o.readAt)} 읽음${newer}${fail}`, cls: fail ? 'warnb' : 'okb' };
+}
+
+// ── 쌀먹 숫자(F-1): 월 평균 표시·거르기·정렬 ──
+/** 하니 님 기준(12-03): 월 평균 15,000원 이상이 쌀먹. 설정에서 바꿈 */
+export const DEFAULT_THRESHOLD = 15000;
+export const signed = (n) => (n === null || n === undefined ? '' : `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toLocaleString('ko-KR')}`);
+
+/** 목록 항목의 쌀먹 숫자: 목록(index.json)의 ss 우선, 없으면 행사 기록(summary)에서 계산 */
+export const ssOf = (item, record = null) => item?.ss ?? (record ? indexSummary(record) : null);
+
+/** 목록 한 줄에 붙일 표시. 기준 비교는 '친구초대 제외' 월 평균으로 한다 */
+export function ssBadges(ss, threshold = DEFAULT_THRESHOLD) {
+  if (!ss) return [];
+  const out = [];
+  if (ss.monthly !== null && ss.monthly !== undefined) {
+    out.push({ text: `월 ${signed(ss.monthly)}원`, cls: ss.monthly >= threshold ? 'okb' : 'gray', title: '친구초대·추천 혜택을 뺀 월 평균(쌀먹 1위 요금제 기준)' });
+    out.push({ text: ss.friend > 0 ? `쌀먹 ${signed(ss.monthlyFull)} · ${ss.hold}개월` : `${ss.hold}개월`, cls: 'gray', title: ss.friend > 0 ? `쌀먹이 보여 주는 월 평균(친구초대 ${ss.friend.toLocaleString('ko-KR')}원 포함)` : '쌀먹 유지 개월' });
+  } else {
+    out.push({ text: `월 ${signed(ss.monthlyFull)}원(쌀먹)`, cls: 'warnb', title: '친구초대 제외 계산을 못 함 — 쌀먹 표시값' });
+  }
+  if (ss.naverPay > 0) out.push({ text: `네이버페이 ${ss.naverPay.toLocaleString('ko-KR')}원`, cls: 'okb', title: '1위 요금제에서 네이버페이로 받는 합계(친구초대 제외)' });
+  if (ss.warn > 0) out.push({ text: '⚠ 숫자 확인', cls: 'warnb', title: '쌀먹 숫자 검산에서 걸린 것이 있음 — 행사 상세에서 확인' });
+  return out;
+}
+
+/**
+ * 목록 거르기·정렬.
+ * - minOnly: 친구초대 제외 월 평균이 기준 미만인 행사를 숨긴다. 숫자가 없는 행사는 판단할 수 없으므로 숨기지 않고
+ *   그대로 보여 주며(쌀먹 페이지 모양이 바뀌어 읽기 실패해도 좋은 행사를 놓치지 않게), 개수(noNumber)를 알려 준다.
+ *   친구초대 제외를 계산하지 못한 행사(monthly 없음)는 쌀먹 표시값으로 비교한다.
+ * - npayOnly: 네이버페이를 주는 행사만.
+ * - keep: 내가 검토·확정한 행사는 거르기에서 빼고 항상 보여 준다.
+ * - sort 'avg': 친구초대 제외 월 평균 높은 순(숫자 없는 행사는 맨 뒤), 'date': 받은 순서 그대로.
+ */
+export function applyListView(events, { minOnly = false, npayOnly = false, sort = 'date', threshold = DEFAULT_THRESHOLD, keep = new Set() } = {}) {
+  let noNumber = 0;
+  let hiddenLow = 0;
+  let hiddenNpay = 0;
+  let out = events.filter((e) => {
+    if (keep.has(e.key)) return true;
+    const ss = e.ss ?? null;
+    if (minOnly) {
+      if (!ss) noNumber++;
+      else {
+        const v = ss.monthly ?? ss.monthlyFull;
+        if (v === null || v === undefined || v < threshold) { hiddenLow++; return false; }
+      }
+    }
+    if (npayOnly && !(ss?.naverPay > 0)) { hiddenNpay++; return false; }
+    return true;
+  });
+  if (sort === 'avg') {
+    const val = (e) => e.ss?.monthly ?? e.ss?.monthlyFull ?? Number.NEGATIVE_INFINITY;
+    out = [...out].sort((a, b) => val(b) - val(a) || b.startDate.localeCompare(a.startDate));
+  }
+  return { events: out, noNumber, hiddenLow, hiddenNpay };
+}
+
+/** 행사 상세의 '요금제별 쌀먹 숫자' 표 자료. 숫자가 없으면 null */
+export function planNumbers(record) {
+  const r = interpretSummary(record?.summary, record?.benefits ?? []);
+  return r.ok && r.rows.length ? r : null;
 }
