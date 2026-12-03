@@ -5,11 +5,14 @@
 export const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 /** 기본 모델 순서: 404(없는 모델)면 다음으로. 2026-12 공식 문서 기준(새 프로젝트 권장 3.5 Flash-Lite·3.8 Flash) */
 export const DEFAULT_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.1-flash-lite'];
-const KEY_RE = /^[A-Za-z0-9_-]{20,100}$/;
+// 옛 키 AIza…(39자) + 새 인증 키 AQ.…(마침표 포함, 2026년부터 AI Studio 기본)
+const KEY_RE = /^[A-Za-z0-9_.-]{20,200}$/;
 
 export const isKeyShape = (k) => KEY_RE.test(String(k ?? '').trim());
 /** 화면 표시용: 앞 4자·뒤 4자만 */
 export const maskKey = (k) => (k && k.length > 8 ? `${k.slice(0, 4)}…${k.slice(-4)}` : '없음');
+/** 키 종류 표시: AQ.(새 인증 키) / AIza(옛 키) */
+export const keyKind = (k) => (/^AQ\./.test(k || '') ? '새 형식(AQ.)' : /^AIza/.test(k || '') ? '옛 형식(AIza)' : '형식 미상');
 
 export class AiError extends Error {
   constructor(kind, message, status = null) { super(message); this.kind = kind; this.status = status; }

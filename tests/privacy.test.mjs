@@ -16,6 +16,7 @@ test('검사기가 위험한 모양을 잡아냄', () => {
   assert.equal(scanText(`번호 ${phone.replace(/-/g, '')}`).length, 1);
   assert.equal(scanText(rrn).length, 1);
   assert.equal(scanText(key).length, 1);
+  assert.equal(scanText('AQ' + '.' + 'Ab' + 'z'.repeat(40)).length, 1);
   assert.equal(scanText('고객센터 1588-0000, 요금 10,200원, 2026-11-08').length, 0);
 });
 

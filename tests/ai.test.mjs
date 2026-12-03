@@ -1,7 +1,7 @@
 // Gemini 연결 모듈 — 가짜 fetch로만 검사(실제 키·네트워크 안 씀). 키 예시는 저장소에 남지 않게 실행 중에 조립한다.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { generate, testConnection, testImageUrl, isKeyShape, maskKey, mimeOf, DEFAULT_MODELS, AiError } from '../js/ai.mjs';
+import { generate, testConnection, testImageUrl, isKeyShape, maskKey, keyKind, mimeOf, DEFAULT_MODELS, AiError } from '../js/ai.mjs';
 
 const KEY = 'AI' + 'za' + 'T'.repeat(35);
 const ok = (text) => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text }] } }] }), { status: 200 });
@@ -11,6 +11,10 @@ test('키 모양·가리기·MIME', () => {
   assert.equal(isKeyShape(KEY), true);
   assert.equal(isKeyShape('짧음'), false);
   assert.equal(isKeyShape(' ' + KEY + ' '), true);
+  const AQ = 'AQ' + '.' + 'Ab' + 'x'.repeat(40) + '-y_z';
+  assert.equal(isKeyShape(AQ), true); // 새 인증 키 형식(마침표 포함)
+  assert.equal(keyKind(AQ), '새 형식(AQ.)');
+  assert.equal(keyKind(KEY), '옛 형식(AIza)');
   assert.equal(maskKey(KEY), 'AIza…TTTT');
   assert.equal(mimeOf('https://x.test/a/b.JPG?x=1'), 'image/jpeg');
   assert.equal(mimeOf('https://x.test/Slice%2072.png'), 'image/png');

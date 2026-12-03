@@ -7,6 +7,7 @@ export const PATTERNS = [
   { name: '휴대폰 번호', re: /(?<!\d)01[016789][-. ]?\d{3,4}[-. ]?\d{4}(?!\d)/ },
   { name: '주민등록번호', re: /(?<!\d)\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])-[1-4]\d{6}(?!\d)/ },
   { name: 'Google API 키', re: /AIza[0-9A-Za-z_-]{35}/ },
+  { name: 'Google 인증 키(AQ.)', re: /(?<![A-Za-z0-9])AQ\.[0-9A-Za-z_-]{30,}/ },
   { name: 'GitHub 토큰', re: /(ghp_[0-9A-Za-z]{36}|github_pat_[0-9A-Za-z_]{40,})/ },
 ];
 

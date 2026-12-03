@@ -4,7 +4,7 @@ import { Store } from './store.mjs';
 import { $, el, toast, modal, banner, registerSW, checkUpdate, APP_VERSION } from './shell.mjs';
 import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions, usageDaysDefault, benefitKind, officialBadge } from './view.mjs';
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
-import { DEFAULT_MODELS, isKeyShape, maskKey, testConnection, testImageUrl } from './ai.mjs';
+import { DEFAULT_MODELS, isKeyShape, maskKey, keyKind, testConnection, testImageUrl } from './ai.mjs';
 import { buildRecord } from '../collector/record.mjs';
 
 const S = {
@@ -482,12 +482,12 @@ async function aiSection() {
   const showStatus = (s2) => {
     const l = s2.last;
     status.textContent = !s2.key ? '키 없음 — 이미지 판독을 쓰지 않습니다(무료 OCR 후보는 준비 중).'
-      : l ? `${l.ok ? '사용 중' : '확인 실패'} · ${maskKey(s2.key)} · ${l.model || ''} · ${fmtTime(l.at)}${l.ok ? '' : ` — ${l.msg}`}`
+      : l ? `${l.ok ? '사용 중' : '확인 실패'} · ${maskKey(s2.key)}(${keyKind(s2.key)}) · ${l.model || ''} · ${fmtTime(l.at)}${l.ok ? '' : ` — ${l.msg}`}`
         : `키 저장됨 ${maskKey(s2.key)} — [확인]을 눌러 연결을 시험하세요.`;
     status.className = `hint${l && !l.ok ? ' warn' : ''}`;
   };
   showStatus(st);
-  const keyIn = el('input', { type: 'password', autocomplete: 'off', placeholder: st.key ? `저장됨 ${maskKey(st.key)} (바꾸려면 새로 입력)` : 'AIza로 시작하는 키', 'aria-label': 'Gemini API 키', spellcheck: 'false' });
+  const keyIn = el('input', { type: 'password', autocomplete: 'off', placeholder: st.key ? `저장됨 ${maskKey(st.key)} (바꾸려면 새로 입력)` : 'AQ. 또는 AIza로 시작하는 키', 'aria-label': 'Gemini API 키', spellcheck: 'false' });
   const modelSel = el('select', { 'aria-label': '모델' }, ...[MODEL_AUTO, ...DEFAULT_MODELS].map((m) => el('option', { value: m, text: m === MODEL_AUTO ? `자동(${DEFAULT_MODELS.join(' → ')})` : m })));
   modelSel.value = st.model || MODEL_AUTO;
   modelSel.addEventListener('change', async () => { const s2 = await aiState(); s2.model = modelSel.value; await Store.set('ai', s2); toast('모델을 바꿨습니다'); });
