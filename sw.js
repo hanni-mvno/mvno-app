@@ -1,0 +1,63 @@
+/* 서비스워커: 앱 파일을 폰에 저장해 인터넷 없이도 열리게 한다(여행 가계부 sw.js 구조).
+   배포할 때마다 VERSION을 올려야 새 버전이 설치된다(js/shell.mjs의 APP_VERSION과 같게).
+   행사 자료(data/)는 '인터넷 먼저, 안 되면 저장본'. 개인 자료(IndexedDB)는 건드리지 않는다. */
+const VERSION = 'w3.0.0';
+const CACHE = 'mvno-app-' + VERSION;
+const DATA_CACHE = 'mvno-app-data';
+const FILES = [
+  './', './index.html', './manifest.webmanifest', './css/app.css',
+  './js/app.js', './js/shell.mjs', './js/store.mjs', './js/view.mjs',
+  './lib/parse-ssalmuk.mjs', './lib/match.mjs', './lib/schedule.mjs',
+  './lib/interpret/amount.mjs', './lib/interpret/benefit.mjs', './lib/interpret/conditions.mjs', './lib/interpret/count.mjs',
+  './lib/interpret/payout.mjs', './lib/interpret/target.mjs', './lib/interpret/text.mjs', './lib/interpret/variable.mjs',
+  './collector/record.mjs', './collector/official-link.mjs',
+  './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
+];
+
+self.addEventListener('install', (e) => {
+  /* cache:'reload' — 브라우저 HTTP 캐시(GitHub Pages 10분)의 옛 파일이 새 버전에 섞이지 않게 */
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(FILES.map((f) =>
+    fetch(new Request(f, { cache: 'reload' })).then((r) => { if (!r.ok) throw new Error(f + ' ' + r.status); return c.put(f, r); })
+  ))));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('mvno-app-w') && k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('message', (e) => {
+  if (e.data && e.data.type === 'skip') self.skipWaiting();
+});
+
+async function dataFirst(req) {
+  const cache = await caches.open(DATA_CACHE);
+  try {
+    const res = await fetch(req);
+    if (res.ok) await cache.put(req, res.clone());
+    return res;
+  } catch (err) {
+    const hit = await cache.match(req, { ignoreSearch: true });
+    if (!hit) throw err;
+    const headers = new Headers(hit.headers);
+    headers.set('x-sw-cache', '1'); // 화면에 '저장본(오프라인)' 표시용
+    return new Response(await hit.blob(), { status: hit.status, statusText: hit.statusText, headers });
+  }
+}
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  const path = url.pathname.slice(new URL(self.registration.scope).pathname.length);
+  if (path.startsWith('data/')) { e.respondWith(dataFirst(req)); return; }
+  if (req.mode === 'navigate') {
+    e.respondWith(caches.match('./index.html').then((r) => r || fetch(req)));
+    return;
+  }
+  e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req)));
+});

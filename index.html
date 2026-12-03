@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#1f3a5f">
+  <title>알뜰폰 행사</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <button type="button" id="backBtn" class="iconbtn back" aria-label="목록으로" hidden>←</button>
+    <h1 id="topTitle">알뜰폰 행사</h1>
+    <span id="topStatus" class="small"></span>
+    <button type="button" id="settingsBtn" class="iconbtn" aria-label="설정">⚙</button>
+  </header>
+
+  <div id="banners" class="banners"></div>
+
+  <main id="panes" class="panes">
+    <!-- 왼쪽 칸: 고르기 -->
+    <section id="paneList" class="pane" aria-label="행사 목록">
+      <div class="card">
+        <input id="q" type="search" placeholder="행사 이름·통신사·코드 검색" autocomplete="off" aria-label="검색">
+        <div id="carrierChips" class="chips" role="group" aria-label="통신사"></div>
+        <label class="check"><input id="onlyMine" type="checkbox"> 내가 검토·확정한 행사만</label>
+      </div>
+      <p id="listInfo" class="hint pad"></p>
+      <ul id="eventList" class="elist"></ul>
+
+      <details class="card">
+        <summary>목록에 없는 행사: 쌀먹 페이지 붙여넣기</summary>
+        <p class="hint">쌀먹 행사 페이지를 PC 브라우저에서 열고 "페이지 소스 보기" 전체를 복사해 넣으세요. 폰에서 바로 받으려면 아래 "지금 수집" 링크에서 주소를 넣고 실행해도 됩니다(1~2분 뒤 목록에 나타남).</p>
+        <label class="f" for="pasteUrl">쌀먹 행사 주소</label>
+        <input id="pasteUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://ssalmuk.life/events/통신사/ID/시작일">
+        <label class="f" for="pasteHtml">페이지 소스(HTML)</label>
+        <textarea id="pasteHtml" rows="4" placeholder="&lt;html&gt; …"></textarea>
+        <button type="button" id="pasteBtn" class="btn block">붙여넣은 내용으로 열기</button>
+      </details>
+      <p class="hint pad">새 행사는 매일 07:17·19:17에 자동으로 채워집니다. <a id="collectLink" href="https://github.com/hanni-mvno/mvno-archive/actions/workflows/collect.yml" target="_blank" rel="noopener noreferrer">지금 수집(GitHub)</a></p>
+    </section>
+
+    <!-- 오른쪽 칸: 자세히 -->
+    <section id="paneDetail" class="pane" aria-label="행사 자세히">
+      <div id="emptyDetail" class="empty">
+        <p>왼쪽 목록에서 행사를 고르세요.</p>
+        <p class="hint">요금제를 고르면 받을 혜택과 월별 예정이 정리됩니다.</p>
+      </div>
+
+      <div id="detail" hidden>
+        <div class="card">
+          <div class="row wrap">
+            <span id="evCarrier" class="badge"></span>
+            <span id="evStatus" class="badge gray"></span>
+            <span id="evChanged" class="badge warnb" hidden>쌀먹 내용 바뀜</span>
+          </div>
+          <h2 id="evTitle" class="evtitle"></h2>
+          <p id="evMeta" class="hint"></p>
+          <div id="evLinks" class="links"></div>
+          <div class="grid2">
+            <div>
+              <label class="f" for="plan">가입한 요금제</label>
+              <select id="plan"></select>
+            </div>
+            <div>
+              <label class="f" for="act">개통일(선택)</label>
+              <input id="act" type="date">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>받기 위한 조건</h2>
+          <ul id="condMain" class="clist"></ul>
+          <details id="condMoreBox" hidden><summary id="condMoreSum"></summary><ul id="condMore" class="clist"></ul></details>
+          <p id="deadlines" class="hint warn"></p>
+        </div>
+
+        <div class="card">
+          <h2>혜택 <span id="benSummary" class="hint inline"></span></h2>
+          <h3 class="grp ok">적용</h3>
+          <ul id="listOk" class="blist"></ul>
+          <h3 class="grp unk">판단 불가 <span class="hint inline">— 원문 보고 직접 체크</span></h3>
+          <ul id="listUnk" class="blist"></ul>
+          <details><summary>미적용 <span id="noCount"></span></summary><ul id="listNo" class="blist"></ul></details>
+        </div>
+
+        <div class="card">
+          <h2>월별 예정 <span class="hint inline">— 체크한 혜택</span></h2>
+          <ul id="monthList" class="mlist"></ul>
+        </div>
+
+        <div class="card">
+          <button type="button" id="confirmBtn" class="btn block">확정 저장</button>
+          <button type="button" id="unconfirmBtn" class="btn ghost block" hidden>확정 해제(수정하려면)</button>
+          <p class="hint">검토 중인 내용은 폰에 자동 저장됩니다. 확정하면 지금 본 행사 내용을 그대로 보관해, 나중에 쌀먹 내용이 바뀌어도 확정본은 바뀌지 않습니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="box">
+      <h2 id="modalTitle"></h2>
+      <div id="modalBody"></div>
+      <div id="modalActs" class="acts"></div>
+    </div>
+  </div>
+</body>
+</html>

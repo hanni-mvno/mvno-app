@@ -5,6 +5,7 @@
 ## 구성
 | 폴더 | 내용 |
 |---|---|
+| `index.html`, `css/`, `js/`, `sw.js`, `manifest.webmanifest`, `icons/` | 웹앱 화면(홈 화면 설치·오프라인). 700px 이상 2단 |
 | `lib/` | 쌀먹 행사 페이지 읽기·혜택 해석·요금제 매칭·지급 일정 계산(순수 계산, 브라우저·Node 공용) |
 | `collector/` | 행사 수집기. 비공개 저장소 `mvno-archive`의 GitHub Actions에서 매일 2회 실행 |
 | `data/` | 수집 결과(공개 행사 정보만). 수집기가 자동으로 갱신 |
@@ -15,5 +16,7 @@
 - `npm test`의 개인정보 검사가 실패하면 올리지 않습니다.
 
 ## 실행
+- 앱 주소: https://hanni-mvno.github.io/mvno-app/ (Settings → Pages 켠 뒤)
+- 배포할 때: `sw.js`의 `VERSION`과 `js/shell.mjs`의 `APP_VERSION`을 같은 새 값으로 올린다(테스트가 확인)
 - 테스트: `npm test` (Node 22 이상, 설치할 패키지 없음)
 - 접속 시험: Actions → `W1 접속 시험` → Run workflow

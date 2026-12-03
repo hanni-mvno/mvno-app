@@ -1,0 +1,369 @@
+// 알뜰폰 행사 웹앱 — 화면 동작. 행사 자료(data/)는 공개 자료, 검토·확정 결과는 폰 안(Store)에만 저장.
+// 화면에 넣는 값은 모두 textContent(el 도우미)로 넣는다.
+import { Store } from './store.mjs';
+import { $, el, toast, modal, banner, registerSW, checkUpdate, APP_VERSION } from './shell.mjs';
+import { computeMatch, buildMonths, conditionTitle, isMainCondition, filterIndex } from './view.mjs';
+import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
+import { buildRecord } from '../collector/record.mjs';
+
+const S = {
+  index: { events: [] }, indexAt: null, indexFrom: '',
+  reviews: {}, pasted: {},
+  records: new Map(),
+  q: '', slug: '', onlyMine: false,
+  key: null, record: null, match: null,
+};
+const WIDE = matchMedia('(min-width: 700px)');
+const won = (v) => (v === null || v === undefined ? '' : Number(v).toLocaleString('ko-KR'));
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const fmtTime = (iso) => (iso ? new Date(iso).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '');
+
+// ── 저장 ──
+const saveReviews = () => Store.set('reviews', S.reviews).catch(() => toast('저장 실패 — 저장 공간을 확인하세요'));
+const savePasted = () => Store.set('pasted', S.pasted).catch(() => toast('저장 실패 — 저장 공간을 확인하세요'));
+function reviewOf(key) {
+  if (!S.reviews[key]) S.reviews[key] = { key, status: 'draft', planIndex: 0, activationDate: '', decisions: {}, condChecks: {}, groupStatus: {}, updatedAt: null };
+  return S.reviews[key];
+}
+function touch(rv) { rv.updatedAt = new Date().toISOString(); saveReviews(); if (rv.key === S.key) renderStatus(); }
+
+// ── 행사 자료 ──
+async function loadIndex() {
+  try {
+    const res = await fetch('data/index.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    S.index = await res.json();
+    S.indexAt = res.headers.get('x-sw-cache') ? null : new Date().toISOString();
+    S.indexFrom = res.headers.get('x-sw-cache') ? '저장본(오프라인)' : '최신';
+  } catch (e) {
+    S.indexFrom = `불러오기 실패(${e.message})`;
+  }
+}
+async function loadRecord(key) {
+  if (S.pasted[key]) return S.pasted[key];
+  if (S.records.has(key)) return S.records.get(key);
+  const item = S.index.events.find((e) => e.key === key);
+  if (!item) throw new Error('목록에 없는 행사');
+  const res = await fetch(`data/${item.path}`, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`행사 자료를 받지 못했습니다(HTTP ${res.status})`);
+  const rec = await res.json();
+  S.records.set(key, rec);
+  return rec;
+}
+/** 인터넷 될 때 행사 자료를 미리 받아 두기(오프라인에서도 열리게). 바뀐 것만, 하나씩. */
+async function prefetchRecords() {
+  if (S.indexFrom !== '최신' || !navigator.serviceWorker?.controller) return;
+  const done = (await Store.get('prefetched')) || {};
+  let n = 0;
+  for (const e of S.index.events) {
+    if (done[e.key] === e.fetchedAt) continue;
+    try {
+      const res = await fetch(`data/${e.path}`, { cache: 'no-cache' });
+      if (res.ok) { S.records.set(e.key, await res.json()); done[e.key] = e.fetchedAt; n++; }
+    } catch { break; }
+  }
+  if (n) await Store.set('prefetched', done);
+}
+
+function allEvents() {
+  const pastedItems = Object.values(S.pasted)
+    .filter((r) => !S.index.events.some((e) => e.key === r.key))
+    .map((r) => ({ key: r.key, slug: r.slug, carrier: r.carrier, title: r.title, startDate: r.startDate, endDate: r.endDate, codes: r.codes, pasted: true, inSitemap: false, fetchedAt: r.source.fetchedAt }));
+  return [...pastedItems, ...S.index.events].sort((a, b) => b.startDate.localeCompare(a.startDate));
+}
+
+// ── 왼쪽: 목록 ──
+function renderChips() {
+  const slugs = [...new Map(allEvents().map((e) => [e.slug, e.carrier])).entries()];
+  const chip = (slug, label) => el('button', { type: 'button', class: `chip${S.slug === slug ? ' on' : ''}`, text: label, onclick: () => { S.slug = S.slug === slug ? '' : slug; renderChips(); renderList(); } });
+  $('carrierChips').replaceChildren(chip('', '전체'), ...slugs.map(([s, c]) => chip(s, c)));
+}
+function renderList() {
+  const events = filterIndex(allEvents(), { q: S.q, slug: S.slug, onlyKeys: S.onlyMine ? new Set(Object.keys(S.reviews)) : null });
+  $('listInfo').textContent = `행사 ${events.length}건 · 목록 ${S.indexFrom}${S.indexAt ? ` (${fmtTime(S.indexAt)} 확인)` : ''}`;
+  const now = Date.now();
+  $('eventList').replaceChildren(...events.map((e) => {
+    const rv = S.reviews[e.key];
+    const badges = [el('span', { class: 'badge', text: e.carrier })];
+    if (rv?.status === 'confirmed') badges.push(el('span', { class: 'badge okb', text: '✔ 확정' }));
+    else if (rv) badges.push(el('span', { class: 'badge gray', text: '검토 중' }));
+    else if (e.fetchedAt && now - Date.parse(e.fetchedAt) < 2 * 864e5) badges.push(el('span', { class: 'badge new', text: '새로' }));
+    if (e.pasted) badges.push(el('span', { class: 'badge gray', text: '붙여넣기' }));
+    else if (!e.inSitemap) badges.push(el('span', { class: 'badge gray', text: '목록에서 빠짐' }));
+    return el('li', {}, el('button', { type: 'button', 'aria-current': String(e.key === S.key), onclick: () => openEvent(e.key, true) },
+      el('div', { class: 't', text: e.title || e.key }),
+      el('div', { class: 's' }, badges, el('span', { text: `${e.startDate} ~ ${e.endDate ?? '?'}` }), e.codes?.length ? el('span', { text: `코드 ${e.codes.join(', ')}` }) : null),
+    ));
+  }));
+  if (!events.length) $('eventList').replaceChildren(el('li', { class: 'empty', text: '조건에 맞는 행사가 없습니다.' }));
+}
+
+// ── 오른쪽: 자세히 ──
+function showDetail(on) {
+  $('panes').classList.toggle('show-detail', on);
+  $('backBtn').hidden = !on || WIDE.matches;
+  $('topTitle').textContent = on && !WIDE.matches && S.record ? S.record.carrier : '알뜰폰 행사';
+}
+
+async function openEvent(key, fromList = false) {
+  try {
+    const live = await loadRecord(key);
+    const rv = S.reviews[key];
+    S.key = key;
+    S.record = rv?.status === 'confirmed' && rv.record ? rv.record : live;
+    $('evChanged').hidden = !(rv?.status === 'confirmed' && rv.record && live.source?.contentSha && rv.record.source?.contentSha !== live.source.contentSha);
+    renderEvent();
+    renderList();
+    if (fromList && !WIDE.matches) { history.pushState({ detail: key }, ''); window.scrollTo(0, 0); }
+    showDetail(true);
+  } catch (e) { toast(e.message); }
+}
+
+function renderStatus() {
+  const rv = S.reviews[S.key];
+  const confirmed = rv?.status === 'confirmed';
+  $('evStatus').textContent = confirmed ? `✔ 확정 ${fmtTime(rv.confirmedAt)}` : rv ? '검토 중(자동 저장)' : '미검토';
+  $('evStatus').className = `badge ${confirmed ? 'okb' : 'gray'}`;
+}
+
+function renderEvent() {
+  const r = S.record;
+  const rv = S.reviews[S.key];
+  const confirmed = rv?.status === 'confirmed';
+  $('emptyDetail').hidden = true;
+  $('detail').hidden = false;
+  $('evCarrier').textContent = r.carrier;
+  renderStatus();
+  $('evTitle').textContent = r.title || r.key;
+  $('evMeta').textContent = [`기간 ${r.startDate} ~ ${r.endDate ?? '?'}`, r.codes.length ? `코드 ${r.codes.join(', ')}` : null, `요금제 ${r.plans.length} · 혜택 ${r.benefits.length}`, `쌀먹 ${fmtTime(r.source?.fetchedAt)} 받음`].filter(Boolean).join(' · ');
+  const links = [el('a', { href: r.source.url, target: '_blank', rel: 'noopener noreferrer', text: '쌀먹 원문' })];
+  for (const o of r.official || []) if (/^https:\/\//.test(o.url)) links.push(el('a', { href: o.url, target: '_blank', rel: 'noopener noreferrer', text: o.label }));
+  if (!(r.official || []).length) links.push(el('span', { class: 'hint', text: '공식 페이지 연결 규칙 없음' }));
+  $('evLinks').replaceChildren(...links);
+
+  const plan = $('plan');
+  plan.replaceChildren(...r.plans.map((p, i) => el('option', { value: String(i), text: `${p.name}${p.priceRaw ? ` · ${p.priceRaw}원` : ''}` })));
+  plan.value = String(rv?.planIndex ?? 0);
+  $('act').value = rv?.activationDate || '';
+  plan.disabled = confirmed;
+  $('act').disabled = confirmed;
+  $('confirmBtn').hidden = confirmed;
+  $('unconfirmBtn').hidden = !confirmed;
+  renderConditions();
+  runMatch();
+}
+
+function condItem(c, idx) {
+  const rv = S.reviews[S.key];
+  const confirmed = rv?.status === 'confirmed';
+  const checked = Boolean(rv?.condChecks?.[idx]);
+  const box = el('input', { type: 'checkbox', checked, disabled: confirmed, 'aria-label': `${conditionTitle(c)} 확인함` });
+  box.addEventListener('change', () => { const v = reviewOf(S.key); v.condChecks[idx] = box.checked; touch(v); renderList(); });
+  const kids = [el('div', { class: 'r1' }, box, el('span', { class: 'name', text: conditionTitle(c) }), el('span', { class: 'badge gray', text: c.heading || '' }))];
+  if (c.type === 'group_threshold') {
+    const s = el('select', { 'aria-label': '인원 조건 상태', disabled: confirmed }, ...['미확인', '달성', '미달'].map((v) => el('option', { text: v })));
+    s.value = rv?.groupStatus?.[idx] ?? '미확인';
+    s.addEventListener('change', () => { const v = reviewOf(S.key); v.groupStatus[idx] = s.value; touch(v); });
+    kids.push(s);
+  }
+  if (c.raw && c.raw !== c.heading) kids.push(el('div', { class: 'raw', text: c.raw }));
+  return el('li', {}, kids);
+}
+
+function renderConditions() {
+  const conds = (S.record.conditions || []).map((c, i) => [c, i]);
+  const main = conds.filter(([c]) => isMainCondition(c));
+  const rest = conds.filter(([c]) => !isMainCondition(c));
+  $('condMain').replaceChildren(...(main.length ? main.map(([c, i]) => condItem(c, i))
+    : [el('li', { class: 'hint', text: '사용량 발생·마케팅 동의·회선 유지 조건을 쌀먹 유의사항에서 찾지 못했습니다. 조건이 없다고 단정하지 말고 원문을 확인하세요.' })]));
+  $('condMoreBox').hidden = !rest.length;
+  $('condMoreSum').textContent = `참고 조건 ${rest.length}개 (기한·코드·유효기간 등)`;
+  $('condMore').replaceChildren(...rest.map(([c, i]) => condItem(c, i)));
+}
+
+function amountText(a) {
+  if (a.value === null || a.value === undefined) return a.total ? `합계 ${won(a.total)}` : '금액 —';
+  return `${won(a.value)}${a.unit ?? ''}`;
+}
+
+function benefitItem(r) {
+  const confirmed = S.reviews[S.key]?.status === 'confirmed';
+  const box = el('input', { type: 'checkbox', checked: r.checked, disabled: confirmed, 'aria-label': `${r.name} 받을 예정으로 체크` });
+  box.addEventListener('change', () => {
+    const v = reviewOf(S.key); v.decisions[r.index] = box.checked; touch(v);
+    r.checked = box.checked; renderMonths(); renderList();
+  });
+  const tags = [];
+  if (r.kindRaw) tags.push(el('span', { class: 'badge', text: r.kindRaw }));
+  if (r.basis) tags.push(el('span', { class: `badge ${r.basis === '가격 기준' ? 'warnb' : 'gray'}`, text: r.basis }));
+  if (r.variable) tags.push(el('span', { class: 'badge warnb', text: '변동 혜택' }));
+  const sched = r.schedule?.rounds?.length
+    ? `${r.schedule.rounds[0].text}${r.schedule.rounds.length > 1 ? ` ~ ${r.schedule.rounds.at(-1).text} (${r.schedule.rounds.length}회)` : ''}${r.schedule.open ? ' · 종료 미정' : ''}`
+    : `지급 ${r.payoutRaw || '?'} · ${r.countRaw || '?'}`;
+  const warns = [...r.notes.filter((n) => !/^가격 기준 판정/.test(n)), ...(r.schedule?.warnings ?? []).filter((w) => !/개통일 없음/.test(w)), ...r.warnings];
+  return el('li', {},
+    el('div', { class: 'r1' }, box, el('span', { class: 'name', text: r.name }), el('span', { class: 'amt', text: amountText(r.amount) })),
+    tags.length ? el('div', { class: 'tags' }, tags) : null,
+    el('div', { class: 'sub', text: sched }),
+    ...warns.map((w) => el('div', { class: 'w', text: `⚠ ${w}` })),
+    r.basis === '가격 기준' ? el('div', { class: 'sub', text: '가격 기준 판정 — 쌀먹 표시 요금으로 비교, 공식 미확인' }) : null,
+  );
+}
+
+function runMatch() {
+  const rv = S.reviews[S.key];
+  const planIndex = Number($('plan').value || 0);
+  try {
+    S.match = computeMatch(S.record, planIndex, { activationDate: $('act').value || null, today: todayStr(), decisions: rv?.planIndex === planIndex ? rv.decisions : {} });
+  } catch (e) { toast(`계산 실패: ${e.message}`); return; }
+  const s = S.match.summary;
+  $('benSummary').textContent = `적용 ${s['적용']}(가격 기준 ${s['가격기준']}) · 판단 불가 ${s['판단 불가']} · 미적용 ${s['미적용']}`;
+  const by = (res) => S.match.rows.filter((r) => r.result === res);
+  $('listOk').replaceChildren(...(by('적용').length ? by('적용').map(benefitItem) : [el('li', { class: 'hint', text: '없음' })]));
+  $('listUnk').replaceChildren(...(by('판단 불가').length ? by('판단 불가').map(benefitItem) : [el('li', { class: 'hint', text: '없음' })]));
+  $('noCount').textContent = `(${by('미적용').length})`;
+  $('listNo').replaceChildren(...by('미적용').map(benefitItem));
+  $('deadlines').textContent = S.match.deadlines.map((d) => `사용량 기한 ${d.deadline}${d.remaining !== null && d.remaining !== undefined ? ` (D-${d.remaining})` : ''}`).join(' · ');
+  renderMonths();
+}
+
+function renderMonths() {
+  const months = buildMonths(S.match?.rows ?? []);
+  const items = months.map((m) => el('li', {},
+    el('div', { class: 'mh' }, el('span', { text: m.key }), el('span', { text: Object.entries(m.totals).map(([u, v]) => `${won(v)}${u}`).join(' + ') || '—' })),
+    el('ul', {}, ...m.entries.map((t) => el('li', { text: t })))));
+  if (!$('act').value) items.unshift(el('li', { class: 'hint', text: '개통일을 넣으면 달력 월로 보여 줍니다. 지금은 M+n(개통월 기준 회차)입니다.' }));
+  if (!months.length) items.push(el('li', { class: 'hint', text: '체크한 혜택이 없거나 지급 회차를 만들 수 없습니다.' }));
+  $('monthList').replaceChildren(...items);
+}
+
+function onPlanOrDate() {
+  const v = reviewOf(S.key);
+  const planIndex = Number($('plan').value || 0);
+  if (v.planIndex !== planIndex) { v.planIndex = planIndex; v.decisions = {}; }
+  v.activationDate = $('act').value || '';
+  touch(v);
+  runMatch();
+  renderList();
+}
+
+function confirmNow() {
+  const v = reviewOf(S.key);
+  v.planIndex = Number($('plan').value || 0);
+  v.activationDate = $('act').value || '';
+  for (const r of S.match.rows) v.decisions[r.index] = r.checked; // 지금 화면의 체크 상태를 그대로 고정
+  v.status = 'confirmed';
+  v.confirmedAt = new Date().toISOString();
+  v.record = JSON.parse(JSON.stringify(S.record));
+  touch(v);
+  toast('확정 저장했습니다.');
+  openEvent(S.key);
+}
+function unconfirm() {
+  modal('확정 해제', '확정을 풀면 다시 수정할 수 있습니다. 체크 내용은 그대로 남고, 행사 내용은 최신 수집본으로 바뀝니다.', [
+    { label: '취소' },
+    { label: '확정 해제', cls: 'danger', fn: () => { const v = reviewOf(S.key); v.status = 'draft'; delete v.record; delete v.confirmedAt; touch(v); toast('확정을 해제했습니다.'); openEvent(S.key); } },
+  ]);
+}
+
+// ── 붙여넣기(C) ──
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function pasteImport() {
+  try {
+    const ref = validateEventUrl($('pasteUrl').value.trim());
+    const html = $('pasteHtml').value;
+    if (html.length < 200) throw new Error('페이지 소스가 너무 짧습니다. 전체를 복사해 넣어 주세요.');
+    const parsed = parseEventPage(html, ref.url);
+    if (!parsed.plans.length && !parsed.benefits.length) throw new Error('요금제·혜택 표를 찾지 못했습니다. 행사 상세 페이지 소스가 맞는지 확인하세요.');
+    const rec = buildRecord(parsed, { fetchedAt: new Date().toISOString(), lastmod: null, contentSha: crypto.subtle ? await sha256Hex(parsed.contentText ?? '') : '' });
+    rec.source.kind = 'paste';
+    S.pasted[rec.key] = rec;
+    await savePasted();
+    $('pasteHtml').value = '';
+    toast(`붙여넣기로 열었습니다${parsed.warnings.length ? ` (경고 ${parsed.warnings.length})` : ''}`);
+    renderChips();
+    openEvent(rec.key, true);
+  } catch (e) { toast(e.message); }
+}
+
+// ── 설정 ──
+function download(name, text) {
+  const a = el('a', { href: URL.createObjectURL(new Blob([text], { type: 'application/json' })), download: name });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function backupJson() {
+  return JSON.stringify({ app: 'mvno-app', kind: 'backup', version: 1, exportedAt: new Date().toISOString(), appVersion: APP_VERSION, reviews: S.reviews, pasted: S.pasted }, null, 1);
+}
+async function restoreFrom(text) {
+  let data;
+  try { data = JSON.parse(text); } catch { toast('JSON 형식이 아닙니다'); return; }
+  if (data?.app !== 'mvno-app' || data.kind !== 'backup' || typeof data.reviews !== 'object') { toast('이 앱의 백업 파일이 아닙니다'); return; }
+  modal('백업 불러오기', `검토 ${Object.keys(data.reviews).length}건 · 붙여넣기 ${Object.keys(data.pasted || {}).length}건. 지금 폰에 있는 내용은 모두 이 백업으로 바뀝니다(합치기 아님).`, [
+    { label: '취소' },
+    { label: '불러오기', cls: 'danger', fn: async () => { S.reviews = data.reviews; S.pasted = data.pasted || {}; await saveReviews(); await savePasted(); toast('불러왔습니다'); renderChips(); renderList(); if (S.key) openEvent(S.key); } },
+  ]);
+}
+async function openSettings() {
+  const persisted = await Store.persisted();
+  const kv = (k, v) => el('div', { class: 'kv' }, el('span', { text: k }), el('b', { text: v }));
+  const stamp = todayStr().replace(/-/g, '');
+  const file = el('input', { type: 'file', accept: 'application/json,.json' });
+  file.addEventListener('change', async () => { const f = file.files?.[0]; if (f) { await restoreFrom(await f.text()); file.value = ''; } });
+  const body = el('div', {},
+    el('div', { class: 'setsec' }, el('h3', { text: '앱 정보' }),
+      kv('버전', APP_VERSION),
+      kv('화면 크기(CSS px)', `${innerWidth} × ${innerHeight}`),
+      kv('픽셀 배율', String(devicePixelRatio)),
+      kv('화면 배치', WIDE.matches ? '2단(펼친 화면)' : '1단(접은 화면)'),
+      el('button', { type: 'button', class: 'btn ghost block', text: '업데이트 확인', onclick: async () => {
+        const r = await checkUpdate();
+        toast({ applying: '새 버전을 적용합니다', installing: '새 버전을 받는 중입니다', latest: '최신 버전입니다', offline: '인터넷 연결을 확인하세요', unsupported: '이 화면에서는 확인할 수 없습니다' }[r]);
+      } })),
+    el('div', { class: 'setsec' }, el('h3', { text: '저장' }),
+      kv('저장 방식', { indexeddb: '폰 안(IndexedDB)', localstorage: '폰 안(localStorage)', memory: '임시(창 닫으면 사라짐)' }[Store.mode()]),
+      kv('삭제 방지', persisted === true ? '켜짐' : persisted === false ? '꺼짐' : '확인 불가'),
+      kv('검토·확정 / 붙여넣기', `${Object.keys(S.reviews).length}건 / ${Object.keys(S.pasted).length}건`),
+      persisted === true ? null : el('button', { type: 'button', class: 'btn ghost block', text: '삭제 방지 요청', onclick: async () => toast((await Store.persist()) ? '삭제 방지가 켜졌습니다' : '브라우저가 허용하지 않았습니다(홈 화면에 설치하면 켜지기 쉬움)') })),
+    el('div', { class: 'setsec' }, el('h3', { text: '백업' }),
+      el('p', { class: 'hint', text: '검토·확정 내용은 이 폰에만 있습니다. 브라우저 데이터를 지우면 함께 사라지므로 가끔 백업하세요. 백업 파일에는 개통일 등 개인 자료가 들어 있으니 안전한 곳에 보관하세요.' }),
+      el('button', { type: 'button', class: 'btn block', text: '백업 파일 저장', onclick: () => download(`알뜰폰앱백업_클로드_${stamp}.json`, backupJson()) }),
+      el('button', { type: 'button', class: 'btn ghost block', text: '백업 내용 복사', onclick: async () => { try { await navigator.clipboard.writeText(backupJson()); toast('복사했습니다'); } catch { toast('복사하지 못했습니다'); } } }),
+      el('label', { class: 'f', text: '백업 불러오기(현재 내용을 바꿈)' }), file),
+    el('div', { class: 'setsec' }, el('h3', { text: '행사 자료' }),
+      kv('목록', `${S.index.count ?? S.index.events.length}건 · ${S.indexFrom}`),
+      el('p', { class: 'hint', text: '행사 자료는 공개 저장소(hanni-mvno/mvno-app)에서 받습니다. 개인 자료는 어디로도 보내지 않습니다.' })),
+  );
+  modal('설정', body, [{ label: '닫기' }]);
+}
+
+// ── 시작 ──
+async function start() {
+  registerSW();
+  const mode = await Store.init();
+  if (mode === 'memory') banner('store', '이 브라우저에서는 저장이 되지 않습니다. 창을 닫으면 검토 내용이 사라집니다.');
+  S.reviews = (await Store.get('reviews')) || {};
+  S.pasted = (await Store.get('pasted')) || {};
+  Store.persist();
+  await loadIndex();
+  renderChips();
+  renderList();
+  $('topStatus').textContent = S.indexFrom.startsWith('불러오기 실패') ? '목록 오류' : '';
+  setTimeout(() => prefetchRecords().catch(() => {}), 1500);
+
+  $('q').addEventListener('input', () => { S.q = $('q').value; renderList(); });
+  $('onlyMine').addEventListener('change', () => { S.onlyMine = $('onlyMine').checked; renderList(); });
+  $('plan').addEventListener('change', onPlanOrDate);
+  $('act').addEventListener('change', onPlanOrDate);
+  $('confirmBtn').addEventListener('click', confirmNow);
+  $('unconfirmBtn').addEventListener('click', unconfirm);
+  $('pasteBtn').addEventListener('click', pasteImport);
+  $('settingsBtn').addEventListener('click', openSettings);
+  $('backBtn').addEventListener('click', () => { if (history.state?.detail) history.back(); else showDetail(false); });
+  window.addEventListener('popstate', () => { if (!WIDE.matches) showDetail(false); });
+  WIDE.addEventListener('change', () => showDetail(Boolean(S.key) && (WIDE.matches || $('panes').classList.contains('show-detail'))));
+}
+start();
