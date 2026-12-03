@@ -4,7 +4,7 @@ import { parseWon, clean } from '../lib/interpret/text.mjs';
 import { matchPlan } from '../lib/match.mjs';
 import { buildSchedule, windowDeadline } from '../lib/schedule.mjs';
 import { suggestKind } from '../lib/official/read.mjs';
-import { indexSummary, interpretSummary } from '../lib/interpret/profit.mjs';
+import { indexSummary, interpretSummary, isNaverPay } from '../lib/interpret/profit.mjs';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -258,6 +258,21 @@ export function applyListView(events, { minOnly = false, npayOnly = false, activ
     out = [...out].sort((a, b) => val(b) - val(a) || b.startDate.localeCompare(a.startDate));
   }
   return { events: out, noNumber, hiddenLow, hiddenNpay, hiddenEnded };
+}
+
+/**
+ * 공식 목록에서 찾은 '쌀먹에 없는 새 행사'(data/discovered.json) 화면용 정리.
+ * 끝난 것은 뺀다. 마감 임박(남은 날 적은 순) 먼저 → 같으면 최근 시작 순. 제목에 네이버페이 말이 있으면 표시(제목 글자 기준 — 금액 확인 아님).
+ */
+export function discoveredView(data, { today, slug = '', q = '' } = {}) {
+  const needle = String(q ?? '').trim().toLowerCase();
+  const days = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 864e5);
+  const items = (data?.items ?? [])
+    .filter((e) => (!e.endDate || !today || e.endDate >= today) && (!slug || e.slug === slug)
+      && (!needle || `${e.carrier} ${e.title} ${e.extId}`.toLowerCase().includes(needle)))
+    .map((e) => ({ ...e, daysLeft: e.endDate && today ? days(today, e.endDate) : null, npayTitle: isNaverPay(e.title) }));
+  items.sort((a, b) => (a.daysLeft ?? 1e9) - (b.daysLeft ?? 1e9) || (b.startDate ?? '').localeCompare(a.startDate ?? ''));
+  return { items, sources: data?.sources ?? [], checkedAt: data?.checkedAt ?? null };
 }
 
 /** 쌀먹 1위 요금제가 record.plans 중 몇 번째인지(이름 일치). 없으면 null */

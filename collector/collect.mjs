@@ -12,6 +12,7 @@ import { pathToFileURL } from 'node:url';
 import { parseEventPage, validateEventUrl, ParseError, PARSER_VERSION } from '../lib/parse-ssalmuk.mjs';
 import { parseSitemap } from './sitemap.mjs';
 import { buildRecord, buildIndex, officialSummary } from './record.mjs';
+import { runDiscover, discoverSummaryText } from './discover.mjs';
 import { runOfficial, officialResultPath, officialKey, officialSummaryText, kstDate, monthsBefore } from './official.mjs';
 
 /** 앱 목록 보관 기간: 행사 종료 후 7개월(하니 님 결정 12-03). 지나면 공개 data에서 빠짐(비공개 records는 그대로) */
@@ -87,7 +88,7 @@ export function pickTargets(entries, state, { max, nowMs }) {
   return due.slice(0, max);
 }
 
-export async function runCollect({ appDir, archiveDir, url = null, max = 30, gapMs = 3000, official = true, officialMax = 16, imageGapMs = 1500, fetchImpl, now = () => new Date(), log = console.log }) {
+export async function runCollect({ appDir, archiveDir, url = null, max = 30, gapMs = 3000, official = true, discover = true, officialMax = 16, imageGapMs = 1500, fetchImpl, now = () => new Date(), log = console.log }) {
   const statePath = join(archiveDir, 'state', 'ssalmuk.json');
   const state = readJson(statePath, { version: 1, events: {}, sitemap: null });
   const report = { sitemap: null, picked: 0, created: [], updated: [], unchanged: [], failed: [], privacy: [], official: null };
@@ -156,10 +157,19 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
   report.reparsed = reparseRecords(archiveDir);
   const records = listJson(join(archiveDir, 'records')).map((p) => JSON.parse(readFileSync(p, 'utf8')));
 
+  // 새 행사 찾기(F-2): 공식 목록에서 쌀먹에 없는 진행 중 행사. 실패해도 수집은 계속한다
+  let discovered = null;
+  if (discover && !url) {
+    try { discovered = await runDiscover({ archiveDir, records, today: kstDate(now()), fetchImpl, now, gapMs }); } catch (e) { report.discoverError = String(e?.message ?? e).slice(0, 160); }
+    report.discover = discovered;
+  }
+
   // 공식 페이지(W4): 이번에 새로 받거나 바뀐 행사 + 아직 안 읽은 행사 + 진행 중 회차(20시간마다)
   if (official) {
     if (url) for (const r of records) if (url.includes(`/${r.slug}/${r.extId}/`)) touchedIds.add(officialKey(r.slug, r.extId));
-    report.official = await runOfficial({ archiveDir, records, forced: touchedIds, max: officialMax, gapMs, imageGapMs, fetchImpl, now, log: () => {} });
+    // 쌀먹에 없는 새 행사도 공식 원문을 보관한다(마감이 짧은 타임딜 등) — 목록 번호를 기록처럼 대상에 넣음
+    const extra = (discovered?.items ?? []).map((e) => ({ slug: e.slug, extId: e.extId, startDate: e.startDate ?? kstDate(now()), endDate: e.endDate }));
+    report.official = await runOfficial({ archiveDir, records: [...records, ...extra], forced: touchedIds, max: officialMax, gapMs, imageGapMs, fetchImpl, now, log: () => {} });
   }
 
   // archive/records(+공식 요지) → app/data 동기화(앱 쪽이 한 번 실패해도 다음 실행에서 맞춰짐)
@@ -180,6 +190,14 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
   for (const p of listJson(join(dataDir, 'events'))) if (!want.has(p)) rmSync(p);
   writeIfChanged(join(dataDir, 'index.json'), JSON.stringify(buildIndex(pubs, new Set(state.sitemap?.keys || []), { today: kstDate(now()), revs }), null, 1) + '\n');
 
+  // 새 행사 목록(공개 정보만). 내용이 같으면 파일을 건드리지 않아 불필요한 커밋을 막는다
+  if (discovered) {
+    const strip = (d) => JSON.stringify({ items: d.items.map(({ firstSeen, ...x }) => x), sources: d.sources.map(({ at, ...x }) => x) });
+    const dp = join(dataDir, 'discovered.json');
+    const prev = readJson(dp, null);
+    if (!prev || strip(prev) !== strip(discovered)) writeIfChanged(dp, JSON.stringify(discovered, null, 1) + '\n');
+  }
+
   report.privacy = existsSync(dataDir) ? scanDir(dataDir) : [];
   log(summaryText(report));
   return report;
@@ -196,6 +214,8 @@ export function summaryText(r) {
   if (r.reparsed?.redone.length) lines.push(`- 파서 버전이 바뀌어 보관 원문으로 기록을 다시 만든 행사: ${r.reparsed.redone.length}건(쌀먹 재요청 없음)`);
   if (r.reparsed?.skipped.length) lines.push(...sec('다시 만들지 못한 기록(옛 기록 유지)', r.reparsed.skipped));
   if (r.listDropped) lines.push(`- 앱 목록 보관 기간(종료 후 ${LIST_KEEP_MONTHS}개월) 지나 목록에서 뺀 행사: ${r.listDropped}건(비공개 기록은 그대로)`);
+  if (r.discover) lines.push(`- ${discoverSummaryText(r.discover)}`);
+  if (r.discoverError) lines.push(`- 새 행사 찾기 실패: ${r.discoverError}`);
   if (r.official) lines.push(officialSummaryText(r.official));
   if (r.privacy.length) lines.push('', '### ⚠️ 개인정보 모양 글자 발견 — 공개 저장소에 올리지 않음', ...r.privacy.map((h) => `- ${h.file}:${h.line} ${h.name}`));
   return lines.join('\n');

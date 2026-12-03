@@ -2,12 +2,13 @@
 // 화면에 넣는 값은 모두 textContent(el 도우미)로 넣는다.
 import { Store } from './store.mjs';
 import { $, el, toast, modal, banner, registerSW, checkUpdate, APP_VERSION } from './shell.mjs';
-import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions, usageDaysDefault, benefitKind, officialBadge, applyListView, ssBadges, ssOf, planNumbers, bestPlanIndex, signed, DEFAULT_THRESHOLD } from './view.mjs';
+import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions, usageDaysDefault, benefitKind, officialBadge, applyListView, ssBadges, ssOf, planNumbers, bestPlanIndex, discoveredView, signed, DEFAULT_THRESHOLD } from './view.mjs';
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { DEFAULT_MODELS, isKeyShape, maskKey, keyKind, testConnection, testImageUrl } from './ai.mjs';
 import { buildRecord } from '../collector/record.mjs';
 
 const S = {
+  discovered: null,
   index: { events: [] }, indexAt: null, indexFrom: '',
   reviews: {}, pasted: {},
   records: new Map(),
@@ -46,6 +47,40 @@ async function loadIndex() {
     S.indexFrom = `불러오기 실패(${e.message})`;
   }
 }
+/** 공식 목록에서 찾은 새 행사(없거나 실패해도 앱은 그대로) */
+async function loadDiscovered() {
+  try {
+    const res = await fetch('data/discovered.json', { cache: 'no-cache' });
+    S.discovered = res.ok ? await res.json() : null;
+  } catch { S.discovered = null; }
+}
+let discOpened = false;
+function renderDiscovered() {
+  const box = $('discBox');
+  const v = discoveredView(S.discovered, { today: todayStr(), slug: S.slug, q: S.q });
+  const failed = v.sources.filter((s) => !s.ok);
+  if (!S.discovered || (!v.items.length && !failed.length)) { box.hidden = true; return; }
+  box.hidden = false;
+  if (!discOpened) { box.open = v.items.length > 0; discOpened = true; }
+  $('discSum').textContent = `공식 목록의 새 행사 ${v.items.length}건 (쌀먹에 없음)`;
+  const notes = ['쌀먹에 아직 없는 행사입니다. 금액 계산은 아직 안 하며(쌀먹 숫자 없음), 제목·기간만 공식 목록 그대로입니다. 최근 30일 안에 시작한 행사만, 헬로·유모바일만 봅니다(KT·SK세븐 목록은 이미지라 못 읽음).'];
+  if (v.checkedAt) notes.push(`확인 ${fmtTime(v.checkedAt)}`);
+  for (const s of failed) notes.push(`⚠ ${s.carrier} 목록 확인 실패(${s.error}) — 지난번 목록을 보여 줍니다`);
+  $('discNote').textContent = notes.join(' · ');
+  $('discList').replaceChildren(...v.items.map((e) => {
+    const left = e.daysLeft === null ? '' : e.daysLeft <= 0 ? '오늘 마감' : `D-${e.daysLeft}`;
+    return el('li', {},
+      el('div', { class: 't', text: e.title || `행사 ${e.extId}` }),
+      el('div', { class: 's' },
+        el('span', { class: 'badge', text: e.carrier }),
+        el('span', { class: 'badge gray', text: '쌀먹에 없음' }),
+        left ? el('span', { class: `badge ${e.daysLeft <= 2 ? 'warnb' : 'gray'}`, text: left }) : null,
+        e.npayTitle ? el('span', { class: 'badge okb', text: '제목에 네이버페이', title: '제목 글자 기준 — 금액·조건은 공식 페이지에서 확인' }) : null,
+        el('span', { text: `${e.startDate ?? '?'} ~ ${e.endDate ?? '?'}` }),
+        el('a', { href: e.url, target: '_blank', rel: 'noopener noreferrer', text: '공식 페이지 ↗' })));
+  }));
+}
+
 async function loadRecord(key) {
   if (S.pasted[key]) return S.pasted[key];
   if (S.records.has(key)) return S.records.get(key);
@@ -92,6 +127,7 @@ function renderChips() {
   $('carrierChips').replaceChildren(chip('', '전체'), ...slugs.map(([s, c]) => chip(s, c)));
 }
 function renderList() {
+  renderDiscovered();
   const found = filterIndex(allEvents(), { q: S.q, slug: S.slug, onlyKeys: S.onlyMine ? new Set(Object.keys(S.reviews)) : null });
   // 목록 어디에도 쌀먹 숫자가 없으면(수집기가 아직 채우기 전) 거르지 않고 모두 보여 준다
   const anyNumbers = S.index.events.some((e) => e.ss);
@@ -647,6 +683,7 @@ async function start() {
   };
   Store.persist();
   await loadIndex();
+  await loadDiscovered();
   syncListControls();
   renderChips();
   renderList();

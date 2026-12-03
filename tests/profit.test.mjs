@@ -242,3 +242,20 @@ test('bestPlanIndex: 쌀먹 1위 요금제가 plans 중 몇 번째인지, 숫자
   assert.equal(bestPlanIndex({ plans: [{ name: 'A' }], summary: null, benefits: [] }), null);
   assert.equal(bestPlanIndex(null), null);
 });
+
+test('discoveredView: 끝난 행사 제외, 마감 임박 순, 제목 네이버페이 표시, 통신사·검색 거르기', async () => {
+  const { discoveredView } = await import('../js/view.mjs');
+  const data = { checkedAt: 'T', sources: [{ slug: 'hellomobile', ok: false, carrier: '헬로모바일', error: 'x' }], items: [
+    { slug: 'hellomobile', carrier: '헬로모바일', extId: '1', title: '12월 프로모션', startDate: '2026-12-02', endDate: '2026-12-10' },
+    { slug: 'hellomobile', carrier: '헬로모바일', extId: '2', title: '타임딜 Npay 매월 3.5만원', startDate: '2026-12-03', endDate: '2026-12-04' },
+    { slug: 'umobile', carrier: '유모바일', extId: '3', title: '끝난 행사', startDate: '2026-11-01', endDate: '2026-12-02' },
+    { slug: 'umobile', carrier: '유모바일', extId: '4', title: 'N페이 받는 요금제', startDate: '2026-12-01', endDate: null },
+  ] };
+  const v = discoveredView(data, { today: '2026-12-03' });
+  assert.deepEqual(v.items.map((e) => e.extId), ['2', '1', '4']);
+  assert.deepEqual(v.items.map((e) => e.daysLeft), [1, 7, null]);
+  assert.deepEqual(v.items.map((e) => e.npayTitle), [true, false, true]);
+  assert.deepEqual(discoveredView(data, { today: '2026-12-03', slug: 'umobile' }).items.map((e) => e.extId), ['4']);
+  assert.deepEqual(discoveredView(data, { today: '2026-12-03', q: '타임딜' }).items.map((e) => e.extId), ['2']);
+  assert.equal(discoveredView(null, { today: '2026-12-03' }).items.length, 0);
+});
