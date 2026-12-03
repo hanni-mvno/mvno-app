@@ -2,9 +2,9 @@
 // 자료는 폰 저장소('lines'·'subs'·'payouts')에만. 백업 파일에는 들어간다(app.js backupJson).
 import { Store } from './store.mjs';
 import { $, el, toast, modal } from './shell.mjs';
-import { NETWORKS, MVNO_BY_NETWORK, formatPhone, makeLine, ownersOf, newId, toPayouts, markReceived, sumByUnit, lineStatus, groupByMonth } from '../lib/lines.mjs';
+import { NETWORKS, MVNO_BY_NETWORK, formatPhone, makeLine, ownersOf, newId, toPayouts, markReceived, sumByUnit, lineStatus, groupByMonth, monthView, shiftYm } from '../lib/lines.mjs';
 
-const L = { lines: [], subs: [], payouts: [], lineId: null, subId: null };
+const L = { lines: [], subs: [], payouts: [], lineId: null, subId: null, sum: { ym: null, owner: '', lineId: '' } };
 const WIDE = matchMedia('(min-width: 700px)');
 const won = (v) => (v === null || v === undefined ? '' : Number(v).toLocaleString('ko-KR'));
 const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -204,7 +204,7 @@ function partialForm(p) {
   modal('받은 만큼 적기', el('div', { class: 'form' }, el('p', { text: `${p.ym ? ymLabel(p.ym) : p.rel ?? ''} · ${p.label}` }), el('label', { class: 'f' }, '받은 금액', a), el('label', { class: 'f' }, '받은 날', d),
     el('p', { class: 'hint', text: '예정 금액 이상이면 "받음", 적으면 "일부 받음", 비우면 "안 받음"으로 돌아갑니다.' })), [
     { label: '취소' },
-    { label: '저장', cls: '', fn: async () => { Object.assign(p, markReceived(p, { amount: String(a.value).replace(/[^\d]/g, ''), date: d.value || null })); await save(); renderLines(); } },
+    { label: '저장', cls: '', fn: async () => { Object.assign(p, markReceived(p, { amount: String(a.value).replace(/[^\d]/g, ''), date: d.value || null })); await save(); refreshAll(); } },
   ]);
 }
 
@@ -274,6 +274,58 @@ function renderSub() {
     el('button', { type: 'button', class: 'btn danger sm', text: '가입 삭제', onclick: () => modal('가입 기록 삭제', '이 가입 기록과 혜택 줄·수령 체크를 지웁니다.', [{ label: '취소' }, { label: '삭제', cls: 'danger', fn: async () => { L.payouts = L.payouts.filter((p) => p.subId !== sub.id); L.subs = L.subs.filter((s) => s.id !== sub.id); L.subId = null; await save(); renderLines(); } }]) }));
 }
 
+// ── 조회 탭: 한 달씩, 명의자 → 회선 → 혜택 ──
+function refreshAll() { renderLines(); if (!$('sumPanes').hidden) renderSummary(); }
+
+// CSP(style-src 'self')라 style 속성 글자 대신 CSSOM으로 너비를 준다
+function barFill(pct) { const d = el('div', { class: 'bf' }); d.style.width = `${pct}%`; return d; }
+function bars(box, obj) {
+  const rows = Object.entries(obj).map(([k, units]) => ({ k, units, won: units['원'] ?? 0 })).sort((a, b) => b.won - a.won || a.k.localeCompare(b.k, 'ko'));
+  const max = Math.max(1, ...rows.map((r) => r.won));
+  box.replaceChildren(...(rows.length ? rows.map((r) => el('li', {},
+    el('div', { class: 'bh' }, el('span', { text: r.k }), el('span', { text: unitsText(r.units) })),
+    el('div', { class: 'bt' }, barFill(Math.round((r.won / max) * 100))))) : [el('li', { class: 'hint', text: '없음' })]));
+}
+
+export function renderSummary() {
+  const S2 = L.sum;
+  S2.ym ??= todayStr().slice(0, 7);
+  const owners = ownersOf(L.lines);
+  const hasBlank = L.lines.some((l) => !l.owner);
+  const chip = (v, label) => el('button', { type: 'button', class: `chip${S2.owner === v ? ' on' : ''}`, text: label, onclick: () => { S2.owner = v; S2.lineId = ''; renderSummary(); } });
+  $('sumOwners').replaceChildren(chip('', '전체'), ...owners.map((o) => chip(o, o)), ...(hasBlank ? [chip('(미입력)', '명의 미입력')] : []));
+  const lineChoices = L.lines.filter((l) => !S2.owner || (S2.owner === '(미입력)' ? !l.owner : l.owner === S2.owner));
+  if (S2.lineId && !lineChoices.some((l) => l.id === S2.lineId)) S2.lineId = '';
+  $('sumLine').replaceChildren(el('option', { value: '', text: '모든 회선' }), ...lineChoices.map((l) => el('option', { value: l.id, text: `${formatPhone(l.number)}${l.alias ? ` · ${l.alias}` : ''}${l.owner ? ` · ${l.owner}` : ''}` })));
+  $('sumLine').value = S2.lineId;
+  $('sumYm').textContent = ymLabel(S2.ym);
+  const v = monthView(L.lines, L.subs, L.payouts, S2);
+  $('sumPlan').textContent = Object.keys(v.plan).length ? unitsText(v.plan) : '0';
+  $('sumSub').textContent = `받음 ${unitsText(v.got)} · 남음 ${unitsText(v.left)} · ${v.doneCount}/${v.count}건 받음${v.noMonth ? ` · 지급 달 모르는 혜택 ${v.noMonth}건(회선 탭에서 확인)` : ''}`;
+  bars($('sumKinds'), v.byKind);
+  bars($('sumOwnersBar'), v.byOwner);
+  $('sumInfo').textContent = L.lines.length ? `${ymLabel(S2.ym)} 지급 예정 혜택 ${v.count}건 · 체크하면 받음으로 표시(회선 탭과 같은 기록)` : '회선 탭에서 회선과 가입 기록을 먼저 만들어 주세요.';
+  const nowYm = todayStr().slice(0, 7);
+  $('sumList').replaceChildren(...(v.groups.length ? v.groups.map((g) => el('div', { class: 'card sumgrp' },
+    el('h4', {}, el('button', { type: 'button', class: 'linkbtn', text: `${formatPhone(g.line.number)}${g.line.alias ? ` · ${g.line.alias}` : ''}`, onclick: () => { L.subId = g.sub.id; switchHook('lines'); openLine(g.line.id, true); } })),
+    el('p', { class: 'hint', text: [g.line.owner || '명의 미입력', g.sub.carrier, g.sub.title, g.sub.status === 'ended' ? '가입 종료' : null].filter(Boolean).join(' · ') }),
+    el('ul', { class: 'pays' }, ...g.items.map((p) => {
+      const cb = el('input', { type: 'checkbox', checked: p.status === 'done', 'aria-label': `${p.label} 받음` });
+      cb.addEventListener('change', async () => { Object.assign(p, cb.checked ? markReceived(p, { full: true, date: todayStr() }) : markReceived(p, {})); await save(); refreshAll(); });
+      const late = p.status !== 'done' && p.status !== 'skip' && p.ym < nowYm;
+      return el('li', { class: `pay ${p.status}` },
+        el('label', { class: 'payl' }, cb, el('span', { text: `${p.kind ? `${p.kind} · ` : ''}${p.label}` })),
+        el('span', { class: 'amt', text: amt(p.amount, p.unit) }),
+        el('div', { class: 'paym' },
+          p.status === 'partial' ? el('span', { class: 'badge warnb', text: `일부 ${won(p.received)}${p.unit ?? ''}` }) : null,
+          p.status === 'done' && p.receivedDate ? el('span', { class: 'hint', text: `받음 ${p.receivedDate}` }) : null,
+          p.status === 'skip' ? el('span', { class: 'badge gray', text: '받지 않기로' }) : null,
+          late ? el('span', { class: 'badge warnb', text: '지난달 — 확인' }) : null,
+          p.whenRaw ? el('span', { class: 'hint', text: p.whenRaw }) : null,
+          el('button', { type: 'button', class: 'linkbtn', text: '받은 만큼', onclick: () => partialForm(p) })));
+    })))) : [el('div', { class: 'card' }, el('p', { class: 'hint', text: `${ymLabel(S2.ym)}에 받을 혜택이 없습니다.` }))]));
+}
+
 // ── 탭 ──
 let switchHook = () => {};
 export function switchToLines() { switchHook('lines'); }
@@ -284,5 +336,9 @@ export function initLines({ onSwitch }) {
   $('lineAddBtn2').addEventListener('click', () => lineForm());
   $('subAddBtn').addEventListener('click', () => manualSubForm());
   $('lineQ').addEventListener('input', () => renderLines());
+  $('sumPrev').addEventListener('click', () => { L.sum.ym = shiftYm(L.sum.ym ?? todayStr().slice(0, 7), -1); renderSummary(); });
+  $('sumNext').addEventListener('click', () => { L.sum.ym = shiftYm(L.sum.ym ?? todayStr().slice(0, 7), 1); renderSummary(); });
+  $('sumNow').addEventListener('click', () => { L.sum.ym = todayStr().slice(0, 7); renderSummary(); });
+  $('sumLine').addEventListener('change', () => { L.sum.lineId = $('sumLine').value; renderSummary(); });
   renderLines();
 }

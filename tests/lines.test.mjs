@@ -77,3 +77,33 @@ test('수령 체크·부분 수령·합계(같은 단위끼리)·달별 묶기·
   assert.equal(lineStatus({ id: 'X' }, subs, ps, '2026-12-03').tag, 'none');
   assert.equal(lineStatus(line, [{ ...subs[0], status: 'ended' }], ps, '2026-12-03').tag, 'ended');
 });
+
+import { monthView, shiftYm } from '../lib/lines.mjs';
+test('조회: 달·명의자·회선 거르기, 같은 단위 합계, 받지 않기는 합계 제외, 달 모름 개수', () => {
+  const lines = [{ id: 'a', number: '1', owner: '하니' }, { id: 'b', number: '2', owner: '엄마' }, { id: 'c', number: '3', owner: '' }];
+  const subs = [{ id: 'sa', lineId: 'a', activationDate: '2026-11-08' }, { id: 'sb', lineId: 'b', activationDate: '2026-12-03' }, { id: 'sc', lineId: 'c' }];
+  const P = (id, subId, ym, amount, unit, kind, extra = {}) => ({ id, subId, ym, amount, unit, kind, received: 0, status: 'pending', ...extra });
+  const pays = [
+    P('1', 'sa', '2026-12', 30000, '원', '상품권', { status: 'done', received: 30000 }),
+    P('2', 'sa', '2026-12', 5000, 'P', '포인트'),
+    P('3', 'sb', '2026-12', 35000, '원', '네이버페이', { status: 'partial', received: 20000 }),
+    P('4', 'sb', '2026-12', 9999, '원', '기타', { status: 'skip' }),
+    P('5', 'sb', '2027-01', 35000, '원', '네이버페이'),
+    P('6', 'sc', null, 10000, '원', '현금'),
+  ];
+  const all = monthView(lines, subs, pays, { ym: '2026-12' });
+  assert.deepEqual(all.plan, { 원: 65000, P: 5000 });
+  assert.deepEqual(all.got, { 원: 50000 });
+  assert.deepEqual(all.left, { 원: 15000, P: 5000 });
+  assert.deepEqual(all.byKind['네이버페이'], { 원: 35000 });
+  assert.deepEqual(Object.keys(all.byOwner).sort(), ['엄마', '하니']);
+  assert.equal(all.count, 3);
+  assert.equal(all.doneCount, 1);
+  assert.equal(all.noMonth, 1);
+  assert.deepEqual(all.groups.map((g) => g.sub.id), ['sb', 'sa']); // 명의자 가나다순(엄마, 하니)
+  assert.deepEqual(monthView(lines, subs, pays, { ym: '2026-12', owner: '하니' }).plan, { 원: 30000, P: 5000 });
+  assert.equal(monthView(lines, subs, pays, { ym: '2026-12', owner: '(미입력)' }).noMonth, 1);
+  assert.deepEqual(monthView(lines, subs, pays, { ym: '2026-12', lineId: 'b' }).plan, { 원: 35000 });
+  assert.equal(shiftYm('2026-12', 1), '2027-01');
+  assert.equal(shiftYm('2027-01', -1), '2026-12');
+});

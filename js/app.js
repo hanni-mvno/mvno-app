@@ -7,7 +7,7 @@ import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { DEFAULT_MODELS, isKeyShape, maskKey, keyKind, testConnection, testImageUrl, readEventImages } from './ai.mjs';
 import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES } from '../lib/interpret/reading.mjs';
 import { holdAll } from '../lib/interpret/hold.mjs';
-import { loadLines, renderLines, initLines, startSubFromEvent, showLineDetail, lineDetailOpen, linesBackup, restoreLines } from './lines-ui.mjs';
+import { loadLines, renderLines, renderSummary, initLines, startSubFromEvent, showLineDetail, lineDetailOpen, linesBackup, restoreLines } from './lines-ui.mjs';
 import { payoutsFromMatch, payoutsFromRead } from '../lib/lines.mjs';
 import { buildRecord } from '../collector/record.mjs';
 
@@ -307,11 +307,13 @@ function renderList() {
 
 // ── 탭(행사·회선) ──
 function switchTab(tab) {
-  S.tab = tab === 'lines' ? 'lines' : 'events';
+  S.tab = ['lines', 'summary'].includes(tab) ? tab : 'events';
   $('panes').hidden = S.tab !== 'events';
   $('linePanes').hidden = S.tab !== 'lines';
+  $('sumPanes').hidden = S.tab !== 'summary';
   for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-current', b.dataset.tab === S.tab ? 'page' : 'false');
   if (S.tab === 'lines') { renderLines(); showLineDetail(lineDetailOpen()); $('topTitle').textContent = '내 회선'; }
+  else if (S.tab === 'summary') { renderSummary(); $('backBtn').hidden = true; $('topTitle').textContent = '월별 조회'; }
   else { showDetail($('panes').classList.contains('show-detail')); }
   window.scrollTo(0, 0);
 }

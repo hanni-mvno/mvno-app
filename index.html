@@ -201,9 +201,43 @@
     </section>
   </main>
 
+  <!-- 조회 탭: 한 달씩, 명의자·회선으로 거르기, 같은 단위끼리 합계 -->
+  <main id="sumPanes" class="panes stack" hidden>
+    <section class="pane pl" aria-label="조회 조건과 합계">
+      <div class="card">
+        <div class="monthnav">
+          <button type="button" id="sumPrev" class="btn ghost sm" aria-label="이전 달">◀</button>
+          <strong id="sumYm"></strong>
+          <button type="button" id="sumNext" class="btn ghost sm" aria-label="다음 달">▶</button>
+          <button type="button" id="sumNow" class="btn ghost sm">이번 달</button>
+        </div>
+        <div class="lbl">명의자</div>
+        <div id="sumOwners" class="chips" role="group" aria-label="명의자"></div>
+        <label class="f" for="sumLine">회선</label>
+        <select id="sumLine" aria-label="회선"></select>
+      </div>
+      <div class="card sumtotal">
+        <div class="lbl">이번 달 받을 혜택(같은 단위끼리)</div>
+        <div id="sumPlan" class="big"></div>
+        <div id="sumSub" class="hint"></div>
+      </div>
+      <div class="card">
+        <h3>종류별</h3>
+        <ul id="sumKinds" class="bars"></ul>
+        <h3>명의자별</h3>
+        <ul id="sumOwnersBar" class="bars"></ul>
+      </div>
+    </section>
+    <section class="pane pd" aria-label="이번 달 혜택 목록">
+      <p id="sumInfo" class="hint pad"></p>
+      <div id="sumList"></div>
+    </section>
+  </main>
+
   <nav id="tabs" class="tabbar" aria-label="화면">
     <button type="button" data-tab="events" aria-current="page"><span class="ti" aria-hidden="true">🎁</span><span class="tl">행사</span></button>
     <button type="button" data-tab="lines"><span class="ti" aria-hidden="true">📱</span><span class="tl">회선</span></button>
+    <button type="button" data-tab="summary"><span class="ti" aria-hidden="true">📊</span><span class="tl">조회</span></button>
     <button type="button" data-tab="settings"><span class="ti" aria-hidden="true">⚙️</span><span class="tl">설정</span></button>
   </nav>
 

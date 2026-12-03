@@ -81,6 +81,18 @@ ul.plain{margin:.4rem 0 0;padding-left:1.1rem;font-size:.85rem;line-height:1.45}
 .tabbar button[aria-current="page"]{color:var(--accent)}
 .tabbar button[aria-current="page"] .ti{filter:none;opacity:1}
 .tabbar button[aria-current="page"] .tl{font-weight:800}
+.panes.stack .pd{display:block}
+.monthnav{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.monthnav strong{font-size:1.15rem;min-width:6.5rem;text-align:center}
+.lbl{font-size:.8rem;color:var(--sub);margin:.6rem 0 .2rem}
+.sumtotal .big{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}
+.bars{list-style:none;margin:.2rem 0 .6rem;padding:0}
+.bars li{margin:.35rem 0}
+.bars .bh{display:flex;justify-content:space-between;gap:.5rem;font-size:.9rem;font-variant-numeric:tabular-nums}
+.bars .bt{height:.5rem;border-radius:.3rem;background:var(--soft);margin-top:.2rem;overflow:hidden}
+.bars .bf{height:100%;background:var(--accent);border-radius:.3rem}
+.sumgrp{margin-bottom:.75rem}
+.sumgrp h4{margin:0 0 .1rem;font-size:.98rem}
 .form .f{display:block;margin:.45rem 0 .2rem}
 .form input,.form select{width:100%}
 .sumline{font-weight:700;font-variant-numeric:tabular-nums;margin:.3rem 0 .5rem}
