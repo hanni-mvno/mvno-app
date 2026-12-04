@@ -2,7 +2,7 @@
 // 화면에 넣는 값은 모두 textContent(el 도우미)로 넣는다.
 import { Store } from './store.mjs';
 import { $, el, toast, modal, banner, registerSW, checkUpdate, APP_VERSION } from './shell.mjs';
-import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions, usageDaysDefault, benefitKind, officialBadge, applyListView, ssBadges, ssOf, planNumbers, bestPlanIndex, discoveredView, signed, DEFAULT_THRESHOLD } from './view.mjs';
+import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions, usageDaysDefault, benefitKind, officialBadge, applyListView, ssBadges, ssOf, planNumbers, planSS, bestPlanIndex, discoveredView, signed, DEFAULT_THRESHOLD } from './view.mjs';
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { DEFAULT_MODELS, isKeyShape, maskKey, keyKind, testConnection, testImageUrl, readEventImages } from './ai.mjs';
 import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES } from '../lib/interpret/reading.mjs';
@@ -258,7 +258,8 @@ function allEvents() {
   const kept = Object.values(S.reviews)
     .filter((v) => v.status === 'confirmed' && v.record && !known.has(v.key) && !S.pasted[v.key])
     .map((v) => ({ key: v.key, slug: v.record.slug, carrier: v.record.carrier, title: v.record.title, startDate: v.record.startDate, endDate: v.record.endDate, codes: v.record.codes, ss: ssOf({}, v.record), archived: true, inSitemap: true, fetchedAt: v.record.source?.fetchedAt }));
-  return [...pastedItems, ...kept, ...S.index.events].sort((a, b) => b.startDate.localeCompare(a.startDate));
+  const withMine = (e) => (S.reviews[e.key]?.planSS ? { ...e, ss: S.reviews[e.key].planSS } : e);
+  return [...pastedItems, ...kept, ...S.index.events].map(withMine).sort((a, b) => b.startDate.localeCompare(a.startDate));
 }
 
 // ── 왼쪽: 목록 ──
@@ -327,7 +328,9 @@ function subFromEvent() {
   const planIndex = Number($('plan').value || 0);
   const plan = S.record.plans[planIndex];
   const rv = S.reviews[S.key];
+  const wasConfirmed = rv?.status === 'confirmed';
   startSubFromEvent({
+    onCreated: () => { if (!wasConfirmed) confirmNow({ quiet: true }); },
     source: 'ssalmuk', eventKey: S.key, carrier: S.record.carrier, title: S.record.title, plan: plan?.name ?? '',
     fee: plan?.priceRaw ? Number(String(plan.priceRaw).replace(/[^\d]/g, '')) || null : null, code: S.record.codes?.[0] ?? '',
     activationDate: $('act').value || '', holdUntilYm: null,
@@ -388,10 +391,16 @@ function renderNumbers() {
   if (!nums) { box.hidden = false; box.open = false; $('numSum').textContent = '쌀먹 숫자: 읽지 못함 — 쌀먹 원문에서 직접 확인'; $('numNote').textContent = ''; $('numTable').replaceChildren(); return; }
   box.hidden = false;
   const b = nums.best;
-  const selName = S.record.plans[Number($('plan').value || 0)]?.name ?? null;
-  $('numSum').textContent = b
-    ? `쌀먹 1위 ${b.name} · ${b.hold}개월 · 월 ${signed(b.monthly ?? b.monthlyFull)}원${b.monthly !== null && b.friend > 0 ? ` (친구초대 제외 · 쌀먹 ${signed(b.monthlyFull)})` : ''}${b.naverPay > 0 ? ` · 네이버페이 ${won(b.naverPay)}원` : ''}`
-    : '쌀먹 1위 요금제를 찾지 못함';
+  const selIndex = Number($('plan').value || 0);
+  const selName = S.record.plans[selIndex]?.name ?? null;
+  const sel = nums.rows.find((x) => x.name === selName) ?? null;
+  const line = (x) => `${x.hold}개월 · 월 ${signed(x.monthly ?? x.monthlyFull)}원${x.monthly !== null && x.friend > 0 ? ` (친구초대 제외 · 쌀먹 ${signed(x.monthlyFull)})` : ''}${x.naverPay > 0 ? ` · 네이버페이 ${won(x.naverPay)}원` : ''}`;
+  $('numSum').textContent = sel
+    ? `고른 요금제 ${sel.name} · ${line(sel)}${b && b.name !== sel.name ? ` — 쌀먹 1위는 ${b.name} 월 ${signed(b.monthly ?? b.monthlyFull)}원` : ' (쌀먹 1위)'}`
+    : b ? `쌀먹 1위 ${b.name} · ${line(b)}` : '쌀먹 1위 요금제를 찾지 못함';
+  // 검토 중인 행사는 목록 배지도 고른 요금제 숫자로(폰에만 저장)
+  const rvn = S.reviews[S.key];
+  if (rvn) { const ps = planSS(S.record, rvn.planIndex ?? selIndex); if (JSON.stringify(rvn.planSS ?? null) !== JSON.stringify(ps)) { rvn.planSS = ps; saveReviews(); } }
   const notes = ['월 평균 = 순이익 ÷ 유지 개월(쌀먹과 같은 방식). 친구초대·추천 혜택은 실제로 받기 어려워 뺀 값을 따로 보여 줍니다.', ...nums.warnings];
   $('numNote').textContent = notes.join(' / ');
   const th = (t) => el('th', { text: t });
@@ -423,7 +432,6 @@ function renderEvent() {
   $('evSources').replaceChildren(
     el('span', { class: 'badge', text: `${r.source?.kind === 'paste' ? '붙여넣기' : '쌀먹'} ${fmtTime(r.source?.fetchedAt)} 받음` }),
     el('span', { class: `badge ${ob.cls}`, text: ob.text }),
-    el('span', { class: 'badge gray', text: 'AI 판독: 다음 단계(W5)' }),
   );
   const links = [el('a', { href: r.source.url, target: '_blank', rel: 'noopener noreferrer', text: '쌀먹 원문' })];
   for (const o of r.official || []) if (/^https:\/\//.test(o.url)) links.push(el('a', { href: o.url, target: '_blank', rel: 'noopener noreferrer', text: o.label }));
@@ -438,6 +446,7 @@ function renderEvent() {
   $('act').disabled = confirmed;
   $('confirmBtn').hidden = confirmed;
   $('unconfirmBtn').hidden = !confirmed;
+  $('subFromEventBtn').textContent = confirmed ? '이 행사로 가입 기록 만들기(회선 탭)' : '확정하고 가입 기록 만들기(회선 탭)';
   renderNumbers();
   renderConditions();
   renderOfficial();
@@ -453,7 +462,7 @@ function condItem(it) {
   box.addEventListener('change', () => { const v = reviewOf(S.key); v.condChecks[it.key] = box.checked; touch(v); renderList(); });
   const srcText = it.otherEdition ? '공식(다른 회차)' : it.source;
   const srcCls = it.otherEdition ? 'warnb' : it.source === '둘 다' ? 'okb' : it.source === '공식' ? '' : 'gray';
-  const kids = [el('div', { class: 'r1' }, box, el('span', { class: 'name', text: conditionTitle(c) }), el('span', { class: `badge src ${srcCls}`, text: srcText }))];
+  const kids = [el('div', { class: 'r1' }, box, el('span', { class: 'name', text: `${conditionTitle(c)}${it.friendOnly ? ' (친구초대용)' : ''}` }), el('span', { class: `badge src ${srcCls}`, text: srcText }))];
   if (c.type === 'group_threshold') {
     const s = el('select', { 'aria-label': '인원 조건 상태', disabled: confirmed }, ...['미확인', '달성', '미달'].map((v) => el('option', { text: v })));
     s.value = rv?.groupStatus?.[it.key] ?? '미확인';
@@ -471,6 +480,9 @@ function condItem(it) {
 
 function renderConditions() {
   const items = mergeConditions(S.record);
+  // 친구초대·추천인 코드 조건은 친구초대 혜택용이라 '참고 조건'으로 내림(코드 입력이 두 번 보이던 것)
+  const FRIEND = /친구|추천인|피추천|초대\s*코드/;
+  for (const it of items) if (it.cond?.type === 'code' && it.raws.some((r) => r.raw) && it.raws.filter((r) => r.raw).every((r) => FRIEND.test(r.raw))) { it.main = false; it.friendOnly = true; }
   S.condItems = items;
   const main = items.filter((it) => it.main);
   const rest = items.filter((it) => !it.main);
@@ -632,7 +644,7 @@ function editKind(index, name) {
   setTimeout(() => input.focus(), 50);
 }
 
-function confirmNow() {
+function confirmNow({ quiet = false } = {}) {
   const v = reviewOf(S.key);
   v.planIndex = Number($('plan').value || 0);
   v.activationDate = $('act').value || '';
@@ -641,7 +653,7 @@ function confirmNow() {
   v.confirmedAt = new Date().toISOString();
   v.record = JSON.parse(JSON.stringify(S.record));
   touch(v);
-  toast('확정 저장했습니다.');
+  if (!quiet) toast('확정 저장했습니다.');
   openEvent(S.key);
 }
 function unconfirm() {

@@ -150,6 +150,7 @@ export function startSubFromEvent(p) {
       L.payouts.push(...toPayouts(sub.id, p.build(act.value)));
       await save();
       L.subId = sub.id;
+      p.onCreated?.();
       createdHook();
       switchToLines();
       openLine(sub.lineId);

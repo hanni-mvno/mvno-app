@@ -214,12 +214,12 @@ export function ssBadges(ss, threshold = DEFAULT_THRESHOLD) {
   if (!ss) return [];
   const out = [];
   if (ss.monthly !== null && ss.monthly !== undefined) {
-    out.push({ text: `월 ${signed(ss.monthly)}원`, cls: ss.monthly >= threshold ? 'okb' : 'gray', title: '친구초대·추천 혜택을 뺀 월 평균(쌀먹 1위 요금제 기준)' });
+    out.push({ text: `${ss.mine ? '내 요금제 ' : ''}월 ${signed(ss.monthly)}원`, cls: ss.monthly >= threshold ? 'okb' : 'gray', title: `친구초대·추천 혜택을 뺀 월 평균(${ss.mine ? `내가 고른 요금제 ${ss.plan}` : '쌀먹 1위 요금제'} 기준)` });
     out.push({ text: ss.friend > 0 ? `쌀먹 ${signed(ss.monthlyFull)} · ${ss.hold}개월` : `${ss.hold}개월`, cls: 'gray', title: ss.friend > 0 ? `쌀먹이 보여 주는 월 평균(친구초대 ${ss.friend.toLocaleString('ko-KR')}원 포함)` : '쌀먹 유지 개월' });
   } else {
     out.push({ text: `월 ${signed(ss.monthlyFull)}원(쌀먹)`, cls: 'warnb', title: '친구초대 제외 계산을 못 함 — 쌀먹 표시값' });
   }
-  if (ss.naverPay > 0) out.push({ text: `네이버페이 ${ss.naverPay.toLocaleString('ko-KR')}원`, cls: 'okb', title: '1위 요금제에서 네이버페이로 받는 합계(친구초대 제외)' });
+  if (ss.naverPay > 0) out.push({ text: `네이버페이 ${ss.naverPay.toLocaleString('ko-KR')}원`, cls: 'okb', title: '그 요금제에서 네이버페이로 받는 합계(친구초대 제외)' });
   if (ss.warn > 0) out.push({ text: '⚠ 숫자 확인', cls: 'warnb', title: '쌀먹 숫자 검산에서 걸린 것이 있음 — 행사 상세에서 확인' });
   return out;
 }
@@ -283,6 +283,14 @@ export function bestPlanIndex(record) {
 }
 
 /** 행사 상세의 '요금제별 쌀먹 숫자' 표 자료. 숫자가 없으면 null */
+/** 고른 요금제의 쌀먹 숫자(목록 배지용, ss와 같은 모양 + mine). 못 찾으면 null */
+export function planSS(record, planIndex) {
+  const nums = planNumbers(record);
+  const name = record?.plans?.[planIndex]?.name;
+  const x = nums && name ? nums.rows.find((r) => r.name === name) : null;
+  return x ? { plan: x.name, hold: x.hold, monthlyFull: x.monthlyFull, monthly: x.monthly, friend: x.friend, naverPay: x.naverPay, warn: 0, mine: true } : null;
+}
+
 export function planNumbers(record) {
   const r = interpretSummary(record?.summary, record?.benefits ?? []);
   return r.ok && r.rows.length ? r : null;

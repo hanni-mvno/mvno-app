@@ -259,3 +259,19 @@ test('discoveredView: 끝난 행사 제외, 마감 임박 순, 제목 네이버�
   assert.deepEqual(discoveredView(data, { today: '2026-12-03', q: '타임딜' }).items.map((e) => e.extId), ['2']);
   assert.equal(discoveredView(null, { today: '2026-12-03' }).items.length, 0);
 });
+
+test('planSS: 고른 요금제의 쌀먹 숫자(내 요금제 배지), 없으면 null', async () => {
+  const { planSS, ssBadges } = await import('../js/view.mjs');
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const { join, dirname } = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  const dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'events', 'sk7mobile');
+  const sub = readdirSync(dir).find((d) => d.startsWith('a88d'));
+  if (!sub) return; // 공개 자료가 바뀌었으면 건너뜀
+  const r = JSON.parse(readFileSync(join(dir, sub, '2026-11-06.json'), 'utf8'));
+  const i = r.plans.findIndex((p) => p.name === 'LTE 유심 (10GB/100분)');
+  const s = planSS(r, i);
+  assert.deepEqual([s.monthly, s.monthlyFull, s.hold, s.mine], [15514, 16943, 7, true]);
+  assert.match(ssBadges(s)[0].text, /^내 요금제 월 \+15,514원$/);
+  assert.equal(planSS(r, 99), null);
+});
