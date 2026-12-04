@@ -58,7 +58,7 @@
    "inSitemap": true,
    "fetchedAt": "2026-12-04T11:12:24.569Z",
    "official": "ok",
-   "officialActive": true,
+   "officialActive": false,
    "officialMatch": "same",
    "officialCurrent": "2026-12-03~2026-12-04",
    "rev": "4043cc2e75f4",
@@ -400,7 +400,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-01~2026-12-15",
-   "rev": "1addf1f273d3",
+   "rev": "af4dacac8ca7",
    "path": "events/ktmmobile/1828/2026-11-01.json"
   },
   {

@@ -1,15 +1,15 @@
 {
  "version": 1,
- "checkedAt": "2026-12-04T11:12:31.486Z",
+ "checkedAt": "2026-12-04T23:05:53.546Z",
  "sources": [
   {
    "slug": "hellomobile",
    "carrier": "헬로모바일",
    "ok": true,
-   "listed": 13,
+   "listed": 12,
    "notInSsalmuk": 11,
    "windowDays": 30,
-   "at": "2026-12-04T11:12:26.684Z"
+   "at": "2026-12-04T23:05:49.173Z"
   },
   {
    "slug": "umobile",
@@ -18,7 +18,7 @@
    "listed": 33,
    "notInSsalmuk": 8,
    "windowDays": 30,
-   "at": "2026-12-04T11:12:31.486Z"
+   "at": "2026-12-04T23:05:53.539Z"
   }
  ],
  "items": [
@@ -3026,8 +3026,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
-    "triedAt": "2026-12-03T13:35:00.179Z",
-    "readAt": "2026-12-03T13:35:00.179Z",
+    "triedAt": "2026-12-04T23:05:55.397Z",
+    "readAt": "2026-12-04T23:05:55.397Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-08",
@@ -3162,8 +3162,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12713",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12713",
-    "triedAt": "2026-12-03T13:35:05.190Z",
-    "readAt": "2026-12-03T13:35:05.190Z",
+    "triedAt": "2026-12-04T23:06:00.220Z",
+    "readAt": "2026-12-04T23:06:00.220Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-08",
@@ -3292,8 +3292,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12503",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12503",
-    "triedAt": "2026-12-03T13:34:55.268Z",
-    "readAt": "2026-12-03T13:34:55.268Z",
+    "triedAt": "2026-12-04T23:05:53.547Z",
+    "readAt": "2026-12-04T23:05:53.547Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-08",
@@ -3742,8 +3742,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12422",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12422",
-    "triedAt": "2026-12-03T13:35:29.608Z",
-    "readAt": "2026-12-03T13:35:29.608Z",
+    "triedAt": "2026-12-04T23:06:04.375Z",
+    "readAt": "2026-12-04T23:06:04.375Z",
     "editions": 1,
     "currentStart": "2026-11-17",
     "currentEnd": "2026-11-17",
@@ -3824,7 +3824,7 @@
     "lastError": "U+: 유의사항(accordian-list)을 찾지 못함",
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12641",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12641",
-    "triedAt": "2026-12-03T13:35:34.751Z",
+    "triedAt": "2026-12-04T23:06:09.242Z",
     "readAt": null,
     "editions": 0
    },
