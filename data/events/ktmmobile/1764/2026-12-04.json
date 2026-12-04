@@ -1,0 +1,374 @@
+{
+ "schema": 1,
+ "key": "ktmmobile/1764/2026-12-04",
+ "slug": "ktmmobile",
+ "extId": "1764",
+ "carrier": "KT M모바일",
+ "title": "[보너스] 1만원대 요금제 6개월간 매월 4만원 혜택!",
+ "statusRaw": "",
+ "startDate": "2026-12-04",
+ "endDate": "2026-12-08",
+ "source": {
+  "kind": "ssalmuk",
+  "url": "https://ssalmuk.life/events/ktmmobile/1764/2026-12-04",
+  "fetchedAt": "2026-12-04T11:12:20.890Z",
+  "lastmod": "2026-12-04",
+  "parserVersion": "ssalmuk-2",
+  "contentSha": "883aa0ee801911ae10220b5577833e8d3fd9c39cf3389f40d6955774b1c8f12c"
+ },
+ "official": [
+  {
+   "label": "KT M모바일 공식",
+   "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1764"
+  }
+ ],
+ "codes": [
+  "보너스"
+ ],
+ "plans": [
+  {
+   "name": "모두다 맘껏 안심 2.5GB+",
+   "priceRaw": "6,400",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "5G 데이터 충분 3GB/200분",
+   "priceRaw": "5,400",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "통화 맘껏 10GB",
+   "priceRaw": "10,400",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "5G 데이터 충분 20GB/200분",
+   "priceRaw": "14,400",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+   "priceRaw": "18,500",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "5G 통화 맘껏 30GB",
+   "priceRaw": "17,400",
+   "holdingRaw": "8개월"
+  }
+ ],
+ "benefits": [
+  {
+   "name": "보너스 이벤트코드 사은품 #1",
+   "kind": "M마켓포인트",
+   "amount": "25,000",
+   "count": "6",
+   "total": "150,000",
+   "payout": "M+2 말",
+   "targets": [
+    "모두다 맘껏 안심 2.5GB+",
+    "5G 데이터 충분 3GB/200분"
+   ]
+  },
+  {
+   "name": "보너스 이벤트코드 사은품 #2",
+   "kind": "M마켓포인트",
+   "amount": "30,000",
+   "count": "6",
+   "total": "180,000",
+   "payout": "M+2 말",
+   "targets": [
+    "통화 맘껏 10GB"
+   ]
+  },
+  {
+   "name": "보너스 이벤트코드 사은품 #3",
+   "kind": "M마켓포인트",
+   "amount": "35,000",
+   "count": "6",
+   "total": "210,000",
+   "payout": "M+2 말",
+   "targets": [
+    "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+    "5G 데이터 충분 20GB/200분"
+   ]
+  },
+  {
+   "name": "보너스 이벤트코드 사은품 #4",
+   "kind": "M마켓포인트",
+   "amount": "40,000",
+   "count": "6",
+   "total": "240,000",
+   "payout": "M+2 말",
+   "targets": [
+    "5G 통화 맘껏 30GB"
+   ]
+  },
+  {
+   "name": "바로배송/바로유심 사은품",
+   "kind": "상품권",
+   "amount": "10,000",
+   "count": "2",
+   "total": "20,000",
+   "payout": "10,000원 (2027-04 중순) 10,000원 (2027-07 중순)",
+   "targets": [
+    "공통"
+   ]
+  },
+  {
+   "name": "PAY쿠폰",
+   "kind": "네이버페이",
+   "amount": "5,000",
+   "count": "매월",
+   "total": "—",
+   "payout": "M+1",
+   "targets": [
+    "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
+   ]
+  },
+  {
+   "name": "추가 데이터",
+   "kind": "기타 · 현물보너스",
+   "amount": "10GB",
+   "count": "24",
+   "total": "—",
+   "payout": "가입월",
+   "targets": [
+    "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
+   ]
+  }
+ ],
+ "notices": [
+  {
+   "heading": "사은품 받으려면",
+   "text": "가입 신청 시 이벤트코드 입력란에 '보너스' 정확히 입력"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "기간 내 셀프개통 완료"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "가입 과정 마지막 단계에서 기본 사은품 선택"
+  },
+  {
+   "heading": "지급일",
+   "text": "보너스 이벤트코드 M마켓 포인트: 가입월 시점+2개월부터 매월 말 지급"
+  },
+  {
+   "heading": "지급일",
+   "text": "바로배송유심/바로유심 사은품: 1만원 (27.4월 중순), 1만원 (27.7월 중순) 지급"
+  },
+  {
+   "heading": "지급일",
+   "text": "M마켓 포인트는 회원가입 완료 후 확인 가능하며, 수령 후 2개월 이내 회원가입 완료 필요"
+  },
+  {
+   "heading": "지급일",
+   "text": "2012년 12월 1일 이후 출생 고객은 M마켓 포인트 대신 네이버페이로 지급됩니다."
+  }
+ ],
+ "summary": {
+  "rows": [
+   {
+    "name": "모두다 맘껏 안심 2.5GB+",
+    "feeRaw": "6,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "47,278",
+    "giftTotalRaw": "170,000",
+    "profitRaw": "+122,722",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 보너스 이벤트코드 사은품 #1 25,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "5G 데이터 충분 3GB/200분",
+    "feeRaw": "5,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "39,890",
+    "giftTotalRaw": "170,000",
+    "profitRaw": "+130,110",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 보너스 이벤트코드 사은품 #1 25,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "통화 맘껏 10GB",
+    "feeRaw": "10,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "76,826",
+    "giftTotalRaw": "200,000",
+    "profitRaw": "+123,174",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 보너스 이벤트코드 사은품 #2 30,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "5G 데이터 충분 20GB/200분",
+    "feeRaw": "14,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "106,374",
+    "giftTotalRaw": "230,000",
+    "profitRaw": "+123,626",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 보너스 이벤트코드 사은품 #3 35,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+    "feeRaw": "18,500",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "136,662",
+    "giftTotalRaw": "265,000",
+    "profitRaw": "+128,338",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 보너스 이벤트코드 사은품 #3 35,000원 x 6개월",
+     "요금제 PAY쿠폰 5,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "5G 통화 맘껏 30GB",
+    "feeRaw": "17,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "128,535",
+    "giftTotalRaw": "260,000",
+    "profitRaw": "+131,465",
+    "best": true,
+    "giftLines": [
+     "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+     "요금제 보너스 이벤트코드 사은품 #4 40,000원 x 6개월"
+    ]
+   }
+  ],
+  "holdRaw": "8",
+  "feeTotalRaw": "128,535원",
+  "giftTotalRaw": "260,000원",
+  "giftLines": [
+   "공통 바로배송/바로유심 사은품 10,000원 x 2개월",
+   "요금제 보너스 이벤트코드 사은품 #4 40,000원 x 6개월"
+  ],
+  "profitRaw": "+131,465원 · 쌀먹",
+  "monthlyRaw": "+16,433원"
+ },
+ "conditions": [
+  {
+   "type": "code",
+   "spec": {
+    "code": "보너스"
+   },
+   "raw": "가입 신청 시 이벤트코드 입력란에 '보너스' 정확히 입력",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "other",
+   "spec": {
+    "kind": "medium_exception"
+   },
+   "raw": "2012년 12월 1일 이후 출생 고객은 M마켓 포인트 대신 네이버페이로 지급됩니다.",
+   "heading": "지급일"
+  }
+ ],
+ "warnings": [],
+ "officialRead": {
+  "status": "ok",
+  "lastStatus": "ok",
+  "lastError": null,
+  "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1764",
+  "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1764",
+  "triedAt": "2026-12-04T11:12:31.488Z",
+  "readAt": "2026-12-04T11:12:31.488Z",
+  "editions": 2,
+  "currentStart": "2026-12-04",
+  "currentEnd": "2026-12-08",
+  "title": "[보너스] 1만원대 요금제 6개월간 매월 4만원 혜택!",
+  "periodRaw": "2026.12.04~2026.12.08",
+  "start": "2026-12-04",
+  "end": "2026-12-08",
+  "periodMatch": "same",
+  "conditions": [
+   {
+    "type": "code",
+    "spec": {
+     "code": "보너스"
+    },
+    "raw": "이벤트코드 ‘보너스’ 입력 시",
+    "heading": "본문",
+    "related": []
+   }
+  ],
+  "payouts": [
+   {
+    "raw": "12월 보너스 혜택! 최대 26만원 증정",
+    "heading": "본문"
+   },
+   {
+    "raw": "지급 월: 27년 2월, 총 혜택: 40,000, 이벤트코드: 40,000",
+    "heading": "본문"
+   },
+   {
+    "raw": "지급 월: 27년 3월, 총 혜택: 40,000, 이벤트코드: 40,000",
+    "heading": "본문"
+   },
+   {
+    "raw": "지급 월: 27년 4월, 총 혜택: 50,000, 이벤트코드: 40,000, 유심 혜택: 10,000",
+    "heading": "본문"
+   },
+   {
+    "raw": "지급 월: 27년 5월, 총 혜택: 40,000, 이벤트코드: 40,000",
+    "heading": "본문"
+   },
+   {
+    "raw": "지급 월: 27년 6월, 총 혜택: 40,000, 이벤트코드: 40,000",
+    "heading": "본문"
+   },
+   {
+    "raw": "지급 월: 27년 7월, 총 혜택: 50,000, 이벤트코드: 40,000, 유심 혜택: 10,000",
+    "heading": "본문"
+   }
+  ],
+  "targets": [],
+  "expiries": [],
+  "sectionBrands": [
+   {
+    "heading": "본문",
+    "brands": [
+     "네이버페이",
+     "M마켓 포인트",
+     "쿠팡캐시",
+     "GS25",
+     "배달의민족",
+     "추가 데이터"
+    ]
+   }
+  ],
+  "images": {
+   "found": 29,
+   "saved": 12,
+   "urls": [
+    "https://img.ktmmobile.com/resources/upload/editor/202612031707050685/202612031707052b249084844b4632bb0455aedbadaa33.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612031707050747/202612031707052c543d9aca724404acc0f87e6b771828.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612031707050723/20261203170705feda067e4f8d49849dbaba9d9beca765.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612031707050351/20261203170705336bcd3a054a4c7ba02a95bea2735b15.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612031707050356/20261203170705960e37a227fc4c2e81d302f132c798ee.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612031707050517/20261203170705966c989f59c54131a9353ba62008fcf9.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612031707040517/20261203170704efd02eedb56f4a119739ad6e2ba9db3b.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612031707040539/20261203170704588403efe6954afa88e4dbb6b3f4c3fe.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612031707040537/2026120317070466e7d83519b746ccb7e44988f6ecdb17.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612031707040773/20261203170704951dbcc94c154c85844c77f9f2701283.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612031707040540/202612031707041efa3ffaecea47449c90a078f6c6c10a.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612031707040778/2026120317070465a55c7dc4f340568389abf408568900.png"
+   ]
+  },
+  "version": "official-read-1"
+ }
+}

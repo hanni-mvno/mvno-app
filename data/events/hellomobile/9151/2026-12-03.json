@@ -1,0 +1,257 @@
+{
+ "schema": 1,
+ "key": "hellomobile/9151/2026-12-03",
+ "slug": "hellomobile",
+ "extId": "9151",
+ "carrier": "헬로모바일",
+ "title": "[타임딜] 12월 타임딜 진행! 지금 가입 시 Npay 매월 3.5만원X6개월!",
+ "statusRaw": "",
+ "startDate": "2026-12-03",
+ "endDate": "2026-12-04",
+ "source": {
+  "kind": "ssalmuk",
+  "url": "https://ssalmuk.life/events/hellomobile/9151/2026-12-03",
+  "fetchedAt": "2026-12-04T11:12:24.569Z",
+  "lastmod": "2026-12-04",
+  "parserVersion": "ssalmuk-2",
+  "contentSha": "78aec8eac7d1a192a0d44525d4e059d6121d9a6eacfe22de04e3a5ec0407d6f7"
+ },
+ "official": [
+  {
+   "label": "헬로모바일 공식",
+   "url": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=9151"
+  }
+ ],
+ "codes": [
+  "타임딜"
+ ],
+ "plans": [
+  {
+   "name": "보편 안심 유심 10GB 100분",
+   "priceRaw": "18,500",
+   "holdingRaw": "7개월"
+  },
+  {
+   "name": "The 착한 데이터 유심 9GB 3000분",
+   "priceRaw": "16,900",
+   "holdingRaw": "7개월"
+  },
+  {
+   "name": "The 착한 데이터 유심 300MB",
+   "priceRaw": "14,900",
+   "holdingRaw": "7개월"
+  }
+ ],
+ "benefits": [
+  {
+   "name": "타임딜 프로모션코드 사은품",
+   "kind": "네이버페이",
+   "amount": "35,000",
+   "count": "6",
+   "total": "210,000",
+   "payout": "M+1 2027-01-23",
+   "targets": [
+    "공통"
+   ]
+  },
+  {
+   "name": "hy 프레딧 할인쿠폰 및 야쿠르트 교환쿠폰 (1회)",
+   "kind": "쿠폰 · 현물보너스",
+   "amount": "—",
+   "count": "1회",
+   "total": "—",
+   "payout": "M+1 2027-01-23",
+   "targets": [
+    "공통"
+   ]
+  }
+ ],
+ "notices": [
+  {
+   "heading": "사은품 받으려면",
+   "text": "가입 신청서 작성 시 프로모션 코드 [타임딜] 입력"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "이벤트 기간 내 개통 진행"
+  },
+  {
+   "heading": "주의",
+   "text": "사은품마다 개통·신청 기한이 이벤트 기간과 다를 수 있습니다."
+  },
+  {
+   "heading": "주의",
+   "text": "이벤트 기간 내 개통 진행"
+  },
+  {
+   "heading": "지급일",
+   "text": "타임딜 네이버페이 1회차: 2027년 1월 23일 지급"
+  },
+  {
+   "heading": "지급일",
+   "text": "타임딜 네이버페이 2~6회차: 매월 23일 지급"
+  }
+ ],
+ "summary": {
+  "rows": [
+   {
+    "name": "보편 안심 유심 10GB 100분",
+    "feeRaw": "18,500",
+    "holdRaw": "7개월",
+    "feeTotalRaw": "127,710",
+    "giftTotalRaw": "210,000",
+    "profitRaw": "+82,290",
+    "best": false,
+    "giftLines": [
+     "공통 타임딜 프로모션코드 사은품 35,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "The 착한 데이터 유심 9GB 3000분",
+    "feeRaw": "16,900",
+    "holdRaw": "7개월",
+    "feeTotalRaw": "116,665",
+    "giftTotalRaw": "210,000",
+    "profitRaw": "+93,335",
+    "best": false,
+    "giftLines": [
+     "공통 타임딜 프로모션코드 사은품 35,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "The 착한 데이터 유심 300MB",
+    "feeRaw": "14,900",
+    "holdRaw": "7개월",
+    "feeTotalRaw": "102,858",
+    "giftTotalRaw": "210,000",
+    "profitRaw": "+107,142",
+    "best": true,
+    "giftLines": [
+     "공통 타임딜 프로모션코드 사은품 35,000원 x 6개월"
+    ]
+   }
+  ],
+  "holdRaw": "7",
+  "feeTotalRaw": "102,858원",
+  "giftTotalRaw": "210,000원",
+  "giftLines": [
+   "공통 타임딜 프로모션코드 사은품 35,000원 x 6개월"
+  ],
+  "profitRaw": "+107,142원 · 쌀먹",
+  "monthlyRaw": "+15,306원"
+ },
+ "conditions": [
+  {
+   "type": "code",
+   "spec": {
+    "code": "타임딜"
+   },
+   "raw": "가입 신청서 작성 시 프로모션 코드 [타임딜] 입력",
+   "heading": "사은품 받으려면"
+  }
+ ],
+ "warnings": [],
+ "officialRead": {
+  "status": "ok",
+  "lastStatus": "ok",
+  "lastError": null,
+  "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=9151",
+  "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
+  "triedAt": "2026-12-04T11:12:52.212Z",
+  "readAt": "2026-12-04T11:12:52.212Z",
+  "editions": 1,
+  "currentStart": "2026-12-03",
+  "currentEnd": "2026-12-04",
+  "title": "[타임딜] 12월 타임딜 진행! 지금 가입 시 Npay 매월 3.5만원X6개월!",
+  "periodRaw": "2026.12.03 ~ 2026.12.04",
+  "start": "2026-12-03",
+  "end": "2026-12-04",
+  "periodMatch": "same",
+  "conditions": [
+   {
+    "type": "other",
+    "spec": {
+     "kind": "signup_deadline"
+    },
+    "raw": "12월 4일 23시 59분 59초 까지 개통시 대상자에 포함됩니다.",
+    "heading": "타임딜 요금제 가입 시 21만원 증정 유의사항",
+    "related": []
+   },
+   {
+    "type": "code",
+    "spec": {
+     "code": "타임딜"
+    },
+    "raw": "② 가입 시 가입신청서 내 프로모션 코드 [타임딜] 입력",
+    "heading": "타임딜 요금제 가입 시 21만원 증정 유의사항",
+    "related": []
+   },
+   {
+    "type": "code",
+    "spec": {
+     "code": "셀프개통"
+    },
+    "raw": "② 프로모션 코드 [셀프개통] 입력 혜택 등 기타 프로모션",
+    "heading": "타임딜 요금제 가입 시 21만원 증정 유의사항",
+    "related": []
+   },
+   {
+    "type": "retention",
+    "spec": {
+     "kind": "no_change_until_paid",
+     "events": [
+      "요금제 변경",
+      "해지",
+      "일시정지",
+      "명의변경",
+      "번호변경",
+      "개통취소"
+     ]
+    },
+    "raw": "- 사은품 제공 전 개통취소/해지/일시정지/명의변경/요금제변경/번호변경/유형 변경(개인 > 개인사업자 등) 시 사은품 대상에서 제외되며, 개통 후에도 요금제 회선이 유지되어야 합니다.",
+    "heading": "직영몰 유심요금제 가입 사은품 공통 유의사항",
+    "related": [
+     {
+      "raw": "- 부정한 방법으로 이벤트에 참여하신 경우 혜택 대상에서 제외됩니다.(90일 내 취소/해지 고객)",
+      "heading": "직영몰 유심요금제 가입 사은품 공통 유의사항"
+     }
+    ]
+   }
+  ],
+  "payouts": [
+   {
+    "raw": "- 친구추천 사은품의 경우 사은품 선택 위한 알림톡은 총 3회(개통일 기준 D+5,6,7일) 발송되며 D+14일 자정까지 링크는 유효합니다.",
+    "heading": "직영몰 유심요금제 가입 사은품 공통 유의사항"
+   }
+  ],
+  "targets": [
+   {
+    "raw": "- [LGU+망] 데이터 유심 10/20GB [KT망] 헬로 패드 USIM 1,2,3,6,10GB, 데이터플러스 10/20GB 요금제 사용 고객님은 사은품 대상자에서 제외됩니다.",
+    "heading": "직영몰 유심요금제 가입 사은품 공통 유의사항"
+   }
+  ],
+  "expiries": [
+   {
+    "days": 60,
+    "raw": "- 모바일 상품권 유효기간은 발송일로부터 60일 이며, 유효기간 만료 후에는 상품권 사용 및 재발송 불가합니다.",
+    "heading": "직영몰 유심요금제 가입 사은품 공통 유의사항"
+   }
+  ],
+  "sectionBrands": [
+   {
+    "heading": "타임딜 요금제 가입 시 21만원 증정 유의사항",
+    "brands": [
+     "네이버페이"
+    ]
+   }
+  ],
+  "images": {
+   "found": 1,
+   "saved": 1,
+   "urls": [
+    "https://directcdn.lghellovision.net/upload/atcfile/board/20261204164931053.png"
+   ]
+  },
+  "version": "official-read-1"
+ }
+}
