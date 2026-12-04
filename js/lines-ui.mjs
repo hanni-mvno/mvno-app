@@ -235,6 +235,8 @@ function renderLineDetail() {
       await save(); showLineDetail(false); renderLines(); toast('지웠습니다');
     } }]) }));
   const subs = L.subs.filter((s) => s.lineId === line.id).sort((a, b) => (b.activationDate ?? '').localeCompare(a.activationDate ?? ''));
+  $('ldSubs').hidden = !subs.length;
+  $('ldSubsEmpty').hidden = subs.length > 0;
   $('ldSubs').replaceChildren(...(subs.length ? subs.map((s) => el('li', { 'aria-current': String(s.id === L.subId) }, el('button', { type: 'button', onclick: () => { L.subId = s.id; renderLineDetail(); } },
     el('div', { class: 't', text: `${s.title}${s.plan ? ` · ${s.plan}` : ''}` }),
     el('div', { class: 's' }, el('span', { class: `badge ${s.status === 'active' ? 'okb' : 'gray'}`, text: s.status === 'active' ? '진행' : `종료${s.endedAt ? ` ${s.endedAt.slice(0, 10)}` : ''}` }),
@@ -349,6 +351,8 @@ export function initLines({ onSwitch, onPickEvent = () => {}, onSubCreated = () 
   $('lineAddBtn').addEventListener('click', () => lineForm());
   $('lineAddBtn2').addEventListener('click', () => lineForm());
   $('subAddBtn').addEventListener('click', () => manualSubForm());
+  // 이미 등록한 회선에서도 행사 탭으로 가서 고르기
+  $('subPickBtn').addEventListener('click', () => { const l = L.lines.find((x) => x.id === L.lineId); if (l) pickHook({ id: l.id, label: `${formatPhone(l.number)}${l.owner ? ` · ${l.owner}` : ''}` }); });
   $('lineQ').addEventListener('input', () => renderLines());
   $('sumPrev').addEventListener('click', () => { L.sum.ym = shiftYm(L.sum.ym ?? todayStr().slice(0, 7), -1); renderSummary(); });
   $('sumNext').addEventListener('click', () => { L.sum.ym = shiftYm(L.sum.ym ?? todayStr().slice(0, 7), 1); renderSummary(); });

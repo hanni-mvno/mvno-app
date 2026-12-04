@@ -195,8 +195,13 @@
         </div>
         <div class="card">
           <h3>가입 기록</h3>
+          <p id="ldSubsEmpty" class="hint" hidden>아직 가입 기록이 없습니다. 이 회선이 어느 행사로 가입했는지 아래에서 넣어 주세요.</p>
           <ul id="ldSubs" class="elist"></ul>
-          <button type="button" id="subAddBtn" class="btn ghost sm">가입 추가(직접 입력)</button>
+          <div class="lbl">가입 추가</div>
+          <div class="row wrap">
+            <button type="button" id="subPickBtn" class="btn sm">행사 찾기</button>
+            <button type="button" id="subAddBtn" class="btn ghost sm">직접 입력</button>
+          </div>
         </div>
         <div id="ldSub" class="card" hidden>
           <h3 id="lsTitle"></h3>

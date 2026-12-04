@@ -39,6 +39,7 @@ a{color:var(--accent)}
 
 .card{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:.85rem .95rem;margin-bottom:.75rem}
 .card h2{margin:0 0 .5rem;font-size:1rem}
+.card h3{margin:0 0 .5rem;font-size:1rem}
 .card>summary,details>summary{cursor:pointer;color:var(--accent);font-weight:650;min-height:2.3rem;display:flex;align-items:center;gap:.3rem}
 .pad{padding:0 .3rem}
 .row{display:flex;gap:.4rem;align-items:center}
