@@ -2,6 +2,7 @@
 // 자료는 폰 저장소('lines'·'subs'·'payouts')에만. 백업 파일에는 들어간다(app.js backupJson).
 import { Store } from './store.mjs';
 import { $, el, toast, modal } from './shell.mjs';
+import { mergeLines } from '../lib/lines.mjs';
 import { NETWORKS, MVNO_BY_NETWORK, formatPhone, makeLine, ownersOf, newId, toPayouts, markReceived, sumByUnit, lineStatus, groupByMonth, monthView, shiftYm } from '../lib/lines.mjs';
 
 const L = { lines: [], subs: [], payouts: [], lineId: null, subId: null, sum: { ym: null, owner: '', lineId: '' } };
@@ -31,6 +32,14 @@ export async function restoreLines(data) {
   renderLines();
 }
 export const linesCount = () => L.lines.length;
+/** 합치기: 지금 회선 유지 + 새 번호만 더함 */
+export async function mergeLinesFrom(data) {
+  const m = mergeLines(L, data ?? {});
+  L.lines = m.lines; L.subs = m.subs; L.payouts = m.payouts;
+  await save();
+  renderLines();
+  return m;
+}
 
 // ── 화면 전환(접은 화면: 목록 ↔ 자세히) ──
 export function showLineDetail(on) {

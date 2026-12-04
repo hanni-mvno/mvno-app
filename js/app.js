@@ -7,7 +7,7 @@ import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { DEFAULT_MODELS, isKeyShape, maskKey, keyKind, testConnection, testImageUrl, readEventImages } from './ai.mjs';
 import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES } from '../lib/interpret/reading.mjs';
 import { holdAll } from '../lib/interpret/hold.mjs';
-import { loadLines, renderLines, renderSummary, initLines, openLineById, startSubFromEvent, showLineDetail, lineDetailOpen, linesBackup, restoreLines } from './lines-ui.mjs';
+import { loadLines, renderLines, renderSummary, initLines, openLineById, mergeLinesFrom, linesCount, startSubFromEvent, showLineDetail, lineDetailOpen, linesBackup, restoreLines } from './lines-ui.mjs';
 import { payoutsFromMatch, payoutsFromRead } from '../lib/lines.mjs';
 import { buildRecord } from '../collector/record.mjs';
 
@@ -706,9 +706,21 @@ async function restoreFrom(text) {
   let data;
   try { data = JSON.parse(text); } catch { toast('JSON 형식이 아닙니다'); return; }
   if (data?.app !== 'mvno-app' || data.kind !== 'backup' || typeof data.reviews !== 'object') { toast('이 앱의 백업 파일이 아닙니다'); return; }
-  modal('백업 불러오기', `검토 ${Object.keys(data.reviews).length}건 · 붙여넣기 ${Object.keys(data.pasted || {}).length}건. 지금 폰에 있는 내용은 모두 이 백업으로 바뀝니다(합치기 아님).`, [
+  const nLines = Array.isArray(data.lines) ? data.lines.length : 0;
+  modal('백업 불러오기', el('div', {},
+    el('p', { text: `이 파일: 회선 ${nLines}개 · 행사 검토 ${Object.keys(data.reviews).length}건 · 붙여넣기 ${Object.keys(data.pasted || {}).length}건. 지금 폰: 회선 ${linesCount()}개.` }),
+    el('p', { class: 'hint', text: "'합치기'는 지금 폰 내용을 그대로 두고, 없는 회선(번호 기준)과 없는 행사 검토만 더합니다. '모두 바꾸기'는 지금 폰 내용을 지우고 파일 내용으로 바꿉니다." })), [
     { label: '취소' },
-    { label: '불러오기', cls: 'danger', fn: async () => { S.reviews = data.reviews; S.pasted = data.pasted || {}; S.reads = data.reads || {}; await saveReviews(); await savePasted(); await saveReads(); await restoreLines(data); toast('불러왔습니다'); renderChips(); renderList(); if (S.key) openEvent(S.key); } },
+    { label: '합치기', cls: ' ', fn: async () => {
+      for (const [k, v] of Object.entries(data.reviews || {})) S.reviews[k] ??= v;
+      for (const [k, v] of Object.entries(data.pasted || {})) S.pasted[k] ??= v;
+      for (const [k, v] of Object.entries(data.reads || {})) S.reads[k] ??= v;
+      await saveReviews(); await savePasted(); await saveReads();
+      const m = await mergeLinesFrom(data);
+      toast(`합쳤습니다 — 회선 ${m.added.lines}개 · 가입 ${m.added.subs}건 · 혜택 ${m.added.payouts}줄 추가${m.skippedNumbers.length ? ` · 이미 있는 번호 ${m.skippedNumbers.length}개는 건너뜀` : ''}`);
+      renderChips(); renderList(); if (S.key) openEvent(S.key);
+    } },
+    { label: '모두 바꾸기', cls: 'danger', fn: async () => { S.reviews = data.reviews; S.pasted = data.pasted || {}; S.reads = data.reads || {}; await saveReviews(); await savePasted(); await saveReads(); await restoreLines(data); toast('불러왔습니다'); renderChips(); renderList(); if (S.key) openEvent(S.key); } },
   ]);
 }
 function thresholdRow() {

@@ -107,3 +107,15 @@ test('조회: 달·명의자·회선 거르기, 같은 단위 합계, 받지 않
   assert.equal(shiftYm('2026-12', 1), '2027-01');
   assert.equal(shiftYm('2027-01', -1), '2026-12');
 });
+
+import { mergeLines } from '../lib/lines.mjs';
+test('가져오기 합치기: 같은 번호는 폰 쪽 유지, 새 번호만 가입·지급과 함께 더함', () => {
+  const cur = { lines: [{ id: 'a', number: '1' }], subs: [{ id: 'sa', lineId: 'a' }], payouts: [{ id: 'pa', subId: 'sa' }] };
+  const inc = { lines: [{ id: 'x', number: '1' }, { id: 'y', number: '2' }], subs: [{ id: 'sx', lineId: 'x' }, { id: 'sy', lineId: 'y' }], payouts: [{ id: 'px', subId: 'sx' }, { id: 'py', subId: 'sy' }, { id: 'py2', subId: 'sy' }] };
+  const m = mergeLines(cur, inc);
+  assert.deepEqual(m.lines.map((l) => l.id), ['a', 'y']);
+  assert.deepEqual(m.subs.map((s) => s.id), ['sa', 'sy']);
+  assert.deepEqual(m.payouts.map((p) => p.id), ['pa', 'py', 'py2']);
+  assert.deepEqual(m.added, { lines: 1, subs: 1, payouts: 2 });
+  assert.deepEqual(m.skippedNumbers, ['1']);
+});
