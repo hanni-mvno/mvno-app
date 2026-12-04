@@ -25,6 +25,14 @@
   <main id="panes" class="panes">
     <!-- 왼쪽 칸: 고르기 -->
     <section id="paneList" class="pane pl" aria-label="행사 목록">
+      <div id="pickBar" class="card pickbar" hidden>
+        <p id="pickText"></p>
+        <p class="hint">행사를 열고 요금제·혜택을 확인한 뒤 "이 행사로 가입 기록 만들기"를 누르세요. 지금은 끝난 행사·기준 미만 행사도 모두 보여 줍니다(이미 가입한 회선 등록용).</p>
+        <div class="row wrap">
+          <button type="button" id="pickManual" class="btn ghost sm">목록에 없음 — 직접 입력</button>
+          <button type="button" id="pickCancel" class="btn ghost sm">그만두기</button>
+        </div>
+      </div>
       <div class="card">
         <input id="q" type="search" placeholder="행사 이름·통신사·코드 검색" autocomplete="off" aria-label="검색">
         <div id="carrierChips" class="chips" role="group" aria-label="통신사"></div>

@@ -93,6 +93,8 @@ ul.plain{margin:.4rem 0 0;padding-left:1.1rem;font-size:.85rem;line-height:1.45}
 .bars .bf{height:100%;background:var(--accent);border-radius:.3rem}
 .sumgrp{margin-bottom:.75rem}
 .sumgrp h4{margin:0 0 .1rem;font-size:.98rem}
+.pickbar{border:2px solid var(--accent);background:var(--soft)}
+.pickbar p:first-child{font-weight:700;margin:0 0 .2rem}
 .form .f{display:block;margin:.45rem 0 .2rem}
 .form input,.form select{width:100%}
 .sumline{font-weight:700;font-variant-numeric:tabular-nums;margin:.3rem 0 .5rem}

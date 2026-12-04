@@ -7,12 +7,12 @@ import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { DEFAULT_MODELS, isKeyShape, maskKey, keyKind, testConnection, testImageUrl, readEventImages } from './ai.mjs';
 import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES } from '../lib/interpret/reading.mjs';
 import { holdAll } from '../lib/interpret/hold.mjs';
-import { loadLines, renderLines, renderSummary, initLines, startSubFromEvent, showLineDetail, lineDetailOpen, linesBackup, restoreLines } from './lines-ui.mjs';
+import { loadLines, renderLines, renderSummary, initLines, openLineById, startSubFromEvent, showLineDetail, lineDetailOpen, linesBackup, restoreLines } from './lines-ui.mjs';
 import { payoutsFromMatch, payoutsFromRead } from '../lib/lines.mjs';
 import { buildRecord } from '../collector/record.mjs';
 
 const S = {
-  discovered: null, tab: 'events',
+  discovered: null, tab: 'events', pickFor: null,
   index: { events: [] }, indexAt: null, indexFrom: '',
   reviews: {}, pasted: {},
   // 새 행사 판독 결과(F-3): { '통신사/번호/시작일': {at, model, images[], result, confirmedAt} } — 폰에만
@@ -275,7 +275,11 @@ function renderList() {
   const { sort, threshold } = S.prefs;
   const minOnly = S.prefs.minOnly && anyNumbers;
   const npayOnly = S.prefs.npayOnly && anyNumbers;
-  const view = applyListView(found, { minOnly, npayOnly, activeOnly: S.prefs.activeOnly, today: todayStr(), sort, threshold, keep: new Set(Object.keys(S.reviews)) });
+  // 회선에 넣을 행사를 고르는 중이면 이미 끝난 행사·기준 미만도 보여 준다(지난 가입 등록용)
+  const picking = Boolean(S.pickFor);
+  $('pickBar').hidden = !picking;
+  if (picking) $('pickText').textContent = `📱 ${S.pickFor.label} 회선에 넣을 행사를 고르세요`;
+  const view = applyListView(found, { minOnly: minOnly && !picking, npayOnly: npayOnly && !picking, activeOnly: S.prefs.activeOnly && !picking, today: todayStr(), sort, threshold, keep: new Set(Object.keys(S.reviews)) });
   const events = view.events;
   const hidden = [
     minOnly && view.hiddenLow ? `기준 미만 ${view.hiddenLow}` : null,
@@ -895,7 +899,14 @@ async function start() {
   $('subFromEventBtn').addEventListener('click', subFromEvent);
   $('subFromNewBtn').addEventListener('click', subFromNew);
   await loadLines();
-  initLines({ onSwitch: switchTab });
+  initLines({
+    onSwitch: switchTab,
+    // 새 회선 등록 직후 '행사에서 고르기' → 행사 탭으로 가서 고르는 중 표시
+    onPickEvent: (line) => { S.pickFor = line; switchTab('events'); showDetail(false); renderList(); },
+    onSubCreated: () => { if (S.pickFor) { S.pickFor = null; renderList(); } },
+  });
+  $('pickCancel').addEventListener('click', () => { const id = S.pickFor?.id; S.pickFor = null; renderList(); switchTab('lines'); if (id) openLineById(id); });
+  $('pickManual').addEventListener('click', () => { const id = S.pickFor?.id; S.pickFor = null; renderList(); switchTab('lines'); if (id) openLineById(id, true); });
   WIDE.addEventListener('change', () => showDetail(Boolean(S.key) && (WIDE.matches || $('panes').classList.contains('show-detail'))));
 }
 start();

@@ -102,7 +102,13 @@ function lineForm(line = null) {
         L.lines = line ? L.lines.map((x) => (x.id === v.id ? v : x)) : [...L.lines, v];
         await save();
         openLine(v.id);
-        toast(line ? '고쳤습니다' : '회선을 등록했습니다');
+        if (line) { toast('고쳤습니다'); return; }
+        // 회선 등록 → 바로 가입(어느 행사로 개통했는지)으로 이어 감
+        modal('회선을 등록했습니다', `${formatPhone(v.number)} — 이 회선이 어느 행사로 가입(개통)했는지 이어서 넣을까요? 받을 혜택이 달마다 채워집니다.`, [
+          { label: '나중에' },
+          { label: '직접 입력', fn: () => manualSubForm() },
+          { label: '행사에서 고르기', cls: ' ', fn: () => pickHook({ id: v.id, label: `${formatPhone(v.number)}${v.owner ? ` · ${v.owner}` : ''}` }) },
+        ]);
       } catch (e) { toast(e.message); setTimeout(() => lineForm(line), 50); }
     } },
   ]);
@@ -144,6 +150,7 @@ export function startSubFromEvent(p) {
       L.payouts.push(...toPayouts(sub.id, p.build(act.value)));
       await save();
       L.subId = sub.id;
+      createdHook();
       switchToLines();
       openLine(sub.lineId);
       toast('가입 기록을 만들었습니다');
@@ -328,10 +335,16 @@ export function renderSummary() {
 
 // ── 탭 ──
 let switchHook = () => {};
+let pickHook = () => {};
+let createdHook = () => {};
+/** 행사 고르기를 그만두거나 직접 입력으로 갈 때 회선 열기 */
+export function openLineById(id, manual = false) { if (!L.lines.some((l) => l.id === id)) return; openLine(id); if (manual) manualSubForm(); }
 export function switchToLines() { switchHook('lines'); }
 
-export function initLines({ onSwitch }) {
+export function initLines({ onSwitch, onPickEvent = () => {}, onSubCreated = () => {} }) {
   switchHook = onSwitch;
+  pickHook = onPickEvent;
+  createdHook = onSubCreated;
   $('lineAddBtn').addEventListener('click', () => lineForm());
   $('lineAddBtn2').addEventListener('click', () => lineForm());
   $('subAddBtn').addEventListener('click', () => manualSubForm());
