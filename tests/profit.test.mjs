@@ -275,3 +275,28 @@ test('planSS: 고른 요금제의 쌀먹 숫자(내 요금제 배지), 없으면
   assert.match(ssBadges(s)[0].text, /^내 요금제 월 \+15,514원$/);
   assert.equal(planSS(r, 99), null);
 });
+
+test('KT 블프: 종류 기타 금액은 단위 미상으로 합계에 표시, 종류를 M마켓 포인트로 고치면 P, 현물만 남은 달은 lastCash 뒤', async () => {
+  const { computeMatch, buildMonths, unitFromKindLabel } = await import('../js/view.mjs');
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const { join, dirname } = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  assert.equal(unitFromKindLabel('M마켓 포인트'), 'P');
+  assert.equal(unitFromKindLabel('네이버페이'), '원');
+  assert.equal(unitFromKindLabel('기타'), null);
+  const dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'events', 'ktmmobile', '1764');
+  let files; try { files = readdirSync(dir); } catch { return; }
+  if (!files.includes('2026-11-17.json')) return;
+  const r = JSON.parse(readFileSync(join(dir, '2026-11-17.json'), 'utf8'));
+  const pi = r.plans.findIndex((p) => p.name.startsWith('모두다 맘껏 7GB+'));
+  const i3 = r.benefits.findIndex((b) => b.name === '블프 이벤트코드 사은품 #3');
+  const kinds = r.benefits.map(() => null);
+  let m = computeMatch(r, pi, { activationDate: '2026-11-15', today: '2026-12-05', kinds });
+  let months = buildMonths(m.rows);
+  assert.equal(months.find((x) => x.key === '2027-01').totals['(단위 미상)'], 40000);
+  assert.equal(months.lastCash, '2027-06'); // 데이터 24회(현물) 때문에 2028-10까지 늘이지 않음
+  kinds[i3] = 'M마켓 포인트';
+  m = computeMatch(r, pi, { activationDate: '2026-11-15', today: '2026-12-05', kinds });
+  months = buildMonths(m.rows);
+  assert.deepEqual(months.find((x) => x.key === '2027-01').totals, { P: 40000, 원: 5000, GB: 10 });
+});

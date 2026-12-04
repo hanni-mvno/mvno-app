@@ -603,9 +603,16 @@ function runMatch() {
 
 function renderMonths() {
   const months = buildMonths(S.match?.rows ?? []);
-  const items = months.map((m) => el('li', {},
+  const row = (m) => el('li', {},
     el('div', { class: 'mh' }, el('span', { text: m.key }), el('span', { text: Object.entries(m.totals).map(([u, v]) => `${won(v)}${u}`).join(' + ') || '—' })),
-    el('ul', {}, ...m.entries.map((t) => el('li', { text: t })))));
+    el('ul', {}, ...m.entries.map((t) => el('li', { text: t }))));
+  // 현금성 혜택이 끝난 뒤의 달(데이터 같은 현물만 남은 달)은 접어 둔다
+  const cut = months.lastCash;
+  const head = cut ? months.filter((m) => !/^\d{4}-\d{2}$/.test(m.key) || m.key <= cut) : months;
+  const tail = cut ? months.filter((m) => /^\d{4}-\d{2}$/.test(m.key) && m.key > cut) : [];
+  const items = head.map(row);
+  if (tail.length) items.push(el('li', {}, el('details', {}, el('summary', { text: `이후 ${tail.length}개월(${tail[0].key} ~ ${tail.at(-1).key}) — 현물·종료 미정 혜택만` }), el('ul', { class: 'mlist' }, ...tail.map(row)))));
+  if (months.some((m) => m.totals['(단위 미상)'])) items.unshift(el('li', { class: 'hint warn', text: "⚠ 단위를 모르는 금액이 있습니다(종류 '기타'). 혜택의 종류 ✎를 눌러 'M마켓 포인트'·'네이버페이' 등으로 고르면 원·P로 나뉘어 더해집니다." }));
   if (!$('act').value) items.unshift(el('li', { class: 'hint', text: '개통일을 넣으면 달력 월로 보여 줍니다. 지금은 M+n(개통월 기준 회차)입니다.' }));
   if (!months.length) items.push(el('li', { class: 'hint', text: '체크한 혜택이 없거나 지급 회차를 만들 수 없습니다.' }));
   $('monthList').replaceChildren(...items);

@@ -22,6 +22,14 @@ export function toMatchEvent(record) {
  * @param {number} planIndex
  * @param {{activationDate?: string|null, today?: string|null, decisions?: Record<string, boolean>}} [opt]
  */
+/** 종류 이름(하니 님이 고친 값 포함) → 금액 단위. 모르면 null */
+export function unitFromKindLabel(label) {
+  const t = String(label ?? '');
+  if (/포인트|마켓/.test(t)) return 'P';
+  if (/네이버\s*페이|N\s*pay|페이|상품권|현금|쿠폰|캐시/i.test(t)) return '원';
+  return null;
+}
+
 export function computeMatch(record, planIndex, { activationDate = null, today = null, decisions = {}, usageDays = null, kinds = null } = {}) {
   const act = activationDate && DATE_RE.test(activationDate) ? activationDate : null;
   const m = matchPlan(toMatchEvent(record), planIndex);
@@ -36,9 +44,19 @@ export function computeMatch(record, planIndex, { activationDate = null, today =
       kindRaw: record.benefits[r.index]?.kind || '',
       kind: kinds ? kinds[r.index] ?? null : null,
       payoutRaw: r.benefit.payout.raw, countRaw: r.benefit.count.raw, variable: r.benefit.variable,
+      inKind: Boolean(r.benefit.amount.inKind) || ['GB', 'MB'].includes(r.benefit.amount.unit),
       schedule,
     };
   });
+  // 쌀먹 종류가 '기타'라 단위를 몰랐던 금액: 종류(고친 값·자동 제안)로 단위를 정해 합계에 넣는다
+  for (const row of rows) {
+    if (row.amount.unit || row.amount.value === null || row.amount.value === undefined) continue;
+    const u = unitFromKindLabel(row.kind);
+    if (!u) continue;
+    row.amount.unit = u;
+    row.amount.unitFrom = 'kind-label';
+    for (const rd of row.schedule?.rounds ?? []) if (rd.unit === null && rd.amount !== null && rd.amount !== undefined) rd.unit = u;
+  }
   const deadlines = [];
   if (act) {
     const days = Number(usageDays);
@@ -65,9 +83,12 @@ export function buildMonths(rows) {
     if (!months.has(key)) months.set(key, { key, entries: [], totals: {} });
     const m = months.get(key);
     m.entries.push(`${text}${amount !== null && amount !== undefined ? ` ${amount.toLocaleString('ko-KR')}${unit ?? ''}` : ''}`);
-    if (amount !== null && amount !== undefined && unit) m.totals[unit] = (m.totals[unit] ?? 0) + amount;
+    if (amount !== null && amount !== undefined) { const u = unit || '(단위 미상)'; m.totals[u] = (m.totals[u] ?? 0) + amount; }
   };
-  const lastClosed = picked.filter((r) => !r.schedule.open).flatMap((r) => r.schedule.rounds.map((rd) => rd.month)).filter(Boolean).sort().at(-1);
+  // '매월(종료 미정)'은 현금성 혜택(데이터 같은 현물 제외)의 마지막 달까지만 이어 붙인다
+  const closed = picked.filter((r) => !r.schedule.open);
+  const cashClosed = closed.filter((r) => !r.inKind);
+  const lastClosed = (cashClosed.length ? cashClosed : closed).flatMap((r) => r.schedule.rounds.map((rd) => rd.month)).filter(Boolean).sort().at(-1);
   for (const r of picked) {
     for (const rd of r.schedule.rounds) {
       add(rd.month ?? rd.rel ?? '미상', `${r.kind ? `${r.kind} · ` : ''}${r.name} — ${rd.text}`, rd.amount, rd.unit);
@@ -76,7 +97,9 @@ export function buildMonths(rows) {
       }
     }
   }
-  return [...months.values()].sort((a, b) => (Number.isNaN(relNum(a.key)) || Number.isNaN(relNum(b.key)) ? a.key.localeCompare(b.key) : relNum(a.key) - relNum(b.key)));
+  const out = [...months.values()];
+  out.lastCash = lastClosed ?? null;
+  return out.sort((a, b) => (Number.isNaN(relNum(a.key)) || Number.isNaN(relNum(b.key)) ? a.key.localeCompare(b.key) : relNum(a.key) - relNum(b.key)));
 }
 
 // ── 받기 위한 조건 ──
