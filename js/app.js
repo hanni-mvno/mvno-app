@@ -725,6 +725,15 @@ function thresholdRow() {
   });
   return el('div', { class: 'row' }, el('label', { class: 'f', for: 'thr', text: '월 평균 기준' }), inp, el('span', { class: 'unit', text: '원' }));
 }
+// 글씨 크기(설정): 보통 = 여행 가계부 앱과 같은 크기(기본 16px). 화면 전체가 rem이라 한 번에 바뀜
+const TEXT_SIZES = { s: ['작게', '15px'], m: ['보통', '16px'], l: ['크게', '17.5px'], xl: ['아주 크게', '19px'] };
+function applyTextSize() { document.documentElement.style.fontSize = (TEXT_SIZES[S.prefs.textSize] ?? TEXT_SIZES.m)[1]; }
+function textSizeRow() {
+  const box = el('div', { class: 'chips', role: 'group', 'aria-label': '글씨 크기' });
+  const draw = () => box.replaceChildren(...Object.entries(TEXT_SIZES).map(([k, [label]]) => el('button', { type: 'button', class: `chip${(S.prefs.textSize ?? 'm') === k ? ' on' : ''}`, text: label, onclick: () => { S.prefs.textSize = k; savePrefs(); applyTextSize(); draw(); } })));
+  draw();
+  return box;
+}
 function syncListControls() {
   $('minOnly').checked = S.prefs.minOnly;
   $('npayOnly').checked = S.prefs.npayOnly;
@@ -748,6 +757,7 @@ async function openSettings() {
         const r = await checkUpdate();
         toast({ applying: '새 버전을 적용합니다', installing: '새 버전을 받는 중입니다', latest: '최신 버전입니다', offline: '인터넷 연결을 확인하세요', unsupported: '이 화면에서는 확인할 수 없습니다' }[r]);
       } })),
+    el('div', { class: 'setsec' }, el('h3', { text: '글씨 크기' }), textSizeRow(), el('p', { class: 'hint', text: '보통이 여행 가계부 앱과 같은 크기입니다.' })),
     el('div', { class: 'setsec' }, el('h3', { text: '행사 찾기 기준' }), thresholdRow(),
       el('p', { class: 'hint', text: '쌀먹 1위 요금제의 월 평균(순이익 ÷ 유지 개월)에서 친구초대·추천 혜택을 뺀 값으로 비교합니다. 내가 검토·확정한 행사는 기준과 관계없이 항상 보입니다.' })),
     await aiSection(),
@@ -887,7 +897,9 @@ async function start() {
     activeOnly: typeof savedPrefs.activeOnly === 'boolean' ? savedPrefs.activeOnly : S.prefs.activeOnly,
     sort: savedPrefs.sort === 'avg' ? 'avg' : 'date',
     threshold: Number.isFinite(savedPrefs.threshold) && savedPrefs.threshold >= 0 ? savedPrefs.threshold : DEFAULT_THRESHOLD,
+    textSize: ['s', 'm', 'l', 'xl'].includes(savedPrefs.textSize) ? savedPrefs.textSize : 'm',
   };
+  applyTextSize();
   Store.persist();
   await loadIndex();
   await loadDiscovered();
