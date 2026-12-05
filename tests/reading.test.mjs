@@ -97,7 +97,7 @@ test('read-2: 쿠폰·조건부(휴대폰 구매) 혜택은 현금성 합계에�
       { name: '친구 초대', medium: '상품권', perMonth: 10000, months: 1, plans: 'all', condition: 'friend' },
     ],
   }));
-  assert.equal(r.version, 'read-2');
+  assert.equal(r.version, 'read-3');
   assert.equal(r.benefits[1].condition, 'phone');
   assert.equal(r.benefits[3].friend, true);
   const t = planTotals(r)[0];

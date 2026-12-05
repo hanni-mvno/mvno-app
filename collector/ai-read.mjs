@@ -37,7 +37,7 @@ export function inputHash(lines, imgs) {
 
 /**
  * 판독할 회차 고르기: 각 공식 기록의 최신 회차 중 끝나지 않았고, 같은 판·모델·입력으로 아직 못 읽은 것.
- * 순서: 우선 키(새로 발견된 행사) → 핵심 통신사 → 시작일 최신.
+ * 순서: 우선 키(새로 발견된 행사) → 핵심 통신사 → 빨리 끝나는 행사.
  */
 export function pickAiTargets(archiveDir, { today, model = AI_MODEL, priorityKeys = new Set() }) {
   const dir = join(archiveDir, 'official');
@@ -64,11 +64,12 @@ export function pickAiTargets(archiveDir, { today, model = AI_MODEL, priorityKey
       const same = ai && ai.version === READ_VERSION && ai.model === model && ai.inputHash === hash;
       if (same && (ai.read || (ai.tries ?? 0) >= AI_MAX_TRIES)) continue;
       const extId = f.replace(/\.json$/, '');
-      out.push({ slug, extId, edKey, path, hash, start: ex.start ?? '', key: `${slug}/${extId}`, retry: Boolean(same && ai.error) });
+      out.push({ slug, extId, edKey, path, hash, start: ex.start ?? '', end: ex.end ?? '9999-12-31', key: `${slug}/${extId}`, retry: Boolean(same && ai.error) });
     }
   }
   const pri = (t) => (priorityKeys.has(t.key) ? 0 : 1) * 100 + (PRIORITY.indexOf(t.slug) >= 0 ? PRIORITY.indexOf(t.slug) : 50);
-  return out.sort((a, b) => pri(a) - pri(b) || (a.retry - b.retry) || b.start.localeCompare(a.start));
+  // 같은 무리 안에서는 빨리 끝나는 행사부터(마감 전에 읽도록)
+  return out.sort((a, b) => pri(a) - pri(b) || (a.retry - b.retry) || a.end.localeCompare(b.end) || b.start.localeCompare(a.start));
 }
 
 /** 이미지 자르기(Python Pillow). 안 되면 원본 앞 6장 그대로 */

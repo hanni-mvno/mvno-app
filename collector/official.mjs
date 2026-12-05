@@ -146,7 +146,11 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
     // 이미지: 진행 중(또는 기간 미상) 회차만, 아직 안 받은 것만
     const today = kstDate(now());
     if (extracted && (!extracted.end || extracted.end >= today)) {
-      const have = new Set((entry.images || []).map((i) => i.url));
+      // 받은 이미지는 건너뛰고, 실패한 이미지는 3번까지 다시 시도(예전 형식 검사로 실패한 헬로 이미지 등)
+      const IMAGE_TRIES = 3;
+      const prevFail = new Map((entry.images || []).filter((i) => !i.sha).map((i) => [i.url, i.tries ?? 1]));
+      entry.images = (entry.images || []).filter((i) => i.sha || (prevFail.get(i.url) ?? 1) >= IMAGE_TRIES);
+      const have = new Set(entry.images.map((i) => i.url));
       for (const url of extracted.images.slice(0, MAX_IMAGES)) {
         if (have.has(url)) continue;
         const known = state.images[url];
@@ -172,7 +176,7 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
           entry.images.push({ url, sha, bytes: img.body.length, file });
         } catch (e) {
           if (!(e instanceof FetchError)) throw e;
-          entry.images.push({ url, error: `${e.kind}: ${e.message}` });
+          entry.images.push({ url, error: `${e.kind}: ${e.message}`, tries: (prevFail.get(url) ?? 0) + 1 });
           report.images.failed++;
         }
       }
