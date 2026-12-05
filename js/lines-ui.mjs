@@ -460,6 +460,15 @@ let createdHook = () => {};
 /** 행사 고르기를 그만두거나 직접 입력으로 갈 때 회선 열기 */
 export function openLineById(id, manual = false) { if (!L.lines.some((l) => l.id === id)) return; openLine(id); if (manual) manualSubForm(); }
 export function switchToLines() { switchHook('lines'); }
+/** 대기 요금제 탭용: 회선마다 지금 통신사·망, 진행 중 가입의 이동 권장 달 */
+export function linesForWait() {
+  const opt = { threshold: thresholdOf(), today: todayStr() };
+  return L.lines.map((l) => {
+    const sub = L.subs.filter((x) => x.lineId === l.id && x.status !== 'ended').sort((a, b) => String(b.activationDate ?? '').localeCompare(String(a.activationDate ?? '')))[0];
+    const r = sub ? switchPlan(sub, L.payouts, opt) : null;
+    return { id: l.id, label: `${formatPhone(l.number)}${l.alias ? ` · ${l.alias}` : ''}${l.owner ? ` · ${l.owner}` : ''}`, carrier: sub?.carrier || l.carrier || '', network: l.network || '', moveYm: r?.ok ? r.moveYm : null };
+  });
+}
 
 export function initLines({ onSwitch, onPickEvent = () => {}, onSubCreated = () => {}, onRegen, getThreshold }) {
   switchHook = onSwitch;

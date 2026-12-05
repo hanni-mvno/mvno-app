@@ -67,3 +67,13 @@ test('대기 요금제 수집: 쪽을 다 받고 100원 이하만 저장, 20시�
   assert.match(h.warnings.map((x) => x.text).join('\n'), /대기 요금제\(알뜰폰허브\) 받기 실패/);
   assert.equal(existsSync(out), true);
 });
+
+test('대기 요금제: 같은 브랜드·같은 망만 막음(헬로 LG망↔LG헬로모바일, 티플러스↔KCT(티플러스), 3사 직접 가입은 안 막음)', async () => {
+  const { blockedFor, lineNet } = await import('../lib/waitplans.mjs');
+  assert.equal(blockedFor({ brand: 'LG헬로모바일', net: 'LG U+' }, { carrier: '헬로모바일', network: 'U+ 알뜰폰' }), true);
+  assert.equal(blockedFor({ brand: 'LG헬로모바일', net: 'LG U+' }, { carrier: '헬로모바일', network: 'KT 알뜰폰' }), false);
+  assert.equal(blockedFor({ brand: 'KCT (티플러스)', net: 'KT' }, { carrier: '티플러스', network: 'KT 알뜰폰' }), true);
+  assert.equal(blockedFor({ brand: '이지모바일', net: 'LG U+' }, { carrier: '유모바일', network: 'U+ 알뜰폰' }), false);
+  assert.equal(blockedFor({ brand: '아이즈모바일', net: 'SKT' }, { carrier: '아이즈모바일', network: 'SKT' }), false);
+  assert.equal(lineNet('KT 알뜰폰'), 'KT');
+});
