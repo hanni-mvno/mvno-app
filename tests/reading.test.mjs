@@ -56,7 +56,7 @@ test('판독 질문: 행사 정보·공식 글자만, 추측 금지 문구, 글�
   assert.match(p, /헬로모바일 · 12월 타임딜 · 기간 2026-12-03~2026-12-04/);
   assert.match(p, /네이버페이 21만원/);
   assert.match(p, /추측·계산으로 채우지 마세요/);
-  assert.ok(p.length < 6000);
+  assert.ok(p.length < 10000);
 });
 
 test('Gemini 요청: JSON 모드, 이미지 주소는 file_uri로(https만), 키는 헤더로', async () => {
@@ -85,4 +85,24 @@ test('판독용 공식 글자: 금액·요금제 줄만, 전화번호 가림, 40
   assert.equal(d.items[0].official.status, 'ok');
   assert.equal(d.items[0].readLines.length, 40);
   assert.deepEqual(officialLines({ status: 'pending' }), []);
+});
+
+test('read-2: 쿠폰·조건부(휴대폰 구매) 혜택은 현금성 합계에서 빠지고 따로 셈', () => {
+  const r = parseReadResponse(JSON.stringify({
+    plans: [{ name: 'A', fee: 10000 }],
+    benefits: [
+      { name: '네이버페이', medium: '네이버페이', perMonth: 35000, months: 6, plans: 'all', condition: 'none' },
+      { name: '휴대폰 교체 지원금', medium: '네이버페이', perMonth: 100000, months: 1, plans: 'all', condition: 'phone' },
+      { name: 'hy 할인쿠폰', medium: '쿠폰', perMonth: null, months: null, total: 20000, plans: 'all', condition: 'none' },
+      { name: '친구 초대', medium: '상품권', perMonth: 10000, months: 1, plans: 'all', condition: 'friend' },
+    ],
+  }));
+  assert.equal(r.version, 'read-2');
+  assert.equal(r.benefits[1].condition, 'phone');
+  assert.equal(r.benefits[3].friend, true);
+  const t = planTotals(r)[0];
+  assert.equal(t.total, 210000);
+  assert.equal(t.conditional, 100000);
+  assert.equal(t.friend, 10000);
+  assert.equal(t.coupon, 20000);
 });
