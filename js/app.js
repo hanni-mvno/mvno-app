@@ -5,7 +5,7 @@ import { $, el, toast, modal, banner, registerSW, checkUpdate, APP_VERSION } fro
 import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions, usageDaysDefault, benefitKind, officialBadge, applyListView, ssBadges, ssOf, planNumbers, planSS, bestPlanIndex, discoveredView, signed, DEFAULT_THRESHOLD } from './view.mjs';
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { DEFAULT_MODELS, isKeyShape, maskKey, keyKind, testConnection, testImageUrl, readEventImages } from './ai.mjs';
-import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES } from '../lib/interpret/reading.mjs';
+import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES, normalizeRead, COUPON_PACK_NOTE } from '../lib/interpret/reading.mjs';
 import { holdAll } from '../lib/interpret/hold.mjs';
 import { crossCheck } from '../lib/interpret/read-eval.mjs';
 import { loadLines, renderLines, renderSummary, initLines, openLineById, mergeLinesFrom, linesCount, startSubFromEvent, showLineDetail, lineDetailOpen, linesBackup, restoreLines } from './lines-ui.mjs';
@@ -133,12 +133,13 @@ function renderDiscovered() {
 }
 
 // ── 새 행사 자세히 + 판독(F-3) ──
+const mediumLabel = (m) => (m === '쿠폰팩' ? `쿠폰팩(${COUPON_PACK_NOTE})` : m);
 const newKeyOf = (e) => `${e.slug}/${e.extId}/${e.startDate ?? ''}`;
 /** 서버 판독(수집 때 GitHub에서 Gemini로 읽은 결과, 확인 전) → 폰 판독과 같은 모양 */
 function serverReadOf(e) {
   const ai = e?.official?.ai;
   if (!ai?.plans?.length && !ai?.benefits?.length) return null;
-  return { key: newKeyOf(e), source: 'server', at: ai.at, model: ai.model, images: Array.from({ length: ai.input?.images ?? 0 }, () => ''), result: { version: ai.version, plans: ai.plans ?? [], benefits: ai.benefits ?? [], notes: ai.notes ?? [], warnings: ai.warnings ?? [] }, confirmedAt: null };
+  return { key: newKeyOf(e), source: 'server', at: ai.at, model: ai.model, images: Array.from({ length: ai.input?.images ?? 0 }, () => ''), result: normalizeRead({ version: ai.version, plans: ai.plans ?? [], benefits: ai.benefits ?? [], notes: ai.notes ?? [], warnings: ai.warnings ?? [] }), confirmedAt: null };
 }
 /** 이 행사에 쓸 판독: 폰에 저장된 것(직접 읽었거나 확인·개통일을 넣은 것) → 없으면 서버 판독.
  *  폰에 저장된 서버 판독이 확인 전이고 서버에 더 새 판독이 있으면 새 것(개통일은 유지) */
@@ -147,7 +148,9 @@ function readOf(e) {
   const mine = S.reads[key];
   const srv = serverReadOf(e);
   if (mine && mine.source === 'server' && !mine.confirmedAt && srv && srv.at > mine.at) { S.reads[key] = { ...srv, joinDate: mine.joinDate ?? null }; saveReads(); return S.reads[key]; }
-  return mine ?? srv;
+  // 폰에 저장된 예전 판독도 지금 종류 규칙(쿠폰팩 등)으로(같은 객체를 고쳐야 확인·개통일 저장이 이어짐)
+  if (mine) { mine.result = normalizeRead(mine.result); return mine; }
+  return srv;
 }
 /** 서버 판독에 확인·개통일을 넣으면 폰에 저장 */
 function keepRead(rd) { if (rd?.key && !S.reads[rd.key]) S.reads[rd.key] = rd; saveReads(); }
@@ -247,7 +250,7 @@ function renderReadResult(rd) {
   const fmtPlans = (p) => (p === 'all' ? '전체' : p.join(', '));
   const benTab = el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
     el('thead', {}, el('tr', {}, th('사은품'), th('종류'), th('1회'), th('횟수'), th('총액'), th('대상'), th('지급 시기'))),
-    el('tbody', {}, ...r.benefits.map((b) => el('tr', { class: b.friend || (b.condition && b.condition !== 'none') ? 'gray' : '' }, td(`${COND_LABEL[b.friend ? 'friend' : b.condition] ?? ''}${b.name}`), td(b.medium), td(b.perMonth === null ? '?' : won(b.perMonth)), td(b.months === null ? '?' : `${b.months}`), td(b.total === null ? '?' : won(b.total)), td(fmtPlans(b.plans)), td(b.when ?? ''))))));
+    el('tbody', {}, ...r.benefits.map((b) => el('tr', { class: b.friend || (b.condition && b.condition !== 'none') ? 'gray' : '' }, td(`${COND_LABEL[b.friend ? 'friend' : b.condition] ?? ''}${b.name}`), td(mediumLabel(b.medium)), td(b.perMonth === null ? '?' : won(b.perMonth)), td(b.months === null ? '?' : `${b.months}`), td(b.total === null ? '?' : won(b.total)), td(fmtPlans(b.plans)), td(b.when ?? ''))))));
   const feeNotes = r.plans.filter((p) => p.feeNote).map((p) => `${p.name}: ${p.feeNote}`);
   box.replaceChildren(
     el('p', { class: 'hint', text: `${fmtTime(rd.at)} · ${rd.model} · ${rd.source === 'server' ? '서버 판독' : '폰 판독'} · 이미지 ${rd.images.length}${rd.source === 'server' ? '조각' : '장'}. 현금성 합계에서 뺀 것: 현물·요금할인·쿠폰, 친구초대·휴대폰 구매·결합 등 조건부.` }),
@@ -625,7 +628,7 @@ function aiCheckSection(o) {
       td(r.aiPlan && r.aiPlan !== r.plan ? `${r.plan} (AI: ${r.aiPlan})` : r.aiPlan ? r.plan : `${r.plan} (AI에 없음)`),
       td(`${v(r.ssFee)} / ${v(r.aiFee)}`), td(mark(r.feeOk), r.feeOk === false ? 'neg' : ''),
       td(`${v(r.ssGift)} / ${v(r.aiGift)}${r.aiUnknown ? ` (+금액 모름 ${r.aiUnknown})` : ''}`), td(mark(r.giftOk), r.giftOk === false ? 'neg' : '')))))) : null;
-  const ben = el('details', {}, el('summary', { text: `AI가 읽은 사은품 ${ai.benefits.length}줄` }), el('ul', {}, ...ai.benefits.map((b) => el('li', { text: `${COND_LABEL[b.friend ? 'friend' : b.condition] ?? ''}${b.name} · ${b.medium} · ${b.perMonth === null ? '?' : won(b.perMonth)}원 × ${b.months ?? '?'}회${b.total !== null ? ` = ${won(b.total)}원` : ''} · ${b.plans === 'all' ? '전체 요금제' : b.plans.join(', ')}${b.when ? ` · ${b.when}` : ''}` }))));
+  const ben = el('details', {}, el('summary', { text: `AI가 읽은 사은품 ${ai.benefits.length}줄` }), el('ul', {}, ...normalizeRead(ai).benefits.map((b) => el('li', { text: `${COND_LABEL[b.friend ? 'friend' : b.condition] ?? ''}${b.name} · ${mediumLabel(b.medium)} · ${b.perMonth === null ? '?' : won(b.perMonth)}원 × ${b.months ?? '?'}회${b.total !== null ? ` = ${won(b.total)}원` : ''} · ${b.plans === 'all' ? '전체 요금제' : b.plans.join(', ')}${b.when ? ` · ${b.when}` : ''}` }))));
   return el('div', { class: 'offsec' }, el('h3', { text: head }),
     diffPeriod ? el('p', { class: 'hint warn', text: '공식 페이지가 다음 회차로 바뀌어, AI 판독은 위 기간(지금 회차) 내용입니다 — 쌀먹 숫자와 다를 수 있습니다.' }) : null,
     el('p', { class: 'hint', text: `${fmtTime(ai.at)} · ${ai.model} · 공식 글자 ${ai.input?.lines ?? '?'}줄 + 이미지 ${ai.input?.images ?? '?'}조각. 쌀먹 합계는 요금제 자체 쿠폰(PAY쿠폰 등)을 넣기도 해 차이가 날 수 있습니다. 공식 원문이 우선입니다.` }),

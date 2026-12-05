@@ -1,5 +1,6 @@
 // 파싱 결과 → 공개 저장소에 올릴 행사 기록(JSON). 원문 HTML·본문 전체는 넣지 않는다.
 // 해석(금액·대상·지급 시기)은 앱이 lib/interpret로 다시 계산하므로 원문 칸 값만 담는다.
+import { mediumOf } from '../lib/interpret/reading.mjs';
 import { conditionsFromNotices, detectGroupThreshold } from '../lib/interpret/conditions.mjs';
 import { officialLinks } from './official-link.mjs';
 import { periodMatch } from '../lib/official/read.mjs';
@@ -75,7 +76,7 @@ export function aiPublic(ai) {
   return {
     ...base,
     plans: r.plans.map((p) => ({ name: safe(p.name, 80), fee: p.fee ?? null, feeNote: safeN(p.feeNote, 120) })),
-    benefits: r.benefits.map((b) => ({ name: safe(b.name, 120), medium: b.medium, perMonth: b.perMonth, months: b.months, total: b.total, plans: b.plans === 'all' ? 'all' : b.plans.map((x) => safe(x, 80)), friend: b.friend, condition: b.condition ?? (b.friend ? 'friend' : 'none'), when: safeN(b.when, 120), note: safeN(b.note, 200) })),
+    benefits: r.benefits.map((b) => ({ name: safe(b.name, 120), medium: mediumOf(b), perMonth: b.perMonth, months: b.months, total: b.total, plans: b.plans === 'all' ? 'all' : b.plans.map((x) => safe(x, 80)), friend: b.friend, condition: b.condition ?? (b.friend ? 'friend' : 'none'), when: safeN(b.when, 120), note: safeN(b.note, 200) })),
     notes: (r.notes ?? []).map((x) => safe(x, 200)),
     warnings: (r.warnings ?? []).map((x) => safe(x, 200)),
   };

@@ -106,3 +106,23 @@ test('read-2: 쿠폰·조건부(휴대폰 구매) 혜택은 현금성 합계에�
   assert.equal(t.friend, 10000);
   assert.equal(t.coupon, 20000);
 });
+
+test('쿠폰팩: 판독이 쿠폰·네이버페이로 적어도 이름이 쿠폰팩이면 쿠폰팩, 현금성 합계에 들어감 / 토스미 할인쿠폰팩은 그대로', async () => {
+  const { mediumOf, normalizeRead, planTotals, parseReadResponse } = await import('../lib/interpret/reading.mjs');
+  assert.equal(mediumOf({ name: '쿠폰팩 (매월 5천원)', medium: '쿠폰' }), '쿠폰팩');
+  assert.equal(mediumOf({ name: '쿠폰팩 요금제 혜택', medium: '네이버페이' }), '쿠폰팩');
+  assert.equal(mediumOf({ name: '토스미, 오픽미 최대 15만원 할인쿠폰팩', medium: '쿠폰' }), '쿠폰');
+  assert.equal(mediumOf({ name: '매월 10GB', medium: '현물' }), '현물');
+  const r = { plans: [{ name: 'A', fee: 18330 }], benefits: [
+    { name: '쿠폰팩 (매월 5천원)', medium: '쿠폰', perMonth: 5000, months: 24, total: 120000, plans: 'all', friend: false, condition: 'none' },
+    { name: '네이버페이 18만원', medium: '네이버페이', perMonth: 30000, months: 6, total: 180000, plans: 'all', friend: false, condition: 'none' },
+  ] };
+  const t = planTotals(r)[0];
+  assert.equal(t.total, 300000);
+  assert.equal(t.naverPay, 180000);
+  assert.equal(t.coupon, 0);
+  assert.equal(normalizeRead(r).benefits[0].medium, '쿠폰팩');
+  assert.equal(r.benefits[0].medium, '쿠폰'); // 원본은 그대로
+  const p = parseReadResponse(JSON.stringify({ plans: [{ name: 'A', fee: 1 }], benefits: [{ name: '쿠폰팩', medium: '쿠폰팩', perMonth: 5000, months: 24, plans: 'all' }] }));
+  assert.equal(p.benefits[0].medium, '쿠폰팩');
+});
