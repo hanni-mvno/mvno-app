@@ -206,9 +206,35 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
     if (!prev || strip(prev) !== strip(discovered)) writeIfChanged(dp, JSON.stringify(discovered, null, 1) + '\n');
   }
 
+  // 수집 상태(앱 상단 경고용): 사이트 개편 등으로 조용히 0건이 되는 것을 알림. 수집 시각은 앱이 '수집 멈춤'을 알아채는 데 씀
+  report.health = buildHealth(report, { now: now(), url });
+  writeIfChanged(join(dataDir, 'health.json'), JSON.stringify(report.health, null, 1) + '\n');
+
   report.privacy = existsSync(dataDir) ? scanDir(dataDir) : [];
   log(summaryText(report));
   return report;
+}
+
+/** 수집 결과 → 경고 목록. level: warn(확인 필요) / info(참고) */
+export function buildHealth(r, { now = new Date(), url = null } = {}) {
+  const w = [];
+  const add = (level, text) => w.push({ level, text });
+  if (!url) {
+    if (String(r.sitemap ?? '').startsWith('실패')) add('warn', `쌀먹 목록(sitemap) 받기 실패 — ${r.sitemap}`);
+    else if (/^행사 0건/.test(String(r.sitemap ?? ''))) add('warn', '쌀먹 목록이 0건 — 쌀먹 사이트 구조가 바뀌었을 수 있음');
+  }
+  if (r.picked > 0 && r.failed.length === r.picked) add('warn', `쌀먹 행사 ${r.picked}건을 모두 못 읽음 — 쌀먹 페이지 구조가 바뀌었을 수 있음`);
+  for (const s of r.discover?.sources ?? []) {
+    if (!s.ok) add('warn', `${s.carrier} 공식 목록 확인 실패(${s.error}) — 지난번 목록을 보여 줌`);
+    else if (s.warn) add('warn', `${s.carrier} 공식 목록 ${s.warn}`);
+  }
+  if (r.discoverError) add('warn', `새 행사 찾기 실패: ${r.discoverError}`);
+  const o = r.official;
+  if (o && o.picked >= 3 && o.ok.length === 0) add('warn', `공식 페이지 ${o.picked}건을 모두 못 읽음(읽기 실패 ${o.readFail.length}·접속 실패 ${o.fetchFail.length})`);
+  if (r.ai?.stopped && /quota/.test(r.ai.stopped)) add('info', `서버 판독: 무료 하루 한도에 걸려 ${r.ai.read.length}건만 읽음 — 다음 수집 때 이어서(대기 ${r.ai.waiting + r.ai.failed.length}건)`);
+  else if (r.ai?.stopped && !/키 없음/.test(r.ai.stopped)) add('warn', `서버 판독 중단: ${r.ai.stopped}`);
+  if (r.aiError) add('warn', `서버 판독 오류: ${r.aiError}`);
+  return { version: 1, checkedAt: now.toISOString(), warnings: w };
 }
 
 export function summaryText(r) {
@@ -227,6 +253,7 @@ export function summaryText(r) {
   if (r.official) lines.push(officialSummaryText(r.official));
   if (r.ai) lines.push(aiSummaryText(r.ai));
   if (r.aiError) lines.push(`- 서버 판독 오류: ${r.aiError}`);
+  if (r.health?.warnings.length) lines.push('', '### 확인 필요', ...r.health.warnings.map((x) => `- ${x.level === 'warn' ? '⚠️' : 'ℹ️'} ${x.text}`));
   if (r.privacy.length) lines.push('', '### ⚠️ 개인정보 모양 글자 발견 — 공개 저장소에 올리지 않음', ...r.privacy.map((h) => `- ${h.file}:${h.line} ${h.name}`));
   return lines.join('\n');
 }
@@ -241,5 +268,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const aiMax = Math.min(Math.max(Number.parseInt(values['ai-max'], 10) || 0, 0), 20);
   const report = await runCollect({ appDir: values.app, archiveDir: values.archive, url: values.url?.trim() || null, max, gapMs, official: !values['no-official'], officialMax, aiKey: process.env.GEMINI_API_KEY || null, aiMax, aiModel: process.env.AI_MODEL || undefined });
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summaryText(report) + '\n');
+  for (const x of report.health?.warnings ?? []) if (x.level === 'warn') console.log(`::warning::${x.text}`);
   if (report.privacy.length) process.exit(2); // 공개 저장소에 올리는 단계를 막는다
 }

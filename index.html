@@ -46,6 +46,7 @@
           <option value="avg">월 평균 높은 순(친구초대 제외)</option>
         </select>
       </div>
+      <div id="healthBox" class="card healthbox" hidden role="status"></div>
       <details id="discBox" class="card discbox" hidden>
         <summary id="discSum">쌀먹에 없는 새 행사</summary>
         <p id="discNote" class="hint"></p>
@@ -176,6 +177,7 @@
       <div class="card">
         <input id="lineQ" type="search" placeholder="번호·별칭·명의자·통신사 검색" autocomplete="off" aria-label="회선 검색">
         <button type="button" id="lineAddBtn" class="btn block">회선 등록</button>
+        <div id="backupHint" hidden></div>
       </div>
       <p id="lineInfo" class="hint pad"></p>
       <ul id="lineList" class="elist"></ul>

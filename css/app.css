@@ -218,3 +218,7 @@ input.num{width:7.5rem;text-align:right}
 .modal .acts{display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
 .modal .acts>*{flex:1}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b46c28;outline-offset:2px}
+/* 수집 상태 알림(행사 탭 위) */
+.healthbox { border-left: 4px solid var(--unk); }
+.healthbox p { margin: .2rem 0; }
+#backupHint { margin-top: .6rem; }

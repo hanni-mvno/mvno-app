@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { parseHelloList, parseUplusList, pickNotInSsalmuk, runDiscover } from '../collector/discover.mjs';
+import { parseHelloList, parseUplusList, parseSk7List, pickNotInSsalmuk, runDiscover } from '../collector/discover.mjs';
 
 const HELLO = JSON.stringify({ nTotCnt: 3, list: [
   { idxOfEvent: '9151', title: '[타임딜] 12월 타임딜 진행! <br> 지금 가입 시 Npay 매월 3.5만원X6개월!', sDate: '2026.12.03', eDate: '2026.12.04', telecom: 'USIM' },
@@ -42,18 +42,28 @@ test('쌀먹 대조: 같은 번호라도 기간이 겹치지 않으면 새 회�
   assert.deepEqual(pickNotInSsalmuk(listed, recs, 'hellomobile').map((x) => x.extId), ['586', '9151']);
 });
 
+const SK7 = `<ul class="event-group" id="event-group-0"> <li><a href="javascript:void(0);" onclick="fnSearchView('45a44b7fe87c60dc0dbbe82efb13e63b', false);"><div> <img src="/x.png" alt="가입 혜택"> </div> <div class="text-group"> <strong class="title">(12월 이벤트 모음.zip) 올 연말에도 최대 20만원 혜택 증정!</strong> <p>2026.12.01~2026.12.15</p> <span class="evt-dday-badge">D-10</span> </div> </a></li> <li><a href="javascript:void(0);" onclick="fnSearchView('4125c9aaaaaaaaaaaaaaaaaaaaaaaaaa', false);"><div><img src="/y.png" alt=""></div> <div class="text-group"> <strong class="title">새 폰부터 중고폰까지</strong> <p>2024.02.02~</p> </div></a></li></ul>`;
+test('SK세븐 진행 목록: 32자리 번호·제목·기간, 목록 칸이 없으면 오류', () => {
+  const r = parseSk7List(SK7);
+  assert.equal(r.length, 2);
+  assert.deepEqual([r[0].extId, r[0].startDate, r[0].endDate], ['45a44b7fe87c60dc0dbbe82efb13e63b', '2026-12-01', '2026-12-15']);
+  assert.match(r[0].title, /최대 20만원/);
+  assert.equal(r[1].endDate, null);
+  assert.throws(() => parseSk7List('<html>바뀐 페이지</html>'), /event-group/);
+});
+
 const res = (body, type) => new Response(body, { status: 200, headers: { 'content-type': type } });
 test('runDiscover: 쌀먹에 없는 진행 중 행사만, 한쪽 실패해도 다른 쪽은 계속, 실패 때 지난 목록 유지', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'disc-'));
   const now = () => new Date('2026-12-03T10:00:00Z');
   const recs = [{ slug: 'umobile', extId: '12713', startDate: '2026-12-01', endDate: '2026-12-08' }];
-  const ok = async (url) => (url.includes('lghellovision') ? res(HELLO, 'application/json') : res(UPLUS, 'text/html; charset=utf-8'));
+  const ok = async (url) => (url.includes('lghellovision') ? res(HELLO, 'application/json') : url.includes('sk7mobile') ? res(SK7, 'text/html') : res(UPLUS, 'text/html; charset=utf-8'));
   const a = await runDiscover({ archiveDir: dir, records: recs, today: '2026-12-03', fetchImpl: ok, now, gapMs: 0 });
   // 11525(2025-06 시작 상시 안내)는 최근 30일 시작이 아니라 제외
-  assert.deepEqual(a.items.map((x) => `${x.slug}/${x.extId}`).sort(), ['hellomobile/586', 'hellomobile/9151']);
+  assert.deepEqual(a.items.map((x) => `${x.slug}/${x.extId}`).sort(), ['hellomobile/586', 'hellomobile/9151', 'sk7mobile/45a44b7fe87c60dc0dbbe82efb13e63b']);
   assert.ok(a.items.every((x) => x.url.startsWith('https://') && x.firstSeen));
   assert.ok(a.sources.every((s) => s.ok));
-  const broken = async (url) => (url.includes('lghellovision') ? res('<html>점검중</html>', 'application/json') : res(UPLUS, 'text/html'));
+  const broken = async (url) => (url.includes('lghellovision') ? res('<html>점검중</html>', 'application/json') : url.includes('sk7mobile') ? res('<html></html>', 'text/html') : res(UPLUS, 'text/html'));
   const b = await runDiscover({ archiveDir: dir, records: recs, today: '2026-12-03', fetchImpl: broken, now, gapMs: 0 });
   const hs = b.sources.find((s) => s.slug === 'hellomobile');
   assert.equal(hs.ok, false);
@@ -63,4 +73,12 @@ test('runDiscover: 쌀먹에 없는 진행 중 행사만, 한쪽 실패해도 �
   assert.deepEqual(c.items.filter((x) => x.slug === 'hellomobile').map((x) => x.extId), ['586']); // 9151은 12-04 종료라 빠짐
   assert.ok(existsSync(join(dir, 'state', 'discovered.json')));
   assert.doesNotMatch(readFileSync(join(dir, 'state', 'discovered.json'), 'utf8'), /01[016789]-?\d{3,4}-?\d{4}/);
+});
+
+test('목록이 0건이면 경고(사이트 개편 의심)', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'disc0-'));
+  const empty = async (url) => (url.includes('lghellovision') ? res('{"list":[]}', 'application/json') : url.includes('sk7mobile') ? res(SK7, 'text/html') : res(UPLUS, 'text/html'));
+  const a = await runDiscover({ archiveDir: dir, records: [], today: '2026-12-03', fetchImpl: empty, now: () => new Date('2026-12-03T10:00:00Z'), gapMs: 0 });
+  assert.match(a.sources.find((s) => s.slug === 'hellomobile').warn, /0건/);
+  assert.equal(a.sources.find((s) => s.slug === 'sk7mobile').warn, undefined);
 });

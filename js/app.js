@@ -56,6 +56,42 @@ async function loadIndex() {
   }
 }
 /** 공식 목록에서 찾은 새 행사(없거나 실패해도 앱은 그대로) */
+/** 수집 상태(data/health.json): 사이트 개편으로 0건이 되거나 수집이 멈추면 행사 탭 위에 알림 */
+async function loadHealth() {
+  try { const res = await fetch('data/health.json', { cache: 'no-cache' }); S.health = res.ok ? await res.json() : null; } catch { S.health = null; }
+}
+function renderHealth() {
+  const box = $('healthBox');
+  const h = S.health;
+  const msgs = [];
+  if (h?.checkedAt) {
+    const hours = Math.floor((Date.now() - Date.parse(h.checkedAt)) / 3600e3);
+    if (hours >= 30) msgs.push({ level: 'warn', text: `자료 수집이 ${hours}시간째 없습니다 — GitHub 수집(하루 2회)이 멈췄을 수 있습니다. 목록·판독이 오래된 내용일 수 있어요.` });
+  }
+  for (const w of h?.warnings ?? []) msgs.push(w);
+  if (!msgs.length) { box.hidden = true; box.replaceChildren(); return; }
+  box.hidden = false;
+  box.replaceChildren(el('p', { class: 'hint', text: `수집 상태${h?.checkedAt ? ` · 마지막 수집 ${fmtTime(h.checkedAt)}` : ''}` }),
+    ...msgs.map((m) => el('p', { class: m.level === 'warn' ? 'warn' : 'hint', text: `${m.level === 'warn' ? '⚠ ' : 'ℹ '}${m.text}` })));
+}
+/** 회선 탭 백업 알림: 회선 기록은 폰에만 있으니 14일 넘게 백업이 없으면 알림 */
+const BACKUP_REMIND_DAYS = 14;
+function backupNow() {
+  const d = new Date(); const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+  download(`알뜰폰앱백업_클로드_${stamp}.json`, backupJson());
+  S.prefs.lastBackupAt = new Date().toISOString(); savePrefs(); renderBackupHint();
+}
+function renderBackupHint() {
+  const box = $('backupHint');
+  if (!box) return;
+  const last = S.prefs.lastBackupAt ? Date.parse(S.prefs.lastBackupAt) : null;
+  const days = last ? Math.floor((Date.now() - last) / 864e5) : null;
+  if (!linesCount() || (days !== null && days < BACKUP_REMIND_DAYS)) { box.hidden = true; box.replaceChildren(); return; }
+  box.hidden = false;
+  box.replaceChildren(el('p', { class: 'warn', text: `⚠ ${days === null ? '이 폰에서 아직 백업한 적이 없습니다' : `마지막 백업 ${days}일 전`} — 회선·혜택 기록은 이 폰에만 있어 브라우저 데이터가 지워지면 사라집니다.` }),
+    el('button', { type: 'button', class: 'btn ghost block', text: '지금 백업 파일 저장', onclick: backupNow }));
+}
+
 async function loadDiscovered() {
   try {
     const res = await fetch('data/discovered.json', { cache: 'no-cache' });
@@ -71,7 +107,7 @@ function renderDiscovered() {
   box.hidden = false;
   if (!discOpened) { box.open = v.items.length > 0; discOpened = true; }
   $('discSum').textContent = `공식 목록의 새 행사 ${v.items.length}건 (쌀먹에 없음)`;
-  const notes = ['쌀먹에 아직 없는 행사입니다. 금액 계산은 아직 안 하며(쌀먹 숫자 없음), 제목·기간만 공식 목록 그대로입니다. 최근 30일 안에 시작한 행사만, 헬로·유모바일만 봅니다(KT·SK세븐 목록은 이미지라 못 읽음).'];
+  const notes = ['쌀먹에 아직 없는 행사입니다. 제목·기간은 공식 목록 그대로, 금액은 AI 판독(확인 전)입니다. 최근 30일 안에 시작한 행사만, 헬로·유모바일·SK세븐 공식 목록에서 봅니다(KT M 목록은 이미지라 못 읽음). 수집 때 서버에서 AI가 판독합니다.'];
   if (v.checkedAt) notes.push(`확인 ${fmtTime(v.checkedAt)}`);
   for (const s of failed) notes.push(`⚠ ${s.carrier} 목록 확인 실패(${s.error}) — 지난번 목록을 보여 줍니다`);
   $('discNote').textContent = notes.join(' · ');
@@ -337,7 +373,7 @@ function switchTab(tab) {
   $('linePanes').hidden = S.tab !== 'lines';
   $('sumPanes').hidden = S.tab !== 'summary';
   for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-current', b.dataset.tab === S.tab ? 'page' : 'false');
-  if (S.tab === 'lines') { renderLines(); showLineDetail(lineDetailOpen()); $('topTitle').textContent = '내 회선'; }
+  if (S.tab === 'lines') { renderLines(); renderBackupHint(); showLineDetail(lineDetailOpen()); $('topTitle').textContent = '내 회선'; }
   else if (S.tab === 'summary') { renderSummary(); $('backBtn').hidden = true; $('topTitle').textContent = '월별 조회'; }
   else { showDetail($('panes').classList.contains('show-detail')); }
   window.scrollTo(0, 0);
@@ -827,8 +863,9 @@ async function openSettings() {
       persisted === true ? null : el('button', { type: 'button', class: 'btn ghost block', text: '삭제 방지 요청', onclick: async () => toast((await Store.persist()) ? '삭제 방지가 켜졌습니다' : '브라우저가 허용하지 않았습니다(홈 화면에 설치하면 켜지기 쉬움)') })),
     el('div', { class: 'setsec' }, el('h3', { text: '백업' }),
       el('p', { class: 'hint', text: '검토·확정 내용은 이 폰에만 있습니다. 브라우저 데이터를 지우면 함께 사라지므로 가끔 백업하세요. 백업 파일에는 개통일 등 개인 자료가 들어 있으니 안전한 곳에 보관하세요.' }),
-      el('button', { type: 'button', class: 'btn block', text: '백업 파일 저장', onclick: () => download(`알뜰폰앱백업_클로드_${stamp}.json`, backupJson()) }),
-      el('button', { type: 'button', class: 'btn ghost block', text: '백업 내용 복사', onclick: async () => { try { await navigator.clipboard.writeText(backupJson()); toast('복사했습니다'); } catch { toast('복사하지 못했습니다'); } } }),
+      el('p', { class: 'hint', text: `마지막 백업: ${S.prefs.lastBackupAt ? fmtTime(S.prefs.lastBackupAt) : '없음(이 폰)'}` }),
+      el('button', { type: 'button', class: 'btn block', text: '백업 파일 저장', onclick: () => { download(`알뜰폰앱백업_클로드_${stamp}.json`, backupJson()); S.prefs.lastBackupAt = new Date().toISOString(); savePrefs(); renderBackupHint(); } }),
+      el('button', { type: 'button', class: 'btn ghost block', text: '백업 내용 복사', onclick: async () => { try { await navigator.clipboard.writeText(backupJson()); S.prefs.lastBackupAt = new Date().toISOString(); savePrefs(); renderBackupHint(); toast('복사했습니다'); } catch { toast('복사하지 못했습니다'); } } }),
       el('label', { class: 'f', text: '백업 불러오기(현재 내용을 바꿈)' }), file),
     el('div', { class: 'setsec' }, el('h3', { text: '행사 자료' }),
       kv('목록', `${S.index.count ?? S.index.events.length}건 · ${S.indexFrom}`),
@@ -962,6 +999,8 @@ async function start() {
   Store.persist();
   await loadIndex();
   await loadDiscovered();
+  await loadHealth();
+  renderHealth();
   syncListControls();
   renderChips();
   renderList();

@@ -19,6 +19,8 @@ export const AI_MAX_TRIES = 3;
 const MIN_BYTES = 15000;
 const RAW_FALLBACK = 6;
 const HERE = dirname(fileURLToPath(import.meta.url));
+/** 제목으로 보아 유심 가입 사은품과 무관한 안내(가전·로밍·후기·중고폰 등) — 판독은 하되 맨 뒤로 */
+export const LOW_VALUE = /(가전|정수기|로밍|후기|플친|카톡|중고폰|0원폰|바른폰|폰케어|단말|휴대폰 구매|인터넷 가입|당첨자)/;
 // 쌀먹·우선 통신사(하니 님 12-05: KT M·헬로·유모바일 중심, 가끔 스카이라이프·세븐)
 const PRIORITY = ['ktmmobile', 'hellomobile', 'umobile', 'sk7mobile', 'skylife', 'wooriwon'];
 export const CARRIER_NAMES = { hellomobile: '헬로모바일', ktmmobile: 'KT M모바일', umobile: 'U+유모바일', sk7mobile: 'SK 7모바일', wooriwon: '우리WON모바일', skylife: '스카이라이프' };
@@ -37,7 +39,7 @@ export function inputHash(lines, imgs) {
 
 /**
  * 판독할 회차 고르기: 각 공식 기록의 최신 회차 중 끝나지 않았고, 같은 판·모델·입력으로 아직 못 읽은 것.
- * 순서: 우선 키(새로 발견된 행사) → 핵심 통신사 → 빨리 끝나는 행사.
+ * 순서: 사은품 무관해 보이는 제목은 맨 뒤 → 통신사(KT M·헬로·유모바일·SK7…) → 새로 발견된 행사 → 빨리 끝나는 행사.
  */
 export function pickAiTargets(archiveDir, { today, model = AI_MODEL, priorityKeys = new Set() }) {
   const dir = join(archiveDir, 'official');
@@ -64,10 +66,11 @@ export function pickAiTargets(archiveDir, { today, model = AI_MODEL, priorityKey
       const same = ai && ai.version === READ_VERSION && ai.model === model && ai.inputHash === hash;
       if (same && (ai.read || (ai.tries ?? 0) >= AI_MAX_TRIES)) continue;
       const extId = f.replace(/\.json$/, '');
-      out.push({ slug, extId, edKey, path, hash, start: ex.start ?? '', end: ex.end ?? '9999-12-31', key: `${slug}/${extId}`, retry: Boolean(same && ai.error) });
+      out.push({ slug, extId, edKey, path, hash, start: ex.start ?? '', end: ex.end ?? '9999-12-31', key: `${slug}/${extId}`, retry: Boolean(same && ai.error), low: LOW_VALUE.test(ex.title ?? '') });
     }
   }
-  const pri = (t) => (priorityKeys.has(t.key) ? 0 : 1) * 100 + (PRIORITY.indexOf(t.slug) >= 0 ? PRIORITY.indexOf(t.slug) : 50);
+  // 무료 하루 한도(약 20건)가 빠듯해 순서가 중요: 사은품과 무관해 보이는 행사는 맨 뒤 → 통신사 순(KT M·헬로·유모바일 먼저) → 새로 발견된 행사 먼저
+  const pri = (t) => (t.low ? 1000 : 0) + (PRIORITY.indexOf(t.slug) >= 0 ? PRIORITY.indexOf(t.slug) : 50) * 10 + (priorityKeys.has(t.key) ? 0 : 1);
   // 같은 무리 안에서는 빨리 끝나는 행사부터(마감 전에 읽도록)
   return out.sort((a, b) => pri(a) - pri(b) || (a.retry - b.retry) || a.end.localeCompare(b.end) || b.start.localeCompare(a.start));
 }

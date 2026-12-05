@@ -1,6 +1,6 @@
 // 새 행사 찾기(F-2): 통신사 공식 '진행 중 행사 목록'에서 행사 번호·제목·기간을 읽는다.
 // 쌀먹에 아직 없는 행사(쌀먹이 늦거나 안 올리는 경우)를 앱 목록에 따로 보여 주기 위한 것.
-// 대상: 헬로모바일(목록 JSON, 요청 1건) · 유모바일(목록 HTML, 요청 1건). KT·SK세븐 목록은 배너 이미지라 제목을 못 읽어 제외.
+// 대상: 헬로모바일(목록 JSON, 요청 1건) · 유모바일(목록 HTML, 요청 1건) · SK세븐(진행 목록 HTML, 요청 1건 — 12-05 추가). KT M 목록은 배너 이미지라 제목을 못 읽어 제외.
 // 원칙: 요청 최소(통신사당 1건), 재시도 없음, 실패는 기록만, 개인정보 없음. 공개 저장소에는 목록에 나온 공개 정보(번호·제목·기간·주소)만 둔다.
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -13,6 +13,11 @@ export const DISCOVER_SOURCES = {
     request: { url: 'https://direct.lghellovision.net/event/ajaxEventList.do', method: 'POST', accept: /json/i, form: { openyn: 'Y', flag: 'B107', startRow: '1', endRow: '40', isMobile: 'false', eventGubun: '00', status: 'Y', newPage: 'Y', telecom: 'USIM' } },
     page: (id) => `https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=${id}`,
   },
+  sk7mobile: {
+    carrier: 'SK 7모바일',
+    request: { url: 'https://www.sk7mobile.com/bnef/event/eventIngList.do', method: 'GET', accept: /^text\/html/i },
+    page: (id) => `https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=${id}`,
+  },
   umobile: {
     carrier: '유모바일',
     request: { url: 'https://www.uplusumobile.com/event-benefit/event/ongoing', method: 'GET', accept: /^text\/html/i },
@@ -24,6 +29,7 @@ export const DISCOVER_SOURCES = {
 export const NEW_WINDOW_DAYS = 30;
 const daysBefore = (ymdStr, n) => new Date(Date.parse(`${ymdStr}T00:00:00Z`) - n * 864e5).toISOString().slice(0, 10);
 const ID_RE = /^[0-9]{1,8}$/;
+const HEX_ID_RE = /^[0-9a-f]{32}$/;
 const cleanTitle = (s) => decodeEntities(String(s ?? '').replace(/<br\s*\/?>|<p>|<\/p>/gi, ' ').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim().slice(0, 120);
 const ymd = (s) => { const m = /(20\d{2})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})/.exec(String(s ?? '')); return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : null; };
 
@@ -62,7 +68,23 @@ export function parseUplusList(html) {
   return out;
 }
 
-const PARSERS = { hellomobile: parseHelloList, umobile: parseUplusList };
+/** SK세븐 진행 목록 HTML → [{extId, title, startDate, endDate}] . 목록 칸(event-group)이 없으면 Error */
+export function parseSk7List(html) {
+  const s = String(html);
+  if (!/class="event-group"/.test(s)) throw new Error('SK세븐: 행사 목록 칸(event-group)을 못 찾음');
+  const out = [];
+  const seen = new Set();
+  for (const m of s.matchAll(/fnSearchView\('([0-9a-f]{32})'[\s\S]*?<strong class="title">([\s\S]*?)<\/strong>\s*<p>([\s\S]*?)<\/p>/g)) {
+    const extId = m[1];
+    if (!HEX_ID_RE.test(extId) || seen.has(extId)) continue;
+    seen.add(extId);
+    const dates = [...m[3].matchAll(/20\d{2}\s*[.\-]\s*\d{1,2}\s*[.\-]\s*\d{1,2}/g)].map((x) => ymd(x[0]));
+    out.push({ extId, title: cleanTitle(m[2]), startDate: dates[0] ?? null, endDate: dates[1] ?? null });
+  }
+  return out;
+}
+
+const PARSERS = { hellomobile: parseHelloList, sk7mobile: parseSk7List, umobile: parseUplusList };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const readJson = (p, fb) => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : fb);
 const overlaps = (aS, aE, bS, bE) => !aS || !bS || (aS <= (bE ?? '9999') && bS <= (aE ?? '9999'));
@@ -95,7 +117,8 @@ export async function runDiscover({ archiveDir, records, today, fetchImpl, now =
       const since = daysBefore(today, NEW_WINDOW_DAYS);
       const fresh = pickNotInSsalmuk(listed, records, slug).filter((e) => (!e.endDate || e.endDate >= today) && (!e.startDate || e.startDate >= since));
       state.last[slug] = fresh.map((e) => ({ ...e }));
-      sources.push({ slug, carrier: src.carrier, ok: true, listed: listed.length, notInSsalmuk: fresh.length, windowDays: NEW_WINDOW_DAYS, at: now().toISOString() });
+      // 목록이 0건이면 사이트 개편으로 읽기가 조용히 망가졌을 수 있음 → 경고(앱 상단·수집 요약)
+      sources.push({ slug, carrier: src.carrier, ok: true, listed: listed.length, notInSsalmuk: fresh.length, windowDays: NEW_WINDOW_DAYS, at: now().toISOString(), ...(listed.length ? {} : { warn: '0건 — 사이트 구조가 바뀌었을 수 있음' }) });
     } catch (e) {
       const why = e instanceof FetchError ? e.message : String(e?.message ?? e);
       // 실패하면 지난번 성공 때 목록을 그대로 두되(종료일 지난 것은 뺌) 실패 사실을 표시한다
@@ -115,7 +138,7 @@ export async function runDiscover({ archiveDir, records, today, fetchImpl, now =
 }
 
 export function discoverSummaryText(r) {
-  const s = r.sources.map((x) => `${x.carrier} ${x.ok ? `목록 ${x.listed}건 중 쌀먹에 없음 ${x.notInSsalmuk}건` : `확인 실패(${x.error})`}`).join(' · ');
+  const s = r.sources.map((x) => `${x.carrier} ${x.ok ? `목록 ${x.listed}건 중 쌀먹에 없음 ${x.notInSsalmuk}건${x.warn ? ` ⚠ ${x.warn}` : ''}` : `확인 실패(${x.error})`}`).join(' · ');
   return `새 행사 찾기: ${s}`;
 }
 

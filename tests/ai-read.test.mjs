@@ -26,8 +26,9 @@ const fakePrepare = () => ({ mode: 'sliced', parts: [{ mime: 'image/jpeg', data:
 
 test('판독 대상: 끝난 행사 빼고, 새로 발견된 행사 먼저', () => {
   const dir = fixture();
+  // 통신사 순(헬로 → 유모바일)이 먼저, 같은 통신사 안에서는 새로 발견된 행사 먼저
   const t = pickAiTargets(dir, { today: '2026-12-05', priorityKeys: new Set(['umobile/12713']) });
-  assert.deepEqual(t.map((x) => x.key), ['umobile/12713', 'hellomobile/9151']);
+  assert.deepEqual(t.map((x) => x.key), ['hellomobile/9151', 'umobile/12713']);
   assert.deepEqual(allLines({ sections: [{ lines: ['  a  b ', 'x', ''] }] }), ['a b']);
 });
 
@@ -70,4 +71,23 @@ test('키가 없으면 아무것도 하지 않음', async () => {
   const r = await runAiRead({ archiveDir: fixture(), key: null, today: '2026-12-05' });
   assert.equal(r.read.length, 0);
   assert.match(r.stopped, /키 없음/);
+});
+
+test('수집 상태 경고: sitemap 실패·목록 0건·공식 모두 실패·판독 한도', async () => {
+  const { buildHealth } = await import('../collector/collect.mjs');
+  const h = buildHealth({
+    sitemap: '실패: http HTTP 503', picked: 2, failed: ['a', 'b'],
+    discover: { sources: [{ ok: true, carrier: '헬로모바일', listed: 0, warn: '0건 — 사이트 구조가 바뀌었을 수 있음' }, { ok: false, carrier: '유모바일', error: 'HTTP 410' }] },
+    official: { picked: 4, ok: [], readFail: ['x'], fetchFail: ['y', 'z', 'w'] },
+    ai: { stopped: 'quota: 한도 초과', read: ['a'], failed: [{}], waiting: 5 },
+  }, { now: new Date('2026-12-05T10:00:00Z') });
+  const t = h.warnings.map((x) => `${x.level}:${x.text}`).join('\n');
+  assert.match(t, /warn:쌀먹 목록\(sitemap\) 받기 실패/);
+  assert.match(t, /모두 못 읽음/);
+  assert.match(t, /헬로모바일 공식 목록 0건/);
+  assert.match(t, /유모바일 공식 목록 확인 실패/);
+  assert.match(t, /공식 페이지 4건을 모두 못 읽음/);
+  assert.match(t, /info:서버 판독: 무료 하루 한도/);
+  assert.equal(h.checkedAt, '2026-12-05T10:00:00.000Z');
+  assert.equal(buildHealth({ sitemap: '행사 31건', picked: 0, failed: [] }).warnings.length, 0);
 });
