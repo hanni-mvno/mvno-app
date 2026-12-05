@@ -65,6 +65,21 @@ export function buildIndex(records, inSitemap = new Set(), { today = null, revs 
 const PHONE_RE = /(?<!\d)01[016789][-. ]?\d{3,4}[-. ]?\d{4}(?!\d)/g;
 const safe = (s, n = 300) => String(s ?? '').replace(PHONE_RE, '[번호 가림]').slice(0, n);
 const line = (l) => ({ raw: safe(l.raw), heading: safe(l.heading, 80) });
+const safeN = (v, n = 200) => (v === null || v === undefined ? null : safe(v, n));
+/** 서버 판독 결과의 공개용 모양(번호 모양 글자 가림). 상태: ai(확인 전) — 사람이 확정한 값은 나중 단계에서 따로 얹음 */
+export function aiPublic(ai) {
+  if (!ai) return null;
+  const base = { state: ai.state ?? 'ai', version: ai.version, model: ai.model, at: ai.at, input: ai.input ?? null };
+  if (!ai.read) return { ...base, error: safeN(ai.error), tries: ai.tries ?? 1 };
+  const r = ai.read;
+  return {
+    ...base,
+    plans: r.plans.map((p) => ({ name: safe(p.name, 80), fee: p.fee ?? null, feeNote: safeN(p.feeNote, 120) })),
+    benefits: r.benefits.map((b) => ({ name: safe(b.name, 120), medium: b.medium, perMonth: b.perMonth, months: b.months, total: b.total, plans: b.plans === 'all' ? 'all' : b.plans.map((x) => safe(x, 80)), friend: b.friend, condition: b.condition ?? (b.friend ? 'friend' : 'none'), when: safeN(b.when, 120), note: safeN(b.note, 200) })),
+    notes: (r.notes ?? []).map((x) => safe(x, 200)),
+    warnings: (r.warnings ?? []).map((x) => safe(x, 200)),
+  };
+}
 
 /**
  * @param {object} record 쌀먹 기록
@@ -101,5 +116,6 @@ export function officialSummary(record, rawResult) {
     sectionBrands: rd.sectionBrands.map((s) => ({ heading: safe(s.heading, 80), brands: s.brands })),
     images: { found: ex.imagesFound ?? ex.images.length, saved: (ed.images || []).filter((i) => i.sha).length, urls: ex.images },
     version: rd.version,
+    ai: aiPublic(ed.ai),
   };
 }

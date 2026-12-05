@@ -1,0 +1,73 @@
+// 서버 판독(collector/ai-read.mjs) 시험 — 가짜 AI·가짜 이미지 준비로
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { pickAiTargets, runAiRead, allLines, aiSummaryText } from '../collector/ai-read.mjs';
+import { officialSummary } from '../collector/record.mjs';
+import { READ_VERSION } from '../lib/interpret/reading.mjs';
+
+function fixture() {
+  const dir = mkdtempSync(join(tmpdir(), 'airead-test-'));
+  const img = 'snapshots/official-img/hellomobile/aa.png';
+  mkdirSync(join(dir, 'snapshots/official-img/hellomobile'), { recursive: true });
+  writeFileSync(join(dir, img), Buffer.alloc(20000, 1));
+  const ed = (start, end) => ({ extracted: { title: `타임딜 ${start}`, start, end, sections: [{ heading: '유의사항', lines: ['네이버페이 3.5만원 6개월', '  지급 매월 23일 '] }], images: ['https://x/1.png'] }, read: { version: 'official-3', conditions: [], payouts: [], targets: [], expiries: [], sectionBrands: [] }, images: [{ url: 'https://x/1.png', sha: 'aa', bytes: 20000, file: img }] });
+  mkdirSync(join(dir, 'official/hellomobile'), { recursive: true });
+  mkdirSync(join(dir, 'official/umobile'), { recursive: true });
+  writeFileSync(join(dir, 'official/hellomobile/9151.json'), JSON.stringify({ slug: 'hellomobile', extId: '9151', status: 'ok', latest: '2026-12-03', editions: { '2026-12-03': ed('2026-12-03', '2026-12-10') } }));
+  writeFileSync(join(dir, 'official/hellomobile/1000.json'), JSON.stringify({ slug: 'hellomobile', extId: '1000', status: 'ok', latest: '2026-11-01', editions: { '2026-11-01': ed('2026-11-01', '2026-11-30') } })); // 끝난 행사
+  writeFileSync(join(dir, 'official/umobile/12713.json'), JSON.stringify({ slug: 'umobile', extId: '12713', status: 'ok', latest: '2026-12-01', editions: { '2026-12-01': ed('2026-12-01', '2026-12-08') } }));
+  return dir;
+}
+const ANSWER = JSON.stringify({ plans: [{ name: '유심 9GB', fee: 16900, feeNote: '월 통신비 16,900원' }], benefits: [{ name: '네이버페이', medium: '네이버페이', perMonth: 35000, months: 6, plans: 'all', condition: 'none', when: '매월 23일' }], notes: [] });
+const fakePrepare = () => ({ mode: 'sliced', parts: [{ mime: 'image/jpeg', data: Buffer.from('x') }], cleanup: () => {} });
+
+test('판독 대상: 끝난 행사 빼고, 새로 발견된 행사 먼저', () => {
+  const dir = fixture();
+  const t = pickAiTargets(dir, { today: '2026-12-05', priorityKeys: new Set(['umobile/12713']) });
+  assert.deepEqual(t.map((x) => x.key), ['umobile/12713', 'hellomobile/9151']);
+  assert.deepEqual(allLines({ sections: [{ lines: ['  a  b ', 'x', ''] }] }), ['a b']);
+});
+
+test('판독 결과는 회차의 ai 칸에 저장, 같은 입력이면 다시 읽지 않음, 공개 요약에 실림', async () => {
+  const dir = fixture();
+  let calls = 0;
+  const gen = async ({ parts, models }) => { calls++; assert.equal(models[0], 'gemini-3.8-flash'); assert.ok(parts[0].text.includes('네이버페이 3.5만원')); assert.equal(parts[1].inline_data.mime_type, 'image/jpeg'); return { text: ANSWER, model: models[0], raw: { usageMetadata: { promptTokenCount: 100, candidatesTokenCount: 20 } } }; };
+  const r = await runAiRead({ archiveDir: dir, key: 'k', today: '2026-12-05', generateImpl: gen, prepare: fakePrepare, gapMs: 0, now: () => new Date('2026-12-05T00:00:00Z') });
+  assert.deepEqual(r.read.sort(), ['hellomobile/9151', 'umobile/12713']);
+  assert.equal(r.tokens.in, 200);
+  const d = JSON.parse(readFileSync(join(dir, 'official/hellomobile/9151.json'), 'utf8'));
+  const ai = d.editions['2026-12-03'].ai;
+  assert.equal(ai.version, READ_VERSION);
+  assert.equal(ai.read.plans[0].fee, 16900);
+  assert.equal(ai.input.images, 1);
+  // 두 번째 실행: 같은 판·모델·입력 → 읽지 않음
+  const r2 = await runAiRead({ archiveDir: dir, key: 'k', today: '2026-12-05', generateImpl: gen, prepare: fakePrepare, gapMs: 0 });
+  assert.equal(r2.read.length, 0);
+  assert.equal(calls, 2);
+  // 공개 요약(앱 자료)에 판독이 실림
+  const s = officialSummary({ slug: 'hellomobile', extId: '9151', startDate: '2026-12-03', endDate: '2026-12-10' }, d);
+  assert.equal(s.ai.state, 'ai');
+  assert.equal(s.ai.plans[0].name, '유심 9GB');
+  assert.equal(s.ai.benefits[0].condition, 'none');
+  assert.match(aiSummaryText(r), /2건 완료/);
+});
+
+test('한도 초과(429)면 그 자리에서 멈추고 실패를 기록, 다음 실행에서 다시 시도', async () => {
+  const dir = fixture();
+  const err = Object.assign(new Error('한도 초과'), { kind: 'quota' });
+  const r = await runAiRead({ archiveDir: dir, key: 'k', today: '2026-12-05', generateImpl: async () => { throw err; }, prepare: fakePrepare, gapMs: 0 });
+  assert.equal(r.failed.length, 1);
+  assert.match(r.stopped, /quota/);
+  const t = pickAiTargets(dir, { today: '2026-12-05' });
+  assert.equal(t.length, 2); // 실패한 것도 tries < 3 이라 다시 대상
+  assert.ok(t.some((x) => x.retry));
+});
+
+test('키가 없으면 아무것도 하지 않음', async () => {
+  const r = await runAiRead({ archiveDir: fixture(), key: null, today: '2026-12-05' });
+  assert.equal(r.read.length, 0);
+  assert.match(r.stopped, /키 없음/);
+});

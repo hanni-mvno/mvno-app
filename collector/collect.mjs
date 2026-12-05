@@ -14,6 +14,7 @@ import { parseSitemap } from './sitemap.mjs';
 import { buildRecord, buildIndex, officialSummary } from './record.mjs';
 import { runDiscover, discoverSummaryText, enrichDiscovered } from './discover.mjs';
 import { runOfficial, officialResultPath, officialKey, officialSummaryText, kstDate, monthsBefore } from './official.mjs';
+import { runAiRead, aiSummaryText, AI_MAX_PER_RUN } from './ai-read.mjs';
 
 /** 앱 목록 보관 기간: 행사 종료 후 7개월(하니 님 결정 12-03). 지나면 공개 data에서 빠짐(비공개 records는 그대로) */
 export const LIST_KEEP_MONTHS = 7;
@@ -88,7 +89,7 @@ export function pickTargets(entries, state, { max, nowMs }) {
   return due.slice(0, max);
 }
 
-export async function runCollect({ appDir, archiveDir, url = null, max = 30, gapMs = 3000, official = true, discover = true, officialMax = 16, imageGapMs = 1500, fetchImpl, now = () => new Date(), log = console.log }) {
+export async function runCollect({ appDir, archiveDir, url = null, max = 30, gapMs = 3000, official = true, discover = true, officialMax = 16, imageGapMs = 1500, fetchImpl, now = () => new Date(), log = console.log, aiKey = null, aiMax = AI_MAX_PER_RUN, aiModel, aiImpl }) {
   const statePath = join(archiveDir, 'state', 'ssalmuk.json');
   const state = readJson(statePath, { version: 1, events: {}, sitemap: null });
   const report = { sitemap: null, picked: 0, created: [], updated: [], unchanged: [], failed: [], privacy: [], official: null };
@@ -172,6 +173,12 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
     report.official = await runOfficial({ archiveDir, records: [...records, ...extra], forced: touchedIds, max: officialMax, gapMs, imageGapMs, fetchImpl, now, log: () => {} });
   }
 
+  // 서버 판독: 보관된 공식 글자·이미지를 AI로 읽음(키가 있을 때만, 실행당 상한). 실패해도 수집은 계속
+  if (aiKey && aiMax > 0) {
+    const priorityKeys = new Set((discovered?.items ?? []).map((e) => `${e.slug}/${e.extId}`));
+    try { report.ai = await runAiRead({ archiveDir, key: aiKey, max: aiMax, today: kstDate(now()), priorityKeys, now, ...(aiModel ? { model: aiModel } : {}), ...(aiImpl ? { generateImpl: aiImpl.generate, prepare: aiImpl.prepare, gapMs: 0 } : {}) }); } catch (e) { report.aiError = String(e?.message ?? e).slice(0, 160); }
+  }
+
   // archive/records(+공식 요지) → app/data 동기화(앱 쪽이 한 번 실패해도 다음 실행에서 맞춰짐)
   const dataDir = join(appDir, 'data');
   const want = new Set();
@@ -218,18 +225,21 @@ export function summaryText(r) {
   if (r.discover) lines.push(`- ${discoverSummaryText(r.discover)}`);
   if (r.discoverError) lines.push(`- 새 행사 찾기 실패: ${r.discoverError}`);
   if (r.official) lines.push(officialSummaryText(r.official));
+  if (r.ai) lines.push(aiSummaryText(r.ai));
+  if (r.aiError) lines.push(`- 서버 판독 오류: ${r.aiError}`);
   if (r.privacy.length) lines.push('', '### ⚠️ 개인정보 모양 글자 발견 — 공개 저장소에 올리지 않음', ...r.privacy.map((h) => `- ${h.file}:${h.line} ${h.name}`));
   return lines.join('\n');
 }
 
 // 명령줄 실행
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { values } = parseArgs({ options: { app: { type: 'string' }, archive: { type: 'string' }, url: { type: 'string' }, max: { type: 'string', default: '30' }, gap: { type: 'string', default: '3000' }, 'no-official': { type: 'boolean', default: false }, 'official-max': { type: 'string', default: '16' } } });
+  const { values } = parseArgs({ options: { app: { type: 'string' }, archive: { type: 'string' }, url: { type: 'string' }, max: { type: 'string', default: '30' }, gap: { type: 'string', default: '3000' }, 'no-official': { type: 'boolean', default: false }, 'official-max': { type: 'string', default: '16' }, 'ai-max': { type: 'string', default: String(AI_MAX_PER_RUN) } } });
   if (!values.app || !values.archive) { console.error('--app 과 --archive 폴더를 지정하세요.'); process.exit(64); }
   const max = Math.min(Math.max(Number.parseInt(values.max, 10) || 30, 1), 60);
   const gapMs = Math.max(Number.parseInt(values.gap, 10) || 3000, 2000);
   const officialMax = Math.min(Math.max(Number.parseInt(values['official-max'], 10) || 16, 1), 40);
-  const report = await runCollect({ appDir: values.app, archiveDir: values.archive, url: values.url?.trim() || null, max, gapMs, official: !values['no-official'], officialMax });
+  const aiMax = Math.min(Math.max(Number.parseInt(values['ai-max'], 10) || 0, 0), 20);
+  const report = await runCollect({ appDir: values.app, archiveDir: values.archive, url: values.url?.trim() || null, max, gapMs, official: !values['no-official'], officialMax, aiKey: process.env.GEMINI_API_KEY || null, aiMax, aiModel: process.env.AI_MODEL || undefined });
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summaryText(report) + '\n');
   if (report.privacy.length) process.exit(2); // 공개 저장소에 올리는 단계를 막는다
 }

@@ -1,0 +1,140 @@
+// 서버 판독(F-3 서버판): 수집 때 보관한 공식 행사 글자·이미지를 Gemini로 읽어 공식 기록(archive/official)의 회차에 붙인다.
+// - 키: 환경 변수 GEMINI_API_KEY(비공개 보관소 Actions 비밀값). 코드·저장소·결과에 키를 남기지 않음.
+// - 보내는 것: 공개 행사 글자·이미지뿐. 회선·명의 등 개인정보 없음.
+// - 1차 정확도 시험(12-05) 결과: 3.8 Flash + "글자 전부 + 잘라 낸 이미지"만 핵심 숫자를 맞춤 → 그 방식 고정.
+// - 행사당 한 번만 읽음: 판독 질문 판(READ_VERSION)·모델·입력(글자+이미지 해시)이 같으면 다시 읽지 않음.
+// - 결과는 언제나 'AI 판독(확인 전)'. 사람이 확정한 값(나중 단계: 확정본 전파)이 있으면 그쪽이 우선.
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { tmpdir } from 'node:os';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { generate } from '../js/ai.mjs';
+import { buildReadPrompt, parseReadResponse, READ_VERSION } from '../lib/interpret/reading.mjs';
+
+export const AI_MODEL = 'gemini-3.8-flash';
+export const AI_MAX_PER_RUN = 6;
+export const AI_MAX_TRIES = 3;
+const MIN_BYTES = 15000;
+const RAW_FALLBACK = 6;
+const HERE = dirname(fileURLToPath(import.meta.url));
+// 쌀먹·우선 통신사(하니 님 12-05: KT M·헬로·유모바일 중심, 가끔 스카이라이프·세븐)
+const PRIORITY = ['ktmmobile', 'hellomobile', 'umobile', 'sk7mobile', 'skylife', 'wooriwon'];
+export const CARRIER_NAMES = { hellomobile: '헬로모바일', ktmmobile: 'KT M모바일', umobile: 'U+유모바일', sk7mobile: 'SK 7모바일', wooriwon: '우리WON모바일', skylife: '스카이라이프' };
+
+/** 판독에 보내는 글자: 공식 페이지 글자 전부(줄 정리) */
+export function allLines(extracted) {
+  return (extracted?.sections ?? []).flatMap((s) => s.lines ?? []).map((l) => String(l).replace(/\s+/g, ' ').trim()).filter((l) => l.length > 1);
+}
+/** 판독에 쓸 이미지(보관된 파일, 작은 아이콘 제외) */
+export function usableImages(archiveDir, ed) {
+  return (ed?.images ?? []).filter((i) => i.file && i.sha && (i.bytes ?? 0) >= MIN_BYTES && existsSync(join(archiveDir, i.file)));
+}
+export function inputHash(lines, imgs) {
+  return createHash('sha256').update(JSON.stringify({ lines, imgs: imgs.map((i) => i.sha) })).digest('hex').slice(0, 16);
+}
+
+/**
+ * 판독할 회차 고르기: 각 공식 기록의 최신 회차 중 끝나지 않았고, 같은 판·모델·입력으로 아직 못 읽은 것.
+ * 순서: 우선 키(새로 발견된 행사) → 핵심 통신사 → 시작일 최신.
+ */
+export function pickAiTargets(archiveDir, { today, model = AI_MODEL, priorityKeys = new Set() }) {
+  const dir = join(archiveDir, 'official');
+  if (!existsSync(dir)) return [];
+  const out = [];
+  for (const slug of readdirSync(dir)) {
+    if (!existsSync(join(dir, slug)) || slug.startsWith('.')) continue;
+    let files = [];
+    try { files = readdirSync(join(dir, slug)).filter((f) => f.endsWith('.json')); } catch { continue; }
+    for (const f of files) {
+      const path = join(dir, slug, f);
+      let d;
+      try { d = JSON.parse(readFileSync(path, 'utf8')); } catch { continue; }
+      const edKey = d.latest;
+      const ed = d.editions?.[edKey];
+      if (!ed?.extracted) continue;
+      const ex = ed.extracted;
+      if (ex.end && ex.end < today) continue;
+      const lines = allLines(ex);
+      const imgs = usableImages(archiveDir, ed);
+      if (!lines.length && !imgs.length) continue;
+      const hash = inputHash(lines, imgs);
+      const ai = ed.ai;
+      const same = ai && ai.version === READ_VERSION && ai.model === model && ai.inputHash === hash;
+      if (same && (ai.read || (ai.tries ?? 0) >= AI_MAX_TRIES)) continue;
+      const extId = f.replace(/\.json$/, '');
+      out.push({ slug, extId, edKey, path, hash, start: ex.start ?? '', key: `${slug}/${extId}`, retry: Boolean(same && ai.error) });
+    }
+  }
+  const pri = (t) => (priorityKeys.has(t.key) ? 0 : 1) * 100 + (PRIORITY.indexOf(t.slug) >= 0 ? PRIORITY.indexOf(t.slug) : 50);
+  return out.sort((a, b) => pri(a) - pri(b) || (a.retry - b.retry) || b.start.localeCompare(a.start));
+}
+
+/** 이미지 자르기(Python Pillow). 안 되면 원본 앞 6장 그대로 */
+export function prepareImages(archiveDir, imgs, { python = process.env.PYTHON ?? 'python3' } = {}) {
+  const files = imgs.map((i) => join(archiveDir, i.file));
+  const tmp = mkdtempSync(join(tmpdir(), 'airead-'));
+  try {
+    const r = spawnSync(python, [join(HERE, 'slice-images.py'), tmp, ...files], { encoding: 'utf8', timeout: 120000 });
+    if (r.status === 0) {
+      const made = JSON.parse(r.stdout.trim().split('\n').at(-1) || '[]');
+      if (made.length || !files.length) return { mode: 'sliced', parts: made.map((p) => ({ mime: 'image/jpeg', data: readFileSync(p) })), cleanup: () => rmSync(tmp, { recursive: true, force: true }) };
+    }
+  } catch { /* 아래 원본으로 */ }
+  rmSync(tmp, { recursive: true, force: true });
+  return { mode: 'raw', parts: files.slice(0, RAW_FALLBACK).map((p) => ({ mime: /\.png$/i.test(p) ? 'image/png' : 'image/jpeg', data: readFileSync(p) })), cleanup: () => {} };
+}
+
+/**
+ * 서버 판독 실행. 회차의 `ai` 칸에 결과(또는 오류)를 적는다.
+ * @returns {{read: string[], failed: {key, error}[], waiting: number, stopped: string|null, tokens: {in: number, out: number}}}
+ */
+export async function runAiRead({ archiveDir, key, model = AI_MODEL, max = AI_MAX_PER_RUN, today, priorityKeys, now = () => new Date(), generateImpl = generate, prepare = prepareImages, gapMs = 4000, log = () => {} }) {
+  const report = { model, read: [], failed: [], waiting: 0, stopped: null, tokens: { in: 0, out: 0 } };
+  if (!key) { report.stopped = '키 없음(GEMINI_API_KEY)'; return report; }
+  const targets = pickAiTargets(archiveDir, { today, model, priorityKeys });
+  report.waiting = Math.max(0, targets.length - max);
+  for (const t of targets.slice(0, max)) {
+    const d = JSON.parse(readFileSync(t.path, 'utf8'));
+    const ed = d.editions[t.edKey];
+    const ex = ed.extracted;
+    const lines = allLines(ex);
+    const prep = prepare(archiveDir, usableImages(archiveDir, ed));
+    const prompt = buildReadPrompt({ carrier: CARRIER_NAMES[t.slug] ?? t.slug, title: ex.title ?? '', startDate: ex.start, endDate: ex.end, lines });
+    const parts = [{ text: prompt }, ...prep.parts.map((p) => ({ inline_data: { mime_type: p.mime, data: p.data.toString('base64') } }))];
+    const base = { version: READ_VERSION, inputHash: t.hash, at: now().toISOString(), input: { lines: lines.length, images: prep.parts.length, mode: prep.mode }, state: 'ai' };
+    try {
+      let r;
+      try { r = await generateImpl({ key, models: [model], parts, maxTokens: 8192, json: true, timeoutMs: 180000 }); } catch (e1) {
+        // 구글 서버 바쁨(503)·시간 초과는 잠깐 뒤 한 번 더
+        if (!(e1?.status === 503 || e1?.kind === 'timeout' || e1?.kind === 'network')) throw e1;
+        await new Promise((res) => setTimeout(res, gapMs ? 30000 : 0));
+        r = await generateImpl({ key, models: [model], parts, maxTokens: 8192, json: true, timeoutMs: 180000 });
+      }
+      const read = parseReadResponse(r.text);
+      const u = r.raw?.usageMetadata ?? {};
+      report.tokens.in += u.promptTokenCount ?? 0; report.tokens.out += u.candidatesTokenCount ?? 0;
+      ed.ai = { ...base, model: r.model ?? model, read, tokens: { in: u.promptTokenCount ?? null, out: u.candidatesTokenCount ?? null } };
+      report.read.push(t.key);
+      log(`판독 ${t.key}: 요금제 ${read.plans.length} · 사은품 ${read.benefits.length}`);
+    } catch (e) {
+      const prevTries = ed.ai && ed.ai.inputHash === t.hash && ed.ai.version === READ_VERSION ? (ed.ai.tries ?? 1) : 0;
+      ed.ai = { ...base, model, error: String(e?.message ?? e).slice(0, 200), errorKind: e?.kind ?? null, tries: prevTries + 1, read: null };
+      report.failed.push({ key: t.key, error: ed.ai.error });
+      // 한도 초과·키 문제·모델 없음은 다음 행사도 똑같이 실패 → 이번 실행 중단(다음 수집 때 이어서)
+      if (e?.kind === 'quota' || e?.kind === 'key' || e?.kind === 'model' || (e?.kind === 'http' && [401, 403].includes(e?.status))) { report.stopped = `${e.kind}: ${ed.ai.error}`; writeFileSync(t.path, JSON.stringify(d, null, 1) + '\n'); break; }
+    } finally {
+      prep.cleanup();
+    }
+    writeFileSync(t.path, JSON.stringify(d, null, 1) + '\n');
+    if (gapMs) await new Promise((res) => setTimeout(res, gapMs));
+  }
+  return report;
+}
+
+export function aiSummaryText(r) {
+  if (!r) return '';
+  if (r.stopped && !r.read.length && !r.failed.length) return `- 서버 판독: 건너뜀(${r.stopped})`;
+  return `- 서버 판독(${r.model}): ${r.read.length}건 완료${r.failed.length ? `, 실패 ${r.failed.length}(${r.failed.map((f) => f.key).join(', ')})` : ''}${r.waiting ? `, 다음 실행 대기 ${r.waiting}` : ''}${r.stopped ? `, 중단: ${r.stopped}` : ''} · 토큰 ${r.tokens.in}+${r.tokens.out}`;
+}
