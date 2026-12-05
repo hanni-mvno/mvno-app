@@ -275,7 +275,7 @@ function renderSub() {
   const ps = L.payouts.filter((p) => p.subId === sub.id);
   const sum = sumByUnit(ps);
   $('lsTitle').textContent = `${sub.title}${sub.plan ? ` · ${sub.plan}` : ''}`;
-  $('lsMeta').textContent = [`개통 ${sub.activationDate}`, sub.fee ? `월 ${won(sub.fee)}원` : null, sub.code ? `코드 ${sub.code}` : null, sub.holdUntilYm ? `추천 유지 ${ymLabel(sub.holdUntilYm)}까지` : null, { ssalmuk: '쌀먹 행사에서', official: '공식 판독에서', manual: '직접 입력' }[sub.source]].filter(Boolean).join(' · ');
+  $('lsMeta').textContent = [`개통 ${sub.activationDate || '?'}`, sub.fee ? `월 ${won(sub.fee)}원` : null, sub.code ? `코드 ${sub.code}` : null, sub.holdUntilYm ? `추천 유지 ${ymLabel(sub.holdUntilYm)}까지` : null, { ssalmuk: '쌀먹 행사에서', official: '공식 판독에서', manual: '직접 입력' }[sub.source]].filter(Boolean).join(' · ');
   $('lsSum').textContent = `예정 ${unitsText(sum.plan)} · 받음 ${unitsText(sum.got)} (같은 단위끼리만 합계)`;
   const nowYm = todayStr().slice(0, 7);
   $('lsMonths').replaceChildren(...groupByMonth(ps).map((g) => el('li', {},
