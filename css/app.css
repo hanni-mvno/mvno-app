@@ -222,3 +222,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b4
 .healthbox { border-left: 4px solid var(--unk); }
 .healthbox p { margin: .2rem 0; }
 #backupHint { margin-top: .6rem; }
+/* 갈아탈 시점 목록 */
+.switchlist .s span { margin-right: .3rem; }

@@ -153,3 +153,31 @@ test('지급 다시 만들기: 같은 혜택·같은 달의 받은 표시와 직
   assert.ok(r.payouts.some((x) => x.id === 'd' && x.manual));
   assert.deepEqual(r.removedWithReceipt.map((x) => x.id), ['c']);
 });
+
+test('갈아탈 시점: 그달 이득이 기준 밑으로 떨어지기 전 달까지 유지, 늦게 큰 금액이면 기다림', async () => {
+  const { switchPlan } = await import('../lib/lines.mjs');
+  const sub = { id: 's', activationDate: '2026-12-16', fee: 15000 };
+  const P = (ym, amount, extra = {}) => ({ subId: 's', ym, amount, unit: '원', status: 'pending', ...extra });
+  // 2·3월 4만(+2.5만/달), 4~6월 2만(+5천/달 < 기준 1.5만) → 3월까지 유지, 4월 이동
+  const ps = [P('2027-02', 40000), P('2027-03', 40000), P('2027-04', 20000), P('2027-05', 20000), P('2027-06', 20000)];
+  const r = switchPlan(sub, ps, { threshold: 15000, today: '2026-12-20' });
+  assert.equal(r.ok, true);
+  assert.equal(r.untilYm, '2027-03');
+  assert.equal(r.moveYm, '2027-04');
+  assert.equal(r.lostAfter, 60000);
+  assert.equal(r.status, 'later');
+  assert.equal(r.rows[0].fee, 7742); // 12월 16일 개통 → 16일/31일 일할
+  // 3월 0원, 4월 7만 → 3월 손해(−3만)보다 4월 이득(+4만)이 커서 4월까지 기다림
+  const r2 = switchPlan(sub, [P('2027-02', 40000), P('2027-03', 0), P('2027-04', 70000)], { threshold: 15000, today: '2026-12-20' });
+  assert.equal(r2.untilYm, '2027-04');
+  // 안 받음 제외, 받은 줄은 받은 금액, 개 단위·달 모름은 빼고 알림
+  const r3 = switchPlan(sub, [P('2027-02', 40000, { status: 'skip' }), P('2027-02', 30000, { status: 'partial', received: 10000 }), P('2027-03', 10, { unit: '개' }), P(null, 5000)], { today: '2027-03-01' });
+  assert.equal(r3.rows.find((x) => x.ym === '2027-02').gift, 10000);
+  assert.ok(r3.warnings.some((w) => /개·단위/.test(w)) && r3.warnings.some((w) => /지급 달/.test(w)));
+  assert.equal(r3.status, 'done'); // 마지막 지급 달(2월)이 지남
+  const r4 = switchPlan(sub, [P('2027-02', 40000), P('2027-03', 20000)], { today: '2027-03-05' });
+  assert.deepEqual([r4.moveYm, r4.status], ['2027-03', 'now']); // 3월 지급은 기준 미만 → 2월까지, 3월은 이동할 달
+  assert.equal(switchPlan(sub, [P('2027-02', 40000), P('2027-03', 20000)], { today: '2027-02-05' }).status, 'next');
+  assert.equal(switchPlan({ id: 's', activationDate: '', fee: 1 }, ps, {}).reason, '개통일 모름');
+  assert.equal(switchPlan({ ...sub, fee: null }, ps, {}).reason, '월 요금 모름');
+});

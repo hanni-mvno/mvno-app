@@ -1033,6 +1033,7 @@ async function start() {
     // 새 회선 등록 직후 '행사에서 고르기' → 행사 탭으로 가서 고르는 중 표시
     onPickEvent: (line) => { S.pickFor = line; switchTab('events'); showDetail(false); renderList(); },
     onSubCreated: () => { if (S.pickFor) { S.pickFor = null; renderList(); } },
+    getThreshold: () => S.prefs.threshold ?? 15000,
     // 쌀먹 행사 가입의 혜택 줄 다시 계산: 확정본(없으면 지금 자료) + 가입의 요금제·개통일 + 행사 검토의 체크·종류
     onRegen: async (sub) => {
       const rv = S.reviews[sub.eventKey];
