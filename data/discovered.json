@@ -1,6 +1,6 @@
 {
  "version": 1,
- "checkedAt": "2026-12-05T09:58:01.175Z",
+ "checkedAt": "2026-12-05T11:06:30.364Z",
  "sources": [
   {
    "slug": "hellomobile",
@@ -9,7 +9,7 @@
    "listed": 12,
    "notInSsalmuk": 11,
    "windowDays": 30,
-   "at": "2026-12-05T09:57:51.231Z"
+   "at": "2026-12-05T11:06:20.774Z"
   },
   {
    "slug": "sk7mobile",
@@ -18,7 +18,7 @@
    "listed": 24,
    "notInSsalmuk": 20,
    "windowDays": 30,
-   "at": "2026-12-05T09:57:56.397Z"
+   "at": "2026-12-05T11:06:25.776Z"
   },
   {
    "slug": "umobile",
@@ -27,7 +27,7 @@
    "listed": 33,
    "notInSsalmuk": 8,
    "windowDays": 30,
-   "at": "2026-12-05T09:58:01.167Z"
+   "at": "2026-12-05T11:06:30.358Z"
   }
  ],
  "items": [
@@ -46,8 +46,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8954",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-04T11:15:38.909Z",
-    "readAt": "2026-12-04T11:15:38.909Z",
+    "triedAt": "2026-12-05T11:08:39.439Z",
+    "readAt": "2026-12-05T11:08:39.439Z",
     "editions": 1,
     "currentStart": "2026-12-02",
     "currentEnd": "2026-12-10",
@@ -226,120 +226,7 @@
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-05T10:07:45.064Z",
-     "input": {
-      "lines": 135,
-      "images": 4,
-      "mode": "sliced"
-     },
-     "plans": [
-      {
-       "name": "월 데이터 17GB",
-       "fee": 22900,
-       "feeNote": "평생 동일가격 월 22,900원"
-      },
-      {
-       "name": "월 데이터 11GB",
-       "fee": 33290,
-       "feeNote": "평생 동일가격 월 33,290원"
-      },
-      {
-       "name": "월 데이터 10GB",
-       "fee": 18500,
-       "feeNote": "평생 동일가격 월 18,500원"
-      },
-      {
-       "name": "월 데이터 500MB",
-       "fee": 1900,
-       "feeNote": "평생 동일가격 월 1,900원"
-      }
-     ],
-     "benefits": [
-      {
-       "name": "네이버페이 18만원(3만원*6개월 증정)",
-       "medium": "네이버페이",
-       "perMonth": 30000,
-       "months": 6,
-       "total": 180000,
-       "plans": [
-        "월 데이터 17GB",
-        "월 데이터 11GB",
-        "월 데이터 10GB"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": "27년 2월 23일 이후 매월 23일 발송",
-       "note": "15,900원 이상 요금제 개통 시 신청서 내 프로모션 코드 '셀프개통' 입력 후 셀프개통 완료 (혜택형 6종 제외)"
-      },
-      {
-       "name": "네이버페이 9만원 또는 CU 상품권 9만원 (택1)",
-       "medium": "네이버페이",
-       "perMonth": 15000,
-       "months": 6,
-       "total": 90000,
-       "plans": [
-        "월 데이터 17GB",
-        "월 데이터 11GB",
-        "월 데이터 10GB"
-       ],
-       "friend": true,
-       "condition": "friend",
-       "when": "27년 2월 부터 매월 23일",
-       "note": "5,000원 이상 요금제로 친구추천 가입 시 1.5만원*6개월 지급 (혜택형 6종 제외)"
-      },
-      {
-       "name": "네이버페이 1.2만원 또는 CU 상품권 1.2만원 (택1)",
-       "medium": "네이버페이",
-       "perMonth": 2000,
-       "months": 6,
-       "total": 12000,
-       "plans": [
-        "월 데이터 500MB"
-       ],
-       "friend": true,
-       "condition": "friend",
-       "when": "27년 2월 부터 매월 23일",
-       "note": "5,000원 미만 요금제로 친구추천 가입 시 2천원*6개월 지급 (혜택형 6종 제외)"
-      },
-      {
-       "name": "매월 추가 데이터 10GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": [
-        "월 데이터 17GB"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": "가입월 익월 5영업일 이내",
-       "note": "외국인 전용 요금제(데이터 속도 걱정없는 유심 7GB) 가입 시 24개월간 제공"
-      },
-      {
-       "name": "친구추천 추가 데이터 5GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": [
-        "월 데이터 17GB"
-       ],
-       "friend": true,
-       "condition": "friend",
-       "when": "1회차: 개통일 익일, 2~24개월차: 매월 1일 지급",
-       "note": "친구추천 링크 가입 시 24개월간 제공"
-      }
-     ],
-     "notes": [
-      "공식 텍스트의 외국인 전용 요금제 '데이터 속도 걱정없는 유심 7GB'는 이미지상의 기본 7GB + 추가 10GB로 구성된 '월 데이터 17GB' 요금제로 표기되어 있습니다.",
-      "추천인 전용 사은품(신세계상품권, 가습기 등)은 가입자(피추천인) 혜택이 아니므로 제외하였습니다."
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "외국인 전용 요금제 가입시 매월 추가 데이터 10GB를 드려요",
@@ -399,7 +286,7 @@
     "lastError": "network: 연결 실패: UND_ERR_CONNECT_TIMEOUT",
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=586",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-04T11:14:33.410Z",
+    "triedAt": "2026-12-05T11:07:49.530Z",
     "readAt": "2026-12-03T11:12:17.391Z",
     "editions": 1,
     "currentStart": "2026-12-02",
@@ -972,12 +859,12 @@
    "firstSeen": "2026-12-03T13:32:22.063Z",
    "official": {
     "status": "ok",
-    "lastStatus": "fetch_fail",
-    "lastError": "network: 연결 실패: UND_ERR_CONNECT_TIMEOUT",
+    "lastStatus": "ok",
+    "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8231",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-04T11:15:11.917Z",
-    "readAt": "2026-12-03T11:12:42.202Z",
+    "triedAt": "2026-12-05T11:08:15.707Z",
+    "readAt": "2026-12-05T11:08:15.707Z",
     "editions": 1,
     "currentStart": "2026-12-02",
     "currentEnd": "2026-12-10",
@@ -1109,7 +996,7 @@
       "heading": "프로모션 코드 [셀프개통] 입력 사은품 안내"
      },
      {
-      "raw": "*아래 요금제 6종은 지급에서 제외됩니다.",
+      "raw": "*아래 [혜택형] 요금제 6종은 지급에서 제외됩니다.",
       "heading": "프로모션 코드 [셀프개통] 입력 사은품 안내"
      },
      {
@@ -1198,7 +1085,7 @@
     ],
     "images": {
      "found": 3,
-     "saved": 1,
+     "saved": 3,
      "urls": [
       "https://directcdn.lghellovision.net/upload/atcfile/board/20261022110120293.jpg",
       "https://directcdn.lghellovision.net/upload/atcfile/board/20261109092527385.png",
@@ -1206,204 +1093,7 @@
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-05T10:07:03.938Z",
-     "input": {
-      "lines": 215,
-      "images": 0,
-      "mode": "sliced"
-     },
-     "plans": [
-      {
-       "name": "현대홈쇼핑 유심 7GB",
-       "fee": null,
-       "feeNote": null
-      },
-      {
-       "name": "현대홈쇼핑 데이터 더주는 유심 7GB",
-       "fee": null,
-       "feeNote": null
-      },
-      {
-       "name": "현대홈쇼핑 유심 11GB",
-       "fee": null,
-       "feeNote": null
-      },
-      {
-       "name": "현대홈쇼핑 유심 100GB",
-       "fee": null,
-       "feeNote": null
-      },
-      {
-       "name": "현대홈쇼핑 유심 1GB",
-       "fee": null,
-       "feeNote": null
-      }
-     ],
-     "benefits": [
-      {
-       "name": "네이버페이 5만원",
-       "medium": "네이버페이",
-       "perMonth": 50000,
-       "months": 1,
-       "total": 50000,
-       "plans": [
-        "현대홈쇼핑 유심 7GB",
-        "현대홈쇼핑 데이터 더주는 유심 7GB",
-        "현대홈쇼핑 유심 11GB",
-        "현대홈쇼핑 유심 100GB",
-        "현대홈쇼핑 유심 1GB"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": "´27년 3월 23일경 (일시증정)",
-       "note": "기간 내 현대홈쇼핑 요금제 가입 개통 시 일시 증정"
-      },
-      {
-       "name": "Hmall 적립금",
-       "medium": "포인트",
-       "perMonth": 5000,
-       "months": 24,
-       "total": 120000,
-       "plans": [
-        "현대홈쇼핑 유심 7GB",
-        "현대홈쇼핑 데이터 더주는 유심 7GB",
-        "현대홈쇼핑 유심 11GB",
-        "현대홈쇼핑 유심 100GB",
-        "현대홈쇼핑 유심 1GB"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": "요금제 개통 익월 부터 매월 22일",
-       "note": "현대홈쇼핑 회원계정으로 매월 5,000원 적립금 제공 (최대 24개월)"
-      },
-      {
-       "name": "hmall 할인쿠폰",
-       "medium": "쿠폰",
-       "perMonth": 5000,
-       "months": 24,
-       "total": 120000,
-       "plans": [
-        "현대홈쇼핑 유심 7GB",
-        "현대홈쇼핑 데이터 더주는 유심 7GB",
-        "현대홈쇼핑 유심 11GB",
-        "현대홈쇼핑 유심 100GB",
-        "현대홈쇼핑 유심 1GB"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": "요금제 개통 익월 부터 매월 22일",
-       "note": "5만원 이상 구매시 사용 가능 (최대 24개월)"
-      },
-      {
-       "name": "hamll 할인쿠폰",
-       "medium": "쿠폰",
-       "perMonth": 10000,
-       "months": 24,
-       "total": 240000,
-       "plans": [
-        "현대홈쇼핑 유심 7GB",
-        "현대홈쇼핑 데이터 더주는 유심 7GB",
-        "현대홈쇼핑 유심 11GB",
-        "현대홈쇼핑 유심 100GB",
-        "현대홈쇼핑 유심 1GB"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": "요금제 개통 익월 부터 매월 22일",
-       "note": "3만원 이상 구매시, TV방송상품 전용 (최대 24개월)"
-      },
-      {
-       "name": "네이버페이 18만원",
-       "medium": "네이버페이",
-       "perMonth": 30000,
-       "months": 6,
-       "total": 180000,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": "27년 2월 23일 이후 매월 23일 발송",
-       "note": "15,900원 이상 요금제 개통 및 프로모션 코드 '셀프개통' 입력 후 셀프개통 완료 시 증정"
-      },
-      {
-       "name": "네이버페이 9만원 또는 CU 상품권 9만원 (택1)",
-       "medium": "네이버페이",
-       "perMonth": 15000,
-       "months": 6,
-       "total": 90000,
-       "plans": "all",
-       "friend": true,
-       "condition": "friend",
-       "when": "27년2월 부터 매월 23일",
-       "note": "5,000원 이상 요금제로 친추 가입 시 (1.5만원*6개월)"
-      },
-      {
-       "name": "네이버페이 1.2만원 또는 CU 상품권 1.2만원 (택1)",
-       "medium": "네이버페이",
-       "perMonth": 2000,
-       "months": 6,
-       "total": 12000,
-       "plans": "all",
-       "friend": true,
-       "condition": "friend",
-       "when": "27년 2월 부터 매월 23일",
-       "note": "5,000원 미만 요금제로 친추 가입 시 (2천원*6개월)"
-      },
-      {
-       "name": "프레딧 할인쿠폰 2만원",
-       "medium": "쿠폰",
-       "perMonth": 5000,
-       "months": 4,
-       "total": 20000,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": "1개월차: 27년 1월 3주차 / 2~4개월차: 매월 3주차",
-       "note": "15,900원 미만 또는 28,820원 이상 요금제 개통 고객 대상 (2만원 이상 구매 시 사용 가능)"
-      },
-      {
-       "name": "야쿠르트 X.0 2개 무료교환쿠폰",
-       "medium": "쿠폰",
-       "perMonth": null,
-       "months": 1,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": "1개월차에 지급",
-       "note": "15,900원 미만 또는 28,820원 이상 요금제 개통 고객 대상"
-      },
-      {
-       "name": "휴대폰 지원금 쿠폰 10만원 (네이버페이)",
-       "medium": "네이버페이",
-       "perMonth": 100000,
-       "months": 1,
-       "total": 100000,
-       "plans": "all",
-       "friend": false,
-       "condition": "phone",
-       "when": "휴대폰 개통 완료 익월 일시 지급",
-       "note": "유심/eSIM 개통 익월 쿠폰 발행 후 3개월 내 휴대폰 기기변경 개통 시 지급"
-      },
-      {
-       "name": "eSIM 비용 면제",
-       "medium": "요금할인",
-       "perMonth": 2750,
-       "months": 1,
-       "total": 2750,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": "최초 1회 비용 면제",
-       "note": "LG U+망 eSIM 개통 고객 대상"
-      }
-     ],
-     "notes": [],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "기간 내 현대홈쇼핑 요금제 가입 시 네이버페이 5만원을 추가로 증정합니다.",
@@ -1434,7 +1124,7 @@
     "①15,900원 이상 요금제 가입 시 : 네이버페이 18만원(3만원*6개월 증정)",
     "2. 대상자",
     "① 12/2 ~ 12/10 기간 내 15,900원 이상 요금제로 개통",
-    "*아래 요금제 6종은 지급에서 제외됩니다.",
+    "*아래 [혜택형] 요금제 6종은 지급에서 제외됩니다.",
     "[혜택형] 5G 유심 중간요금제 95GB",
     "[혜택형] 5G 유심 중간요금제 125GB",
     "② 가입 시 가입신청서 내 프로모션 코드 ´셀프개통´ 입력",
@@ -1463,7 +1153,7 @@
     "lastError": "network: 연결 실패: UND_ERR_CONNECT_TIMEOUT",
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8515",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-04T11:15:25.414Z",
+    "triedAt": "2026-12-05T11:08:25.944Z",
     "readAt": "2026-12-03T13:33:43.433Z",
     "editions": 1,
     "currentStart": "2026-12-02",
@@ -1913,8 +1603,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=7711",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-04T11:15:08.022Z",
-    "readAt": "2026-12-04T11:15:08.022Z",
+    "triedAt": "2026-12-05T11:08:11.642Z",
+    "readAt": "2026-12-05T11:08:11.642Z",
     "editions": 1,
     "currentStart": "2026-12-02",
     "currentEnd": "2026-12-10",
@@ -2017,7 +1707,7 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-05T10:06:46.869Z",
+     "at": "2026-12-05T11:16:59.411Z",
      "input": {
       "lines": 41,
       "images": 6,
@@ -2056,23 +1746,7 @@
        "friend": false,
        "condition": "none",
        "when": "27년 2월 23일 이후 매월 23일 발송",
-       "note": "15,900원 이상 요금제 가입 시 프로모션 코드 '셀프개통' 입력 후 셀프개통 필수 (혜택형 요금제 6종 제외)"
-      },
-      {
-       "name": "친구추천 링크 가입 혜택",
-       "medium": "상품권",
-       "perMonth": null,
-       "months": null,
-       "total": 90000,
-       "plans": [
-        "15GB + 3Mbps",
-        "쿠폰팩 15GB + 3Mbps",
-        "11GB + 일2GB + 3Mbps"
-       ],
-       "friend": true,
-       "condition": "friend",
-       "when": null,
-       "note": "친구추천 링크 가입 혜택 9만원"
+       "note": "15,900원 이상 요금제 가입 시 프로모션 코드 '셀프개통' 입력 및 셀프개통 필수 (혜택형 6종 등 일부 요금제 제외)"
       },
       {
        "name": "기본 가입혜택",
@@ -2088,7 +1762,23 @@
        "friend": false,
        "condition": "none",
        "when": null,
-       "note": "기본 가입혜택 10만원"
+       "note": null
+      },
+      {
+       "name": "친구추천 링크 가입 혜택",
+       "medium": "상품권",
+       "perMonth": null,
+       "months": null,
+       "total": 90000,
+       "plans": [
+        "15GB + 3Mbps",
+        "쿠폰팩 15GB + 3Mbps",
+        "11GB + 일2GB + 3Mbps"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": null,
+       "note": "친구추천 링크 가입 시"
       },
       {
        "name": "쿠폰팩 요금제 혜택",
@@ -2102,7 +1792,7 @@
        "friend": false,
        "condition": "none",
        "when": null,
-       "note": "쿠폰팩 요금제 혜택 12만원"
+       "note": null
       },
       {
        "name": "헬로인터넷 결합할인",
@@ -2114,12 +1804,11 @@
        "friend": false,
        "condition": "bundle",
        "when": null,
-       "note": "헬로모바일 모든 요금제 대상, 3년간 매월 2,200원 추가 할인"
+       "note": "헬로모바일 모든 요금제 대상 헬로인터넷 결합 시 3년간 매월 2,200원 추가 할인"
       }
      ],
      "notes": [
-      "이미지 5는 기간이 다른 이벤트(11.16~11.23) 배너로 보임",
-      "기본 가입혜택 및 친구추천 혜택의 구체적인 지급 수단 명칭은 상세요강 미기재"
+      "이미지 중 11월 프로모션(11.16~11.23) 배너는 12월 행사 기간과 상이하여 제외함"
      ],
      "warnings": []
     }
@@ -2173,8 +1862,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=2018",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-04T11:13:06.292Z",
-    "readAt": "2026-12-04T11:13:06.292Z",
+    "triedAt": "2026-12-05T11:07:22.943Z",
+    "readAt": "2026-12-05T11:07:22.943Z",
     "editions": 1,
     "currentStart": "2026-12-02",
     "currentEnd": "2026-12-10",
@@ -2430,7 +2119,7 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-05T10:04:22.222Z",
+     "at": "2026-12-05T11:10:46.280Z",
      "input": {
       "lines": 259,
       "images": 9,
@@ -2440,67 +2129,67 @@
       {
        "name": "500MB",
        "fee": 1900,
-       "feeNote": "월 1,900원 (요금제 변경 시 3,300원으로 적용)"
+       "feeNote": "월 1,900원 (통화 50분, 요금제 변경 시 3,300원으로 적용)"
       },
       {
-       "name": "1GB (통화 100분)",
+       "name": "1GB",
        "fee": 2700,
-       "feeNote": "월 2,700원"
+       "feeNote": "월 2,700원 (통화 100분)"
       },
       {
        "name": "2GB",
        "fee": 3700,
-       "feeNote": "월 3,700원"
+       "feeNote": "월 3,700원 (통화 200분)"
       },
       {
        "name": "0GB",
        "fee": 4900,
-       "feeNote": "월 4,900원"
+       "feeNote": "월 4,900원 (통화 기본제공)"
       },
       {
        "name": "1.3GB",
        "fee": 6300,
-       "feeNote": "월 6,300원"
+       "feeNote": "월 6,300원 (통화 기본제공)"
       },
       {
        "name": "1GB +1Mbps 무제한",
        "fee": 7500,
-       "feeNote": "7개월 7,500원으로 추가 할인! 이후 11,550원"
+       "feeNote": "7개월 7,500원으로 추가 할인! 이후 11,550원 (통화 기본제공)"
       },
       {
        "name": "쿠폰팩 1GB +1Mbps 무제한",
        "fee": 9900,
-       "feeNote": "7개월 9,900원으로 추가 할인! 이후 13,950원"
+       "feeNote": "7개월 9,900원으로 추가 할인! 이후 13,950원 (통화 기본제공, 매월 5천원 쿠폰 제공 24개월)"
       },
       {
        "name": "7GB +1Mbps 무제한",
        "fee": 15900,
-       "feeNote": "월 15,900원"
+       "feeNote": "월 15,900원 (통화 기본제공)"
       },
       {
        "name": "데이터 더주는 7GB + 10GB +1Mbps 무제한",
        "fee": 17400,
-       "feeNote": "월 17,400원"
+       "feeNote": "월 17,400원 (매월 10GB 제공 24개월, 통화 기본제공)"
       },
       {
        "name": "쿠폰팩 7GB +1Mbps 무제한",
        "fee": 18330,
-       "feeNote": "월 18,330원"
+       "feeNote": "월 18,330원 (매월 5천원 쿠폰 제공 24개월, 통화 기본제공)"
       },
       {
        "name": "쿠폰팩 데이터 더주는 7GB + 10GB +1Mbps 무제한",
        "fee": 19800,
-       "feeNote": "월 19,800원"
+       "feeNote": "월 19,800원 (매월 10GB+5천원 쿠폰 제공 24개월, 통화 기본제공)"
       },
       {
        "name": "11GB +3Mbps 무제한",
        "fee": 32990,
-       "feeNote": "월 32,990원"
+       "feeNote": "월 32,990원 (데이터 소진 시 일 2GB + 최대 3Mbps 속도로 무제한, 통화 기본제공)"
       }
      ],
      "benefits": [
       {
-       "name": "eSIM 발급비용 면제",
+       "name": "eSIM비 면제",
        "medium": "요금할인",
        "perMonth": null,
        "months": null,
@@ -2508,7 +2197,7 @@
        "plans": "all",
        "friend": false,
        "condition": "none",
-       "when": "가입 시 즉시 면제",
+       "when": "개통 시 즉시 면제",
        "note": "eSIM으로 가입 시 발급비용 100% 면제"
       },
       {
@@ -2527,82 +2216,10 @@
        "friend": false,
        "condition": "none",
        "when": "27년 2월 23일 이후 매월 23일 발송",
-       "note": "15,900원 이상 요금제 개통 및 프로모션 코드 '셀프개통' 입력 후 셀프개통 완료 시"
+       "note": "15,900원 이상 요금제로 개통 및 프로모션 코드 '셀프개통' 입력 후 셀프개통 완료 시"
       },
       {
-       "name": "매월 5천원 쿠폰팩 (24개월)",
-       "medium": "쿠폰",
-       "perMonth": 5000,
-       "months": 24,
-       "total": 120000,
-       "plans": [
-        "쿠폰팩 1GB +1Mbps 무제한",
-        "쿠폰팩 7GB +1Mbps 무제한",
-        "쿠폰팩 데이터 더주는 7GB + 10GB +1Mbps 무제한"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": "개통 후 익월 말 (20일~23일 경)",
-       "note": "쿠폰팩 요금제 대상 네이버페이/신세계이마트/배민/올리브영/CU/다이소 등 매월 택1"
-      },
-      {
-       "name": "매월 10GB 데이터 추가 (24개월)",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": [
-        "데이터 더주는 7GB + 10GB +1Mbps 무제한",
-        "쿠폰팩 데이터 더주는 7GB + 10GB +1Mbps 무제한"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": "매월 제공",
-       "note": "타 요금제에서 변경 시 프로모션 할인 미적용"
-      },
-      {
-       "name": "토스미, 오픽미 AI 모의고사 응시권(4회) 및 할인쿠폰팩",
-       "medium": "쿠폰",
-       "perMonth": null,
-       "months": null,
-       "total": 150000,
-       "plans": [
-        "500MB",
-        "1GB (통화 100분)",
-        "2GB",
-        "0GB",
-        "1.3GB",
-        "1GB +1Mbps 무제한",
-        "쿠폰팩 1GB +1Mbps 무제한"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": "27년 1월 3주차",
-       "note": "15,900원 미만 요금제 가입 고객 대상, AI 모의고사 4회권 및 최대 15만원 할인쿠폰팩"
-      },
-      {
-       "name": "프레딧 할인쿠폰 2만원 & 야쿠르트 X.0 2개 무료교환쿠폰",
-       "medium": "쿠폰",
-       "perMonth": 5000,
-       "months": 4,
-       "total": 20000,
-       "plans": [
-        "500MB",
-        "1GB (통화 100분)",
-        "2GB",
-        "0GB",
-        "1.3GB",
-        "1GB +1Mbps 무제한",
-        "쿠폰팩 1GB +1Mbps 무제한",
-        "11GB +3Mbps 무제한"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": "1개월차 27년 1월 3주차, 2~4개월차 매월 3주차 발송",
-       "note": "15,900원 미만 또는 28,820원 이상 요금제 가입 시 (5천원 쿠폰 4개월 분할 지급)"
-      },
-      {
-       "name": "친구추천 피추천인 혜택 (5천원 이상)",
+       "name": "네이버페이 또는 CU 상품권 9만원 (택1)",
        "medium": "네이버페이",
        "perMonth": 15000,
        "months": 6,
@@ -2619,41 +2236,134 @@
        ],
        "friend": true,
        "condition": "friend",
-       "when": "27년 2월 부터 매월 23일",
-       "note": "친구추천 링크를 통해 5,000원 이상 요금제 개통 시 네이버페이 9만원 또는 CU 상품권 9만원 택1 (1.5만원*6개월)"
+       "when": "27년 2월부터 매월 23일",
+       "note": "친구추천 링크를 통해 5,000원 이상 요금제로 가입 시 (1.5만원*6개월)"
       },
       {
-       "name": "친구추천 피추천인 혜택 (5천원 미만)",
+       "name": "네이버페이 또는 CU 상품권 1.2만원 (택1)",
        "medium": "네이버페이",
        "perMonth": 2000,
        "months": 6,
        "total": 12000,
        "plans": [
         "500MB",
-        "1GB (통화 100분)",
+        "1GB",
         "2GB",
         "0GB"
        ],
        "friend": true,
        "condition": "friend",
-       "when": "27년 2월 부터 매월 23일",
-       "note": "친구추천 링크를 통해 5,000원 미만 요금제 개통 시 네이버페이 1.2만원 또는 CU 상품권 1.2만원 택1 (2천원*6개월)"
+       "when": "27년 2월부터 매월 23일",
+       "note": "친구추천 링크를 통해 5,000원 미만 요금제로 가입 시 (2천원*6개월)"
       },
       {
-       "name": "휴대폰 지원금 쿠폰",
+       "name": "휴대폰 지원금 쿠폰 10만원 (네이버페이)",
        "medium": "네이버페이",
        "perMonth": null,
-       "months": 1,
+       "months": null,
        "total": 100000,
        "plans": "all",
        "friend": false,
        "condition": "phone",
        "when": "휴대폰 개통 완료 익월 일시 지급",
-       "note": "익월 지원금 쿠폰 발급 후 3개월 내 직영몰 기기변경 시 네이버페이 10만원 지급"
+       "note": "유심/eSIM 개통 익월 쿠폰 발행 후 3개월 내 직영몰에서 기기변경 개통 완료 시"
+      },
+      {
+       "name": "토스미, 오픽미 AI 모의고사 응시권 (총 4회)",
+       "medium": "현물",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": [
+        "500MB",
+        "1GB",
+        "2GB",
+        "0GB",
+        "1.3GB",
+        "1GB +1Mbps 무제한",
+        "쿠폰팩 1GB +1Mbps 무제한"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "27년 1월 3주차",
+       "note": "15,900원 미만 요금제 가입 시 증정 (토스미 2회 + 템플릿/실전문제 무제한, 오픽미 2회)"
+      },
+      {
+       "name": "토스미, 오픽미 최대 15만원 할인쿠폰팩",
+       "medium": "쿠폰",
+       "perMonth": null,
+       "months": null,
+       "total": 150000,
+       "plans": [
+        "500MB",
+        "1GB",
+        "2GB",
+        "0GB",
+        "1.3GB",
+        "1GB +1Mbps 무제한",
+        "쿠폰팩 1GB +1Mbps 무제한"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "모의고사 무료쿠폰 등록 후 3영업일 이내",
+       "note": "15,900원 미만 요금제 가입 및 무료체험 쿠폰 등록 시 발급"
+      },
+      {
+       "name": "프레딧 할인쿠폰 2만원 & 야쿠르트 X.0 2개 무료교환쿠폰",
+       "medium": "쿠폰",
+       "perMonth": 5000,
+       "months": 4,
+       "total": 20000,
+       "plans": [
+        "500MB",
+        "1GB",
+        "2GB",
+        "0GB",
+        "1.3GB",
+        "1GB +1Mbps 무제한",
+        "쿠폰팩 1GB +1Mbps 무제한",
+        "11GB +3Mbps 무제한"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "1개월차 27년 1월 3주차, 2~4개월차 매월 3주차 발송",
+       "note": "15,900원 미만 또는 28,820원 이상 요금제 가입 시 증정 (매월 5천원 쿠폰 4개월 + 무료교환쿠폰 1개월차 지급)"
+      },
+      {
+       "name": "쿠폰팩 (매월 5천원)",
+       "medium": "쿠폰",
+       "perMonth": 5000,
+       "months": 24,
+       "total": 120000,
+       "plans": [
+        "쿠폰팩 1GB +1Mbps 무제한",
+        "쿠폰팩 7GB +1Mbps 무제한",
+        "쿠폰팩 데이터 더주는 7GB + 10GB +1Mbps 무제한"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "개통 후 익월 말 (20일~23일 경) 문자 발송",
+       "note": "24개월간 매월 쿠폰팩 1종 선택 제공"
+      },
+      {
+       "name": "매월 10GB 추가 데이터",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "데이터 더주는 7GB + 10GB +1Mbps 무제한",
+        "쿠폰팩 데이터 더주는 7GB + 10GB +1Mbps 무제한"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "24개월간 매월 추가 10GB 데이터 제공"
       }
      ],
      "notes": [
-      "이미지 6에 나온 '11월에 가입하면 39만원/매월 5만원 증정(11.16~11.23)' 배너는 행사 기간(12/2~12/10) 외 이전 프로모션 이미지로 보입니다."
+      "이미지 6번째 장의 '11월에 가입하면 39만원! 매월 5만원 증정(11.16~11.23)' 배너는 해당 이벤트 기간(12/2~12/10)과 일치하지 않아 혜택 항목에서 제외했습니다.",
+      "텍스트 상단의 갤럭시Z8/아이폰18 확정기변 10만원 혜택 역시 대상 기간(10/1~10/31)이 본 행사 기간과 달라 제외했습니다."
      ],
      "warnings": []
     }
@@ -2716,8 +2426,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=2193",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-04T11:13:42.903Z",
-    "readAt": "2026-12-04T11:13:42.903Z",
+    "triedAt": "2026-12-05T11:07:27.362Z",
+    "readAt": "2026-12-05T11:07:27.362Z",
     "editions": 1,
     "currentStart": "2026-12-02",
     "currentEnd": "2026-12-10",
@@ -2945,7 +2655,7 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-05T10:04:49.485Z",
+     "at": "2026-12-05T11:12:33.972Z",
      "input": {
       "lines": 178,
       "images": 7,
@@ -2970,67 +2680,67 @@
       {
        "name": "95GB + 3Mbps 무제한 + 통화 기본제공",
        "fee": 44000,
-       "feeNote": "평생요금 월 44,000원"
+       "feeNote": "월 44,000원"
       },
       {
        "name": "12GB + 1Mbps 무제한 + 통화 기본제공",
        "fee": 33900,
-       "feeNote": "평생요금 월 33,900원"
+       "feeNote": "월 33,900원"
       },
       {
        "name": "14GB + 1Mbps 무제한 + 통화 기본제공",
        "fee": 36300,
-       "feeNote": "평생요금 월 36,300원"
+       "feeNote": "월 36,300원"
       },
       {
        "name": "50GB + 5Mbps 무제한 + 1Mbps 무제한",
        "fee": 38500,
-       "feeNote": "평생요금 월 38,500원"
+       "feeNote": "월 38,500원"
       },
       {
        "name": "125GB + 5Mbps 무제한 + 통화 기본제공",
        "fee": 43000,
-       "feeNote": "평생요금 월 43,000원"
+       "feeNote": "월 43,000원"
       },
       {
        "name": "180GB + 5Mbps 무제한 + 통화 기본제공",
        "fee": 55000,
-       "feeNote": "평생요금 월 55,000원"
+       "feeNote": "월 55,000원"
       },
       {
        "name": "10GB + 통화 300분",
        "fee": 19900,
-       "feeNote": "평생요금 월 19,900원"
+       "feeNote": "월 19,900원"
       },
       {
        "name": "6GB + 통화 200분",
        "fee": 7900,
-       "feeNote": "평생요금 월 7,900원"
+       "feeNote": "월 7,900원"
       },
       {
        "name": "3GB + 통화 기본제공",
        "fee": 7990,
-       "feeNote": "평생요금 월 7,990원"
+       "feeNote": "월 7,990원"
       },
       {
        "name": "6GB + 통화 기본제공",
        "fee": 11950,
-       "feeNote": "평생요금 월 11,950원"
+       "feeNote": "월 11,950원"
       },
       {
        "name": "9GB + 통화 기본제공",
        "fee": 14500,
-       "feeNote": "평생요금 월 14,500원"
+       "feeNote": "월 14,500원"
       },
       {
        "name": "15GB + 통화 200분",
        "fee": 14900,
-       "feeNote": "평생요금 월 14,900원"
+       "feeNote": "월 14,900원"
       }
      ],
      "benefits": [
       {
-       "name": "네이버페이 18만원(3만원*6개월 증정)",
+       "name": "네이버페이 18만원",
        "medium": "네이버페이",
        "perMonth": 30000,
        "months": 6,
@@ -3046,71 +2756,45 @@
        "friend": false,
        "condition": "none",
        "when": "27년 2월 23일 이후 매월 23일 발송",
-       "note": "12/2 ~ 12/10 기간 내 15,900원 이상 요금제 개통, 프로모션 코드 '셀프개통' 입력 후 셀프개통 진행 ([혜택형] 요금제 6종 제외)"
+       "note": "15,900원 이상 요금제 개통, 프로모션 코드 '셀프개통' 입력 및 셀프개통 진행 ([혜택형] 요금제 제외)"
       },
       {
        "name": "휴대폰 지원금 쿠폰 10만원 (네이버페이)",
        "medium": "네이버페이",
-       "perMonth": 100000,
-       "months": 1,
+       "perMonth": null,
+       "months": null,
        "total": 100000,
        "plans": "all",
        "friend": false,
        "condition": "phone",
-       "when": "쿠폰 발행일로부터 3개월 내 쿠폰 코드 입력 후 휴대폰 개통 완료 시 익월 일시 지급",
-       "note": "유심/eSIM 가입 익월 쿠폰 발행 후 3개월 내 직영몰에서 기기변경 개통 완료 시 지급"
+       "when": "휴대폰 개통 완료 익월 일시 지급",
+       "note": "유심/eSIM 가입 익월 쿠폰 발행 후 3개월 내 직영몰 기기변경 시"
       },
       {
-       "name": "프레딧 할인쿠폰 2만원",
+       "name": "프레딧 할인쿠폰 2만원 & 야쿠르트 X.0 2개 무료교환쿠폰",
        "medium": "쿠폰",
        "perMonth": 5000,
        "months": 4,
        "total": 20000,
        "plans": [
         "5G 유심 10GB 200분",
-        "6GB + 통화 200분",
-        "3GB + 통화 기본제공",
-        "6GB + 통화 기본제공",
-        "9GB + 통화 기본제공",
-        "15GB + 통화 200분",
+        "5G 스탠다드 유심 150GB",
+        "95GB + 3Mbps 무제한 + 통화 기본제공",
         "12GB + 1Mbps 무제한 + 통화 기본제공",
         "14GB + 1Mbps 무제한 + 통화 기본제공",
         "50GB + 5Mbps 무제한 + 1Mbps 무제한",
         "125GB + 5Mbps 무제한 + 통화 기본제공",
-        "95GB + 3Mbps 무제한 + 통화 기본제공",
-        "5G 스탠다드 유심 150GB",
-        "180GB + 5Mbps 무제한 + 통화 기본제공"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": "1개월차 : 27년 1월 3주차, 2개월 ~ 4개월차 : 매월3주차 발송",
-       "note": "15,900원 미만, 28,820원 이상 요금제 가입 시 증정 (15,900원 이상 28,820 미만 미제공)"
-      },
-      {
-       "name": "야쿠르트 X.0 2개 무료교환쿠폰",
-       "medium": "쿠폰",
-       "perMonth": null,
-       "months": 1,
-       "total": null,
-       "plans": [
-        "5G 유심 10GB 200분",
+        "180GB + 5Mbps 무제한 + 통화 기본제공",
         "6GB + 통화 200분",
         "3GB + 통화 기본제공",
         "6GB + 통화 기본제공",
         "9GB + 통화 기본제공",
-        "15GB + 통화 200분",
-        "12GB + 1Mbps 무제한 + 통화 기본제공",
-        "14GB + 1Mbps 무제한 + 통화 기본제공",
-        "50GB + 5Mbps 무제한 + 1Mbps 무제한",
-        "125GB + 5Mbps 무제한 + 통화 기본제공",
-        "95GB + 3Mbps 무제한 + 통화 기본제공",
-        "5G 스탠다드 유심 150GB",
-        "180GB + 5Mbps 무제한 + 통화 기본제공"
+        "15GB + 통화 200분"
        ],
        "friend": false,
        "condition": "none",
-       "when": "1개월차에 지급",
-       "note": "15,900원 미만, 28,820원 이상 요금제 가입 시 증정"
+       "when": "1개월차: 27년 1월 3주차, 2~4개월차: 매월 3주차 발송",
+       "note": "15,900원 미만 또는 28,820원 이상 요금제 개통 시 증정 (15,900원 이상 28,820원 미만 제외)"
       },
       {
        "name": "네이버페이 9만원 또는 CU 상품권 9만원 (택1)",
@@ -3134,25 +2818,25 @@
        ],
        "friend": true,
        "condition": "friend",
-       "when": "27년2월 부터 매월 23일",
-       "note": "5,000원 이상 요금제로 친구추천 가입 시 ([혜택형] 요금제 6종 제외)"
+       "when": "27년 2월 부터 매월 23일",
+       "note": "5,000원 이상 요금제로 친구추천 링크 통해 유심/eSIM 개통 ([혜택형] 요금제 6종 제외)"
       },
       {
-       "name": "eSIM 비용 2,750원 면제",
+       "name": "eSIM 비용 면제",
        "medium": "요금할인",
-       "perMonth": 2750,
-       "months": 1,
+       "perMonth": null,
+       "months": null,
        "total": 2750,
        "plans": "all",
        "friend": false,
        "condition": "none",
-       "when": "최초 1회 비용 면제",
-       "note": "이벤트 기간 내 eSIM을 LG U+망으로 가입 신청 및 개통 완료 시"
+       "when": null,
+       "note": "이벤트 기간 내 eSIM을 LG U+망으로 가입 신청 및 개통 완료 시 최초 1회 면제"
       }
      ],
      "notes": [
-      "이미지 중 마지막 배너(11월 가입 39만원, 기간 11.16~11.23)는 행사 기간(12/2~12/10)과 상이하여 제외함",
-      "[혜택형] 5G 유심 중간요금제 95GB, 125GB, 5G 스탠다드 유심 150GB는 18만원 및 친구추천 혜택 지급 대상에서 제외됨으로 명시됨"
+      "일부 요금제는 공식 글자 내 [혜택형] 6종 제외 규정에 해당하여 사은품 대상에서 제외됨",
+      "이미지 7번째 배너(11월 가입 프로모션)는 이벤트 기간(11.16~11.23)이 본 행사 기간과 달라 제외함"
      ],
      "warnings": []
     }
@@ -3215,8 +2899,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=6691",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-04T11:14:46.906Z",
-    "readAt": "2026-12-04T11:14:46.906Z",
+    "triedAt": "2026-12-05T11:08:03.025Z",
+    "readAt": "2026-12-05T11:08:03.025Z",
     "editions": 1,
     "currentStart": "2026-12-02",
     "currentEnd": "2026-12-10",
@@ -3471,7 +3155,7 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-05T10:06:18.755Z",
+     "at": "2026-12-05T11:16:23.635Z",
      "input": {
       "lines": 278,
       "images": 8,
@@ -3499,58 +3183,67 @@
        "feeNote": "월 41,390원"
       },
       {
-       "name": "17GB+ / 무제한",
+       "name": "쿠폰팩 데이터 더주는 7GB",
        "fee": 19800,
        "feeNote": "월 19,800원"
       },
       {
-       "name": "25GB+ / 무제한",
+       "name": "쿠폰팩 데이터 더주는 15GB",
        "fee": 32300,
        "feeNote": "월 32,300원"
       },
       {
-       "name": "21GB + 일 2GB / 무제한",
+       "name": "쿠폰팩 데이터 더주는 11GB",
        "fee": 37330,
        "feeNote": "월 37,330원"
       },
       {
-       "name": "일 5GB / 무제한",
+       "name": "쿠폰팩 데이터 더주는 일5GB",
        "fee": 43050,
        "feeNote": "월 43,050원"
       }
      ],
      "benefits": [
       {
-       "name": "매월 5천원 쿠폰팩 증정",
+       "name": "쿠폰팩 매월 5천원(네이버페이/이마트/배달의민족/올리브영/CU/다이소/해피콘/뚜레쥬르 매월 택1)",
        "medium": "네이버페이",
        "perMonth": 5000,
        "months": 24,
        "total": 120000,
-       "plans": "all",
+       "plans": [
+        "7GB+ / 무제한",
+        "15GB+ / 100분",
+        "11GB+ / 무제한",
+        "일5GB+ / 무제한",
+        "쿠폰팩 데이터 더주는 7GB",
+        "쿠폰팩 데이터 더주는 15GB",
+        "쿠폰팩 데이터 더주는 11GB",
+        "쿠폰팩 데이터 더주는 일5GB"
+       ],
        "friend": false,
        "condition": "none",
        "when": "개통 후 익월 말 (20일~23일 경)",
-       "note": "네이버페이/신세계이마트/배달의민족/올리브영/CU/다이소/해피콘/뚜레쥬르 매월 택1"
+       "note": "쿠폰팩 대상 요금제 가입 시 24개월간 매월 증정"
       },
       {
-       "name": "2년간 매월 10GB 데이터 증정",
+       "name": "매월 +10GB 데이터 추가 제공",
        "medium": "현물",
        "perMonth": null,
        "months": 24,
        "total": null,
        "plans": [
-        "17GB+ / 무제한",
-        "25GB+ / 무제한",
-        "21GB + 일 2GB / 무제한",
-        "일 5GB / 무제한"
+        "쿠폰팩 데이터 더주는 7GB",
+        "쿠폰팩 데이터 더주는 15GB",
+        "쿠폰팩 데이터 더주는 11GB",
+        "쿠폰팩 데이터 더주는 일5GB"
        ],
        "friend": false,
-       "condition": "none",
-       "when": "1회차 : 개통일 익일 지급, 2~24개월차 : 매월 1일 지급",
-       "note": "쿠폰팩 데이터 더주는 요금제 가입 시 매월 10GB 추가 제공"
+       "condition": "bundle",
+       "when": "1회차 : 개통일 익일 지급 / 2~24개월차 : 매월 1일 지급",
+       "note": "프로모션 기간 내 대상 요금제 개통 후 링크를 통해 결합신청 필요"
       },
       {
-       "name": "네이버페이 18만원(3만원*6개월 증정)",
+       "name": "네이버페이 18만원",
        "medium": "네이버페이",
        "perMonth": 30000,
        "months": 6,
@@ -3560,15 +3253,15 @@
         "15GB+ / 100분",
         "11GB+ / 무제한",
         "일5GB+ / 무제한",
-        "17GB+ / 무제한",
-        "25GB+ / 무제한",
-        "21GB + 일 2GB / 무제한",
-        "일 5GB / 무제한"
+        "쿠폰팩 데이터 더주는 7GB",
+        "쿠폰팩 데이터 더주는 15GB",
+        "쿠폰팩 데이터 더주는 11GB",
+        "쿠폰팩 데이터 더주는 일5GB"
        ],
        "friend": false,
        "condition": "none",
        "when": "27년 2월 23일 이후 매월 23일 발송",
-       "note": "15,900원 이상 요금제 가입 및 프로모션 코드 '셀프개통' 입력 후 셀프개통 완료 시"
+       "note": "12/2~12/10 기간 내 15,900원 이상 요금제 개통, 프로모션 코드 '셀프개통' 입력 및 셀프개통 필수 (혜택형 6종 제외)"
       },
       {
        "name": "휴대폰 지원금 쿠폰 10만원 (네이버페이)",
@@ -3579,70 +3272,66 @@
        "plans": "all",
        "friend": false,
        "condition": "phone",
-       "when": "휴대폰 개통 완료 익월 네이버페이 10만원 일시 지급",
-       "note": "유심/eSIM 개통 익월 발급받은 쿠폰으로 3개월 내 기기변경 개통 완료 시"
+       "when": "휴대폰 개통 완료 익월",
+       "note": "유심/eSIM 개통 익월 쿠폰 발급 후 3개월 내 직영몰에서 기기변경 및 휴대폰 개통 완료 시 일시 지급"
       },
       {
-       "name": "네이버페이 10만원 또는 CU 상품권 10만원 (택 1)",
-       "medium": "네이버페이",
-       "perMonth": 10000,
-       "months": 10,
-       "total": 100000,
-       "plans": [
-        "7GB+ / 무제한",
-        "15GB+ / 100분",
-        "11GB+ / 무제한",
-        "일5GB+ / 무제한",
-        "17GB+ / 무제한",
-        "25GB+ / 무제한",
-        "21GB + 일 2GB / 무제한",
-        "일 5GB / 무제한"
-       ],
-       "friend": false,
-       "condition": "phone",
-       "when": "지급시기: 27년 1월 23일(매월 23일)",
-       "note": "15,900원 이상 요금제 개통 후 대상 단말(갤럭시Z8, 아이폰18) 확정기변 완료 시"
-      },
-      {
-       "name": "프레딧 할인쿠폰 2만원 & 야쿠르트 X.0 2개 무료교환쿠폰",
+       "name": "프레딧 할인쿠폰 2만원",
        "medium": "쿠폰",
        "perMonth": 5000,
        "months": 4,
        "total": 20000,
        "plans": [
+        "15GB+ / 100분",
         "11GB+ / 무제한",
         "일5GB+ / 무제한",
-        "25GB+ / 무제한",
-        "21GB + 일 2GB / 무제한",
-        "일 5GB / 무제한"
+        "쿠폰팩 데이터 더주는 15GB",
+        "쿠폰팩 데이터 더주는 11GB",
+        "쿠폰팩 데이터 더주는 일5GB"
        ],
        "friend": false,
        "condition": "none",
-       "when": "1개월차 : 27년 1월 3주차, 2개월 ~ 4개월차 : 매월3주차 발송",
-       "note": "15,900원 미만 또는 28,820원 이상 요금제 가입 시 매월 5천원 쿠폰 4개월간 지급"
+       "when": "1개월차 : 27년 1월 3주차 / 2~4개월차 : 매월 3주차 발송",
+       "note": "15,900원 미만 또는 28,820원 이상 요금제 가입 시 증정 (2만원 이상 구매 시 사용 가능)"
       },
       {
-       "name": "토스미, 오픽미 AI 모의고사 응시권 및 최대 15만원 할인쿠폰팩",
+       "name": "야쿠르트 X.0 2개 무료교환쿠폰",
        "medium": "쿠폰",
        "perMonth": null,
-       "months": null,
-       "total": 150000,
-       "plans": [],
+       "months": 1,
+       "total": null,
+       "plans": [
+        "15GB+ / 100분",
+        "11GB+ / 무제한",
+        "일5GB+ / 무제한",
+        "쿠폰팩 데이터 더주는 15GB",
+        "쿠폰팩 데이터 더주는 11GB",
+        "쿠폰팩 데이터 더주는 일5GB"
+       ],
        "friend": false,
        "condition": "none",
-       "when": "27년 1월 3주차",
-       "note": "15,900원 미만 요금제 가입 시 증정 (목록 내 요금제 해당 없음)"
+       "when": "1개월차(27년 1월 3주차)에 지급",
+       "note": "15,900원 미만 또는 28,820원 이상 요금제 가입 시 증정"
       },
       {
-       "name": "피추천인 사은품 네이버페이 9만원 또는 CU 상품권 9만원 (택1)",
+       "name": "피추천인 네이버페이 9만원 또는 CU 상품권 9만원 (택1)",
        "medium": "네이버페이",
        "perMonth": 15000,
        "months": 6,
        "total": 90000,
-       "plans": "all",
+       "plans": [
+        "7GB+ / 무제한",
+        "15GB+ / 100분",
+        "11GB+ / 무제한",
+        "일5GB+ / 무제한",
+        "쿠폰팩 데이터 더주는 7GB",
+        "쿠폰팩 데이터 더주는 15GB",
+        "쿠폰팩 데이터 더주는 11GB",
+        "쿠폰팩 데이터 더주는 일5GB"
+       ],
        "friend": true,
        "condition": "friend",
-       "when": "27년2월 부터 매월 23일",
+       "when": "27년 2월 부터 매월 23일",
        "note": "친구추천 링크를 통해 5,000원 이상 요금제 개통 시 1.5만원씩 6개월간 지급"
       },
       {
@@ -3655,11 +3344,12 @@
        "friend": false,
        "condition": "bundle",
        "when": null,
-       "note": "헬로인터넷 결합 시 3년간 매월 할인"
+       "note": "헬로모바일 모든 요금제 대상 헬로인터넷 결합 시 3년간 매월 추가 할인"
       }
      ],
      "notes": [
-      "이미지 배너 상단의 '11월에 가입하면 39만원! 매월 5만원 증정(11.16~11.23)' 이벤트는 행사 기간(12/2~12/10) 외 이전 배너로 추정되어 제외함"
+      "이미지 중 일부 배너('11월에 가입하면 39만원! 매월 5만원 증정! 11.16~11.23')는 행사 기간(12/2~12/10)과 상이한 지난 프로모션 배너로 추정되어 혜택 집계에서 제외함",
+      "쿠폰팩 요금제 외 15,900원 미만 요금제 대상 혜택(토스미/오픽미)은 본문 목록의 요금제들이 모두 15,900원 이상이므로 제외함"
      ],
      "warnings": []
     }
@@ -3722,8 +3412,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4071",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-04T11:13:47.332Z",
-    "readAt": "2026-12-04T11:13:47.332Z",
+    "triedAt": "2026-12-05T11:07:31.797Z",
+    "readAt": "2026-12-05T11:07:31.797Z",
     "editions": 1,
     "currentStart": "2026-12-02",
     "currentEnd": "2026-12-10",
@@ -3968,7 +3658,7 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-05T10:05:09.413Z",
+     "at": "2026-12-05T11:14:41.796Z",
      "input": {
       "lines": 230,
       "images": 9,
@@ -3991,12 +3681,12 @@
        "feeNote": null
       },
       {
-       "name": "15GB+ 기본제공(20,950원)",
+       "name": "15GB+ 기본제공 (소진 후 1Mbps)",
        "fee": 20950,
        "feeNote": null
       },
       {
-       "name": "15GB+ 기본제공(28,820원)",
+       "name": "15GB+ 기본제공 (소진 후 3Mbps)",
        "fee": 28820,
        "feeNote": null
       },
@@ -4013,7 +3703,7 @@
      ],
      "benefits": [
       {
-       "name": "네이버페이 18만원(3만원*6개월 증정)",
+       "name": "네이버페이 18만원",
        "medium": "네이버페이",
        "perMonth": 30000,
        "months": 6,
@@ -4021,72 +3711,77 @@
        "plans": [
         "7GB+ 기본제공",
         "10GB+ 기본제공",
-        "15GB+ 기본제공(20,950원)",
-        "15GB+ 기본제공(28,820원)",
+        "15GB+ 기본제공 (소진 후 1Mbps)",
+        "15GB+ 기본제공 (소진 후 3Mbps)",
         "71GB+ 기본제공",
         "매일 5GB 기본제공"
        ],
        "friend": false,
        "condition": "none",
        "when": "27년 2월 23일 이후 매월 23일 발송",
-       "note": "15,900원 이상 요금제 개통 및 신청서에 프로모션 코드 '셀프개통' 입력 후 셀프개통 완료 시"
+       "note": "15,900원 이상 요금제 직영몰 가입 및 프로모션 코드 '셀프개통' 입력 후 셀프개통 완료 시"
       },
       {
-       "name": "네이버페이 9만원 또는 CU 상품권 9만원 (택1)",
-       "medium": "네이버페이",
-       "perMonth": 15000,
-       "months": 6,
-       "total": 90000,
-       "plans": "all",
-       "friend": true,
-       "condition": "friend",
-       "when": "27년 2월 부터 매월 23일",
-       "note": "친구추천 링크를 통해 5,000원 이상 요금제로 개통 시 (1.5만원*6개월)"
-      },
-      {
-       "name": "친구추천 매월 +5GB 추가제공(24개월간)",
+       "name": "토스미, 오픽미 AI 모의고사 응시권 총 4회",
        "medium": "현물",
        "perMonth": null,
-       "months": 24,
+       "months": null,
        "total": null,
        "plans": [
-        "7GB+ 기본제공"
+        "1GB+ 기본제공"
        ],
-       "friend": true,
-       "condition": "friend",
-       "when": "1회차 개통일 익일, 2~24개월차 매월 1일",
-       "note": "친구추천 링크를 통해 개통 시"
+       "friend": false,
+       "condition": "none",
+       "when": "27년 1월 3주차",
+       "note": "15,900원 미만 요금제 가입 시"
       },
       {
-       "name": "친구추천 매월 +10GB 추가제공(24개월간)",
-       "medium": "현물",
+       "name": "토스미, 오픽미 최대 15만원 할인쿠폰팩",
+       "medium": "쿠폰",
        "perMonth": null,
-       "months": 24,
-       "total": null,
+       "months": null,
+       "total": 150000,
        "plans": [
-        "10GB+ 기본제공",
-        "15GB+ 기본제공(20,950원)",
-        "15GB+ 기본제공(28,820원)"
+        "1GB+ 기본제공"
        ],
-       "friend": true,
-       "condition": "friend",
-       "when": "1회차 개통일 익일, 2~24개월차 매월 1일",
-       "note": "친구추천 링크를 통해 개통 시"
+       "friend": false,
+       "condition": "none",
+       "when": "AI 모의고사 무료쿠폰 등록 후 3영업일 이내 자동발급",
+       "note": "15,900원 미만 요금제 가입 시"
       },
       {
-       "name": "친구추천 매월 +20GB 추가제공(24개월간)",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
+       "name": "프레딧 할인쿠폰 2만원",
+       "medium": "쿠폰",
+       "perMonth": 5000,
+       "months": 4,
+       "total": 20000,
        "plans": [
+        "1GB+ 기본제공",
+        "15GB+ 기본제공 (소진 후 3Mbps)",
         "71GB+ 기본제공",
         "매일 5GB 기본제공"
        ],
-       "friend": true,
-       "condition": "friend",
-       "when": "1회차 개통일 익일, 2~24개월차 매월 1일",
-       "note": "친구추천 링크를 통해 개통 시"
+       "friend": false,
+       "condition": "none",
+       "when": "1개월차 27년 1월 3주차, 2~4개월차 매월 3주차 발송",
+       "note": "15,900원 미만 또는 28,820원 이상 요금제 가입 시 (2만원 이상 구매 시 사용 가능)"
+      },
+      {
+       "name": "야쿠르트 X.0 2개 무료교환쿠폰",
+       "medium": "쿠폰",
+       "perMonth": null,
+       "months": 1,
+       "total": null,
+       "plans": [
+        "1GB+ 기본제공",
+        "15GB+ 기본제공 (소진 후 3Mbps)",
+        "71GB+ 기본제공",
+        "매일 5GB 기본제공"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "1개월차 발송",
+       "note": "15,900원 미만 또는 28,820원 이상 요금제 가입 시"
       },
       {
        "name": "휴대폰 지원금 쿠폰 10만원 (네이버페이)",
@@ -4097,39 +3792,73 @@
        "plans": "all",
        "friend": false,
        "condition": "phone",
-       "when": "휴대폰 개통 완료 익월 일시 지급",
-       "note": "유심/eSIM 가입 익월 발급된 쿠폰으로 3개월 내 직영몰에서 기기변경 개통 시"
+       "when": "쿠폰 코드 입력 후 휴대폰 개통 완료 익월 일시 지급",
+       "note": "유심/eSIM 개통 후 3개월 내 직영몰 기기변경 시"
       },
       {
-       "name": "프레딧 할인쿠폰 2만원 & 야쿠르트 X.0 2개 무료교환쿠폰",
-       "medium": "쿠폰",
-       "perMonth": 5000,
-       "months": 4,
-       "total": 20000,
+       "name": "피추천인 네이버페이 9만원 (또는 CU 상품권 9만원 택1)",
+       "medium": "네이버페이",
+       "perMonth": 15000,
+       "months": 6,
+       "total": 90000,
        "plans": [
         "1GB+ 기본제공",
-        "15GB+ 기본제공(28,820원)",
+        "7GB+ 기본제공",
+        "10GB+ 기본제공",
+        "15GB+ 기본제공 (소진 후 1Mbps)",
+        "15GB+ 기본제공 (소진 후 3Mbps)",
         "71GB+ 기본제공",
         "매일 5GB 기본제공"
        ],
-       "friend": false,
-       "condition": "none",
-       "when": "1개월차 27년 1월 3주차, 2~4개월차 매월 3주차",
-       "note": "15,900원 미만 또는 28,820원 이상 요금제 가입 시 (5천원 쿠폰 4개월 분할 지급)"
+       "friend": true,
+       "condition": "friend",
+       "when": "27년 2월부터 매월 23일",
+       "note": "친구추천 링크를 통해 5,000원 이상 요금제 가입 시"
       },
       {
-       "name": "토스미, 오픽미 AI 모의고사 응시권 및 최대 15만원 할인쿠폰팩",
-       "medium": "쿠폰",
+       "name": "친구추천 매월 +5GB 데이터 추가제공 (24개월간)",
+       "medium": "현물",
        "perMonth": null,
-       "months": null,
-       "total": 150000,
+       "months": 24,
+       "total": null,
        "plans": [
-        "1GB+ 기본제공"
+        "7GB+ 기본제공"
        ],
-       "friend": false,
-       "condition": "none",
-       "when": "27년 1월 3주차",
-       "note": "15,900원 미만 요금제 가입 시 제공"
+       "friend": true,
+       "condition": "friend",
+       "when": "1회차 개통일 익일, 2~24개월차 매월 1일 지급",
+       "note": "친구추천 가입 시 제공"
+      },
+      {
+       "name": "친구추천 매월 +10GB 데이터 추가제공 (24개월간)",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "10GB+ 기본제공",
+        "15GB+ 기본제공 (소진 후 1Mbps)",
+        "15GB+ 기본제공 (소진 후 3Mbps)"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": "1회차 개통일 익일, 2~24개월차 매월 1일 지급",
+       "note": "친구추천 가입 시 제공"
+      },
+      {
+       "name": "친구추천 매월 +20GB 데이터 추가제공 (24개월간)",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "71GB+ 기본제공",
+        "매일 5GB 기본제공"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": "1회차 개통일 익일, 2~24개월차 매월 1일 지급",
+       "note": "친구추천 가입 시 제공"
       },
       {
        "name": "eSIM 비용 면제",
@@ -4140,26 +3869,13 @@
        "plans": "all",
        "friend": false,
        "condition": "none",
-       "when": null,
-       "note": "이벤트 기간 내 eSIM을 LG U+망으로 가입 신청 및 개통 완료 시 최초 1회 비용 2,750원 면제"
-      },
-      {
-       "name": "제휴카드 매월 1.7만원 할인",
-       "medium": "요금할인",
-       "perMonth": 17000,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "제휴 카드사 발급 및 전월 실적 충족 시"
+       "when": "개통 시 최초 1회 면제",
+       "note": "eSIM 가입 시 면제"
       }
      ],
      "notes": [
-      "이미지 2에서 월 20,950원 요금제와 월 28,820원 요금제가 둘 다 '15GB+ 기본제공'으로 표기되어 있어 월 요금을 덧붙여 구분함",
-      "이미지 4(11월 배너 39만원)는 행사 기간 외 이전 배너로 보이나 본문 프로모션 조건에 포함되지 않아 사은품 목록에서 제외함",
-      "공식 텍스트의 추천인 혜택(본인이 타인을 추천할 때 받는 상품권 등)은 가입자 본인 혜택이 아니므로 피추천인 혜택 위주로 정리함"
+      "일부 요금제는 이미지상의 표기(제공량 및 속도제어 스펙)를 바탕으로 구분하여 기재했습니다.",
+      "네이버페이 18만원 지급 혜택 대상에서 안내된 6종의 [혜택형] 요금제는 제외 대상이므로 포함하지 않았습니다."
      ],
      "warnings": []
     }
@@ -4218,11 +3934,11 @@
    "firstSeen": "2026-12-03T13:32:22.063Z",
    "official": {
     "status": "ok",
-    "lastStatus": "ok",
-    "lastError": null,
+    "lastStatus": "fetch_fail",
+    "lastError": "network: 연결 실패: UND_ERR_CONNECT_TIMEOUT",
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4631",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-04T11:14:11.921Z",
+    "triedAt": "2026-12-05T11:07:36.032Z",
     "readAt": "2026-12-04T11:14:11.921Z",
     "editions": 1,
     "currentStart": "2026-12-02",
@@ -4653,8 +4369,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8012",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-04T11:15:42.993Z",
-    "readAt": "2026-12-04T11:15:42.993Z",
+    "triedAt": "2026-12-05T11:08:47.724Z",
+    "readAt": "2026-12-05T11:08:47.724Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -5658,10 +5374,200 @@
    "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=f3a26d507e944caa5d8d21e3a8da3cbf",
    "firstSeen": "2026-12-05T09:57:56.397Z",
    "official": {
-    "status": "pending",
-    "reason": "아직 공식 페이지를 읽지 않음"
+    "status": "ok",
+    "lastStatus": "ok",
+    "lastError": null,
+    "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=f3a26d507e944caa5d8d21e3a8da3cbf",
+    "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=f3a26d507e944caa5d8d21e3a8da3cbf",
+    "triedAt": "2026-12-05T11:07:11.518Z",
+    "readAt": "2026-12-05T11:07:11.518Z",
+    "editions": 1,
+    "currentStart": "2026-12-01",
+    "currentEnd": "2026-12-15",
+    "title": "빠른 속도, 가벼운 요금! 5G 무제한 요금제",
+    "periodRaw": "2026-12-01 ~ 2026-12-15",
+    "start": "2026-12-01",
+    "end": "2026-12-15",
+    "periodMatch": "same",
+    "conditions": [
+     {
+      "type": "usage",
+      "spec": {
+       "any_of": [
+        {
+         "metric": "voice",
+         "min": 15,
+         "unit": "분"
+        },
+        {
+         "metric": "data",
+         "min": 100,
+         "unit": "MB"
+        }
+       ],
+       "from_round": 2,
+       "window_days": 90,
+       "includes_suspension": true,
+       "summed": true
+      },
+      "raw": "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용 시 사은품 혜택이 지급됩니다.",
+      "heading": "이벤트 공통 유의 사항",
+      "related": [
+       {
+        "raw": "개통일로부터 90일이 지난 시점까지 사용량 조건을 충족하지 못한 경우 남은 회차는 모두 지급되지 않습니다.",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "정지 기간도 90일 계산에 포함",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "사용량은 90일 이내 발생분을 합산하여 판단",
+        "heading": "이벤트 공통 유의 사항"
+       }
+      ]
+     },
+     {
+      "type": "consent",
+      "spec": {
+       "kind": "marketing",
+       "required": true
+      },
+      "raw": "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
+      "heading": "이벤트 공통 유의 사항",
+      "related": [
+       {
+        "raw": "사은품 지급을 위해 신청서 작성 시 '[선택] 고객 혜택 제공을 위한 정보 수집 및 이용 동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해 주세요.",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "아직 개통 전이라면 신청서 작성 시 '[선택] 고객 혜택 제공을 위한 정보 수집 및 이용 동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의 후 개통해 주세요.",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "가입신청서 작성 시 약관동의 페이지의 '[선택] 고객 혜택 제공을 위한 정보수집 및 이용동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해야만 사은품 혜택이 제공됩니다.",
+        "heading": "[12월 1차] 무제한 요금제 코드 프로모션 이벤트 유의사항"
+       }
+      ]
+     },
+     {
+      "type": "retention",
+      "spec": {
+       "kind": "no_change_until_paid",
+       "events": [
+        "요금제 변경",
+        "해지",
+        "일시정지",
+        "명의변경"
+       ]
+      },
+      "raw": "개통 후부터 사은품 지급까지 해지, 명의변경 또는 이벤트 대상 외 요금제로 변경한 이력이 1회라도 있는 경우 사은품이 지급되지 않습니다.",
+      "heading": "이벤트 공통 유의 사항",
+      "related": [
+       {
+        "raw": "이벤트 혜택 및 조건은 가입(개통) 시점을 기준으로 적용됩니다. 이후 요금제 변경으로 최초 가입 조건이 유지되지 않거나, 중복 적용이 불가한 다른 이벤트 구간으로 변경되는 경우 혜택 지급 대상에서 제외됩니다.",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "동일 명의로 반복적인 해지 후 재가입 등 기타 변칙적이거나 부정한 방법으로 가입한 경우 당사 규정에 따라 혜택 지급 대상에서 제외될 수 있습니다.",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "3개월 내 해지 이력이 있을 경우 프로모션 혜택이 제공되지 않습니다.",
+        "heading": "이벤트 공통 유의 사항"
+       }
+      ]
+     }
+    ],
+    "payouts": [
+     {
+      "raw": "사은품 발송일: 2027년 1월부터 매월 셋째주 중 발송",
+      "heading": "[12월 1차] 무제한 요금제 코드 프로모션 이벤트 유의사항"
+     }
+    ],
+    "targets": [],
+    "expiries": [
+     {
+      "days": 30,
+      "raw": "모바일 상품권은 발송일로부터 30일간 사용할 수 있습니다. 사용기한이 지난 경우 재발송되지 않으니 수령 여부를 꼭 확인해 주세요.",
+      "heading": "이벤트 공통 유의 사항"
+     }
+    ],
+    "sectionBrands": [
+     {
+      "heading": "프로모션 유심요금제 유의사항",
+      "brands": [
+       "추가 데이터"
+      ]
+     },
+     {
+      "heading": "[12월 1차] 무제한 요금제 코드 프로모션 이벤트 유의사항",
+      "brands": [
+       "신세계상품권"
+      ]
+     }
+    ],
+    "images": {
+     "found": 6,
+     "saved": 6,
+     "urls": [
+      "https://www.sk7mobile.com/telink/upload/event/1003831/261130_5g.jpg",
+      "https://www.sk7mobile.com/telink/upload/event-recommend/19/2611301630575776419.png",
+      "https://www.sk7mobile.com/telink/upload/event-recommend/7/2606021709514083937.png",
+      "https://www.sk7mobile.com/telink/upload/event-recommend/2/2611181524491940592.png",
+      "https://www.sk7mobile.com/telink/upload/event-recommend/3/2511281354346806615.png",
+      "https://www.sk7mobile.com/telink/upload/event-recommend/6/2511281354023023915.png"
+     ]
+    },
+    "version": "official-read-1",
+    "ai": null
    },
-   "readLines": []
+   "readLines": [
+    "이벤트별 진행 기간 및 사은품 발송일이 다르므로 각 이벤트별 유의사항을 확인해 주세요.",
+    "[사은품 발송]",
+    "당사 및 제휴사 사정에 따라 사은품 발송일 및 사은품이 변경될 수 있습니다.",
+    "사은품은 개통한 번호로 모바일 발송되며, 번호 변경으로 인해 사은품을 수신하지 못한 경우 당사는 책임지지 않습니다.",
+    "모바일 상품권은 발송일로부터 30일간 사용할 수 있습니다. 사용기한이 지난 경우 재발송되지 않으니 수령 여부를 꼭 확인해 주세요.",
+    "지류 상품권으로 교환하여 사용하는 모바일 상품권은 기한 내 지정된 교환처에서 지류 상품권으로 교환해 주세요. 사용기한이 지난 경우 모바일 상품권은 재발송되지 않습니다.",
+    "[사은품 지급 조건]",
+    "이벤트 혜택 및 조건은 가입(개통) 시점을 기준으로 적용됩니다. 이후 요금제 변경으로 최초 가입 조건이 유지되지 않거나, 중복 적용이 불가한 다른 이벤트 구간으로 변경되는 경우 혜택 지급 대상에서 제외됩니다.",
+    "개통 후부터 사은품 지급까지 해지, 명의변경 또는 이벤트 대상 외 요금제로 변경한 이력이 1회라도 있는 경우 사은품이 지급되지 않습니다.",
+    "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
+    "동일 명의로 반복적인 해지 후 재가입 등 기타 변칙적이거나 부정한 방법으로 가입한 경우 당사 규정에 따라 혜택 지급 대상에서 제외될 수 있습니다.",
+    "3개월 내 해지 이력이 있을 경우 프로모션 혜택이 제공되지 않습니다.",
+    "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용 시 사은품 혜택이 지급됩니다.",
+    "단, M+1회차 사은품은 사용량과 관계없이 지급됩니다.",
+    "개통일로부터 90일이 지난 시점까지 사용량 조건을 충족하지 못한 경우 남은 회차는 모두 지급되지 않습니다.",
+    "정지 기간도 90일 계산에 포함",
+    "한 번 사용량 조건을 충족하면 이후 회차는 별도 확인 없이 정상 지급됩니다. (조건은 최초 충족 시점까지 1회 확인)",
+    "사용량 조건을 충족하지 못한 경우 해당 회차는 지급되지 않으며, 이후 사용량 조건을 충족하더라도 미지급된 회차는 소급 지급되지 않습니다. (조건 충족 시점 이후 회차부터 정상 지급)",
+    "사용량 조건은 해당 회차 대상자 선정 시점까지의 누적 사용량을 기준으로 판단합니다. 발송일 직전에 조건을 충족하더라도 대상자 선정이 이미 완료된 경우 해당 회차 지급에 반영되지 않을 수 있습니다. 사은품 발송일 이전 여유를 두고 사용량 조건을 충족해 주시기 바랍니다. (실시간 사용량 조회 바로가기)",
+    "사은품 지급을 위해 신청서 작성 시 '[선택] 고객 혜택 제공을 위한 정보 수집 및 이용 동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해 주세요.",
+    "사은품 증정 및 발송을 위해 고객님의 정보를 수집하여 협력업체에 위탁하고 있습니다.",
+    "개인정보 보관기간은 사은품 최종 지급일로부터 3개월이며, 이후 즉시 폐기합니다.",
+    "개인정보 수집·이용 및 위탁에 동의하지 않을 수 있으나, 이 경우 사은품 지급 대상에서 제외됩니다.",
+    "사은품 지급 대상자 선정 시점까지 미동의한 경우, 지급 대상에서 제외됩니다. 동의하러 가기",
+    "사은품 금액이 5만원을 초과할 경우 제세공과금이 발생합니다. 제세공과금은 SK텔링크에서 부담하며, 세금 신고를 위해 가입 시 제공받은 개인정보를 수집·이용할 예정입니다.",
+    "개통 후라면 [MY > 나의 가입정보 > 회원정보변경]을 통해 동의 여부를 확인 후 수신동의로 변경해 주세요.",
+    "개인 정보 수집 동의한 고객 중 가입 후 3개월이 초과된 당첨자의 경우 O/B를 통해 주민번호수집 절차를 진행할 수도 있습니다. 부재로 인한 주민번호 수집불가 시, 당첨자에서 제외됩니다.",
+    "본 이벤트의 요금제 프로모션 할인금액은 당사 사정에 따라 사전 고지 없이 변경될 수 있습니다.",
+    "요금제 프로모션 할인 금액은 개통일 기준으로 적용됩니다.",
+    "유심 요금제로 변경 원하시는 기존 SK 세븐모바일 고객님의 경우, [나의 서비스> 이용 중 서비스조회/변경 > 요금제조회/변경]에서 요금제 변경 가능합니다.",
+    "단, 선불, 복지, 청소년 요금제 이용 고객님의 경우, 고객센터를 통해서만 변경 가능하며, 요금제 변경에 따라 이전에 사용하던 요금제에서 위약금이 발생할 수 있습니다.",
+    "할인 혜택은 해지 전까지 평생 적용되며, 가입 및 요금제 변경 첫 달은 이용한 날짜를 기준으로 계산됩니다.",
+    "이용 중 해지, 정지, 명의변경, 요금제 변경 시 사용 기간만큼 프로모션 할인 금액이 적용됩니다.",
+    "요금제별 m-VOIP, 데이터테더링 이용 가능 여부가 상이하니, 가입 전 [상품서비스 > 요금제]에서 '요금제 이용 시 제공되는 서비스'와 '유의사항' 확인 후 가입 바랍니다.",
+    "LTE 안심 데이터 부가서비스는 고객센터를 통해서만 가입 가능하며, 데이터 무제한 요금제 이용 시에는 가입 불가합니다.",
+    "이벤트 기간 및 대상: 12/1(화)~12/15(화)에 이벤트 대상 요금제로 접수 후 12/19(토)까지 가입신청서 '코드이벤트'에 [무제한찬스]을 작성하여 개통한 고객",
+    "신세계 상품권 20만원 (2만원 X 10개월) : 7GB+ 이상 요금제 총 40종",
+    "신세계 상품권 12만원 (1만원 X 12개월) : 1GB+/통화맘껏, 3GB+/200분 요금제 총 7종",
+    "사은품 별 이벤트 대상 요금제",
+    "※ 본 이벤트 내 사은품 혜택 금액이 동일한 요금제 간 변경은 가능하며, 그 외 요금제로 변경 시 사은품이 지급되지 않습니다."
+   ]
   },
   {
    "slug": "sk7mobile",
@@ -6098,10 +6004,173 @@
    "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=e0e499cc8b86355378cba3d9f2b2ddf5",
    "firstSeen": "2026-12-05T09:57:56.397Z",
    "official": {
-    "status": "pending",
-    "reason": "아직 공식 페이지를 읽지 않음"
+    "status": "ok",
+    "lastStatus": "ok",
+    "lastError": null,
+    "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=e0e499cc8b86355378cba3d9f2b2ddf5",
+    "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=e0e499cc8b86355378cba3d9f2b2ddf5",
+    "triedAt": "2026-12-05T11:06:34.588Z",
+    "readAt": "2026-12-05T11:06:34.588Z",
+    "editions": 1,
+    "currentStart": "2026-12-01",
+    "currentEnd": "2026-12-15",
+    "title": "알뜰한 통신생활의 시작! 무료 유심 받기",
+    "periodRaw": "2026-12-01 ~ 2026-12-15",
+    "start": "2026-12-01",
+    "end": "2026-12-15",
+    "periodMatch": "same",
+    "conditions": [
+     {
+      "type": "usage",
+      "spec": {
+       "any_of": [
+        {
+         "metric": "voice",
+         "min": 15,
+         "unit": "분"
+        },
+        {
+         "metric": "data",
+         "min": 100,
+         "unit": "MB"
+        }
+       ],
+       "from_round": 2,
+       "window_days": 90,
+       "includes_suspension": true,
+       "summed": true
+      },
+      "raw": "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용 시 사은품 혜택이 지급됩니다.",
+      "heading": "이벤트 공통 유의 사항",
+      "related": [
+       {
+        "raw": "개통일로부터 90일이 지난 시점까지 사용량 조건을 충족하지 못한 경우 남은 회차는 모두 지급되지 않습니다.",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "정지 기간도 90일 계산에 포함",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "사용량은 90일 이내 발생분을 합산하여 판단",
+        "heading": "이벤트 공통 유의 사항"
+       }
+      ]
+     },
+     {
+      "type": "consent",
+      "spec": {
+       "kind": "marketing",
+       "required": true
+      },
+      "raw": "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
+      "heading": "이벤트 공통 유의 사항",
+      "related": [
+       {
+        "raw": "사은품 지급을 위해 신청서 작성 시 '[선택] 고객 혜택 제공을 위한 정보 수집 및 이용 동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해 주세요.",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "아직 개통 전이라면 신청서 작성 시 '[선택] 고객 혜택 제공을 위한 정보 수집 및 이용 동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의 후 개통해 주세요.",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "가입신청서 작성 시 약관동의 페이지의 '[필수] 고객 혜택 제공을 위한 정보수집 및 이용동의', '[필수] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해야만 사은품 혜택이 제공됩니다.",
+        "heading": "[12월 1차] 누구나 유심 0원 이벤트 유의사항"
+       }
+      ]
+     },
+     {
+      "type": "retention",
+      "spec": {
+       "kind": "no_change_until_paid",
+       "events": [
+        "요금제 변경",
+        "해지",
+        "일시정지",
+        "명의변경"
+       ]
+      },
+      "raw": "개통 후부터 사은품 지급까지 해지, 명의변경 또는 이벤트 대상 외 요금제로 변경한 이력이 1회라도 있는 경우 사은품이 지급되지 않습니다.",
+      "heading": "이벤트 공통 유의 사항",
+      "related": [
+       {
+        "raw": "이벤트 혜택 및 조건은 가입(개통) 시점을 기준으로 적용됩니다. 이후 요금제 변경으로 최초 가입 조건이 유지되지 않거나, 중복 적용이 불가한 다른 이벤트 구간으로 변경되는 경우 혜택 지급 대상에서 제외됩니다.",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "동일 명의로 반복적인 해지 후 재가입 등 기타 변칙적이거나 부정한 방법으로 가입한 경우 당사 규정에 따라 혜택 지급 대상에서 제외될 수 있습니다.",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "3개월 내 해지 이력이 있을 경우 프로모션 혜택이 제공되지 않습니다.",
+        "heading": "이벤트 공통 유의 사항"
+       }
+      ]
+     }
+    ],
+    "payouts": [],
+    "targets": [],
+    "expiries": [
+     {
+      "days": 30,
+      "raw": "모바일 상품권은 발송일로부터 30일간 사용할 수 있습니다. 사용기한이 지난 경우 재발송되지 않으니 수령 여부를 꼭 확인해 주세요.",
+      "heading": "이벤트 공통 유의 사항"
+     }
+    ],
+    "sectionBrands": [],
+    "images": {
+     "found": 7,
+     "saved": 7,
+     "urls": [
+      "https://www.sk7mobile.com/telink/upload/event/1003823/261130_usim_01.jpg",
+      "https://www.sk7mobile.com/telink/upload/event/1003823/260211_usim_02.jpg",
+      "https://www.sk7mobile.com/telink/upload/event-recommend/19/2611301630575776419.png",
+      "https://www.sk7mobile.com/telink/upload/event-recommend/7/2606021709514083937.png",
+      "https://www.sk7mobile.com/telink/upload/event-recommend/2/2611181524491940592.png",
+      "https://www.sk7mobile.com/telink/upload/event-recommend/3/2511281354346806615.png",
+      "https://www.sk7mobile.com/telink/upload/event-recommend/6/2511281354023023915.png"
+     ]
+    },
+    "version": "official-read-1",
+    "ai": null
    },
-   "readLines": []
+   "readLines": [
+    "이벤트별 진행 기간 및 사은품 발송일이 다르므로 각 이벤트별 유의사항을 확인해 주세요.",
+    "[사은품 발송]",
+    "당사 및 제휴사 사정에 따라 사은품 발송일 및 사은품이 변경될 수 있습니다.",
+    "사은품은 개통한 번호로 모바일 발송되며, 번호 변경으로 인해 사은품을 수신하지 못한 경우 당사는 책임지지 않습니다.",
+    "모바일 상품권은 발송일로부터 30일간 사용할 수 있습니다. 사용기한이 지난 경우 재발송되지 않으니 수령 여부를 꼭 확인해 주세요.",
+    "지류 상품권으로 교환하여 사용하는 모바일 상품권은 기한 내 지정된 교환처에서 지류 상품권으로 교환해 주세요. 사용기한이 지난 경우 모바일 상품권은 재발송되지 않습니다.",
+    "[사은품 지급 조건]",
+    "이벤트 혜택 및 조건은 가입(개통) 시점을 기준으로 적용됩니다. 이후 요금제 변경으로 최초 가입 조건이 유지되지 않거나, 중복 적용이 불가한 다른 이벤트 구간으로 변경되는 경우 혜택 지급 대상에서 제외됩니다.",
+    "개통 후부터 사은품 지급까지 해지, 명의변경 또는 이벤트 대상 외 요금제로 변경한 이력이 1회라도 있는 경우 사은품이 지급되지 않습니다.",
+    "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
+    "동일 명의로 반복적인 해지 후 재가입 등 기타 변칙적이거나 부정한 방법으로 가입한 경우 당사 규정에 따라 혜택 지급 대상에서 제외될 수 있습니다.",
+    "3개월 내 해지 이력이 있을 경우 프로모션 혜택이 제공되지 않습니다.",
+    "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용 시 사은품 혜택이 지급됩니다.",
+    "단, M+1회차 사은품은 사용량과 관계없이 지급됩니다.",
+    "개통일로부터 90일이 지난 시점까지 사용량 조건을 충족하지 못한 경우 남은 회차는 모두 지급되지 않습니다.",
+    "정지 기간도 90일 계산에 포함",
+    "한 번 사용량 조건을 충족하면 이후 회차는 별도 확인 없이 정상 지급됩니다. (조건은 최초 충족 시점까지 1회 확인)",
+    "사용량 조건을 충족하지 못한 경우 해당 회차는 지급되지 않으며, 이후 사용량 조건을 충족하더라도 미지급된 회차는 소급 지급되지 않습니다. (조건 충족 시점 이후 회차부터 정상 지급)",
+    "사용량 조건은 해당 회차 대상자 선정 시점까지의 누적 사용량을 기준으로 판단합니다. 발송일 직전에 조건을 충족하더라도 대상자 선정이 이미 완료된 경우 해당 회차 지급에 반영되지 않을 수 있습니다. 사은품 발송일 이전 여유를 두고 사용량 조건을 충족해 주시기 바랍니다. (실시간 사용량 조회 바로가기)",
+    "사은품 지급을 위해 신청서 작성 시 '[선택] 고객 혜택 제공을 위한 정보 수집 및 이용 동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해 주세요.",
+    "사은품 증정 및 발송을 위해 고객님의 정보를 수집하여 협력업체에 위탁하고 있습니다.",
+    "개인정보 보관기간은 사은품 최종 지급일로부터 3개월이며, 이후 즉시 폐기합니다.",
+    "개인정보 수집·이용 및 위탁에 동의하지 않을 수 있으나, 이 경우 사은품 지급 대상에서 제외됩니다.",
+    "사은품 지급 대상자 선정 시점까지 미동의한 경우, 지급 대상에서 제외됩니다. 동의하러 가기",
+    "사은품 금액이 5만원을 초과할 경우 제세공과금이 발생합니다. 제세공과금은 SK텔링크에서 부담하며, 세금 신고를 위해 가입 시 제공받은 개인정보를 수집·이용할 예정입니다.",
+    "개통 후라면 [MY > 나의 가입정보 > 회원정보변경]을 통해 동의 여부를 확인 후 수신동의로 변경해 주세요.",
+    "개인 정보 수집 동의한 고객 중 가입 후 3개월이 초과된 당첨자의 경우 O/B를 통해 주민번호수집 절차를 진행할 수도 있습니다. 부재로 인한 주민번호 수집불가 시, 당첨자에서 제외됩니다.",
+    "이벤트 기간 및 대상: 12/1(화)~12/15(화)에 누구나 유심 0원 이벤트 페이지를 통해 가입신청서를 작성한 고객",
+    "가입신청서 작성 시 약관동의 페이지의 '[필수] 고객 혜택 제공을 위한 정보수집 및 이용동의', '[필수] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해야만 사은품 혜택이 제공됩니다.",
+    "본 유심 0원 이벤트는 셀프개통 접수만 가능합니다."
+   ]
   },
   {
    "slug": "sk7mobile",
@@ -7087,10 +7156,210 @@
    "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=efd6a777ba2cbf33705fd1213b6e825c",
    "firstSeen": "2026-12-05T09:57:56.397Z",
    "official": {
-    "status": "pending",
-    "reason": "아직 공식 페이지를 읽지 않음"
+    "status": "ok",
+    "lastStatus": "ok",
+    "lastError": null,
+    "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=efd6a777ba2cbf33705fd1213b6e825c",
+    "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=efd6a777ba2cbf33705fd1213b6e825c",
+    "triedAt": "2026-12-05T11:06:43.226Z",
+    "readAt": "2026-12-05T11:06:43.226Z",
+    "editions": 1,
+    "currentStart": "2026-12-01",
+    "currentEnd": "2026-12-15",
+    "title": "[최대 20만원 혜택] 안심 케어로 걱정 없는 폰케어팩 요금제",
+    "periodRaw": "2026-12-01 ~ 2026-12-15",
+    "start": "2026-12-01",
+    "end": "2026-12-15",
+    "periodMatch": "same",
+    "conditions": [
+     {
+      "type": "usage",
+      "spec": {
+       "any_of": [
+        {
+         "metric": "voice",
+         "min": 15,
+         "unit": "분"
+        },
+        {
+         "metric": "data",
+         "min": 100,
+         "unit": "MB"
+        }
+       ],
+       "from_round": 2,
+       "window_days": 90,
+       "includes_suspension": true,
+       "summed": true
+      },
+      "raw": "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용 시 사은품 혜택이 지급됩니다.",
+      "heading": "이벤트 공통 유의 사항",
+      "related": [
+       {
+        "raw": "요금제 정지 시, 폰케어팩 혜택 이용이 가능합니다. 단, 요금제 일시 정지 기간도 폰케어팩 혜택 제공 기간인 24개월에 포함하여 계산됩니다.",
+        "heading": "폰케어팩 요금제 가입 유의사항"
+       },
+       {
+        "raw": "개통일로부터 90일이 지난 시점까지 사용량 조건을 충족하지 못한 경우 남은 회차는 모두 지급되지 않습니다.",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "정지 기간도 90일 계산에 포함",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "사용량은 90일 이내 발생분을 합산하여 판단",
+        "heading": "이벤트 공통 유의 사항"
+       }
+      ]
+     },
+     {
+      "type": "consent",
+      "spec": {
+       "kind": "marketing",
+       "required": true
+      },
+      "raw": "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
+      "heading": "이벤트 공통 유의 사항",
+      "related": [
+       {
+        "raw": "사은품 지급을 위해 신청서 작성 시 '[선택] 고객 혜택 제공을 위한 정보 수집 및 이용 동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해 주세요.",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "아직 개통 전이라면 신청서 작성 시 '[선택] 고객 혜택 제공을 위한 정보 수집 및 이용 동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의 후 개통해 주세요.",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "가입신청서 작성 시 약관동의 페이지의 '[선택] 고객 혜택 제공을 위한 정보수집 및 이용동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해야만 사은품 혜택이 제공됩니다.",
+        "heading": "[12월 1차] 무제한 요금제 코드 프로모션 이벤트 유의사항"
+       }
+      ]
+     },
+     {
+      "type": "retention",
+      "spec": {
+       "kind": "no_change_until_paid",
+       "events": [
+        "요금제 변경",
+        "해지",
+        "일시정지",
+        "명의변경"
+       ]
+      },
+      "raw": "개통 후부터 사은품 지급까지 해지, 명의변경 또는 이벤트 대상 외 요금제로 변경한 이력이 1회라도 있는 경우 사은품이 지급되지 않습니다.",
+      "heading": "이벤트 공통 유의 사항",
+      "related": [
+       {
+        "raw": "요금제 해지, 명의 변경, 다른 요금제로의 변경 시 폰케어팩 혜택 제공이 종료됩니다.",
+        "heading": "폰케어팩 요금제 가입 유의사항"
+       },
+       {
+        "raw": "이벤트 혜택 및 조건은 가입(개통) 시점을 기준으로 적용됩니다. 이후 요금제 변경으로 최초 가입 조건이 유지되지 않거나, 중복 적용이 불가한 다른 이벤트 구간으로 변경되는 경우 혜택 지급 대상에서 제외됩니다.",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "동일 명의로 반복적인 해지 후 재가입 등 기타 변칙적이거나 부정한 방법으로 가입한 경우 당사 규정에 따라 혜택 지급 대상에서 제외될 수 있습니다.",
+        "heading": "이벤트 공통 유의 사항"
+       }
+      ]
+     }
+    ],
+    "payouts": [
+     {
+      "raw": "사은품 발송일: 2027년 1월부터 매월 셋째주 중 발송",
+      "heading": "[12월 1차] 무제한 요금제 코드 프로모션 이벤트 유의사항"
+     }
+    ],
+    "targets": [],
+    "expiries": [
+     {
+      "days": 30,
+      "raw": "모바일 상품권은 발송일로부터 30일간 사용할 수 있습니다. 사용기한이 지난 경우 재발송되지 않으니 수령 여부를 꼭 확인해 주세요.",
+      "heading": "이벤트 공통 유의 사항"
+     }
+    ],
+    "sectionBrands": [
+     {
+      "heading": "프로모션 유심요금제 유의사항",
+      "brands": [
+       "추가 데이터"
+      ]
+     },
+     {
+      "heading": "[12월 1차] 무제한 요금제 코드 프로모션 이벤트 유의사항",
+      "brands": [
+       "신세계상품권"
+      ]
+     }
+    ],
+    "images": {
+     "found": 19,
+     "saved": 12,
+     "urls": [
+      "https://www.sk7mobile.com/telink/upload/event/1003485/261130_phonecare_01.jpg",
+      "https://www.sk7mobile.com/telink/upload/event/1003485/250728_phonecare_title_01.jpg",
+      "https://www.sk7mobile.com/telink/upload/event/1003485/250728_phonecare_btn_01.jpg",
+      "https://www.sk7mobile.com/telink/upload/event/1003485/250730_phonecare_content_01.jpg",
+      "https://www.sk7mobile.com/telink/upload/event/1003485/250728_phonecare_title_02.jpg",
+      "https://www.sk7mobile.com/telink/upload/event/1003485/250730_phonecare_content_02.jpg",
+      "https://www.sk7mobile.com/telink/upload/event/1003485/250728_phonecare_qna.jpg",
+      "https://www.sk7mobile.com/telink/upload/event/1003485/250730_phonecare_qna_title_01.jpg",
+      "https://www.sk7mobile.com/telink/upload/event/1003485/250728_phonecare_btn_02.jpg",
+      "https://www.sk7mobile.com/telink/upload/event/1003485/250731_phonecare_qna_content_01.jpg",
+      "https://www.sk7mobile.com/telink/upload/event/1003485/250730_phonecare_qna_title_02.jpg",
+      "https://www.sk7mobile.com/telink/upload/event/1003485/250730_phonecare_qna_content_02.jpg"
+     ]
+    },
+    "version": "official-read-1",
+    "ai": null
    },
-   "readLines": []
+   "readLines": [
+    "폰케어팩 요금제는 내국인 성인만 가입 가능합니다. (외국인, 미성년자, 법인 고객 가입 불가)",
+    "폰케어팩 혜택은 매월 1일 ~ 말일 가입한 고객을 대상으로 제공됩니다.",
+    "동일 명의로 중복 가입한 회선에 대해서는 폰케어팩 혜택 제공이 제한되며, 최초 가입한 회원 본인 명의의 회선에 한해 제공됩니다.",
+    "요금제 정지 시, 폰케어팩 혜택 이용이 가능합니다. 단, 요금제 일시 정지 기간도 폰케어팩 혜택 제공 기간인 24개월에 포함하여 계산됩니다.",
+    "폰케어팩 요금제간 변경이 가능하며, 폰케어팩 요금제간 변경 시 24개월 기간 내 이용 일수는 승계 처리됩니다.",
+    "예시) 폰케어팩 (7GB+/통화맘껏) 요금제 100일 사용 후, 폰케어팩 (11GB+/통화맘껏) 요금제로 변경 시, 100일 사용 기간 승계 처리",
+    "요금제 해지, 명의 변경, 다른 요금제로의 변경 시 폰케어팩 혜택 제공이 종료됩니다.",
+    "본 이벤트의 요금제 프로모션 할인금액은 당사 사정에 따라 사전 고지 없이 변경될 수 있습니다.",
+    "요금제 프로모션 할인 금액은 개통일 기준으로 적용됩니다.",
+    "요금제 변경을 원하시는 기존 SK 세븐모바일 고객님의 경우 고객센터(114, 1599-0999)를 통하여 신청해주시기 바랍니다. 신청일 기준으로 프로모션 할인 금액이 적용되며, 요금제에 따라 위약금이 발생할 수 있습니다.",
+    "할인 혜택은 해지 전까지 평생 적용되며, 가입 및 요금제 변경 첫 달은 이용한 날짜를 기준으로 계산됩니다.",
+    "이용 중 해지, 정지, 명의변경, 요금제 변경 시 사용 기간만큼 프로모션 할인 금액이 적용됩니다.",
+    "요금제별 m-VOIP, 데이터테더링 이용 가능 여부가 상이하니, 가입 전 [상품서비스 > 요금제]에서 '요금제 이용 시 제공되는 서비스'와 '유의사항' 확인 후 가입 바랍니다.",
+    "이벤트별 진행 기간 및 사은품 발송일이 다르므로 각 이벤트별 유의사항을 확인해 주세요.",
+    "[사은품 발송]",
+    "당사 및 제휴사 사정에 따라 사은품 발송일 및 사은품이 변경될 수 있습니다.",
+    "사은품은 개통한 번호로 모바일 발송되며, 번호 변경으로 인해 사은품을 수신하지 못한 경우 당사는 책임지지 않습니다.",
+    "모바일 상품권은 발송일로부터 30일간 사용할 수 있습니다. 사용기한이 지난 경우 재발송되지 않으니 수령 여부를 꼭 확인해 주세요.",
+    "지류 상품권으로 교환하여 사용하는 모바일 상품권은 기한 내 지정된 교환처에서 지류 상품권으로 교환해 주세요. 사용기한이 지난 경우 모바일 상품권은 재발송되지 않습니다.",
+    "[사은품 지급 조건]",
+    "이벤트 혜택 및 조건은 가입(개통) 시점을 기준으로 적용됩니다. 이후 요금제 변경으로 최초 가입 조건이 유지되지 않거나, 중복 적용이 불가한 다른 이벤트 구간으로 변경되는 경우 혜택 지급 대상에서 제외됩니다.",
+    "개통 후부터 사은품 지급까지 해지, 명의변경 또는 이벤트 대상 외 요금제로 변경한 이력이 1회라도 있는 경우 사은품이 지급되지 않습니다.",
+    "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
+    "동일 명의로 반복적인 해지 후 재가입 등 기타 변칙적이거나 부정한 방법으로 가입한 경우 당사 규정에 따라 혜택 지급 대상에서 제외될 수 있습니다.",
+    "3개월 내 해지 이력이 있을 경우 프로모션 혜택이 제공되지 않습니다.",
+    "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용 시 사은품 혜택이 지급됩니다.",
+    "단, M+1회차 사은품은 사용량과 관계없이 지급됩니다.",
+    "개통일로부터 90일이 지난 시점까지 사용량 조건을 충족하지 못한 경우 남은 회차는 모두 지급되지 않습니다.",
+    "정지 기간도 90일 계산에 포함",
+    "한 번 사용량 조건을 충족하면 이후 회차는 별도 확인 없이 정상 지급됩니다. (조건은 최초 충족 시점까지 1회 확인)",
+    "사용량 조건을 충족하지 못한 경우 해당 회차는 지급되지 않으며, 이후 사용량 조건을 충족하더라도 미지급된 회차는 소급 지급되지 않습니다. (조건 충족 시점 이후 회차부터 정상 지급)",
+    "사용량 조건은 해당 회차 대상자 선정 시점까지의 누적 사용량을 기준으로 판단합니다. 발송일 직전에 조건을 충족하더라도 대상자 선정이 이미 완료된 경우 해당 회차 지급에 반영되지 않을 수 있습니다. 사은품 발송일 이전 여유를 두고 사용량 조건을 충족해 주시기 바랍니다. (실시간 사용량 조회 바로가기)",
+    "사은품 지급을 위해 신청서 작성 시 '[선택] 고객 혜택 제공을 위한 정보 수집 및 이용 동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해 주세요.",
+    "사은품 증정 및 발송을 위해 고객님의 정보를 수집하여 협력업체에 위탁하고 있습니다.",
+    "개인정보 보관기간은 사은품 최종 지급일로부터 3개월이며, 이후 즉시 폐기합니다.",
+    "개인정보 수집·이용 및 위탁에 동의하지 않을 수 있으나, 이 경우 사은품 지급 대상에서 제외됩니다.",
+    "사은품 지급 대상자 선정 시점까지 미동의한 경우, 지급 대상에서 제외됩니다. 동의하러 가기",
+    "사은품 금액이 5만원을 초과할 경우 제세공과금이 발생합니다. 제세공과금은 SK텔링크에서 부담하며, 세금 신고를 위해 가입 시 제공받은 개인정보를 수집·이용할 예정입니다.",
+    "개통 후라면 [MY > 나의 가입정보 > 회원정보변경]을 통해 동의 여부를 확인 후 수신동의로 변경해 주세요.",
+    "개인 정보 수집 동의한 고객 중 가입 후 3개월이 초과된 당첨자의 경우 O/B를 통해 주민번호수집 절차를 진행할 수도 있습니다. 부재로 인한 주민번호 수집불가 시, 당첨자에서 제외됩니다."
+   ]
   },
   {
    "slug": "sk7mobile",
@@ -8195,10 +8464,204 @@
    "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=d7b5d1770bab211ef30d73974df3a9b4",
    "firstSeen": "2026-12-05T09:57:56.397Z",
    "official": {
-    "status": "pending",
-    "reason": "아직 공식 페이지를 읽지 않음"
+    "status": "ok",
+    "lastStatus": "ok",
+    "lastError": null,
+    "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=d7b5d1770bab211ef30d73974df3a9b4",
+    "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=d7b5d1770bab211ef30d73974df3a9b4",
+    "triedAt": "2026-12-05T11:06:30.366Z",
+    "readAt": "2026-12-05T11:06:30.366Z",
+    "editions": 1,
+    "currentStart": "2026-12-01",
+    "currentEnd": "2026-12-15",
+    "title": "[최대 20만원 혜택] 무제한으로 음악 듣는 FLO 요금제",
+    "periodRaw": "2026-12-01 ~ 2026-12-15",
+    "start": "2026-12-01",
+    "end": "2026-12-15",
+    "periodMatch": "same",
+    "conditions": [
+     {
+      "type": "usage",
+      "spec": {
+       "any_of": [
+        {
+         "metric": "voice",
+         "min": 15,
+         "unit": "분"
+        },
+        {
+         "metric": "data",
+         "min": 100,
+         "unit": "MB"
+        }
+       ],
+       "from_round": 2,
+       "window_days": 90,
+       "includes_suspension": true,
+       "summed": true
+      },
+      "raw": "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용 시 사은품 혜택이 지급됩니다.",
+      "heading": "이벤트 공통 유의 사항",
+      "related": [
+       {
+        "raw": "개통일로부터 90일이 지난 시점까지 사용량 조건을 충족하지 못한 경우 남은 회차는 모두 지급되지 않습니다.",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "정지 기간도 90일 계산에 포함",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "사용량은 90일 이내 발생분을 합산하여 판단",
+        "heading": "이벤트 공통 유의 사항"
+       }
+      ]
+     },
+     {
+      "type": "consent",
+      "spec": {
+       "kind": "marketing",
+       "required": true
+      },
+      "raw": "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
+      "heading": "이벤트 공통 유의 사항",
+      "related": [
+       {
+        "raw": "사은품 지급을 위해 신청서 작성 시 '[선택] 고객 혜택 제공을 위한 정보 수집 및 이용 동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해 주세요.",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "아직 개통 전이라면 신청서 작성 시 '[선택] 고객 혜택 제공을 위한 정보 수집 및 이용 동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의 후 개통해 주세요.",
+        "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "가입신청서 작성 시 약관동의 페이지의 '[선택] 고객 혜택 제공을 위한 정보수집 및 이용동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해야만 사은품 혜택이 제공됩니다.",
+        "heading": "[12월 1차] 무제한 요금제 코드 프로모션 이벤트 유의사항"
+       }
+      ]
+     },
+     {
+      "type": "retention",
+      "spec": {
+       "kind": "no_change_until_paid",
+       "events": [
+        "요금제 변경",
+        "해지",
+        "일시정지",
+        "명의변경"
+       ]
+      },
+      "raw": "개통 후부터 사은품 지급까지 해지, 명의변경 또는 이벤트 대상 외 요금제로 변경한 이력이 1회라도 있는 경우 사은품이 지급되지 않습니다.",
+      "heading": "이벤트 공통 유의 사항",
+      "related": [
+       {
+        "raw": "이용 중 해지, 다른 요금제로 변경 시 FLO 이용권 지급이 중단되며, 사용한 기간만큼 프로모션 할인 금액이 적용됩니다.",
+        "heading": "FLO 이용권 제공/사용 안내"
+       },
+       {
+        "raw": "일시정지 시 FLO 이용권 지급이 중단되며, 일시정지가 끝난 익월부터 혜택이 재적용됩니다. (일시정지 기간은 24개월에서 제외)",
+        "heading": "FLO 이용권 제공/사용 안내"
+       },
+       {
+        "raw": "명의변경 시 프로모션 할인 및 이용권 지급이 적용되지 않을 수 있습니다.",
+        "heading": "FLO 이용권 제공/사용 안내"
+       },
+       {
+        "raw": "이벤트 혜택 및 조건은 가입(개통) 시점을 기준으로 적용됩니다. 이후 요금제 변경으로 최초 가입 조건이 유지되지 않거나, 중복 적용이 불가한 다른 이벤트 구간으로 변경되는 경우 혜택 지급 대상에서 제외됩니다.",
+        "heading": "이벤트 공통 유의 사항"
+       }
+      ]
+     }
+    ],
+    "payouts": [
+     {
+      "raw": "개통익일 오전 10시에 FLO 이용권이 발송되며, 이후 기준 요금제를 유지하고 있는 고객에 한해 매월 말일 오후 10시에 한달 이용권이 정기발송됩니다.",
+      "heading": "FLO 이용권 제공/사용 안내"
+     },
+     {
+      "raw": "사은품 발송일: 2027년 1월부터 매월 셋째주 중 발송",
+      "heading": "[12월 1차] 무제한 요금제 코드 프로모션 이벤트 유의사항"
+     }
+    ],
+    "targets": [],
+    "expiries": [
+     {
+      "days": 30,
+      "raw": "모바일 상품권은 발송일로부터 30일간 사용할 수 있습니다. 사용기한이 지난 경우 재발송되지 않으니 수령 여부를 꼭 확인해 주세요.",
+      "heading": "이벤트 공통 유의 사항"
+     }
+    ],
+    "sectionBrands": [
+     {
+      "heading": "프로모션 유심요금제 유의사항",
+      "brands": [
+       "추가 데이터"
+      ]
+     },
+     {
+      "heading": "[12월 1차] 무제한 요금제 코드 프로모션 이벤트 유의사항",
+      "brands": [
+       "신세계상품권"
+      ]
+     }
+    ],
+    "images": {
+     "found": 6,
+     "saved": 6,
+     "urls": [
+      "https://www.sk7mobile.com/telink/upload/event/1000994/261130_flo.jpg",
+      "https://www.sk7mobile.com/telink/upload/event-recommend/19/2611301630575776419.png",
+      "https://www.sk7mobile.com/telink/upload/event-recommend/7/2606021709514083937.png",
+      "https://www.sk7mobile.com/telink/upload/event-recommend/2/2611181524491940592.png",
+      "https://www.sk7mobile.com/telink/upload/event-recommend/3/2511281354346806615.png",
+      "https://www.sk7mobile.com/telink/upload/event-recommend/6/2511281354023023915.png"
+     ]
+    },
+    "version": "official-read-1",
+    "ai": null
    },
-   "readLines": []
+   "readLines": [
+    "본 요금제 프로모션 할인 이벤트는 개통일 기준입니다",
+    "요금제 가입 후 최대 24개월까지 FLO 모바일 무제한 듣기 이용권이 제공됩니다.",
+    "이용 중 해지, 다른 요금제로 변경 시 FLO 이용권 지급이 중단되며, 사용한 기간만큼 프로모션 할인 금액이 적용됩니다.",
+    "일시정지 시 FLO 이용권 지급이 중단되며, 일시정지가 끝난 익월부터 혜택이 재적용됩니다. (일시정지 기간은 24개월에서 제외)",
+    "명의변경 시 프로모션 할인 및 이용권 지급이 적용되지 않을 수 있습니다.",
+    "개통익일 오전 10시에 FLO 이용권이 발송되며, 이후 기준 요금제를 유지하고 있는 고객에 한해 매월 말일 오후 10시에 한달 이용권이 정기발송됩니다.",
+    "FLO에서 이미 다른 이용권(예: 정기결제권)을 사용 중이신 경우, 쿠폰을 등록 하더라도 기존 이용권의 정기결제일, 결제금액, 사용기간은 그대로 유지되며, 기존 이용권과 쿠폰의 사용기간이 중복될 수 있습니다.",
+    "이벤트별 진행 기간 및 사은품 발송일이 다르므로 각 이벤트별 유의사항을 확인해 주세요.",
+    "[사은품 발송]",
+    "당사 및 제휴사 사정에 따라 사은품 발송일 및 사은품이 변경될 수 있습니다.",
+    "사은품은 개통한 번호로 모바일 발송되며, 번호 변경으로 인해 사은품을 수신하지 못한 경우 당사는 책임지지 않습니다.",
+    "모바일 상품권은 발송일로부터 30일간 사용할 수 있습니다. 사용기한이 지난 경우 재발송되지 않으니 수령 여부를 꼭 확인해 주세요.",
+    "지류 상품권으로 교환하여 사용하는 모바일 상품권은 기한 내 지정된 교환처에서 지류 상품권으로 교환해 주세요. 사용기한이 지난 경우 모바일 상품권은 재발송되지 않습니다.",
+    "[사은품 지급 조건]",
+    "이벤트 혜택 및 조건은 가입(개통) 시점을 기준으로 적용됩니다. 이후 요금제 변경으로 최초 가입 조건이 유지되지 않거나, 중복 적용이 불가한 다른 이벤트 구간으로 변경되는 경우 혜택 지급 대상에서 제외됩니다.",
+    "개통 후부터 사은품 지급까지 해지, 명의변경 또는 이벤트 대상 외 요금제로 변경한 이력이 1회라도 있는 경우 사은품이 지급되지 않습니다.",
+    "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
+    "동일 명의로 반복적인 해지 후 재가입 등 기타 변칙적이거나 부정한 방법으로 가입한 경우 당사 규정에 따라 혜택 지급 대상에서 제외될 수 있습니다.",
+    "3개월 내 해지 이력이 있을 경우 프로모션 혜택이 제공되지 않습니다.",
+    "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용 시 사은품 혜택이 지급됩니다.",
+    "단, M+1회차 사은품은 사용량과 관계없이 지급됩니다.",
+    "개통일로부터 90일이 지난 시점까지 사용량 조건을 충족하지 못한 경우 남은 회차는 모두 지급되지 않습니다.",
+    "정지 기간도 90일 계산에 포함",
+    "한 번 사용량 조건을 충족하면 이후 회차는 별도 확인 없이 정상 지급됩니다. (조건은 최초 충족 시점까지 1회 확인)",
+    "사용량 조건을 충족하지 못한 경우 해당 회차는 지급되지 않으며, 이후 사용량 조건을 충족하더라도 미지급된 회차는 소급 지급되지 않습니다. (조건 충족 시점 이후 회차부터 정상 지급)",
+    "사용량 조건은 해당 회차 대상자 선정 시점까지의 누적 사용량을 기준으로 판단합니다. 발송일 직전에 조건을 충족하더라도 대상자 선정이 이미 완료된 경우 해당 회차 지급에 반영되지 않을 수 있습니다. 사은품 발송일 이전 여유를 두고 사용량 조건을 충족해 주시기 바랍니다. (실시간 사용량 조회 바로가기)",
+    "사은품 지급을 위해 신청서 작성 시 '[선택] 고객 혜택 제공을 위한 정보 수집 및 이용 동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해 주세요.",
+    "사은품 증정 및 발송을 위해 고객님의 정보를 수집하여 협력업체에 위탁하고 있습니다.",
+    "개인정보 보관기간은 사은품 최종 지급일로부터 3개월이며, 이후 즉시 폐기합니다.",
+    "개인정보 수집·이용 및 위탁에 동의하지 않을 수 있으나, 이 경우 사은품 지급 대상에서 제외됩니다.",
+    "사은품 지급 대상자 선정 시점까지 미동의한 경우, 지급 대상에서 제외됩니다. 동의하러 가기",
+    "사은품 금액이 5만원을 초과할 경우 제세공과금이 발생합니다. 제세공과금은 SK텔링크에서 부담하며, 세금 신고를 위해 가입 시 제공받은 개인정보를 수집·이용할 예정입니다.",
+    "개통 후라면 [MY > 나의 가입정보 > 회원정보변경]을 통해 동의 여부를 확인 후 수신동의로 변경해 주세요.",
+    "개인 정보 수집 동의한 고객 중 가입 후 3개월이 초과된 당첨자의 경우 O/B를 통해 주민번호수집 절차를 진행할 수도 있습니다. 부재로 인한 주민번호 수집불가 시, 당첨자에서 제외됩니다.",
+    "본 이벤트의 요금제 프로모션 할인금액은 당사 사정에 따라 사전 고지 없이 변경될 수 있습니다.",
+    "요금제 프로모션 할인 금액은 개통일 기준으로 적용됩니다.",
+    "유심 요금제로 변경 원하시는 기존 SK 세븐모바일 고객님의 경우, [나의 서비스> 이용 중 서비스조회/변경 > 요금제조회/변경]에서 요금제 변경 가능합니다.",
+    "단, 선불, 복지, 청소년 요금제 이용 고객님의 경우, 고객센터를 통해서만 변경 가능하며, 요금제 변경에 따라 이전에 사용하던 요금제에서 위약금이 발생할 수 있습니다.",
+    "할인 혜택은 해지 전까지 평생 적용되며, 가입 및 요금제 변경 첫 달은 이용한 날짜를 기준으로 계산됩니다.",
+    "이용 중 해지, 정지, 명의변경, 요금제 변경 시 사용 기간만큼 프로모션 할인 금액이 적용됩니다."
+   ]
   },
   {
    "slug": "umobile",

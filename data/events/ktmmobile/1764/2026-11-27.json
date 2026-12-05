@@ -285,8 +285,8 @@
   "lastError": null,
   "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1764",
   "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1764",
-  "triedAt": "2026-12-04T11:12:31.488Z",
-  "readAt": "2026-12-04T11:12:31.488Z",
+  "triedAt": "2026-12-05T11:07:18.007Z",
+  "readAt": "2026-12-05T11:07:18.007Z",
   "editions": 2,
   "currentStart": "2026-12-04",
   "currentEnd": "2026-12-08",
@@ -374,7 +374,7 @@
    "state": "ai",
    "version": "read-3",
    "model": "gemini-3.8-flash",
-   "at": "2026-12-05T10:01:21.961Z",
+   "at": "2026-12-05T11:08:51.752Z",
    "input": {
     "lines": 123,
     "images": 12,
@@ -425,7 +425,7 @@
      ],
      "friend": false,
      "condition": "none",
-     "when": null,
+     "when": "27년 2월부터 6개월간 매월 지급",
      "note": "이벤트코드 ‘보너스’ 입력 및 셀프개통 시"
     },
     {
@@ -439,7 +439,7 @@
      ],
      "friend": false,
      "condition": "none",
-     "when": null,
+     "when": "27년 2월부터 6개월간 매월 지급",
      "note": "이벤트코드 ‘보너스’ 입력 및 셀프개통 시"
     },
     {
@@ -454,7 +454,7 @@
      ],
      "friend": false,
      "condition": "none",
-     "when": null,
+     "when": "27년 2월부터 6개월간 매월 지급",
      "note": "이벤트코드 ‘보너스’ 입력 및 셀프개통 시"
     },
     {
@@ -468,19 +468,19 @@
      ],
      "friend": false,
      "condition": "none",
-     "when": "27년 2월부터 7월까지 매월 지급",
+     "when": "27년 2월부터 6개월간 매월 지급",
      "note": "이벤트코드 ‘보너스’ 입력 및 셀프개통 시"
     },
     {
-     "name": "바로배송/바로유심 혜택 (3대마트 + 네이버페이)",
+     "name": "바로배송/바로유심 2만원 (3대마트 + 네이버페이)",
      "medium": "네이버페이",
-     "perMonth": null,
-     "months": null,
+     "perMonth": 10000,
+     "months": 2,
      "total": 20000,
      "plans": "all",
      "friend": false,
      "condition": "none",
-     "when": "27년 4월 10,000원, 27년 7월 10,000원",
+     "when": "27년 4월, 27년 7월",
      "note": "바로배송유심(퀵)/편의점 바로유심으로 가입 시"
     },
     {
@@ -512,7 +512,7 @@
      "note": "24개월간 제공"
     },
     {
-     "name": "5GB 데이터 추가 (아무나SOLO결합)",
+     "name": "아무나SOLO결합 +5GB",
      "medium": "현물",
      "perMonth": null,
      "months": null,
@@ -523,7 +523,7 @@
      "friend": false,
      "condition": "bundle",
      "when": null,
-     "note": "아무나SOLO결합 시"
+     "note": "아무나SOLO결합 시 제공"
     }
    ],
    "notes": [],
