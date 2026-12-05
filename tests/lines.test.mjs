@@ -1,7 +1,7 @@
 // 회선·가입·월별 지급(B-1) 시험 — 번호는 가짜(시험 안에서 조립)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { formatPhone, makeLine, ownersOf, payoutsFromMatch, payoutsFromRead, toPayouts, markReceived, sumByUnit, lineStatus, groupByMonth } from '../lib/lines.mjs';
+import { formatPhone, makeLine, ownersOf, payoutsFromMatch, payoutsFromRead, regenPayouts, toPayouts, markReceived, sumByUnit, lineStatus, groupByMonth } from '../lib/lines.mjs';
 
 const N = ['010', '1234', '5678'].join(''); // 개인정보 검사에 걸리지 않게 조립
 
@@ -74,6 +74,7 @@ test('수령 체크·부분 수령·합계(같은 단위끼리)·달별 묶기·
   assert.equal(st.tag, 'ending'); // 마지막 지급 달(12월)이 이번 달
   assert.equal(st.next.label, 'b');
   assert.equal(lineStatus(line, subs, ps, '2027-02-01').overdue, 2); // 11월은 받음, 12월 2건 미수령
+  assert.equal(lineStatus(line, subs, ps, '2027-02-01').next?.ym ?? null, null); // 지난달 미수령은 '다음'으로 안 보임(달 모르는 건만 남음)
   assert.equal(lineStatus({ id: 'X' }, subs, ps, '2026-12-03').tag, 'none');
   assert.equal(lineStatus(line, [{ ...subs[0], status: 'ended' }], ps, '2026-12-03').tag, 'ended');
 });
@@ -118,4 +119,37 @@ test('가져오기 합치기: 같은 번호는 폰 쪽 유지, 새 번호만 가
   assert.deepEqual(m.payouts.map((p) => p.id), ['pa', 'py', 'py2']);
   assert.deepEqual(m.added, { lines: 1, subs: 1, payouts: 2 });
   assert.deepEqual(m.skippedNumbers, ['1']);
+});
+
+test('매월(종료 미정) 혜택은 시작 달이 있으면 마지막 현금 혜택 달까지 매달 펼침(KT 블프 PAY쿠폰 꼴)', () => {
+  const rows = [
+    { name: '포인트', kind: '포인트', checked: true, schedule: { open: false, rounds: ['2027-01', '2027-02', '2027-03'].map((m, i) => ({ month: m, rel: `M+${i + 1}`, amount: 40000, unit: 'P' })) } },
+    { name: '쿠폰', kind: '쿠폰', checked: true, schedule: { open: true, rounds: [{ month: '2026-12', rel: 'M+0', text: '매월', amount: 5000, unit: 'P' }] } },
+    { name: '데이터', kind: '기타', inKind: true, checked: true, schedule: { open: false, rounds: [{ month: '2027-09', amount: null, unit: null }] } },
+  ];
+  const p = payoutsFromMatch(rows).filter((x) => x.label === '쿠폰');
+  assert.deepEqual(p.map((x) => x.ym), ['2026-12', '2027-01', '2027-02', '2027-03']); // 현물(데이터)의 늦은 달은 끝 달로 안 씀
+  assert.deepEqual(p.map((x) => x.rel), ['M+0', 'M+1', 'M+2', 'M+3']);
+  assert.match(p.at(-1).whenRaw, /직접 추가/);
+});
+
+test('지급 다시 만들기: 같은 혜택·같은 달의 받은 표시와 직접 넣은 줄은 유지, 사라지는 받은 줄은 알림', () => {
+  const old = [
+    { id: 'a', subId: 's', label: '포인트', ym: '2027-01', amount: 40000, unit: 'P', status: 'done', received: 40000, receivedDate: '2027-01-20' },
+    { id: 'b', subId: 's', label: '쿠폰', ym: '2026-12', amount: 5000, unit: 'P', status: 'pending' },
+    { id: 'c', subId: 's', label: '옛혜택', ym: '2026-12', amount: 1000, unit: '원', status: 'done', received: 1000 },
+    { id: 'd', subId: 's', label: '직접', ym: '2027-02', amount: 3000, unit: '원', status: 'pending', manual: true },
+  ];
+  const fresh = [
+    { ym: '2027-01', label: '포인트', amount: 40000, unit: 'P' },
+    { ym: '2026-12', label: '쿠폰', amount: 5000, unit: 'P' },
+    { ym: '2027-01', label: '쿠폰', amount: 5000, unit: 'P' },
+  ];
+  const r = regenPayouts('s', old, fresh);
+  assert.equal(r.kept, 1);
+  const pt = r.payouts.find((x) => x.label === '포인트');
+  assert.deepEqual([pt.id, pt.status, pt.received], ['a', 'done', 40000]);
+  assert.equal(r.payouts.filter((x) => x.label === '쿠폰').length, 2);
+  assert.ok(r.payouts.some((x) => x.id === 'd' && x.manual));
+  assert.deepEqual(r.removedWithReceipt.map((x) => x.id), ['c']);
 });
