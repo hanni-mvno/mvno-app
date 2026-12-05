@@ -229,3 +229,4 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b4
 .waitlist .waitrow:hover{background:var(--soft)}
 #waitFilters .lbl{margin-top:.6rem}
 #waitFilters .wq{margin-top:.7rem;width:100%}
+.todolist button{padding:.6rem .9rem}

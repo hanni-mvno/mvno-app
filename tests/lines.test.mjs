@@ -199,3 +199,15 @@ test('옮길 준비(moveReady): 기준 이상 마지막 달 혜택을 다 받으
   ps[1].status = 'skip';
   assert.equal(moveReady({ ...sub, status: 'ended' }, ps, { today: '2026-12-21' }), null);
 });
+
+test('할 일 모아보기: 지난달 미확인 → 번호이동 → 쿠폰팩 고르기 → 이번 달 → 다음 달, 받음·안 받음·끝난 가입은 뺌', async () => {
+  const { todoItems } = await import('../lib/lines.mjs');
+  const lines = [{ id: 'l' }];
+  const subs = [{ id: 's', lineId: 'l', activationDate: '2026-10-05', fee: 2000, status: 'active' }, { id: 'x', lineId: 'l', status: 'ended' }];
+  const pay = (id, ym, kind, amount, status = 'pending') => ({ id, subId: 's', ym, kind, label: kind, amount, unit: '원', status, received: status === 'done' ? amount : 0 });
+  const ps = [pay('a', '2026-11', '네이버페이', 30000), pay('b', '2026-12', '쿠폰팩', 5000), pay('c', '2026-12', '네이버페이', 30000), pay('d', '2027-01', '네이버페이', 10000), pay('e', '2026-12', '포인트', 1000, 'skip'), { ...pay('f', '2026-12', '네이버페이', 1), subId: 'x' }];
+  const t = todoItems(lines, subs, ps, { today: '2026-12-10', threshold: 15000 });
+  assert.deepEqual(t.map((x) => x.kind), ['overdue', 'move', 'pack', 'due', 'soon']);
+  assert.match(t[1].text, /27년 1월 번호이동/);
+  assert.match(t[2].text, /30일/);
+});

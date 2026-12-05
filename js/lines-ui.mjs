@@ -2,7 +2,7 @@
 // 자료는 폰 저장소('lines'·'subs'·'payouts')에만. 백업 파일에는 들어간다(app.js backupJson).
 import { Store } from './store.mjs';
 import { $, el, toast, modal } from './shell.mjs';
-import { mergeLines, regenPayouts, switchPlan, moveReady } from '../lib/lines.mjs';
+import { mergeLines, regenPayouts, switchPlan, moveReady, todoItems } from '../lib/lines.mjs';
 import { NETWORKS, MVNO_BY_NETWORK, formatPhone, makeLine, ownersOf, newId, toPayouts, markReceived, sumByUnit, lineStatus, groupByMonth, monthView, shiftYm } from '../lib/lines.mjs';
 
 const L = { lines: [], subs: [], payouts: [], lineId: null, subId: null, sum: { ym: null, owner: '', lineId: '' } };
@@ -364,6 +364,25 @@ function switchDetail(sub) {
       el('p', { class: 'hint', text: `그달 이득(받는 혜택 − 요금)이 기준 ${won(thr)}원 이상인 동안 유지하는 것으로 계산합니다(설정의 '최소 기준'). 원·포인트(1P=1원)만 셈. 받은 줄은 받은 금액, '안 받음' 줄은 뺌. 요금은 가입 기록의 월 요금 하나로 계산(할인 기간 뒤 요금이 오르면 가입 고치기에서 바꿔 주세요).` }),
       ...r.warnings.map((w) => el('p', { class: 'hint warn', text: `⚠ ${w}` })))];
 }
+const TODO_BADGE = { overdue: ['warnb', '확인 안 됨'], move: ['warnb', '번호이동'], pack: ['warnb', '쿠폰팩 고르기'], due: ['', '이번 달'], soon: ['gray', '다음 달'] };
+function renderTodo(S2) {
+  const lines = L.lines.filter((l) => (!S2.owner || (S2.owner === '(미입력)' ? !l.owner : l.owner === S2.owner)) && (!S2.lineId || l.id === S2.lineId));
+  const items = todoItems(lines, L.subs, L.payouts, { today: todayStr(), threshold: thresholdOf() });
+  const n = (k) => items.filter((x) => x.kind === k).length;
+  $('todoInfo').textContent = items.length ? `확인 안 됨 ${n('overdue')} · 번호이동 ${n('move')} · 쿠폰팩 ${n('pack')} · 이번 달 ${n('due')} · 다음 달 ${n('soon')}` : '할 일이 없습니다.';
+  const lineOf = new Map(L.lines.map((l) => [l.id, l]));
+  const shown = items.slice(0, 40);
+  $('todoList').replaceChildren(...shown.map((x) => {
+    const l = lineOf.get(x.lineId);
+    return el('li', {}, el('button', { type: 'button', onclick: () => { L.subId = x.subId; switchHook('lines'); openLine(x.lineId, true); } },
+      el('div', { class: 't', text: x.text }),
+      el('div', { class: 's' },
+        el('span', { class: `badge ${TODO_BADGE[x.kind][0]}`, text: TODO_BADGE[x.kind][1] }),
+        x.ym ? el('span', { text: ymLabel(x.ym) }) : null,
+        l ? el('span', { class: 'badge gray', text: `${formatPhone(l.number)}${l.alias ? ` · ${l.alias}` : ''}` }) : null,
+        l?.owner ? el('span', { class: 'badge gray', text: l.owner }) : null)));
+  }), ...(items.length > shown.length ? [el('li', { class: 'pad hint', text: `외 ${items.length - shown.length}건 — 명의자·회선을 골라 좁혀 보세요` })] : []));
+}
 /** 조회 탭: 진행 중 가입들의 갈아탈 시점(가까운 순) */
 function renderSwitchList(S2) {
   const thr = thresholdOf();
@@ -408,6 +427,7 @@ export function renderSummary() {
   $('sumLine').value = S2.lineId;
   $('sumYm').textContent = ymLabel(S2.ym);
   renderSwitchList(S2);
+  renderTodo(S2);
   const v = monthView(L.lines, L.subs, L.payouts, S2);
   $('sumPlan').textContent = Object.keys(v.plan).length ? unitsText(v.plan) : '0';
   $('sumSub').textContent = `받음 ${unitsText(v.got)} · 남음 ${unitsText(v.left)} · ${v.doneCount}/${v.count}건 받음${v.noMonth ? ` · 지급 달 모르는 혜택 ${v.noMonth}건(회선 탭에서 확인)` : ''}`;
