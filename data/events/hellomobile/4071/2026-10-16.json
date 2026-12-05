@@ -570,6 +570,224 @@
     "https://directcdn.lghellovision.net/upload/atcfile/board/202408141632012713.png"
    ]
   },
-  "version": "official-read-1"
+  "version": "official-read-1",
+  "ai": {
+   "state": "ai",
+   "version": "read-2",
+   "model": "gemini-3.8-flash",
+   "at": "2026-12-05T07:13:32.572Z",
+   "input": {
+    "lines": 230,
+    "images": 9,
+    "mode": "sliced"
+   },
+   "plans": [
+    {
+     "name": "1GB+ 기본제공",
+     "fee": 7500,
+     "feeNote": "7개월간 7,500원 이후 11,550원"
+    },
+    {
+     "name": "7GB+ 기본제공",
+     "fee": 15900,
+     "feeNote": null
+    },
+    {
+     "name": "10GB+ 기본제공",
+     "fee": 18900,
+     "feeNote": null
+    },
+    {
+     "name": "15GB+ 기본제공 (1Mbps)",
+     "fee": 20950,
+     "feeNote": null
+    },
+    {
+     "name": "15GB+ 기본제공 (3Mbps)",
+     "fee": 28820,
+     "feeNote": null
+    },
+    {
+     "name": "71GB+ 기본제공",
+     "fee": 32990,
+     "feeNote": null
+    },
+    {
+     "name": "매일 5GB 기본제공",
+     "fee": 38990,
+     "feeNote": null
+    }
+   ],
+   "benefits": [
+    {
+     "name": "네이버페이 18만원(3만원*6개월 증정)",
+     "medium": "네이버페이",
+     "perMonth": 30000,
+     "months": 6,
+     "total": 180000,
+     "plans": [
+      "7GB+ 기본제공",
+      "10GB+ 기본제공",
+      "15GB+ 기본제공 (1Mbps)",
+      "15GB+ 기본제공 (3Mbps)",
+      "71GB+ 기본제공",
+      "매일 5GB 기본제공"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": "27년 2월 23일 이후 매월 23일 발송",
+     "note": "12/2~12/10 기간 내 15,900원 이상 요금제 가입 시 프로모션 코드 '셀프개통' 입력 후 셀프개통 진행 (혜택형 6종 제외)"
+    },
+    {
+     "name": "토스미, 오픽미 AI 모의고사 응시권 총 4회",
+     "medium": "쿠폰",
+     "perMonth": null,
+     "months": null,
+     "total": null,
+     "plans": [
+      "1GB+ 기본제공"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": "27년 1월 3주차",
+     "note": "15,900원 미만 유심요금제 가입 고객 대상 (토스미 2회 + 오픽미 2회)"
+    },
+    {
+     "name": "토스미, 오픽미 최대 15만원 할인쿠폰팩",
+     "medium": "쿠폰",
+     "perMonth": null,
+     "months": null,
+     "total": 150000,
+     "plans": [
+      "1GB+ 기본제공"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": "AI 모의고사 무료쿠폰 등록 후 3영업일 이내",
+     "note": "15,900원 미만 요금제 가입 고객 대상"
+    },
+    {
+     "name": "휴대폰 지원금 쿠폰 10만원 (네이버페이)",
+     "medium": "네이버페이",
+     "perMonth": 100000,
+     "months": 1,
+     "total": 100000,
+     "plans": "all",
+     "friend": false,
+     "condition": "phone",
+     "when": "휴대폰 개통 완료 익월 일시 지급",
+     "note": "직영몰 유심/eSIM 가입 익월 발급된 쿠폰 코드로 3개월 내 휴대폰 기기변경 개통 완료 시"
+    },
+    {
+     "name": "프레딧 할인쿠폰 2만원",
+     "medium": "쿠폰",
+     "perMonth": 5000,
+     "months": 4,
+     "total": 20000,
+     "plans": [
+      "1GB+ 기본제공",
+      "15GB+ 기본제공 (3Mbps)",
+      "71GB+ 기본제공",
+      "매일 5GB 기본제공"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": "1개월차 : 27년 1월 3주차, 2~4개월차 : 매월 3주차",
+     "note": "15,900원 미만, 28,820원 이상 요금제 가입 시 매월 5천원씩 4개월간 지급 (2만원 이상 구매 시 사용 가능)"
+    },
+    {
+     "name": "야쿠르트 X.0 2개 무료교환쿠폰",
+     "medium": "쿠폰",
+     "perMonth": null,
+     "months": 1,
+     "total": null,
+     "plans": [
+      "1GB+ 기본제공",
+      "15GB+ 기본제공 (3Mbps)",
+      "71GB+ 기본제공",
+      "매일 5GB 기본제공"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": "1개월차에 지급",
+     "note": "15,900원 미만, 28,820원 이상 요금제 가입 시 제공"
+    },
+    {
+     "name": "피추천인 사은품 (네이버페이 9만원 또는 CU 상품권 9만원 택1)",
+     "medium": "네이버페이",
+     "perMonth": 15000,
+     "months": 6,
+     "total": 90000,
+     "plans": "all",
+     "friend": true,
+     "condition": "friend",
+     "when": "27년2월 부터 매월 23일",
+     "note": "5,000원 이상 요금제로 친추 가입 시 (혜택형 6종 제외)"
+    },
+    {
+     "name": "친구추천 가입 시 추가 데이터 (+5GB)",
+     "medium": "현물",
+     "perMonth": null,
+     "months": 24,
+     "total": null,
+     "plans": [
+      "7GB+ 기본제공"
+     ],
+     "friend": true,
+     "condition": "friend",
+     "when": "1회차 : 개통일 익일 지급, 2~24개월차 : 매월 1일 지급",
+     "note": "친구추천 가입 시 매월 +5GB 제공 (24개월간)"
+    },
+    {
+     "name": "친구추천 가입 시 추가 데이터 (+10GB)",
+     "medium": "현물",
+     "perMonth": null,
+     "months": 24,
+     "total": null,
+     "plans": [
+      "10GB+ 기본제공",
+      "15GB+ 기본제공 (1Mbps)",
+      "15GB+ 기본제공 (3Mbps)"
+     ],
+     "friend": true,
+     "condition": "friend",
+     "when": "1회차 : 개통일 익일 지급, 2~24개월차 : 매월 1일 지급",
+     "note": "친구추천 가입 시 매월 +10GB 제공 (24개월간)"
+    },
+    {
+     "name": "친구추천 가입 시 추가 데이터 (+20GB)",
+     "medium": "현물",
+     "perMonth": null,
+     "months": 24,
+     "total": null,
+     "plans": [
+      "71GB+ 기본제공",
+      "매일 5GB 기본제공"
+     ],
+     "friend": true,
+     "condition": "friend",
+     "when": "1회차 : 개통일 익일 지급, 2~24개월차 : 매월 1일 지급",
+     "note": "친구추천 가입 시 매월 +20GB 제공 (24개월간)"
+    },
+    {
+     "name": "eSIM 비용 면제",
+     "medium": "요금할인",
+     "perMonth": 2750,
+     "months": 1,
+     "total": 2750,
+     "plans": "all",
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": "eSIM을 LG U+망으로 가입 신청 및 개통 완료 시 최초 1회 2,750원 면제"
+    }
+   ],
+   "notes": [
+    "이미지 8번은 전체가 흰색 빈 이미지로 내용이 없습니다.",
+    "이미지 4번 배너에 '11월에 가입하면 39만원! 매월 5만원 증정! (11.16~11.23)' 내용이 포함되어 있으나 본 행사(12/2~12/10)와 기간이 달라 제외했습니다.",
+    "제휴카드 할인(매월 1.7만원)은 특정 제휴카드 발급 및 전월 실적 조건 프로모션으로 개별 사은품에서 제외했습니다."
+   ],
+   "warnings": []
+  }
  }
 }
