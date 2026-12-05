@@ -61,3 +61,13 @@ test('쌀먹 대조표: 요금제 이름이 달라도 맞추고, 요금·사은�
   assert.equal(wrong.rows[0].giftOk, false);
   assert.equal(crossCheck(record, null), null);
 });
+
+test('이름 표기가 전혀 달라도(홍보 이름) 남은 요금제 중 요금이 같은 게 하나면 같은 요금제로 봄', () => {
+  const g = { plans: [{ name: '쿠폰팩 데이터 더주는 유심 7GB', fee: 19800 }, { name: '쿠폰팩 유심 7GB', fee: 18330 }], benefits: [] };
+  const r = { plans: [{ name: '7GB+ / 무제한', fee: 18330 }, { name: '17GB+ / 무제한', fee: 19800 }], benefits: [] };
+  const c = compareRead(g, r);
+  assert.equal(c.score.plansFound, '2/2');
+  assert.equal(c.plans[0].read, '17GB+ / 무제한');
+  assert.equal(c.plans[0].byFee, true);
+  assert.equal(c.extraPlans.length, 0);
+});
