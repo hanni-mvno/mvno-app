@@ -256,6 +256,8 @@ function writeResult(archiveDir, t, plan, entry, fresh) {
       firstSeenAt: prevEd?.firstSeenAt ?? prevEd?.readAt ?? entry.fetchedAt,
       lastSeenAt: entry.fetchedAt, contentSha: entry.contentSha,
       images: (entry.images || []).map((i) => ({ url: i.url, sha: i.sha ?? null, bytes: i.bytes ?? null, file: i.file ?? null, error: i.error ?? null })),
+      // 서버 판독 결과는 유지한다. 페이지 HTML은 매번 조금씩 달라지므로, 다시 읽을지는 판독 입력(글자·이미지) 해시로만 판단한다
+      ...(prevEd?.ai ? { ai: prevEd.ai } : {}),
     };
   }
   writeJson(p, {

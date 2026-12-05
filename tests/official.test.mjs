@@ -1,7 +1,7 @@
 // W4 공식 페이지 모듈 테스트 — 모두 가짜 자료(실제 통신사 페이지는 비공개 저장소 테스트에서).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, existsSync, readFileSync, readdirSync } from 'node:fs';
+import { mkdtempSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { officialRequests, extractOfficial, OfficialReadError, parsePeriod, hasOfficialModule } from '../lib/official/carriers.mjs';
@@ -291,6 +291,21 @@ test('수집: 접속 실패는 지난 읽기 결과를 지우지 않음, 읽기 
   assert.equal(res3.status, 'read_fail');
   assert.equal(readdirSync(join(arc2, 'snapshots', 'official', 'sk7mobile', 'abc')).length, 1);
   assert.equal(officialSummary({ slug: 'sk7mobile' }, res3).status, 'read_fail');
+});
+
+test('수집: 같은 회차를 다시 읽어 HTML이 조금 바뀌어도 서버 판독 결과(ai)는 그대로 남음', async () => {
+  const arc = mkdtempSync(join(tmpdir(), 'arc-'));
+  const recs = [{ slug: 'sk7mobile', extId: 'abc', startDate: '2026-12-01', endDate: '2026-12-31' }];
+  await runOfficial({ archiveDir: arc, records: recs, gapMs: 0, imageGapMs: 0, imageBudget: 0, fetchImpl: fakeFetch({ [SK_ING]: { body: ACTIVE_SK7, type: 'text/html' } }, []), now: () => new Date('2026-12-03T10:00:00Z') });
+  const p = join(arc, 'official', 'sk7mobile', 'abc.json');
+  const d = JSON.parse(readFileSync(p, 'utf8'));
+  const ai = { version: 'read-3', inputHash: 'h1', model: 'm', read: { plans: [] } };
+  d.editions[d.latest].ai = ai;
+  writeFileSync(p, JSON.stringify(d));
+  await runOfficial({ archiveDir: arc, records: recs, gapMs: 0, imageGapMs: 0, imageBudget: 0, fetchImpl: fakeFetch({ [SK_ING]: { body: ACTIVE_SK7 + '<!-- 2 -->', type: 'text/html' } }, []), now: () => new Date('2026-12-05T10:00:00Z') });
+  const d2 = JSON.parse(readFileSync(p, 'utf8'));
+  assert.notEqual(d2.contentSha, d.contentSha);
+  assert.deepEqual(d2.editions[d2.latest].ai, ai);
 });
 
 test('수집: 형식 없는 이미지는 파일 앞부분으로 확인, 실패한 이미지는 다음 확인 때 다시', async () => {
