@@ -230,3 +230,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b4
 #waitFilters .lbl{margin-top:.6rem}
 #waitFilters .wq{margin-top:.7rem;width:100%}
 .todolist button{padding:.6rem .9rem}
+.editread h4{margin:.6rem 0 .2rem}
+.editread .benedit{border:1px solid var(--line);border-radius:.6rem;padding:.4rem .6rem;margin:.4rem 0}
+.editread .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.editread .numin{width:100%}

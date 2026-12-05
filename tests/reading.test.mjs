@@ -113,6 +113,7 @@ test('쿠폰팩: 판독이 쿠폰·네이버페이로 적어도 이름이 쿠폰
   assert.equal(mediumOf({ name: '쿠폰팩 요금제 혜택', medium: '네이버페이' }), '쿠폰팩');
   assert.equal(mediumOf({ name: '토스미, 오픽미 최대 15만원 할인쿠폰팩', medium: '쿠폰' }), '쿠폰');
   assert.equal(mediumOf({ name: '매월 10GB', medium: '현물' }), '현물');
+  assert.equal(mediumOf({ name: '쿠폰팩 (매월 5천원)', medium: '쿠폰', mediumFixed: true }), '쿠폰'); // 폰에서 고친 값은 존중
   const r = { plans: [{ name: 'A', fee: 18330 }], benefits: [
     { name: '쿠폰팩 (매월 5천원)', medium: '쿠폰', perMonth: 5000, months: 24, total: 120000, plans: 'all', friend: false, condition: 'none' },
     { name: '네이버페이 18만원', medium: '네이버페이', perMonth: 30000, months: 6, total: 180000, plans: 'all', friend: false, condition: 'none' },

@@ -148,7 +148,7 @@ function readOf(e) {
   const key = newKeyOf(e);
   const mine = S.reads[key];
   const srv = serverReadOf(e);
-  if (mine && mine.source === 'server' && !mine.confirmedAt && srv && srv.at > mine.at) { S.reads[key] = { ...srv, joinDate: mine.joinDate ?? null }; saveReads(); return S.reads[key]; }
+  if (mine && mine.source === 'server' && !mine.confirmedAt && !mine.editedAt && srv && srv.at > mine.at) { S.reads[key] = { ...srv, joinDate: mine.joinDate ?? null }; saveReads(); return S.reads[key]; }
   // 폰에 저장된 예전 판독도 지금 종류 규칙(쿠폰팩 등)으로(같은 객체를 고쳐야 확인·개통일 저장이 이어짐)
   if (mine) { mine.result = normalizeRead(mine.result); return mine; }
   return srv;
@@ -189,7 +189,7 @@ async function renderNew() {
   const st = await aiState();
   const rd = readOf(e);
   const srvErr = e.official?.ai?.error;
-  $('ndReadBadge').textContent = rd ? (rd.confirmedAt ? `✔ 확인 ${fmtTime(rd.confirmedAt)}` : rd.source === 'server' ? 'AI 판독 · 확인 전' : '확인 전') : '판독 안 함';
+  $('ndReadBadge').textContent = rd ? `${rd.confirmedAt ? `✔ 확인 ${fmtTime(rd.confirmedAt)}` : rd.source === 'server' ? 'AI 판독 · 확인 전' : '확인 전'}${rd.editedAt ? ' · 직접 고침' : ''}` : '판독 안 함';
   $('ndReadBadge').className = `badge ${rd?.confirmedAt ? 'okb' : rd ? 'warnb' : 'gray'}`;
   $('ndReadHint').textContent = rd?.source === 'server'
     ? `수집 때 서버(GitHub)에서 Gemini가 공식 글자 전부와 이미지 ${rd.images.length}조각을 읽은 결과입니다. 아직 '확인 전'이니 공식 이미지와 맞춰 보고 '맞음'을 눌러 주세요.`
@@ -197,11 +197,52 @@ async function renderNew() {
     : `아직 판독 전입니다 — 다음 수집(하루 두 번) 때 서버에서 자동으로 읽습니다.${srvErr ? ` (지난 서버 판독 실패: ${srvErr})` : ''}${st.key ? ' 급하면 폰에서 바로 읽을 수도 있습니다(정확도는 서버 판독보다 낮음).' : ''}`;
   const btns = [];
   if (st.key) btns.push(el('button', { type: 'button', class: 'btn ghost', id: 'ndReadBtn', text: rd ? '폰에서 다시 읽기' : `폰에서 바로 읽기${imgs.length ? ` (이미지 ${imgs.length}장)` : ' (글자만)'}`, disabled: !imgs.length && !lines.length, onclick: () => runRead(e) }));
+  if (rd) btns.push(el('button', { type: 'button', class: 'btn ghost', text: '값 고치기', onclick: () => editReadForm(rd) }));
   if (rd && !rd.confirmedAt) btns.push(el('button', { type: 'button', class: 'btn', text: '맞음(확인)', onclick: () => { rd.confirmedAt = new Date().toISOString(); keepRead(rd); renderNew(); renderDiscovered(); toast('판독을 확인으로 표시했습니다'); } }));
   if (rd?.confirmedAt) btns.push(el('button', { type: 'button', class: 'btn ghost', text: '확인 취소', onclick: () => { rd.confirmedAt = null; saveReads(); renderNew(); renderDiscovered(); } }));
-  if (S.reads[S.newKey]) btns.push(el('button', { type: 'button', class: 'btn danger', text: rd?.source === 'server' ? '확인·개통일 지우기' : '판독 지우기', onclick: () => modal('폰 기록 지우기', rd?.source === 'server' ? '이 행사의 확인 표시·개통 예정일을 폰에서 지웁니다(서버 판독은 그대로 보입니다).' : '이 폰에서 읽은 판독 결과를 지웁니다(서버 판독이 있으면 그것이 보입니다).', [{ label: '취소' }, { label: '지우기', cls: 'danger', fn: () => { delete S.reads[S.newKey]; saveReads(); renderNew(); renderDiscovered(); } }]) }));
+  if (S.reads[S.newKey]) btns.push(el('button', { type: 'button', class: 'btn danger', text: rd?.source === 'server' ? (rd.editedAt ? '고친 값·확인 지우기' : '확인·개통일 지우기') : '판독 지우기', onclick: () => modal('폰 기록 지우기', rd?.source === 'server' ? '이 행사의 고친 값·확인 표시·개통 예정일을 폰에서 지웁니다(서버 판독 원래 값으로 돌아갑니다).' : '이 폰에서 읽은 판독 결과를 지웁니다(서버 판독이 있으면 그것이 보입니다).', [{ label: '취소' }, { label: '지우기', cls: 'danger', fn: () => { delete S.reads[S.newKey]; saveReads(); renderNew(); renderDiscovered(); } }]) }));
   $('ndReadBtns').replaceChildren(...btns);
   renderReadResult(rd);
+}
+/** 판독 값 직접 고치기: 요금제 요금, 사은품 종류·1회 금액·횟수·총액·조건. 고친 값은 폰에만 저장(새 서버 판독이 와도 덮지 않음) */
+const MEDIA_CHOICES = ['네이버페이', '상품권', '현금', '포인트', '쿠폰팩', '쿠폰', '요금할인', '현물', '기타'];
+const COND_CHOICES = [['none', '조건 없음'], ['friend', '친구초대'], ['phone', '휴대폰 구매'], ['bundle', '결합'], ['other', '별도 조건']];
+function editReadForm(rd) {
+  const r = rd.result;
+  const num = (v) => el('input', { type: 'text', inputmode: 'numeric', value: v ?? '', class: 'numin', placeholder: '?' });
+  const toN = (inp) => { const t = String(inp.value).replace(/[^\d]/g, ''); return t ? Number(t) : null; };
+  const feeIns = r.plans.map((p) => num(p.fee));
+  const bRows = r.benefits.map((b) => ({
+    medium: el('select', {}, ...MEDIA_CHOICES.map((m) => el('option', { value: m, text: m, selected: m === b.medium }))),
+    perMonth: num(b.perMonth), months: num(b.months), total: num(b.total),
+    cond: el('select', {}, ...COND_CHOICES.map(([v, t]) => el('option', { value: v, text: t, selected: v === (b.friend ? 'friend' : b.condition ?? 'none') }))),
+  }));
+  const body = el('div', { class: 'form editread' },
+    el('h4', { text: '요금제 월 요금' }),
+    ...r.plans.map((p, i) => el('label', { class: 'f' }, p.name, feeIns[i])),
+    el('h4', { text: '사은품' }),
+    ...r.benefits.map((b, i) => el('fieldset', { class: 'benedit' }, el('legend', { text: b.name }),
+      el('label', { class: 'f' }, '종류', bRows[i].medium), el('label', { class: 'f' }, '조건', bRows[i].cond),
+      el('div', { class: 'row3' }, el('label', { class: 'f' }, '1회 금액', bRows[i].perMonth), el('label', { class: 'f' }, '횟수', bRows[i].months), el('label', { class: 'f' }, '총액(비우면 1회×횟수)', bRows[i].total)))),
+    el('p', { class: 'hint', text: '고친 값은 이 폰에만 저장되고 계산(현금성 합계·유지 기간)에 바로 쓰입니다. 서버 판독이 새로 와도 덮어쓰지 않습니다. 원래 값으로 돌리려면 "고친 값·확인 지우기".' }));
+  modal('판독 값 고치기', body, [
+    { label: '취소' },
+    { label: '저장', cls: '', fn: () => {
+      const plans = r.plans.map((p, i) => ({ ...p, fee: toN(feeIns[i]) }));
+      const benefits = r.benefits.map((b, i) => {
+        const perMonth = toN(bRows[i].perMonth); const months = toN(bRows[i].months);
+        let total = toN(bRows[i].total);
+        if (total === null && perMonth !== null && months !== null) total = perMonth * months;
+        const condition = bRows[i].cond.value;
+        const medium = bRows[i].medium.value;
+        return { ...b, medium, ...(medium !== b.medium || b.mediumFixed ? { mediumFixed: true } : {}), perMonth, months, total, condition, friend: condition === 'friend' };
+      });
+      rd.result = { ...r, plans, benefits };
+      rd.editedAt = new Date().toISOString();
+      if (S.reads[rd.key] === rd) saveReads(); else keepRead(rd);
+      renderNew(); renderDiscovered(); toast('고친 값을 저장했습니다');
+    } },
+  ]);
 }
 /** 유지 기간·월 평균 계산(F-4): 그달 이득이 기준 이상이면 유지, 가입월 일할 */
 function holdSection(rd) {
