@@ -82,6 +82,27 @@ function backupNow() {
   download(`알뜰폰앱백업_클로드_${stamp}.json`, backupJson());
   S.prefs.lastBackupAt = new Date().toISOString(); savePrefs(); renderBackupHint();
 }
+/** 자동 저장본: 앱을 열 때 하루 1번, 내용이 바뀌었으면 이 폰 저장소에 백업을 하나 더 둠(최근 7개).
+ *  실수로 지우거나 잘못 합쳤을 때 되돌리기용 — 브라우저 데이터가 지워지면 함께 사라지므로 파일 백업을 대신하지 못함 */
+const AUTO_KEEP = 7;
+async function autoSnapshot() {
+  if (!linesCount()) return;
+  const list = (await Store.get('autoBackups')) ?? [];
+  const today = todayStr();
+  const json = backupJson();
+  const body = (t) => { try { const o = JSON.parse(t); delete o.exportedAt; return JSON.stringify(o); } catch { return t; } };
+  if (list[0]?.day === today || (list[0] && body(list[0].json) === body(json))) return;
+  list.unshift({ day: today, at: new Date().toISOString(), lines: linesCount(), json });
+  await Store.set('autoBackups', list.slice(0, AUTO_KEEP));
+}
+async function shareBackup(stamp) {
+  const f = new File([backupJson()], `알뜰폰앱백업_클로드_${stamp}.json`, { type: 'application/json' });
+  try {
+    await navigator.share({ files: [f], title: '알뜰폰 앱 백업' });
+    S.prefs.lastBackupAt = new Date().toISOString(); savePrefs(); renderBackupHint(); toast('백업을 보냈습니다');
+  } catch (e) { if (e?.name !== 'AbortError') toast('보내지 못했습니다 — "백업 파일 저장"을 써 주세요'); }
+}
+const canShareFiles = () => { try { return Boolean(navigator.canShare?.({ files: [new File(['x'], 'x.json', { type: 'application/json' })] })); } catch { return false; } };
 function renderBackupHint() {
   const box = $('backupHint');
   if (!box) return;
@@ -888,6 +909,11 @@ async function openSettings() {
   const kv = (k, v) => el('div', { class: 'kv' }, el('span', { text: k }), el('b', { text: v }));
   const stamp = todayStr().replace(/-/g, '');
   const file = el('input', { type: 'file', accept: 'application/json,.json' });
+  const autoList = el('div', { class: 'autobk' }, el('h4', { text: '자동 저장본(이 폰 안, 최근 7일)' }), el('p', { class: 'hint', text: '앱을 열 때 하루 1번, 내용이 바뀌었으면 자동으로 남깁니다. 실수로 지우거나 잘못 합쳤을 때 되돌리기용이고, 브라우저 데이터가 지워지면 함께 사라집니다(파일 백업은 따로 해 두세요).' }));
+  Store.get('autoBackups').then((list) => {
+    const rows = (list ?? []).map((b) => el('div', { class: 'autorow' }, el('span', { text: `${fmtTime(b.at)} · 회선 ${b.lines}개` }), el('button', { type: 'button', class: 'linkbtn', text: '이걸로 되돌리기', onclick: () => restoreFrom(b.json) })));
+    autoList.append(...(rows.length ? rows : [el('p', { class: 'hint', text: '아직 없음' })]));
+  }).catch(() => {});
   file.addEventListener('change', async () => { const f = file.files?.[0]; if (f) { await restoreFrom(await f.text()); file.value = ''; } });
   const body = el('div', {},
     el('div', { class: 'setsec' }, el('h3', { text: '앱 정보' }),
@@ -913,7 +939,9 @@ async function openSettings() {
       el('p', { class: 'hint', text: `마지막 백업: ${S.prefs.lastBackupAt ? fmtTime(S.prefs.lastBackupAt) : '없음(이 폰)'}` }),
       el('button', { type: 'button', class: 'btn block', text: '백업 파일 저장', onclick: () => { download(`알뜰폰앱백업_클로드_${stamp}.json`, backupJson()); S.prefs.lastBackupAt = new Date().toISOString(); savePrefs(); renderBackupHint(); } }),
       el('button', { type: 'button', class: 'btn ghost block', text: '백업 내용 복사', onclick: async () => { try { await navigator.clipboard.writeText(backupJson()); S.prefs.lastBackupAt = new Date().toISOString(); savePrefs(); renderBackupHint(); toast('복사했습니다'); } catch { toast('복사하지 못했습니다'); } } }),
-      el('label', { class: 'f', text: '백업 불러오기(현재 내용을 바꿈)' }), file),
+      canShareFiles() ? el('button', { type: 'button', class: 'btn ghost block', text: '백업 보내기(드라이브·카톡 등)', onclick: () => shareBackup(stamp) }) : null,
+      el('label', { class: 'f', text: '백업 불러오기(현재 내용을 바꿈)' }), file,
+      autoList),
     el('div', { class: 'setsec' }, el('h3', { text: '행사 자료' }),
       kv('목록', `${S.index.count ?? S.index.events.length}건 · ${S.indexFrom}`),
       el('p', { class: 'hint', text: '행사 자료는 공개 저장소(hanni-mvno/mvno-app)에서 받습니다. 개인 자료는 어디로도 보내지 않습니다.' })),
@@ -1075,6 +1103,7 @@ async function start() {
   $('subFromEventBtn').addEventListener('click', subFromEvent);
   $('subFromNewBtn').addEventListener('click', subFromNew);
   await loadLines();
+  autoSnapshot().catch(() => {});
   initLines({
     onSwitch: switchTab,
     // 새 회선 등록 직후 '행사에서 고르기' → 행사 탭으로 가서 고르는 중 표시
