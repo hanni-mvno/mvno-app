@@ -14,7 +14,7 @@ import { generate } from '../js/ai.mjs';
 import { buildReadPrompt, parseReadResponse, READ_VERSION } from '../lib/interpret/reading.mjs';
 
 export const AI_MODEL = 'gemini-3.8-flash';
-export const AI_MAX_PER_RUN = 6;
+export const AI_MAX_PER_RUN = 15; // 무료 하루 약 20건: 저녁 수집(17시 초기화 뒤)이 15건, 아침 수집이 남은 몫
 export const AI_MAX_TRIES = 3;
 const MIN_BYTES = 15000;
 const RAW_FALLBACK = 6;
@@ -123,11 +123,14 @@ export async function runAiRead({ archiveDir, key, model = AI_MODEL, max = AI_MA
       report.read.push(t.key);
       log(`판독 ${t.key}: 요금제 ${read.plans.length} · 사은품 ${read.benefits.length}`);
     } catch (e) {
+      // 한도 초과·키 문제·모델 없음은 이 행사 탓이 아니고 다음 행사도 똑같이 실패 → 기록을 건드리지 않고(시도 횟수에도 안 셈) 이번 실행만 중단
+      if (e?.kind === 'quota' || e?.kind === 'key' || e?.kind === 'model' || (e?.kind === 'http' && [401, 403].includes(e?.status))) {
+        report.stopped = `${e.kind}: ${String(e?.message ?? e).slice(0, 200)}`;
+        break; // finally에서 이미지 정리
+      }
       const prevTries = ed.ai && ed.ai.inputHash === t.hash && ed.ai.version === READ_VERSION ? (ed.ai.tries ?? 1) : 0;
       ed.ai = { ...base, model, error: String(e?.message ?? e).slice(0, 200), errorKind: e?.kind ?? null, tries: prevTries + 1, read: null };
       report.failed.push({ key: t.key, error: ed.ai.error });
-      // 한도 초과·키 문제·모델 없음은 다음 행사도 똑같이 실패 → 이번 실행 중단(다음 수집 때 이어서)
-      if (e?.kind === 'quota' || e?.kind === 'key' || e?.kind === 'model' || (e?.kind === 'http' && [401, 403].includes(e?.status))) { report.stopped = `${e.kind}: ${ed.ai.error}`; writeFileSync(t.path, JSON.stringify(d, null, 1) + '\n'); break; }
     } finally {
       prep.cleanup();
     }

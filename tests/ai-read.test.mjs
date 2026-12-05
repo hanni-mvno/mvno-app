@@ -56,15 +56,17 @@ test('판독 결과는 회차의 ai 칸에 저장, 같은 입력이면 다시 �
   assert.match(aiSummaryText(r), /2건 완료/);
 });
 
-test('한도 초과(429)면 그 자리에서 멈추고 실패를 기록, 다음 실행에서 다시 시도', async () => {
+test('한도 초과(429)면 그 자리에서 멈춤, 기록·시도 횟수는 그대로라 몇 번을 막혀도 다음 실행에서 다시 시도', async () => {
   const dir = fixture();
   const err = Object.assign(new Error('한도 초과'), { kind: 'quota' });
-  const r = await runAiRead({ archiveDir: dir, key: 'k', today: '2026-12-05', generateImpl: async () => { throw err; }, prepare: fakePrepare, gapMs: 0 });
-  assert.equal(r.failed.length, 1);
-  assert.match(r.stopped, /quota/);
+  for (let i = 0; i < 5; i++) {
+    const r = await runAiRead({ archiveDir: dir, key: 'k', today: '2026-12-05', generateImpl: async () => { throw err; }, prepare: fakePrepare, gapMs: 0 });
+    assert.equal(r.failed.length, 0);
+    assert.match(r.stopped, /quota/);
+  }
   const t = pickAiTargets(dir, { today: '2026-12-05' });
-  assert.equal(t.length, 2); // 실패한 것도 tries < 3 이라 다시 대상
-  assert.ok(t.some((x) => x.retry));
+  assert.equal(t.length, 2);
+  assert.ok(!t.some((x) => x.retry));
 });
 
 test('키가 없으면 아무것도 하지 않음', async () => {
