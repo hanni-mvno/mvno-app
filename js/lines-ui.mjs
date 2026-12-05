@@ -2,7 +2,7 @@
 // 자료는 폰 저장소('lines'·'subs'·'payouts')에만. 백업 파일에는 들어간다(app.js backupJson).
 import { Store } from './store.mjs';
 import { $, el, toast, modal } from './shell.mjs';
-import { mergeLines, regenPayouts, switchPlan } from '../lib/lines.mjs';
+import { mergeLines, regenPayouts, switchPlan, moveReady } from '../lib/lines.mjs';
 import { NETWORKS, MVNO_BY_NETWORK, formatPhone, makeLine, ownersOf, newId, toPayouts, markReceived, sumByUnit, lineStatus, groupByMonth, monthView, shiftYm } from '../lib/lines.mjs';
 
 const L = { lines: [], subs: [], payouts: [], lineId: null, subId: null, sum: { ym: null, owner: '', lineId: '' } };
@@ -230,13 +230,33 @@ function payoutForm(p = null) {
   ]);
 }
 
+/** 받음 표시를 바꾸고 저장. 이번 변경으로 '기준 이상 마지막 달 혜택'을 다 받았으면 바로 옮길 곳 찾기 알림 */
+async function receiveChange(p, change, after) {
+  const sub = L.subs.find((s) => s.id === p.subId);
+  const opt = { threshold: thresholdOf(), today: todayStr() };
+  const was = sub ? moveReady(sub, L.payouts, opt)?.ready : false;
+  Object.assign(p, change);
+  await save();
+  after();
+  const now = sub ? moveReady(sub, L.payouts, opt) : null;
+  if (!was && now?.ready) {
+    const l = L.lines.find((x) => x.id === sub.lineId);
+    modal('지금 옮길 곳을 찾을 때입니다', el('div', {},
+      el('p', { text: `${l ? `${formatPhone(l.number)}${l.alias ? ` · ${l.alias}` : ''} — ` : ''}${sub.carrier || ''} ${sub.title || ''}`.trim() }),
+      el('p', { text: `${ymLabel(now.untilYm)} 혜택까지 받았습니다. 그 뒤 혜택${now.lostAfter ? `(${won(now.lostAfter)}원)` : ''}은 그달 이득이 기준 ${won(opt.threshold)}원 미만이라 기다릴 가치가 적습니다.` }),
+      el('p', { class: 'hint', text: `권장: ${ymLabel(now.moveYm)} 안에 번호이동. 갈 곳이 없으면 대기 요금제(청구 100원 이하)를 보세요.` })), [
+      { label: '닫기' },
+      { label: '대기 요금제 보기', cls: '', fn: () => switchHook('wait') },
+    ]);
+  }
+}
 function partialForm(p) {
   const a = el('input', { type: 'text', inputmode: 'numeric', value: p.received || '', placeholder: `받은 금액(예정 ${amt(p.amount, p.unit)})` });
   const d = el('input', { type: 'date', value: p.receivedDate ?? todayStr() });
   modal('받은 만큼 적기', el('div', { class: 'form' }, el('p', { text: `${p.ym ? ymLabel(p.ym) : p.rel ?? ''} · ${p.label}` }), el('label', { class: 'f' }, '받은 금액', a), el('label', { class: 'f' }, '받은 날', d),
     el('p', { class: 'hint', text: '예정 금액 이상이면 "받음", 적으면 "일부 받음", 비우면 "안 받음"으로 돌아갑니다.' })), [
     { label: '취소' },
-    { label: '저장', cls: '', fn: async () => { Object.assign(p, markReceived(p, { amount: String(a.value).replace(/[^\d]/g, ''), date: d.value || null })); await save(); refreshAll(); } },
+    { label: '저장', cls: '', fn: () => receiveChange(p, markReceived(p, { amount: String(a.value).replace(/[^\d]/g, ''), date: d.value || null }), refreshAll) },
   ]);
 }
 
@@ -283,7 +303,7 @@ function renderSub() {
     el('div', { class: 'mh' }, el('span', { text: /^\d{4}-\d{2}$/.test(g.key) ? ymLabel(g.key) : g.key }), el('span', { text: unitsText(sumByUnit(g.items).plan) })),
     el('ul', { class: 'pays' }, ...g.items.map((p) => {
       const cb = el('input', { type: 'checkbox', checked: p.status === 'done', 'aria-label': `${p.label} 받음` });
-      cb.addEventListener('change', async () => { Object.assign(p, cb.checked ? markReceived(p, { full: true, date: todayStr() }) : markReceived(p, {})); await save(); renderLines(); });
+      cb.addEventListener('change', () => receiveChange(p, cb.checked ? markReceived(p, { full: true, date: todayStr() }) : markReceived(p, {}), renderLines));
       const late = p.status !== 'done' && p.status !== 'skip' && p.ym && p.ym < nowYm;
       return el('li', { class: `pay ${p.status}` },
         el('label', { class: 'payl' }, cb, el('span', { text: `${p.kind ? `${p.kind} · ` : ''}${p.label}` })),
@@ -400,7 +420,7 @@ export function renderSummary() {
     el('p', { class: 'hint', text: [g.line.owner || '명의 미입력', g.sub.carrier, g.sub.title, g.sub.status === 'ended' ? '가입 종료' : null].filter(Boolean).join(' · ') }),
     el('ul', { class: 'pays' }, ...g.items.map((p) => {
       const cb = el('input', { type: 'checkbox', checked: p.status === 'done', 'aria-label': `${p.label} 받음` });
-      cb.addEventListener('change', async () => { Object.assign(p, cb.checked ? markReceived(p, { full: true, date: todayStr() }) : markReceived(p, {})); await save(); refreshAll(); });
+      cb.addEventListener('change', () => receiveChange(p, cb.checked ? markReceived(p, { full: true, date: todayStr() }) : markReceived(p, {}), refreshAll));
       const late = p.status !== 'done' && p.status !== 'skip' && p.ym < nowYm;
       return el('li', { class: `pay ${p.status}` },
         el('label', { class: 'payl' }, cb, el('span', { text: `${p.kind ? `${p.kind} · ` : ''}${p.label}` })),

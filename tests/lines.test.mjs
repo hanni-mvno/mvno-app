@@ -181,3 +181,21 @@ test('갈아탈 시점: 그달 이득이 기준 밑으로 떨어지기 전 달�
   assert.equal(switchPlan({ id: 's', activationDate: '', fee: 1 }, ps, {}).reason, '개통일 모름');
   assert.equal(switchPlan({ ...sub, fee: null }, ps, {}).reason, '월 요금 모름');
 });
+
+test('옮길 준비(moveReady): 기준 이상 마지막 달 혜택을 다 받으면 ready, 일부 받음도 받은 것으로, 안 받음 줄은 셈에서 뺌', async () => {
+  const { moveReady } = await import('../lib/lines.mjs');
+  const sub = { id: 's', lineId: 'l', activationDate: '2026-10-05', fee: 2000, status: 'active' };
+  const pay = (ym, amount, status = 'pending') => ({ id: ym, subId: 's', ym, amount, unit: '원', status, received: status === 'done' ? amount : 0 });
+  // 11·12월 3만, 1월 1만(이득 8천 < 기준 1.5만) → 12월까지 유지, 1월 이동
+  const ps = [pay('2026-11', 30000, 'done'), pay('2026-12', 30000), pay('2027-01', 10000)];
+  let r = moveReady(sub, ps, { threshold: 15000, today: '2026-12-21' });
+  assert.equal(r.untilYm, '2026-12');
+  assert.equal(r.moveYm, '2027-01');
+  assert.equal(r.ready, false);
+  ps[1].status = 'done'; ps[1].received = 30000;
+  r = moveReady(sub, ps, { threshold: 15000, today: '2026-12-21' });
+  assert.equal(r.ready, true);
+  assert.equal(r.lostAfter, 10000);
+  ps[1].status = 'skip';
+  assert.equal(moveReady({ ...sub, status: 'ended' }, ps, { today: '2026-12-21' }), null);
+});
