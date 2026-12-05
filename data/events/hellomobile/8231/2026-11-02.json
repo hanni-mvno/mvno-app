@@ -581,6 +581,203 @@
    ]
   },
   "version": "official-read-1",
-  "ai": null
+  "ai": {
+   "state": "ai",
+   "version": "read-3",
+   "model": "gemini-3.8-flash",
+   "at": "2026-12-05T10:07:03.938Z",
+   "input": {
+    "lines": 215,
+    "images": 0,
+    "mode": "sliced"
+   },
+   "plans": [
+    {
+     "name": "현대홈쇼핑 유심 7GB",
+     "fee": null,
+     "feeNote": null
+    },
+    {
+     "name": "현대홈쇼핑 데이터 더주는 유심 7GB",
+     "fee": null,
+     "feeNote": null
+    },
+    {
+     "name": "현대홈쇼핑 유심 11GB",
+     "fee": null,
+     "feeNote": null
+    },
+    {
+     "name": "현대홈쇼핑 유심 100GB",
+     "fee": null,
+     "feeNote": null
+    },
+    {
+     "name": "현대홈쇼핑 유심 1GB",
+     "fee": null,
+     "feeNote": null
+    }
+   ],
+   "benefits": [
+    {
+     "name": "네이버페이 5만원",
+     "medium": "네이버페이",
+     "perMonth": 50000,
+     "months": 1,
+     "total": 50000,
+     "plans": [
+      "현대홈쇼핑 유심 7GB",
+      "현대홈쇼핑 데이터 더주는 유심 7GB",
+      "현대홈쇼핑 유심 11GB",
+      "현대홈쇼핑 유심 100GB",
+      "현대홈쇼핑 유심 1GB"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": "´27년 3월 23일경 (일시증정)",
+     "note": "기간 내 현대홈쇼핑 요금제 가입 개통 시 일시 증정"
+    },
+    {
+     "name": "Hmall 적립금",
+     "medium": "포인트",
+     "perMonth": 5000,
+     "months": 24,
+     "total": 120000,
+     "plans": [
+      "현대홈쇼핑 유심 7GB",
+      "현대홈쇼핑 데이터 더주는 유심 7GB",
+      "현대홈쇼핑 유심 11GB",
+      "현대홈쇼핑 유심 100GB",
+      "현대홈쇼핑 유심 1GB"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": "요금제 개통 익월 부터 매월 22일",
+     "note": "현대홈쇼핑 회원계정으로 매월 5,000원 적립금 제공 (최대 24개월)"
+    },
+    {
+     "name": "hmall 할인쿠폰",
+     "medium": "쿠폰",
+     "perMonth": 5000,
+     "months": 24,
+     "total": 120000,
+     "plans": [
+      "현대홈쇼핑 유심 7GB",
+      "현대홈쇼핑 데이터 더주는 유심 7GB",
+      "현대홈쇼핑 유심 11GB",
+      "현대홈쇼핑 유심 100GB",
+      "현대홈쇼핑 유심 1GB"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": "요금제 개통 익월 부터 매월 22일",
+     "note": "5만원 이상 구매시 사용 가능 (최대 24개월)"
+    },
+    {
+     "name": "hamll 할인쿠폰",
+     "medium": "쿠폰",
+     "perMonth": 10000,
+     "months": 24,
+     "total": 240000,
+     "plans": [
+      "현대홈쇼핑 유심 7GB",
+      "현대홈쇼핑 데이터 더주는 유심 7GB",
+      "현대홈쇼핑 유심 11GB",
+      "현대홈쇼핑 유심 100GB",
+      "현대홈쇼핑 유심 1GB"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": "요금제 개통 익월 부터 매월 22일",
+     "note": "3만원 이상 구매시, TV방송상품 전용 (최대 24개월)"
+    },
+    {
+     "name": "네이버페이 18만원",
+     "medium": "네이버페이",
+     "perMonth": 30000,
+     "months": 6,
+     "total": 180000,
+     "plans": "all",
+     "friend": false,
+     "condition": "none",
+     "when": "27년 2월 23일 이후 매월 23일 발송",
+     "note": "15,900원 이상 요금제 개통 및 프로모션 코드 '셀프개통' 입력 후 셀프개통 완료 시 증정"
+    },
+    {
+     "name": "네이버페이 9만원 또는 CU 상품권 9만원 (택1)",
+     "medium": "네이버페이",
+     "perMonth": 15000,
+     "months": 6,
+     "total": 90000,
+     "plans": "all",
+     "friend": true,
+     "condition": "friend",
+     "when": "27년2월 부터 매월 23일",
+     "note": "5,000원 이상 요금제로 친추 가입 시 (1.5만원*6개월)"
+    },
+    {
+     "name": "네이버페이 1.2만원 또는 CU 상품권 1.2만원 (택1)",
+     "medium": "네이버페이",
+     "perMonth": 2000,
+     "months": 6,
+     "total": 12000,
+     "plans": "all",
+     "friend": true,
+     "condition": "friend",
+     "when": "27년 2월 부터 매월 23일",
+     "note": "5,000원 미만 요금제로 친추 가입 시 (2천원*6개월)"
+    },
+    {
+     "name": "프레딧 할인쿠폰 2만원",
+     "medium": "쿠폰",
+     "perMonth": 5000,
+     "months": 4,
+     "total": 20000,
+     "plans": "all",
+     "friend": false,
+     "condition": "none",
+     "when": "1개월차: 27년 1월 3주차 / 2~4개월차: 매월 3주차",
+     "note": "15,900원 미만 또는 28,820원 이상 요금제 개통 고객 대상 (2만원 이상 구매 시 사용 가능)"
+    },
+    {
+     "name": "야쿠르트 X.0 2개 무료교환쿠폰",
+     "medium": "쿠폰",
+     "perMonth": null,
+     "months": 1,
+     "total": null,
+     "plans": "all",
+     "friend": false,
+     "condition": "none",
+     "when": "1개월차에 지급",
+     "note": "15,900원 미만 또는 28,820원 이상 요금제 개통 고객 대상"
+    },
+    {
+     "name": "휴대폰 지원금 쿠폰 10만원 (네이버페이)",
+     "medium": "네이버페이",
+     "perMonth": 100000,
+     "months": 1,
+     "total": 100000,
+     "plans": "all",
+     "friend": false,
+     "condition": "phone",
+     "when": "휴대폰 개통 완료 익월 일시 지급",
+     "note": "유심/eSIM 개통 익월 쿠폰 발행 후 3개월 내 휴대폰 기기변경 개통 시 지급"
+    },
+    {
+     "name": "eSIM 비용 면제",
+     "medium": "요금할인",
+     "perMonth": 2750,
+     "months": 1,
+     "total": 2750,
+     "plans": "all",
+     "friend": false,
+     "condition": "none",
+     "when": "최초 1회 비용 면제",
+     "note": "LG U+망 eSIM 개통 고객 대상"
+    }
+   ],
+   "notes": [],
+   "warnings": []
+  }
  }
 }

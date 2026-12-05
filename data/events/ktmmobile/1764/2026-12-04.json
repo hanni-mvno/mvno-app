@@ -370,6 +370,164 @@
    ]
   },
   "version": "official-read-1",
-  "ai": null
+  "ai": {
+   "state": "ai",
+   "version": "read-3",
+   "model": "gemini-3.8-flash",
+   "at": "2026-12-05T10:01:21.961Z",
+   "input": {
+    "lines": 123,
+    "images": 12,
+    "mode": "sliced"
+   },
+   "plans": [
+    {
+     "name": "5G 데이터 충분 3GB/200분",
+     "fee": 5400,
+     "feeNote": "5,400원 월 체감가 0원"
+    },
+    {
+     "name": "모두다 맘껏 안심 2.5GB+",
+     "fee": 6400,
+     "feeNote": "월 6,400원 월 체감가 0원*"
+    },
+    {
+     "name": "통화 맘껏 10GB",
+     "fee": 10400,
+     "feeNote": "월 10,400원 월 체감가 0원*"
+    },
+    {
+     "name": "5G 데이터 충분 20GB/200분",
+     "fee": 14400,
+     "feeNote": "14,400원 월 체감가 0원"
+    },
+    {
+     "name": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+     "fee": 18500,
+     "feeNote": "18,500원 월 체감가 0원"
+    },
+    {
+     "name": "5G 통화 맘껏 30GB",
+     "fee": 17400,
+     "feeNote": "월 17,400원 월 체감가 0원*"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "M마켓 포인트쿠폰",
+     "medium": "네이버페이",
+     "perMonth": 25000,
+     "months": 6,
+     "total": 150000,
+     "plans": [
+      "5G 데이터 충분 3GB/200분",
+      "모두다 맘껏 안심 2.5GB+"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": "이벤트코드 ‘보너스’ 입력 및 셀프개통 시"
+    },
+    {
+     "name": "M마켓 포인트쿠폰",
+     "medium": "네이버페이",
+     "perMonth": 30000,
+     "months": 6,
+     "total": 180000,
+     "plans": [
+      "통화 맘껏 10GB"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": "이벤트코드 ‘보너스’ 입력 및 셀프개통 시"
+    },
+    {
+     "name": "M마켓 포인트쿠폰",
+     "medium": "네이버페이",
+     "perMonth": 35000,
+     "months": 6,
+     "total": 210000,
+     "plans": [
+      "5G 데이터 충분 20GB/200분",
+      "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": "이벤트코드 ‘보너스’ 입력 및 셀프개통 시"
+    },
+    {
+     "name": "M마켓 포인트쿠폰",
+     "medium": "네이버페이",
+     "perMonth": 40000,
+     "months": 6,
+     "total": 240000,
+     "plans": [
+      "5G 통화 맘껏 30GB"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": "27년 2월부터 7월까지 매월 지급",
+     "note": "이벤트코드 ‘보너스’ 입력 및 셀프개통 시"
+    },
+    {
+     "name": "바로배송/바로유심 혜택 (3대마트 + 네이버페이)",
+     "medium": "네이버페이",
+     "perMonth": null,
+     "months": null,
+     "total": 20000,
+     "plans": "all",
+     "friend": false,
+     "condition": "none",
+     "when": "27년 4월 10,000원, 27년 7월 10,000원",
+     "note": "바로배송유심(퀵)/편의점 바로유심으로 가입 시"
+    },
+    {
+     "name": "네이버페이 매월 5천원 쿠폰",
+     "medium": "네이버페이",
+     "perMonth": 5000,
+     "months": null,
+     "total": null,
+     "plans": [
+      "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
+    },
+    {
+     "name": "데이터 추가제공 10GB",
+     "medium": "현물",
+     "perMonth": null,
+     "months": 24,
+     "total": null,
+     "plans": [
+      "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": "24개월간 제공"
+    },
+    {
+     "name": "5GB 데이터 추가 (아무나SOLO결합)",
+     "medium": "현물",
+     "perMonth": null,
+     "months": null,
+     "total": null,
+     "plans": [
+      "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
+     ],
+     "friend": false,
+     "condition": "bundle",
+     "when": null,
+     "note": "아무나SOLO결합 시"
+    }
+   ],
+   "notes": [],
+   "warnings": []
+  }
  }
 }

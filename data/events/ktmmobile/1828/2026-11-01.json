@@ -214,6 +214,41 @@
    ]
   },
   "version": "official-read-1",
-  "ai": null
+  "ai": {
+   "state": "ai",
+   "version": "read-3",
+   "model": "gemini-3.8-flash",
+   "at": "2026-12-05T10:04:06.781Z",
+   "input": {
+    "lines": 16,
+    "images": 6,
+    "mode": "sliced"
+   },
+   "plans": [
+    {
+     "name": "22GB+ 맘껏 요금제",
+     "fee": 18500,
+     "feeNote": "월 18,500원 (실 체감가 월 13,500원)"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "매달 5천원 쿠폰",
+     "medium": "네이버페이",
+     "perMonth": 5000,
+     "months": null,
+     "total": null,
+     "plans": [
+      "22GB+ 맘껏 요금제"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": "생활(다이소)·로켓(쿠팡)·쇼핑(네이버페이)·뷰티(올리브영) 혜택 중 택1"
+    }
+   ],
+   "notes": [],
+   "warnings": []
+  }
  }
 }
