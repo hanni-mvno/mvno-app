@@ -1,6 +1,7 @@
 // 회선 탭(B-1): 회선 등록 → 가입 기록(행사·요금제·개통일) → 월별 수령 체크.
 // 자료는 폰 저장소('lines'·'subs'·'payouts')에만. 백업 파일에는 들어간다(app.js backupJson).
 import { Store } from './store.mjs';
+import { buildIcs, payDate } from '../lib/ics.mjs';
 import { $, el, toast, modal } from './shell.mjs';
 import { mergeLines, regenPayouts, switchPlan, moveReady, todoItems } from '../lib/lines.mjs';
 import { NETWORKS, MVNO_BY_NETWORK, formatPhone, makeLine, ownersOf, newId, toPayouts, markReceived, sumByUnit, lineStatus, groupByMonth, monthView, shiftYm } from '../lib/lines.mjs';
@@ -364,6 +365,31 @@ function switchDetail(sub) {
       el('p', { class: 'hint', text: `그달 이득(받는 혜택 − 요금)이 기준 ${won(thr)}원 이상인 동안 유지하는 것으로 계산합니다(설정의 '최소 기준'). 원·포인트(1P=1원)만 셈. 받은 줄은 받은 금액, '안 받음' 줄은 뺌. 요금은 가입 기록의 월 요금 하나로 계산(할인 기간 뒤 요금이 오르면 가입 고치기에서 바꿔 주세요).` }),
       ...r.warnings.map((w) => el('p', { class: 'hint warn', text: `⚠ ${w}` })))];
 }
+/** 조회 탭 고르기(명의자·회선)에 맞춰 앞으로 6개월 지급 예정·번호이동 달 → .ics 내려받기 */
+function exportIcs() {
+  const S2 = L.sum;
+  const nowYm = todayStr().slice(0, 7);
+  const endYm = shiftYm(nowYm, 6);
+  const opt = { threshold: thresholdOf(), today: todayStr() };
+  const lines = L.lines.filter((l) => (!S2.owner || (S2.owner === '(미입력)' ? !l.owner : l.owner === S2.owner)) && (!S2.lineId || l.id === S2.lineId));
+  const ev = [];
+  for (const l of lines) {
+    const tag = `${l.alias || `…${String(l.number).slice(-4)}`}`;
+    for (const sub of L.subs.filter((s) => s.lineId === l.id && s.status !== 'ended')) {
+      for (const p of L.payouts.filter((x) => x.subId === sub.id && x.ym && x.ym >= nowYm && x.ym <= endYm && x.status !== 'skip' && x.status !== 'done')) {
+        const d = payDate(p.ym, p.whenRaw);
+        ev.push({ uid: `pay-${p.id}`, date: d.date, title: `[혜택] ${tag} ${sub.carrier || ''} ${p.label} ${p.amount !== null && p.amount !== undefined ? `${won(p.amount)}${p.unit ?? ''}` : ''}`.replace(/\s+/g, ' ').trim(),
+          desc: [d.dayKnown ? null : '날짜 모름 — 그달 1일에 넣음', p.whenRaw ? `지급 시기: ${p.whenRaw}` : null, '받으면 앱에서 받음 체크(기준 미만 달 직전이면 옮길 곳 알림)'].filter(Boolean).join('\n') });
+      }
+      const r = switchPlan(sub, L.payouts, opt);
+      if (r.ok && r.status !== 'done' && r.moveYm >= nowYm && r.moveYm <= endYm) ev.push({ uid: `move-${sub.id}-${r.moveYm}`, date: `${r.moveYm}-01`, title: `[번호이동] ${tag} ${sub.carrier || ''} — 이번 달 옮길 곳 찾기`.replace(/\s+/g, ' '), desc: `${ymLabel(r.untilYm)} 혜택까지 받고 이동(그 뒤 혜택은 그달 이득이 기준 ${won(opt.threshold)}원 미만)` });
+    }
+  }
+  if (!ev.length) { toast('내보낼 일정이 없습니다(앞으로 6개월 지급 예정·번호이동 없음)'); return; }
+  const a = el('a', { href: URL.createObjectURL(new Blob([buildIcs(ev)], { type: 'text/calendar' })), download: `알뜰폰_일정_${todayStr()}_클로드.ics` });
+  document.body.append(a); a.click(); a.remove();
+  toast(`일정 ${ev.length}개를 캘린더 파일로 만들었습니다 — 파일을 열어 캘린더에 추가하세요`);
+}
 const TODO_BADGE = { overdue: ['warnb', '확인 안 됨'], move: ['warnb', '번호이동'], pack: ['warnb', '쿠폰팩 고르기'], due: ['', '이번 달'], soon: ['gray', '다음 달'] };
 function renderTodo(S2) {
   const lines = L.lines.filter((l) => (!S2.owner || (S2.owner === '(미입력)' ? !l.owner : l.owner === S2.owner)) && (!S2.lineId || l.id === S2.lineId));
@@ -492,6 +518,7 @@ export function linesForWait() {
 
 export function initLines({ onSwitch, onPickEvent = () => {}, onSubCreated = () => {}, onRegen, getThreshold }) {
   switchHook = onSwitch;
+  $('icsBtn')?.addEventListener('click', exportIcs);
   if (onRegen) regenHook = onRegen;
   if (getThreshold) thresholdOf = getThreshold;
   pickHook = onPickEvent;
