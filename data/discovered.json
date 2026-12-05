@@ -1,6 +1,6 @@
 {
  "version": 1,
- "checkedAt": "2026-12-05T11:06:30.364Z",
+ "checkedAt": "2026-12-05T22:56:08.317Z",
  "sources": [
   {
    "slug": "hellomobile",
@@ -9,7 +9,7 @@
    "listed": 12,
    "notInSsalmuk": 11,
    "windowDays": 30,
-   "at": "2026-12-05T11:06:20.774Z"
+   "at": "2026-12-05T22:55:59.231Z"
   },
   {
    "slug": "sk7mobile",
@@ -18,7 +18,7 @@
    "listed": 24,
    "notInSsalmuk": 20,
    "windowDays": 30,
-   "at": "2026-12-05T11:06:25.776Z"
+   "at": "2026-12-05T22:56:03.984Z"
   },
   {
    "slug": "umobile",
@@ -27,7 +27,7 @@
    "listed": 33,
    "notInSsalmuk": 8,
    "windowDays": 30,
-   "at": "2026-12-05T11:06:30.358Z"
+   "at": "2026-12-05T22:56:08.309Z"
   }
  ],
  "items": [
@@ -226,7 +226,120 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-05T10:07:45.064Z",
+     "input": {
+      "lines": 135,
+      "images": 4,
+      "mode": "sliced"
+     },
+     "plans": [
+      {
+       "name": "월 데이터 17GB",
+       "fee": 22900,
+       "feeNote": "평생 동일가격 월 22,900원"
+      },
+      {
+       "name": "월 데이터 11GB",
+       "fee": 33290,
+       "feeNote": "평생 동일가격 월 33,290원"
+      },
+      {
+       "name": "월 데이터 10GB",
+       "fee": 18500,
+       "feeNote": "평생 동일가격 월 18,500원"
+      },
+      {
+       "name": "월 데이터 500MB",
+       "fee": 1900,
+       "feeNote": "평생 동일가격 월 1,900원"
+      }
+     ],
+     "benefits": [
+      {
+       "name": "네이버페이 18만원(3만원*6개월 증정)",
+       "medium": "네이버페이",
+       "perMonth": 30000,
+       "months": 6,
+       "total": 180000,
+       "plans": [
+        "월 데이터 17GB",
+        "월 데이터 11GB",
+        "월 데이터 10GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "27년 2월 23일 이후 매월 23일 발송",
+       "note": "15,900원 이상 요금제 개통 시 신청서 내 프로모션 코드 '셀프개통' 입력 후 셀프개통 완료 (혜택형 6종 제외)"
+      },
+      {
+       "name": "네이버페이 9만원 또는 CU 상품권 9만원 (택1)",
+       "medium": "네이버페이",
+       "perMonth": 15000,
+       "months": 6,
+       "total": 90000,
+       "plans": [
+        "월 데이터 17GB",
+        "월 데이터 11GB",
+        "월 데이터 10GB"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": "27년 2월 부터 매월 23일",
+       "note": "5,000원 이상 요금제로 친구추천 가입 시 1.5만원*6개월 지급 (혜택형 6종 제외)"
+      },
+      {
+       "name": "네이버페이 1.2만원 또는 CU 상품권 1.2만원 (택1)",
+       "medium": "네이버페이",
+       "perMonth": 2000,
+       "months": 6,
+       "total": 12000,
+       "plans": [
+        "월 데이터 500MB"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": "27년 2월 부터 매월 23일",
+       "note": "5,000원 미만 요금제로 친구추천 가입 시 2천원*6개월 지급 (혜택형 6종 제외)"
+      },
+      {
+       "name": "매월 추가 데이터 10GB",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "월 데이터 17GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "가입월 익월 5영업일 이내",
+       "note": "외국인 전용 요금제(데이터 속도 걱정없는 유심 7GB) 가입 시 24개월간 제공"
+      },
+      {
+       "name": "친구추천 추가 데이터 5GB",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "월 데이터 17GB"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": "1회차: 개통일 익일, 2~24개월차: 매월 1일 지급",
+       "note": "친구추천 링크 가입 시 24개월간 제공"
+      }
+     ],
+     "notes": [
+      "공식 텍스트의 외국인 전용 요금제 '데이터 속도 걱정없는 유심 7GB'는 이미지상의 기본 7GB + 추가 10GB로 구성된 '월 데이터 17GB' 요금제로 표기되어 있습니다.",
+      "추천인 전용 사은품(신세계상품권, 가습기 등)은 가입자(피추천인) 혜택이 아니므로 제외하였습니다."
+     ],
+     "warnings": []
+    }
    },
    "readLines": [
     "외국인 전용 요금제 가입시 매월 추가 데이터 10GB를 드려요",
@@ -1093,7 +1206,185 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-05T22:56:46.525Z",
+     "input": {
+      "lines": 215,
+      "images": 5,
+      "mode": "sliced"
+     },
+     "plans": [
+      {
+       "name": "현대홈쇼핑 유심 1GB",
+       "fee": 11700,
+       "feeNote": "월 11,700원 (*7개월 후 15,750원)"
+      },
+      {
+       "name": "현대홈쇼핑 유심 7GB",
+       "fee": 20100,
+       "feeNote": "월 20,100원"
+      },
+      {
+       "name": "현대홈쇼핑 데이터 더주는 유심 7GB",
+       "fee": 21600,
+       "feeNote": "월 21,600원"
+      },
+      {
+       "name": "현대홈쇼핑 유심 11GB",
+       "fee": 37190,
+       "feeNote": "월 37,190원"
+      },
+      {
+       "name": "현대홈쇼핑 유심 100GB",
+       "fee": 42400,
+       "feeNote": "월 42,400원"
+      }
+     ],
+     "benefits": [
+      {
+       "name": "현대홈쇼핑 추가혜택 네이버페이 5만원",
+       "medium": "네이버페이",
+       "perMonth": 50000,
+       "months": 1,
+       "total": 50000,
+       "plans": [
+        "현대홈쇼핑 유심 1GB",
+        "현대홈쇼핑 유심 7GB",
+        "현대홈쇼핑 데이터 더주는 유심 7GB",
+        "현대홈쇼핑 유심 11GB",
+        "현대홈쇼핑 유심 100GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "´27년 3월 23일경 (일시증정)",
+       "note": "기간 내 대상 현대홈쇼핑 요금제로 개통 시 지급 (번호이동/신규가입 한정)"
+      },
+      {
+       "name": "Hmall 적립금",
+       "medium": "포인트",
+       "perMonth": 5000,
+       "months": 24,
+       "total": 120000,
+       "plans": [
+        "현대홈쇼핑 유심 1GB",
+        "현대홈쇼핑 유심 7GB",
+        "현대홈쇼핑 데이터 더주는 유심 7GB",
+        "현대홈쇼핑 유심 11GB",
+        "현대홈쇼핑 유심 100GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "요금제 개통 익월 부터 매월 22일",
+       "note": "현대홈쇼핑(Hmall) 회원계정 보유 시 24개월간 매월 지급"
+      },
+      {
+       "name": "hmall 할인쿠폰",
+       "medium": "쿠폰",
+       "perMonth": 5000,
+       "months": 24,
+       "total": 120000,
+       "plans": [
+        "현대홈쇼핑 유심 1GB",
+        "현대홈쇼핑 유심 7GB",
+        "현대홈쇼핑 데이터 더주는 유심 7GB",
+        "현대홈쇼핑 유심 11GB",
+        "현대홈쇼핑 유심 100GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "요금제 개통 익월 부터 매월 22일",
+       "note": "5만원 이상 구매시 사용 가능, 24개월간 매월 지급"
+      },
+      {
+       "name": "hmall 할인쿠폰 (TV방송상품 전용)",
+       "medium": "쿠폰",
+       "perMonth": 10000,
+       "months": 24,
+       "total": 240000,
+       "plans": [
+        "현대홈쇼핑 유심 1GB",
+        "현대홈쇼핑 유심 7GB",
+        "현대홈쇼핑 데이터 더주는 유심 7GB",
+        "현대홈쇼핑 유심 11GB",
+        "현대홈쇼핑 유심 100GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "요금제 개통 익월 부터 매월 22일",
+       "note": "3만원 이상 구매시, TV방송상품 전용, 24개월간 매월 지급"
+      },
+      {
+       "name": "네이버페이 18만원 (코드입력 혜택)",
+       "medium": "네이버페이",
+       "perMonth": 30000,
+       "months": 6,
+       "total": 180000,
+       "plans": [
+        "현대홈쇼핑 유심 7GB",
+        "현대홈쇼핑 데이터 더주는 유심 7GB",
+        "현대홈쇼핑 유심 11GB",
+        "현대홈쇼핑 유심 100GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "27년 2월 23일 이후 매월 23일 발송",
+       "note": "15,900원 이상 요금제 개통 및 가입 시 프로모션 코드 '셀프개통' 입력 후 셀프개통 완료 시"
+      },
+      {
+       "name": "친구추천 피추천인 사은품 (네이버페이 9만원 또는 CU 상품권 9만원 택1)",
+       "medium": "네이버페이",
+       "perMonth": 15000,
+       "months": 6,
+       "total": 90000,
+       "plans": [
+        "현대홈쇼핑 유심 1GB",
+        "현대홈쇼핑 유심 7GB",
+        "현대홈쇼핑 데이터 더주는 유심 7GB",
+        "현대홈쇼핑 유심 11GB",
+        "현대홈쇼핑 유심 100GB"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": "27년 2월 부터 매월 23일",
+       "note": "친구추천 링크를 통해 5,000원 이상 요금제 개통 시 1.5만원씩 6개월간 지급"
+      },
+      {
+       "name": "휴대폰 지원금 쿠폰 10만원",
+       "medium": "네이버페이",
+       "perMonth": 100000,
+       "months": 1,
+       "total": 100000,
+       "plans": [
+        "현대홈쇼핑 유심 1GB",
+        "현대홈쇼핑 유심 7GB",
+        "현대홈쇼핑 데이터 더주는 유심 7GB",
+        "현대홈쇼핑 유심 11GB",
+        "현대홈쇼핑 유심 100GB"
+       ],
+       "friend": false,
+       "condition": "phone",
+       "when": "휴대폰 개통 완료 익월",
+       "note": "유심/eSIM 개통 후 3개월 내 직영몰에서 쿠폰 코드 입력하여 휴대폰 개통 완료 시 일시 지급"
+      },
+      {
+       "name": "eSIM 비용 면제",
+       "medium": "요금할인",
+       "perMonth": 2750,
+       "months": 1,
+       "total": 2750,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "이벤트 기간 내 eSIM을 LG U+망으로 가입 신청 및 개통 완료 시 최초 1회 면제"
+      }
+     ],
+     "notes": [],
+     "warnings": []
+    }
    },
    "readLines": [
     "기간 내 현대홈쇼핑 요금제 가입 시 네이버페이 5만원을 추가로 증정합니다.",
@@ -1782,7 +2073,7 @@
       },
       {
        "name": "쿠폰팩 요금제 혜택",
-       "medium": "쿠폰",
+       "medium": "쿠폰팩",
        "perMonth": null,
        "months": null,
        "total": 120000,
@@ -2331,7 +2622,7 @@
       },
       {
        "name": "쿠폰팩 (매월 5천원)",
-       "medium": "쿠폰",
+       "medium": "쿠폰팩",
        "perMonth": 5000,
        "months": 24,
        "total": 120000,
@@ -3206,7 +3497,7 @@
      "benefits": [
       {
        "name": "쿠폰팩 매월 5천원(네이버페이/이마트/배달의민족/올리브영/CU/다이소/해피콘/뚜레쥬르 매월 택1)",
-       "medium": "네이버페이",
+       "medium": "쿠폰팩",
        "perMonth": 5000,
        "months": 24,
        "total": 120000,
@@ -4486,7 +4777,174 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-05T22:57:11.488Z",
+     "input": {
+      "lines": 82,
+      "images": 3,
+      "mode": "sliced"
+     },
+     "plans": [
+      {
+       "name": "[혜택형] 5G 유심 중간요금제 95GB",
+       "fee": 44000,
+       "feeNote": "기본 요금 월 44,000원, Npay 혜택(x24개월) - 월 15,000원, 체감가 월 29,000원"
+      },
+      {
+       "name": "[혜택형] 5G 유심 중간요금제 125GB",
+       "fee": 43000,
+       "feeNote": "기본 요금 월 43,000원, Npay 혜택(x24개월) - 월 15,000원, 체감가 월 28,000원"
+      },
+      {
+       "name": "[혜택형] 5G 스탠다드 유심 150GB",
+       "fee": 49900,
+       "feeNote": "기본 요금 월 49,900원, Npay 혜택(x24개월) - 월 15,000원, 체감가 월 34,900원"
+      },
+      {
+       "name": "[혜택형] 5G 중간요금제 95GB",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[혜택형] 5G 중간요금제 125GB",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[혜택형] 5G 스탠다드 150GB",
+       "fee": 69000,
+       "feeNote": "월 요금 69,000원"
+      },
+      {
+       "name": "[혜택형] The 착한 데이터 유심 11GB",
+       "fee": 37990,
+       "feeNote": "기본 요금 월 37,990원, Npay 혜택(x24개월) - 월 10,000원, 체감가 월 27,990원"
+      },
+      {
+       "name": "[혜택형] DATA 걱정없는 유심 100GB",
+       "fee": 38200,
+       "feeNote": "기본 요금 월 38,200원, Npay 혜택(x24개월) - 월 10,000원, 체감가 월 28,200원"
+      },
+      {
+       "name": "[혜택형] DATA 걱정없는 유심 일5GB",
+       "fee": 38990,
+       "feeNote": "기본 요금 월 38,990원, Npay 혜택(x24개월) - 월 10,000원, 체감가 월 28,990원"
+      },
+      {
+       "name": "[혜택형] The 착한 데이터 11GB",
+       "fee": 55000,
+       "feeNote": "월 요금 55,000원"
+      },
+      {
+       "name": "[혜택형] 데이터 걱정없는 일5GB",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[혜택형] DATA 걱정없는 100GB",
+       "fee": null,
+       "feeNote": null
+      }
+     ],
+     "benefits": [
+      {
+       "name": "Npay(네이버페이) 36만원",
+       "medium": "네이버페이",
+       "perMonth": 15000,
+       "months": 24,
+       "total": 360000,
+       "plans": [
+        "[혜택형] 5G 중간요금제 95GB",
+        "[혜택형] 5G 중간요금제 125GB",
+        "[혜택형] 5G 스탠다드 150GB",
+        "[혜택형] 5G 유심 중간요금제 95GB",
+        "[혜택형] 5G 유심 중간요금제 125GB",
+        "[혜택형] 5G 스탠다드 유심 150GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "1회차 : 12월 23일, 2~24회차 : 매월 23일",
+       "note": "매월 1.5만원씩 24개월간 지급"
+      },
+      {
+       "name": "Npay(네이버페이) 24만원",
+       "medium": "네이버페이",
+       "perMonth": 10000,
+       "months": 24,
+       "total": 240000,
+       "plans": [
+        "[혜택형] The 착한 데이터 유심 11GB",
+        "[혜택형] DATA 걱정없는 유심 일5GB",
+        "[혜택형] DATA 걱정없는 유심 100GB",
+        "[혜택형] The 착한 데이터 11GB",
+        "[혜택형] 데이터 걱정없는 일5GB",
+        "[혜택형] DATA 걱정없는 100GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "1회차 : 12월 23일, 2~24회차 : 매월 23일",
+       "note": "매월 1만원씩 24개월간 지급"
+      },
+      {
+       "name": "매월 추가 20GB",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "[혜택형] The 착한 데이터 유심 11GB",
+        "[혜택형] DATA 걱정없는 유심 일5GB",
+        "[혜택형] DATA 걱정없는 유심 100GB",
+        "[혜택형] 5G 유심 중간요금제 125GB",
+        "[혜택형] 5G 스탠다드 유심 150GB",
+        "[혜택형] The 착한 데이터 11GB",
+        "[혜택형] 데이터 걱정없는 일5GB",
+        "[혜택형] DATA 걱정없는 100GB",
+        "[혜택형] 5G 중간요금제 125GB",
+        "[혜택형] 5G 스탠다드 150GB"
+       ],
+       "friend": false,
+       "condition": "other",
+       "when": "1회차 : 결합일 익일 지급, 2~24회차 : 매월 1일 지급",
+       "note": "개통 후 하단 링크를 통해 헬로모바일 결합신청 완료 시 24개월간 증정"
+      },
+      {
+       "name": "매월 추가 10GB",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "[혜택형] 5G 유심 중간요금제 95GB",
+        "[혜택형] 5G 중간요금제 95GB"
+       ],
+       "friend": false,
+       "condition": "other",
+       "when": "1회차 : 결합일 익일 지급, 2~24회차 : 매월 1일 지급",
+       "note": "개통 후 하단 링크를 통해 헬로모바일 결합신청 완료 시 24개월간 증정"
+      },
+      {
+       "name": "휴대폰 지원금 쿠폰 10만원 (네이버페이)",
+       "medium": "네이버페이",
+       "perMonth": null,
+       "months": 1,
+       "total": 100000,
+       "plans": "all",
+       "friend": false,
+       "condition": "phone",
+       "when": "유심/eSIM 가입 익월 휴대폰 지원금 쿠폰 발행(12/23), 3개월 내 쿠폰 코드 입력 후 휴대폰 개통 완료 시 익월 일시 지급",
+       "note": "헬로모바일 직영몰 유심/eSIM 가입 후 3개월 내 직영몰에서 기기변경 온라인 가입 시 쿠폰 코드 입력"
+      }
+     ],
+     "notes": [
+      "단말 결합 이미지의 '150GB + 5Mbps 무제한' 요금제는 텍스트 대상 요금제의 '[혜택형] 5G 스탠다드 150GB'(월 요금 69,000원)에 해당합니다.",
+      "단말 결합 이미지의 '11GB + 일 2GB + 3Mbps 무제한' 요금제는 텍스트 대상 요금제의 '[혜택형] The 착한 데이터 11GB'(월 요금 55,000원)에 해당합니다."
+     ],
+     "warnings": []
+    }
    },
    "readLines": [
     "Npay 주는 혜택형 요금제 가입 시 최대 36만원1.5만원 X 24개월) 네이버페이 혜택을 드립니다.",
@@ -8678,8 +9136,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
-    "triedAt": "2026-12-04T23:05:55.397Z",
-    "readAt": "2026-12-04T23:05:55.397Z",
+    "triedAt": "2026-12-05T22:56:23.341Z",
+    "readAt": "2026-12-05T22:56:23.341Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-08",
@@ -8815,8 +9273,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12713",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12713",
-    "triedAt": "2026-12-04T23:06:00.220Z",
-    "readAt": "2026-12-04T23:06:00.220Z",
+    "triedAt": "2026-12-05T22:56:28.224Z",
+    "readAt": "2026-12-05T22:56:28.224Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-08",
@@ -8946,8 +9404,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12503",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12503",
-    "triedAt": "2026-12-04T23:05:53.547Z",
-    "readAt": "2026-12-04T23:05:53.547Z",
+    "triedAt": "2026-12-05T22:56:18.475Z",
+    "readAt": "2026-12-05T22:56:18.475Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-08",
@@ -9077,8 +9535,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/10314",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/10314",
-    "triedAt": "2026-12-04T11:15:50.475Z",
-    "readAt": "2026-12-04T11:15:50.475Z",
+    "triedAt": "2026-12-05T22:56:08.319Z",
+    "readAt": "2026-12-05T22:56:08.319Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-08",
@@ -9235,8 +9693,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12419",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12419",
-    "triedAt": "2026-12-04T11:16:00.266Z",
-    "readAt": "2026-12-04T11:16:00.266Z",
+    "triedAt": "2026-12-05T22:56:14.226Z",
+    "readAt": "2026-12-05T22:56:14.226Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -9378,7 +9836,7 @@
     "lastError": "U+: 행사 제목(evnt_title_)을 찾지 못함",
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/11406",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/11406",
-    "triedAt": "2026-12-04T11:15:55.792Z",
+    "triedAt": "2026-12-05T22:56:10.062Z",
     "readAt": null,
     "editions": 0
    },
@@ -9399,8 +9857,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12422",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12422",
-    "triedAt": "2026-12-04T23:06:04.375Z",
-    "readAt": "2026-12-04T23:06:04.375Z",
+    "triedAt": "2026-12-05T22:56:32.302Z",
+    "readAt": "2026-12-05T22:56:32.302Z",
     "editions": 1,
     "currentStart": "2026-11-17",
     "currentEnd": "2026-11-17",
@@ -9482,7 +9940,7 @@
     "lastError": "U+: 유의사항(accordian-list)을 찾지 못함",
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12641",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12641",
-    "triedAt": "2026-12-04T23:06:09.242Z",
+    "triedAt": "2026-12-05T22:56:37.032Z",
     "readAt": null,
     "editions": 0
    },
