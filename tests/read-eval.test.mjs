@@ -46,3 +46,18 @@ test('정답도 총액을 모르는 줄(매월 쿠폰)은 합계 비교에서 �
   const worse = { plans: [{ name: 'A', fee: 1000 }], benefits: [{ name: '쿠폰', medium: '네이버페이', perMonth: 5000, months: null, total: null, plans: 'all', friend: false }, { name: 'P', medium: '포인트', perMonth: null, months: 2, total: null, plans: 'all', friend: false }] };
   assert.equal(compareRead(g, worse).plans[0].cashTotal.ok, false);
 });
+
+test('쌀먹 대조표: 요금제 이름이 달라도 맞추고, 요금·사은품 합계 일치 여부 표시', async () => {
+  const { crossCheck } = await import('../lib/interpret/read-eval.mjs');
+  const record = { summary: { rows: [
+    { name: '5G 15GB+ 300분', feeRaw: '16,900', giftTotalRaw: '140,000' },
+    { name: 'LTE 1GB+ 통화기본', feeRaw: '9,900', giftTotalRaw: '70,000' },
+  ] } };
+  const c = crossCheck(record, gold);
+  assert.equal(c.total, 2);
+  assert.equal(c.agree, 2);
+  assert.deepEqual(c.onlyAi, ['플러스알파 (7GB+/통화기본)']);
+  const wrong = crossCheck({ summary: { rows: [{ name: 'LTE 1GB+', feeRaw: '9,900', giftTotalRaw: '140,000' }] } }, gold);
+  assert.equal(wrong.rows[0].giftOk, false);
+  assert.equal(crossCheck(record, null), null);
+});

@@ -7,6 +7,7 @@ import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { DEFAULT_MODELS, isKeyShape, maskKey, keyKind, testConnection, testImageUrl, readEventImages } from './ai.mjs';
 import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES } from '../lib/interpret/reading.mjs';
 import { holdAll } from '../lib/interpret/hold.mjs';
+import { crossCheck } from '../lib/interpret/read-eval.mjs';
 import { loadLines, renderLines, renderSummary, initLines, openLineById, mergeLinesFrom, linesCount, startSubFromEvent, showLineDetail, lineDetailOpen, linesBackup, restoreLines } from './lines-ui.mjs';
 import { payoutsFromMatch, payoutsFromRead } from '../lib/lines.mjs';
 import { buildRecord } from '../collector/record.mjs';
@@ -76,7 +77,7 @@ function renderDiscovered() {
   $('discNote').textContent = notes.join(' · ');
   $('discList').replaceChildren(...v.items.map((e) => {
     const left = e.daysLeft === null ? '' : e.daysLeft <= 0 ? '오늘 마감' : `D-${e.daysLeft}`;
-    const rd = S.reads[newKeyOf(e)];
+    const rd = readOf(e);
     const tot = rd ? planTotals(rd.result) : null;
     const best = tot ? Math.max(...tot.map((t) => t.total)) : 0;
     let calc = null;
@@ -84,7 +85,7 @@ function renderDiscovered() {
     return el('li', { 'aria-current': String(newKeyOf(e) === S.newKey) }, el('button', { type: 'button', onclick: () => openNew(e, true) },
       el('div', { class: 't', text: e.title || `행사 ${e.extId}` }),
       el('div', { class: 's' },
-        rd ? el('span', { class: `badge ${rd.confirmedAt ? 'okb' : 'warnb'}`, text: rd.confirmedAt ? `✔ 판독 확인${best ? ` · 사은품 ${won(best)}원` : ''}` : `판독 확인 전${best ? ` · 사은품 ${won(best)}원?` : ''}` }) : null,
+        rd ? el('span', { class: `badge ${rd.confirmedAt ? 'okb' : 'warnb'}`, text: rd.confirmedAt ? `✔ 판독 확인${best ? ` · 사은품 ${won(best)}원` : ''}` : `${rd.source === 'server' ? 'AI 판독' : '판독'} 확인 전${best ? ` · 사은품 ${won(best)}원?` : ''}` }) : (e.official?.ai?.error ? el('span', { class: 'badge gray', text: 'AI 판독 실패' }) : null),
         calc ? el('span', { class: `badge ${calc.recommend.avg >= S.prefs.threshold ? 'okb' : 'gray'}`, text: `월 ${signed(calc.recommend.avg)}원 · ${calc.recommend.months}개월${rd.confirmedAt ? '' : '?'}`, title: `판독 값으로 계산(친구초대 제외, 가입월 일할). ${calc.name}, ${calc.recommend.untilYm}까지 유지 → ${calc.recommend.moveYm} 번호이동` }) : null,
         el('span', { class: 'badge', text: e.carrier }),
         el('span', { class: 'badge gray', text: '쌀먹에 없음' }),
@@ -97,6 +98,23 @@ function renderDiscovered() {
 
 // ── 새 행사 자세히 + 판독(F-3) ──
 const newKeyOf = (e) => `${e.slug}/${e.extId}/${e.startDate ?? ''}`;
+/** 서버 판독(수집 때 GitHub에서 Gemini로 읽은 결과, 확인 전) → 폰 판독과 같은 모양 */
+function serverReadOf(e) {
+  const ai = e?.official?.ai;
+  if (!ai?.plans?.length && !ai?.benefits?.length) return null;
+  return { key: newKeyOf(e), source: 'server', at: ai.at, model: ai.model, images: Array.from({ length: ai.input?.images ?? 0 }, () => ''), result: { version: ai.version, plans: ai.plans ?? [], benefits: ai.benefits ?? [], notes: ai.notes ?? [], warnings: ai.warnings ?? [] }, confirmedAt: null };
+}
+/** 이 행사에 쓸 판독: 폰에 저장된 것(직접 읽었거나 확인·개통일을 넣은 것) → 없으면 서버 판독.
+ *  폰에 저장된 서버 판독이 확인 전이고 서버에 더 새 판독이 있으면 새 것(개통일은 유지) */
+function readOf(e) {
+  const key = newKeyOf(e);
+  const mine = S.reads[key];
+  const srv = serverReadOf(e);
+  if (mine && mine.source === 'server' && !mine.confirmedAt && srv && srv.at > mine.at) { S.reads[key] = { ...srv, joinDate: mine.joinDate ?? null }; saveReads(); return S.reads[key]; }
+  return mine ?? srv;
+}
+/** 서버 판독에 확인·개통일을 넣으면 폰에 저장 */
+function keepRead(rd) { if (rd?.key && !S.reads[rd.key]) S.reads[rd.key] = rd; saveReads(); }
 function findNew(key) { return (S.discovered?.items ?? []).find((e) => newKeyOf(e) === key) ?? null; }
 function openNew(e, fromList = false) {
   S.newKey = newKeyOf(e);
@@ -129,18 +147,19 @@ async function renderNew() {
   const lines = e.readLines ?? [];
   $('ndLines').replaceChildren(...(lines.length ? lines : ['(아직 공식 페이지를 읽지 않음 — 다음 수집 때 채워짐)']).map((l) => el('li', { text: l })));
   const st = await aiState();
-  const rd = S.reads[S.newKey];
-  $('ndReadBadge').textContent = rd ? (rd.confirmedAt ? `✔ 확인 ${fmtTime(rd.confirmedAt)}` : '확인 전') : '판독 안 함';
+  const rd = readOf(e);
+  const srvErr = e.official?.ai?.error;
+  $('ndReadBadge').textContent = rd ? (rd.confirmedAt ? `✔ 확인 ${fmtTime(rd.confirmedAt)}` : rd.source === 'server' ? 'AI 판독 · 확인 전' : '확인 전') : '판독 안 함';
   $('ndReadBadge').className = `badge ${rd?.confirmedAt ? 'okb' : rd ? 'warnb' : 'gray'}`;
-  $('ndReadHint').textContent = st.key
-    ? `Gemini가 공식 이미지 ${imgs.length}장${found > imgs.length ? `(전체 ${found}장 중 앞 ${imgs.length}장)` : ''}과 공식 글자를 읽어 요금제·사은품 표를 만듭니다. 결과는 '확인 전'이며, 이미지와 맞춰 보고 '맞음'을 눌러 주세요. 보내는 것은 공개 이미지 주소와 공식 글자뿐입니다.`
-    : '설정에서 Gemini 키를 넣으면 공식 이미지를 읽어 요금제·사은품 표를 만들 수 있습니다. 키가 없으면 위 이미지 링크를 직접 열어 확인하세요.';
+  $('ndReadHint').textContent = rd?.source === 'server'
+    ? `수집 때 서버(GitHub)에서 Gemini가 공식 글자 전부와 이미지 ${rd.images.length}조각을 읽은 결과입니다. 아직 '확인 전'이니 공식 이미지와 맞춰 보고 '맞음'을 눌러 주세요.`
+    : rd ? '이 폰에서 읽은 결과입니다.'
+    : `아직 판독 전입니다 — 다음 수집(하루 두 번) 때 서버에서 자동으로 읽습니다.${srvErr ? ` (지난 서버 판독 실패: ${srvErr})` : ''}${st.key ? ' 급하면 폰에서 바로 읽을 수도 있습니다(정확도는 서버 판독보다 낮음).' : ''}`;
   const btns = [];
-  if (!st.key) btns.push(el('button', { type: 'button', class: 'btn ghost', text: '설정 열기', onclick: () => openSettings() }));
-  else btns.push(el('button', { type: 'button', class: `btn${rd ? ' ghost' : ''}`, id: 'ndReadBtn', text: rd ? '다시 읽기' : `AI로 요금제·사은품 읽기${imgs.length ? ` (이미지 ${imgs.length}장)` : ' (글자만)'}`, disabled: !imgs.length && !lines.length, onclick: () => runRead(e) }));
-  if (rd && !rd.confirmedAt) btns.push(el('button', { type: 'button', class: 'btn', text: '맞음(확인)', onclick: () => { rd.confirmedAt = new Date().toISOString(); saveReads(); renderNew(); renderDiscovered(); toast('판독을 확인으로 표시했습니다'); } }));
+  if (st.key) btns.push(el('button', { type: 'button', class: 'btn ghost', id: 'ndReadBtn', text: rd ? '폰에서 다시 읽기' : `폰에서 바로 읽기${imgs.length ? ` (이미지 ${imgs.length}장)` : ' (글자만)'}`, disabled: !imgs.length && !lines.length, onclick: () => runRead(e) }));
+  if (rd && !rd.confirmedAt) btns.push(el('button', { type: 'button', class: 'btn', text: '맞음(확인)', onclick: () => { rd.confirmedAt = new Date().toISOString(); keepRead(rd); renderNew(); renderDiscovered(); toast('판독을 확인으로 표시했습니다'); } }));
   if (rd?.confirmedAt) btns.push(el('button', { type: 'button', class: 'btn ghost', text: '확인 취소', onclick: () => { rd.confirmedAt = null; saveReads(); renderNew(); renderDiscovered(); } }));
-  if (rd) btns.push(el('button', { type: 'button', class: 'btn danger', text: '판독 지우기', onclick: () => modal('판독 지우기', '이 행사의 판독 결과를 폰에서 지웁니다.', [{ label: '취소' }, { label: '지우기', cls: 'danger', fn: () => { delete S.reads[S.newKey]; saveReads(); renderNew(); renderDiscovered(); } }]) }));
+  if (S.reads[S.newKey]) btns.push(el('button', { type: 'button', class: 'btn danger', text: rd?.source === 'server' ? '확인·개통일 지우기' : '판독 지우기', onclick: () => modal('폰 기록 지우기', rd?.source === 'server' ? '이 행사의 확인 표시·개통 예정일을 폰에서 지웁니다(서버 판독은 그대로 보입니다).' : '이 폰에서 읽은 판독 결과를 지웁니다(서버 판독이 있으면 그것이 보입니다).', [{ label: '취소' }, { label: '지우기', cls: 'danger', fn: () => { delete S.reads[S.newKey]; saveReads(); renderNew(); renderDiscovered(); } }]) }));
   $('ndReadBtns').replaceChildren(...btns);
   renderReadResult(rd);
 }
@@ -150,7 +169,7 @@ function holdSection(rd) {
   const thr = S.prefs.threshold;
   let calc;
   try { calc = holdAll(rd.result, { joinDate: join, threshold: thr }); } catch (err) { return el('p', { class: 'warn', text: `계산 실패: ${err.message}` }); }
-  const dateIn = el('input', { type: 'date', value: join, 'aria-label': '가입(개통) 예정일', onchange: (ev) => { const v = ev.target.value; if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return; rd.joinDate = v === todayStr() ? null : v; saveReads(); renderReadResult(rd); renderDiscovered(); } });
+  const dateIn = el('input', { type: 'date', value: join, 'aria-label': '가입(개통) 예정일', onchange: (ev) => { const v = ev.target.value; if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return; rd.joinDate = v === todayStr() ? null : v; keepRead(rd); renderReadResult(rd); renderDiscovered(); } });
   const th = (t) => el('th', { text: t });
   const td = (t, cls = '') => el('td', { text: t ?? '', class: cls });
   const ymK = (s) => `${Number(s.slice(2, 4))}년 ${Number(s.slice(5))}월`;
@@ -178,6 +197,7 @@ function holdSection(rd) {
     sum, monthly,
     ...warns.map((w) => el('p', { class: 'warn', text: `⚠ ${w}` })));
 }
+const COND_LABEL = { friend: '(친구초대) ', phone: '(휴대폰 구매 시) ', bundle: '(결합 시) ', other: '(별도 조건) ' };
 function renderReadResult(rd) {
   const box = $('ndResult');
   if (!rd) { box.replaceChildren(); return; }
@@ -186,15 +206,15 @@ function renderReadResult(rd) {
   const td = (t, cls = '') => el('td', { text: t ?? '', class: cls });
   const tot = planTotals(r);
   const planTab = el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
-    el('thead', {}, el('tr', {}, th('요금제'), th('월 요금'), th('사은품 합(친구초대 제외)'), th('네이버페이'), th('최대 지급 횟수'), th('친구초대'))),
-    el('tbody', {}, ...tot.map((t) => el('tr', {}, td(t.name), td(t.fee === null ? '?' : `${won(t.fee)}원`), td(`${won(t.total)}원${t.unknown ? ` (+금액 모름 ${t.unknown})` : ''}`), td(t.naverPay ? `${won(t.naverPay)}원` : '—'), td(t.maxMonths ? `${t.maxMonths}회` : '?'), td(t.friend ? `${won(t.friend)}원` : '—'))))));
+    el('thead', {}, el('tr', {}, th('요금제'), th('월 요금'), th('현금성 사은품 합'), th('네이버페이'), th('최대 지급 횟수'), th('친구초대'), th('조건부·쿠폰'))),
+    el('tbody', {}, ...tot.map((t) => el('tr', {}, td(t.name), td(t.fee === null ? '?' : `${won(t.fee)}원`), td(`${won(t.total)}원${t.unknown ? ` (+금액 모름 ${t.unknown})` : ''}`), td(t.naverPay ? `${won(t.naverPay)}원` : '—'), td(t.maxMonths ? `${t.maxMonths}회` : '?'), td(t.friend ? `${won(t.friend)}원` : '—'), td([t.conditional ? `조건부 ${won(t.conditional)}원` : '', t.coupon ? `쿠폰 ${won(t.coupon)}원` : ''].filter(Boolean).join(' · ') || '—'))))));
   const fmtPlans = (p) => (p === 'all' ? '전체' : p.join(', '));
   const benTab = el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
     el('thead', {}, el('tr', {}, th('사은품'), th('종류'), th('1회'), th('횟수'), th('총액'), th('대상'), th('지급 시기'))),
-    el('tbody', {}, ...r.benefits.map((b) => el('tr', { class: b.friend ? 'gray' : '' }, td(`${b.friend ? '(친구초대) ' : ''}${b.name}`), td(b.medium), td(b.perMonth === null ? '?' : won(b.perMonth)), td(b.months === null ? '?' : `${b.months}`), td(b.total === null ? '?' : won(b.total)), td(fmtPlans(b.plans)), td(b.when ?? ''))))));
+    el('tbody', {}, ...r.benefits.map((b) => el('tr', { class: b.friend || (b.condition && b.condition !== 'none') ? 'gray' : '' }, td(`${COND_LABEL[b.friend ? 'friend' : b.condition] ?? ''}${b.name}`), td(b.medium), td(b.perMonth === null ? '?' : won(b.perMonth)), td(b.months === null ? '?' : `${b.months}`), td(b.total === null ? '?' : won(b.total)), td(fmtPlans(b.plans)), td(b.when ?? ''))))));
   const feeNotes = r.plans.filter((p) => p.feeNote).map((p) => `${p.name}: ${p.feeNote}`);
   box.replaceChildren(
-    el('p', { class: 'hint', text: `${fmtTime(rd.at)} · ${rd.model} · 이미지 ${rd.images.length}장 판독. 현물·요금할인·친구초대는 합계에서 뺌.` }),
+    el('p', { class: 'hint', text: `${fmtTime(rd.at)} · ${rd.model} · ${rd.source === 'server' ? '서버 판독' : '폰 판독'} · 이미지 ${rd.images.length}${rd.source === 'server' ? '조각' : '장'}. 현금성 합계에서 뺀 것: 현물·요금할인·쿠폰, 친구초대·휴대폰 구매·결합 등 조건부.` }),
     planTab, benTab,
     holdSection(rd),
     ...feeNotes.map((t) => el('p', { class: 'hint', text: `요금 표기: ${t}` })),
@@ -212,7 +232,7 @@ async function runRead(e) {
     const prompt = buildReadPrompt({ carrier: e.carrier, title: e.title, startDate: e.startDate, endDate: e.endDate, lines: e.readLines ?? [] });
     const got = await readEventImages(st.key, { prompt, images: imgs }, { models: modelsOf(st) });
     const result = parseReadResponse(got.text);
-    S.reads[newKeyOf(e)] = { at: new Date().toISOString(), model: got.model, images: got.images, result, confirmedAt: null };
+    S.reads[newKeyOf(e)] = { key: newKeyOf(e), source: 'phone', at: new Date().toISOString(), model: got.model, images: got.images, result, confirmedAt: null };
     await saveReads();
     $('ndReadStatus').textContent = `완료 — 요금제 ${result.plans.length}개 · 사은품 ${result.benefits.length}줄${result.warnings.length ? ` · 확인할 점 ${result.warnings.length}` : ''}`;
   } catch (err) {
@@ -340,8 +360,8 @@ function subFromEvent() {
 /** 판독한 새 행사 → 가입 기록(월 평균이 가장 높은 요금제) */
 function subFromNew() {
   const e = findNew(S.newKey);
-  const rd = e ? S.reads[S.newKey] : null;
-  if (!rd) { toast('먼저 "AI로 요금제·사은품 읽기"로 판독해 주세요'); return; }
+  const rd = e ? readOf(e) : null;
+  if (!rd) { toast('아직 판독 전입니다(다음 수집 때 서버에서 읽음)'); return; }
   let best = null;
   try { best = holdAll(rd.result, { joinDate: rd.joinDate || todayStr(), threshold: S.prefs.threshold }).best; } catch { best = null; }
   const plan = best ? rd.result.plans.find((p) => p.name === best.name) : rd.result.plans[0];
@@ -544,10 +564,37 @@ function renderOfficial() {
     sec('상품권 유효기간', o.expiries, (e) => el('li', { text: `${e.days}일 — ${e.raw}` })),
     sec('대상 요금제 단서', o.targets, ln),
     sec('종류 단서(섹션별)', o.sectionBrands, (b) => el('li', { text: `${b.heading}: ${b.brands.join(', ')}` })),
+    aiCheckSection(o),
     imgs.length ? el('div', { class: 'offsec' }, el('h3', { text: `공식 이미지 ${o.images.found}장${o.images.found > imgs.length ? `(앞 ${imgs.length}장)` : ''} — 금액·종류는 대부분 이미지 안` }),
       el('ul', { class: 'imgs' }, ...imgs.map((u, i) => el('li', {}, el('a', { href: u, target: '_blank', rel: 'noopener noreferrer', text: `이미지 ${i + 1}` }))))) : null,
     el('p', { class: 'hint' }, `읽은 시각 ${fmtTime(o.readAt)} · `, el('a', { href: o.page, target: '_blank', rel: 'noopener noreferrer', text: '공식 페이지 열기' })),
   ].filter(Boolean));
+}
+
+/** 서버 AI 판독(공식 원문) ↔ 쌀먹 표 대조. 쌀먹 의존을 줄이기 위한 검증용 — 다르면 '확인 필요'일 뿐 */
+function aiCheckSection(o) {
+  const ai = o.ai;
+  if (!ai) return null;
+  if (ai.error) return el('p', { class: 'hint', text: `AI 판독(서버): 실패 ${ai.tries ?? 1}회 — ${ai.error}. 다음 수집 때 다시 시도합니다.` });
+  const c = crossCheck(S.record, ai);
+  const th = (t) => el('th', { text: t });
+  const td = (t, cls = '') => el('td', { text: t ?? '', class: cls });
+  const mark = (ok) => (ok === null ? '—' : ok ? '✓' : '≠');
+  const v = (n) => (n === null || n === undefined ? '?' : won(n));
+  const diffPeriod = o.periodMatch === 'different';
+  const head = c ? `AI 판독(서버·확인 전) — 쌀먹과 요금·사은품 합계 ${c.agree}/${c.total} 일치` : 'AI 판독(서버·확인 전)';
+  const body = c ? el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
+    el('thead', {}, el('tr', {}, th('요금제(쌀먹)'), th('요금 쌀먹 / AI'), th(''), th('사은품 합 쌀먹 / AI'), th(''))),
+    el('tbody', {}, ...c.rows.map((r) => el('tr', {},
+      td(r.aiPlan && r.aiPlan !== r.plan ? `${r.plan} (AI: ${r.aiPlan})` : r.aiPlan ? r.plan : `${r.plan} (AI에 없음)`),
+      td(`${v(r.ssFee)} / ${v(r.aiFee)}`), td(mark(r.feeOk), r.feeOk === false ? 'neg' : ''),
+      td(`${v(r.ssGift)} / ${v(r.aiGift)}${r.aiUnknown ? ` (+금액 모름 ${r.aiUnknown})` : ''}`), td(mark(r.giftOk), r.giftOk === false ? 'neg' : '')))))) : null;
+  const ben = el('details', {}, el('summary', { text: `AI가 읽은 사은품 ${ai.benefits.length}줄` }), el('ul', {}, ...ai.benefits.map((b) => el('li', { text: `${COND_LABEL[b.friend ? 'friend' : b.condition] ?? ''}${b.name} · ${b.medium} · ${b.perMonth === null ? '?' : won(b.perMonth)}원 × ${b.months ?? '?'}회${b.total !== null ? ` = ${won(b.total)}원` : ''} · ${b.plans === 'all' ? '전체 요금제' : b.plans.join(', ')}${b.when ? ` · ${b.when}` : ''}` }))));
+  return el('div', { class: 'offsec' }, el('h3', { text: head }),
+    diffPeriod ? el('p', { class: 'hint warn', text: '공식 페이지가 다음 회차로 바뀌어, AI 판독은 위 기간(지금 회차) 내용입니다 — 쌀먹 숫자와 다를 수 있습니다.' }) : null,
+    el('p', { class: 'hint', text: `${fmtTime(ai.at)} · ${ai.model} · 공식 글자 ${ai.input?.lines ?? '?'}줄 + 이미지 ${ai.input?.images ?? '?'}조각. 쌀먹 합계는 요금제 자체 쿠폰(PAY쿠폰 등)을 넣기도 해 차이가 날 수 있습니다. 공식 원문이 우선입니다.` }),
+    body, c?.onlyAi.length ? el('p', { class: 'hint', text: `AI만 읽은 요금제: ${c.onlyAi.join(', ')}` }) : null, ben,
+    ...(ai.warnings ?? []).map((w) => el('p', { class: 'warn', text: `⚠ ${w}` })));
 }
 
 function amountText(a) {
