@@ -255,8 +255,23 @@
     </section>
   </main>
 
+  <main id="waitPanes" class="panes stack" hidden>
+    <section class="pane pl" aria-label="대기 요금제 고르기">
+      <div class="card">
+        <h3>대기 요금제 (청구 100원 이하)</h3>
+        <p class="hint">쌀먹 행사가 없을 때 몇 달 머무는 요금제입니다. 쌀먹 행사와 따로 봅니다. 페이백으로 만든 '체감 0원'은 넣지 않았습니다.</p>
+        <div id="waitFilters"></div>
+      </div>
+    </section>
+    <section class="pane pd" aria-label="대기 요금제 목록">
+      <p id="waitInfo" class="hint pad"></p>
+      <ul id="waitList" class="elist waitlist"></ul>
+    </section>
+  </main>
+
   <nav id="tabs" class="tabbar" aria-label="화면">
     <button type="button" data-tab="events" aria-current="page"><span class="ti" aria-hidden="true">🎁</span><span class="tl">행사</span></button>
+    <button type="button" data-tab="wait"><span class="ti" aria-hidden="true">⏳</span><span class="tl">대기</span></button>
     <button type="button" data-tab="lines"><span class="ti" aria-hidden="true">📱</span><span class="tl">회선</span></button>
     <button type="button" data-tab="summary"><span class="ti" aria-hidden="true">📊</span><span class="tl">조회</span></button>
     <button type="button" data-tab="settings"><span class="ti" aria-hidden="true">⚙️</span><span class="tl">설정</span></button>

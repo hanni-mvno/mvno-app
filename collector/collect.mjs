@@ -15,6 +15,7 @@ import { buildRecord, buildIndex, officialSummary } from './record.mjs';
 import { runDiscover, discoverSummaryText, enrichDiscovered } from './discover.mjs';
 import { runOfficial, officialResultPath, officialKey, officialSummaryText, kstDate, monthsBefore } from './official.mjs';
 import { runAiRead, aiSummaryText, AI_MAX_PER_RUN } from './ai-read.mjs';
+import { runWaitPlans, waitSummaryText } from './waitplans.mjs';
 
 /** 앱 목록 보관 기간: 행사 종료 후 7개월(하니 님 결정 12-03). 지나면 공개 data에서 빠짐(비공개 records는 그대로) */
 export const LIST_KEEP_MONTHS = 7;
@@ -89,7 +90,7 @@ export function pickTargets(entries, state, { max, nowMs }) {
   return due.slice(0, max);
 }
 
-export async function runCollect({ appDir, archiveDir, url = null, max = 30, gapMs = 3000, official = true, discover = true, officialMax = 16, imageGapMs = 1500, fetchImpl, now = () => new Date(), log = console.log, aiKey = null, aiMax = AI_MAX_PER_RUN, aiModel, aiImpl }) {
+export async function runCollect({ appDir, archiveDir, url = null, max = 30, gapMs = 3000, official = true, discover = true, officialMax = 16, imageGapMs = 1500, fetchImpl, now = () => new Date(), log = console.log, aiKey = null, aiMax = AI_MAX_PER_RUN, aiModel, aiImpl, waitPlans = true }) {
   const statePath = join(archiveDir, 'state', 'ssalmuk.json');
   const state = readJson(statePath, { version: 1, events: {}, sitemap: null });
   const report = { sitemap: null, picked: 0, created: [], updated: [], unchanged: [], failed: [], privacy: [], official: null };
@@ -206,6 +207,11 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
     if (!prev || strip(prev) !== strip(discovered)) writeIfChanged(dp, JSON.stringify(discovered, null, 1) + '\n');
   }
 
+  // 대기 요금제(쌀먹과 별개): 알뜰폰허브 청구 100원 이하 요금제, 하루 1번. 실패해도 수집은 계속
+  if (waitPlans && !url) {
+    try { report.wait = await runWaitPlans({ outPath: join(dataDir, 'waitplans.json'), fetchImpl, now, gapMs: Math.min(gapMs, 1500) }); } catch (e) { report.wait = { ok: false, error: String(e?.message ?? e).slice(0, 160) }; }
+  }
+
   // 수집 상태(앱 상단 경고용): 사이트 개편 등으로 조용히 0건이 되는 것을 알림. 수집 시각은 앱이 '수집 멈춤'을 알아채는 데 씀
   report.health = buildHealth(report, { now: now(), url });
   writeIfChanged(join(dataDir, 'health.json'), JSON.stringify(report.health, null, 1) + '\n');
@@ -234,6 +240,8 @@ export function buildHealth(r, { now = new Date(), url = null } = {}) {
   if (r.ai?.stopped && /quota/.test(r.ai.stopped)) add('info', `서버 판독: 무료 하루 한도에 걸려 ${r.ai.read.length}건만 읽음 — 다음 수집 때 이어서(대기 ${r.ai.waiting + r.ai.failed.length}건)`);
   else if (r.ai?.stopped && !/키 없음/.test(r.ai.stopped)) add('warn', `서버 판독 중단: ${r.ai.stopped}`);
   if (r.aiError) add('warn', `서버 판독 오류: ${r.aiError}`);
+  if (r.wait && !r.wait.ok) add('warn', `대기 요금제(알뜰폰허브) 받기 실패 — ${r.wait.error} — 지난 목록을 보여 줌`);
+  else if (r.wait?.warn) add('warn', `대기 요금제(알뜰폰허브) ${r.wait.warn}`);
   return { version: 1, checkedAt: now.toISOString(), warnings: w };
 }
 
@@ -253,6 +261,7 @@ export function summaryText(r) {
   if (r.official) lines.push(officialSummaryText(r.official));
   if (r.ai) lines.push(aiSummaryText(r.ai));
   if (r.aiError) lines.push(`- 서버 판독 오류: ${r.aiError}`);
+  if (r.wait) lines.push(waitSummaryText(r.wait));
   if (r.health?.warnings.length) lines.push('', '### 확인 필요', ...r.health.warnings.map((x) => `- ${x.level === 'warn' ? '⚠️' : 'ℹ️'} ${x.text}`));
   if (r.privacy.length) lines.push('', '### ⚠️ 개인정보 모양 글자 발견 — 공개 저장소에 올리지 않음', ...r.privacy.map((h) => `- ${h.file}:${h.line} ${h.name}`));
   return lines.join('\n');

@@ -224,3 +224,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b4
 #backupHint { margin-top: .6rem; }
 /* 갈아탈 시점 목록 */
 .switchlist .s span { margin-right: .3rem; }
+/* 대기 요금제 */
+.waitlist .waitrow{display:block;padding:.7rem .9rem;color:var(--ink);text-decoration:none}
+.waitlist .waitrow:hover{background:var(--soft)}
+#waitFilters .lbl{margin-top:.6rem}
+#waitFilters .wq{margin-top:.7rem;width:100%}

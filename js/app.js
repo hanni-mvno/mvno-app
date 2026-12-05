@@ -5,6 +5,7 @@ import { $, el, toast, modal, banner, registerSW, checkUpdate, APP_VERSION } fro
 import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions, usageDaysDefault, benefitKind, officialBadge, applyListView, ssBadges, ssOf, planNumbers, planSS, bestPlanIndex, discoveredView, signed, DEFAULT_THRESHOLD } from './view.mjs';
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { DEFAULT_MODELS, isKeyShape, maskKey, keyKind, testConnection, testImageUrl, readEventImages } from './ai.mjs';
+import { loadWait, renderWait } from './wait-ui.mjs';
 import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES, normalizeRead, COUPON_PACK_NOTE } from '../lib/interpret/reading.mjs';
 import { holdAll } from '../lib/interpret/hold.mjs';
 import { crossCheck } from '../lib/interpret/read-eval.mjs';
@@ -371,13 +372,15 @@ function renderList() {
 
 // ── 탭(행사·회선) ──
 function switchTab(tab) {
-  S.tab = ['lines', 'summary'].includes(tab) ? tab : 'events';
+  S.tab = ['lines', 'summary', 'wait'].includes(tab) ? tab : 'events';
   $('panes').hidden = S.tab !== 'events';
   $('linePanes').hidden = S.tab !== 'lines';
   $('sumPanes').hidden = S.tab !== 'summary';
+  $('waitPanes').hidden = S.tab !== 'wait';
   for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-current', b.dataset.tab === S.tab ? 'page' : 'false');
   if (S.tab === 'lines') { renderLines(); renderBackupHint(); showLineDetail(lineDetailOpen()); $('topTitle').textContent = '내 회선'; }
   else if (S.tab === 'summary') { renderSummary(); $('backBtn').hidden = true; $('topTitle').textContent = '월별 조회'; }
+  else if (S.tab === 'wait') { $('backBtn').hidden = true; $('topTitle').textContent = '대기 요금제'; renderWait(); loadWait().then(renderWait); }
   else { showDetail($('panes').classList.contains('show-detail')); }
   window.scrollTo(0, 0);
 }
