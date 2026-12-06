@@ -235,3 +235,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b4
 .editread .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
 .editread .numin{width:100%}
 .autobk .autorow{display:flex;justify-content:space-between;gap:.5rem;padding:.25rem 0;border-top:1px solid var(--line)}
+/* KT M 요금제 혜택 */
+#ktmFind{width:100%;margin:.3rem 0}
+.ktmlist details>summary{cursor:pointer;list-style:none;padding:.5rem .2rem}
+.ktmlist .ktmdet{padding:.2rem .6rem .7rem}
+.ktmlist .ktmdet ul{margin:.2rem 0 .5rem;padding-left:1.1rem}

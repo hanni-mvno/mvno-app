@@ -6,6 +6,7 @@ import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { DEFAULT_MODELS, isKeyShape, maskKey, keyKind, testConnection, testImageUrl, readEventImages } from './ai.mjs';
 import { loadWait, renderWait } from './wait-ui.mjs';
+import { loadKtm, renderKtm, initKtm } from './ktm-ui.mjs';
 import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES, normalizeRead, COUPON_PACK_NOTE } from '../lib/interpret/reading.mjs';
 import { holdAll } from '../lib/interpret/hold.mjs';
 import { crossCheck } from '../lib/interpret/read-eval.mjs';
@@ -1074,6 +1075,7 @@ async function start() {
   Store.persist();
   await loadIndex();
   await loadDiscovered();
+  initKtm(); loadKtm().then(renderKtm);
   await loadHealth();
   renderHealth();
   syncListControls();
