@@ -1,6 +1,6 @@
 {
  "version": 1,
- "checkedAt": "2026-12-06T11:02:58.128Z",
+ "checkedAt": "2026-12-06T22:58:33.703Z",
  "sources": [
   {
    "slug": "hellomobile",
@@ -9,7 +9,7 @@
    "listed": 12,
    "notInSsalmuk": 11,
    "windowDays": 30,
-   "at": "2026-12-06T11:02:48.558Z"
+   "at": "2026-12-06T22:58:23.384Z"
   },
   {
    "slug": "sk7mobile",
@@ -18,7 +18,7 @@
    "listed": 24,
    "notInSsalmuk": 20,
    "windowDays": 30,
-   "at": "2026-12-06T11:02:53.539Z"
+   "at": "2026-12-06T22:58:28.554Z"
   },
   {
    "slug": "umobile",
@@ -27,7 +27,7 @@
    "listed": 33,
    "notInSsalmuk": 8,
    "windowDays": 30,
-   "at": "2026-12-06T11:02:58.123Z"
+   "at": "2026-12-06T22:58:33.698Z"
   }
  ],
  "items": [
@@ -5005,8 +5005,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=45a44b7fe87c60dc0dbbe82efb13e63b",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=45a44b7fe87c60dc0dbbe82efb13e63b",
-    "triedAt": "2026-12-05T09:59:49.787Z",
-    "readAt": "2026-12-05T09:59:49.787Z",
+    "triedAt": "2026-12-06T22:58:44.951Z",
+    "readAt": "2026-12-06T22:58:44.951Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -5444,8 +5444,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=6539d79bd5e3e5467a272e01d5183143",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=6539d79bd5e3e5467a272e01d5183143",
-    "triedAt": "2026-12-05T10:00:02.440Z",
-    "readAt": "2026-12-05T10:00:02.440Z",
+    "triedAt": "2026-12-06T22:58:48.369Z",
+    "readAt": "2026-12-06T22:58:48.369Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -5864,8 +5864,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b43b68ea363ee2132e6d00402b481c48",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b43b68ea363ee2132e6d00402b481c48",
-    "triedAt": "2026-12-05T10:00:55.662Z",
-    "readAt": "2026-12-05T10:00:55.662Z",
+    "triedAt": "2026-12-06T22:59:05.403Z",
+    "readAt": "2026-12-06T22:59:05.403Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -6009,7 +6009,92 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-06T23:01:22.261Z",
+     "input": {
+      "lines": 60,
+      "images": 10,
+      "mode": "sliced"
+     },
+     "plans": [
+      {
+       "name": "7 PICK (7GB+)",
+       "fee": 19100,
+       "feeNote": "19,100원 월 체감 0원"
+      },
+      {
+       "name": "7 PICK (10GB+)",
+       "fee": 21100,
+       "feeNote": "21,100원 월 체감 1,100원"
+      },
+      {
+       "name": "7 PICK (15GB+/100분)",
+       "fee": 26400,
+       "feeNote": "26,400원 월 체감 6,400원"
+      },
+      {
+       "name": "7 PICK (15GB+/300분)",
+       "fee": 29700,
+       "feeNote": "29,700원 월 체감 9,700원"
+      },
+      {
+       "name": "7 PICK (11GB+)",
+       "fee": 35200,
+       "feeNote": "35,200원 월 체감 15,200원"
+      },
+      {
+       "name": "7 PICK (100GB+)",
+       "fee": 43100,
+       "feeNote": "43,100원 월 체감 23,100원"
+      }
+     ],
+     "benefits": [
+      {
+       "name": "네이버페이 포인트 20만원",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 10,
+       "total": 200000,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": "2027년 1월부터 매월 셋째주 중 발송",
+       "note": "가입신청서 '코드이벤트'에 [세븐픽플러스] 작성 및 마케팅 수신 동의 필수. 개통일 기준 M+2회차부터 음성 15분 또는 데이터 100MB 이상 사용 조건"
+      },
+      {
+       "name": "GS25 2천원",
+       "medium": "쿠폰",
+       "perMonth": null,
+       "months": null,
+       "total": 2000,
+       "plans": "all",
+       "friend": false,
+       "condition": "other",
+       "when": null,
+       "note": "구매후기 작성 시 증정"
+      },
+      {
+       "name": "추가데이터 매월 최대 20GB",
+       "medium": "현물",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "bundle",
+       "when": null,
+       "note": "모두의결합 신청 시 제공"
+      }
+     ],
+     "notes": [
+      "공식 안내문의 요금제명(예: 7 PICK (7GB+))과 이미지 내 카드 요금제명(예: 7 PICK (7GB+/통화맘껏)) 표기가 일부 다름",
+      "이미지 5번째 7 PICK (100GB+/통화맘껏)의 월 체감 요금 글자 하단이 일부 잘려 있음"
+     ],
+     "warnings": []
+    }
    },
    "readLines": [
     "이벤트별 진행 기간 및 사은품 발송일이 다르므로 각 이벤트별 유의사항을 확인해 주세요.",
@@ -6069,8 +6154,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=f3a26d507e944caa5d8d21e3a8da3cbf",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=f3a26d507e944caa5d8d21e3a8da3cbf",
-    "triedAt": "2026-12-05T11:07:11.518Z",
-    "readAt": "2026-12-05T11:07:11.518Z",
+    "triedAt": "2026-12-06T22:59:22.484Z",
+    "readAt": "2026-12-06T22:59:22.484Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -6717,8 +6802,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=9132af107c90a1f31d9bcf3986eb1887",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=9132af107c90a1f31d9bcf3986eb1887",
-    "triedAt": "2026-12-05T10:00:29.810Z",
-    "readAt": "2026-12-05T10:00:29.810Z",
+    "triedAt": "2026-12-06T22:58:55.185Z",
+    "readAt": "2026-12-06T22:58:55.185Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -6943,8 +7028,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=e0e499cc8b86355378cba3d9f2b2ddf5",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=e0e499cc8b86355378cba3d9f2b2ddf5",
-    "triedAt": "2026-12-05T11:06:34.588Z",
-    "readAt": "2026-12-05T11:06:34.588Z",
+    "triedAt": "2026-12-06T22:59:15.649Z",
+    "readAt": "2026-12-06T22:59:15.649Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -7121,8 +7206,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=812d8b69c912225cffa1f66242cf8921",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=812d8b69c912225cffa1f66242cf8921",
-    "triedAt": "2026-12-05T10:00:20.565Z",
-    "readAt": "2026-12-05T10:00:20.565Z",
+    "triedAt": "2026-12-06T22:58:51.768Z",
+    "readAt": "2026-12-06T22:58:51.768Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -7343,8 +7428,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=91e4ae4d9146335d06b1c326d511b9a7",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=91e4ae4d9146335d06b1c326d511b9a7",
-    "triedAt": "2026-12-05T10:00:41.329Z",
-    "readAt": "2026-12-05T10:00:41.329Z",
+    "triedAt": "2026-12-06T22:58:58.579Z",
+    "readAt": "2026-12-06T22:58:58.579Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -7536,8 +7621,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b0a5ffa8438f0fa0506a9994350063db",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b0a5ffa8438f0fa0506a9994350063db",
-    "triedAt": "2026-12-05T10:00:47.371Z",
-    "readAt": "2026-12-05T10:00:47.371Z",
+    "triedAt": "2026-12-06T22:59:01.988Z",
+    "readAt": "2026-12-06T22:59:01.988Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -7936,8 +8021,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3f48c6e50b701ab0ea7b953bf210e030",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3f48c6e50b701ab0ea7b953bf210e030",
-    "triedAt": "2026-12-05T09:59:34.119Z",
-    "readAt": "2026-12-05T09:59:34.119Z",
+    "triedAt": "2026-12-06T22:58:38.138Z",
+    "readAt": "2026-12-06T22:58:38.138Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -8107,8 +8192,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=efd6a777ba2cbf33705fd1213b6e825c",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=efd6a777ba2cbf33705fd1213b6e825c",
-    "triedAt": "2026-12-05T11:06:43.226Z",
-    "readAt": "2026-12-05T11:06:43.226Z",
+    "triedAt": "2026-12-06T22:59:19.060Z",
+    "readAt": "2026-12-06T22:59:19.060Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -8322,8 +8407,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=1cb708c65e82ff7cc2e544c6aa33ef30",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=1cb708c65e82ff7cc2e544c6aa33ef30",
-    "triedAt": "2026-12-05T09:59:02.246Z",
-    "readAt": "2026-12-05T09:59:02.246Z",
+    "triedAt": "2026-12-06T22:58:33.705Z",
+    "readAt": "2026-12-06T22:58:33.705Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -9272,8 +9357,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3cd529f1f7291aa968b97631c7d8fe52",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3cd529f1f7291aa968b97631c7d8fe52",
-    "triedAt": "2026-12-05T09:59:27.498Z",
-    "readAt": "2026-12-05T09:59:27.498Z",
+    "triedAt": "2026-12-06T22:58:34.729Z",
+    "readAt": "2026-12-06T22:58:34.729Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -9566,8 +9651,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=418424b584452b471bfd6c835a70abae",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=418424b584452b471bfd6c835a70abae",
-    "triedAt": "2026-12-05T09:59:42.421Z",
-    "readAt": "2026-12-05T09:59:42.421Z",
+    "triedAt": "2026-12-06T22:58:41.543Z",
+    "readAt": "2026-12-06T22:58:41.543Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -9804,8 +9889,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=c7b48737f0b188987778bb555dfa5ca3",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=c7b48737f0b188987778bb555dfa5ca3",
-    "triedAt": "2026-12-05T10:01:01.700Z",
-    "readAt": "2026-12-05T10:01:01.700Z",
+    "triedAt": "2026-12-06T22:59:08.837Z",
+    "readAt": "2026-12-06T22:59:08.837Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -9984,8 +10069,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=d7b5d1770bab211ef30d73974df3a9b4",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=d7b5d1770bab211ef30d73974df3a9b4",
-    "triedAt": "2026-12-05T11:06:30.366Z",
-    "readAt": "2026-12-05T11:06:30.366Z",
+    "triedAt": "2026-12-06T22:59:12.236Z",
+    "readAt": "2026-12-06T22:59:12.236Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -10699,14 +10784,43 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-06T11:12:11.215Z",
+     "at": "2026-12-06T22:59:25.944Z",
      "input": {
       "lines": 41,
       "images": 0,
       "mode": "sliced"
      },
-     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-     "tries": 1
+     "plans": [],
+     "benefits": [
+      {
+       "name": "추가 데이터 10GB",
+       "medium": "현물",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": "개통 후 1시간 이내 지급",
+       "note": "이벤트코드(가성비) 입력 후 개통 시 지급"
+      },
+      {
+       "name": "모바일 상품권",
+       "medium": "상품권",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": "가입월 기준 M+2개월 후부터 매월 20일경 지급",
+       "note": "이벤트코드(가성비) 입력 후 대상요금제 개통 시 사은품 지급"
+      }
+     ],
+     "notes": [
+      "제공된 텍스트에 구체적인 요금제 명칭 및 월 요금, 상품권 세부 권종/금액 정보가 포함되어 있지 않음"
+     ],
+     "warnings": []
     }
    },
    "readLines": [
