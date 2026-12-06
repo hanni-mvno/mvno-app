@@ -1,14 +1,14 @@
 {
  "version": 1,
- "checkedAt": "2026-12-05T12:42:27.159Z",
+ "checkedAt": "2026-12-06T11:50:38.338Z",
  "source": {
   "name": "알뜰폰허브",
   "by": "과기정통부·한국정보통신진흥협회",
   "url": "https://www.mvnohub.kr/product/products.do"
  },
  "maxFee": 100,
- "total": 785,
- "count": 169,
+ "total": 793,
+ "count": 172,
  "items": [
   {
    "id": 6858,
@@ -39,6 +39,51 @@
    "sms": "무제한",
    "hubOnly": false,
    "url": "https://www.mvnohub.kr/product/products/6039.do"
+  },
+  {
+   "id": 9280,
+   "brand": "찬스모바일",
+   "net": "LG U+",
+   "gen": "LTE",
+   "name": "필요한 만큼만 골라 쓰는 초저가 요금제",
+   "fee": 10,
+   "months": 6,
+   "after": 29700,
+   "data": "4.5GB+1Mbps",
+   "call": "무제한",
+   "sms": "무제한",
+   "hubOnly": true,
+   "url": "https://www.mvnohub.kr/product/products/9280.do"
+  },
+  {
+   "id": 9274,
+   "brand": "이지모바일",
+   "net": "LG U+",
+   "gen": "5G",
+   "name": "[★10원★] 이지모바일 5G 요금제!",
+   "fee": 10,
+   "months": 6,
+   "after": 23650,
+   "data": "15GB",
+   "call": "300분",
+   "sms": "300건",
+   "hubOnly": true,
+   "url": "https://www.mvnohub.kr/product/products/9274.do"
+  },
+  {
+   "id": 9273,
+   "brand": "이지모바일",
+   "net": "LG U+",
+   "gen": "5G",
+   "name": "[★10원★] 이지모바일 LG 요금제!",
+   "fee": 10,
+   "months": 6,
+   "after": 19800,
+   "data": "10GB+1Mbps",
+   "call": "100분",
+   "sms": "100건",
+   "hubOnly": true,
+   "url": "https://www.mvnohub.kr/product/products/9273.do"
   },
   {
    "id": 9270,
