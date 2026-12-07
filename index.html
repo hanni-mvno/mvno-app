@@ -182,8 +182,8 @@
     <section id="lineListPane" class="pane pl" aria-label="회선 목록">
       <div class="card">
         <input id="lineQ" type="search" placeholder="번호(뒤 4자리)·별칭·명의자·통신사 검색" autocomplete="off" aria-label="회선 검색">
-        <div id="lineOwners" class="chips" role="group" aria-label="명의자로 거르기" hidden></div>
-        <div id="lineTags" class="chips" role="group" aria-label="상태로 거르기" hidden></div>
+        <div id="lineOwners" class="chips one" role="group" aria-label="명의자로 거르기" hidden></div>
+        <div id="lineTags" class="chips one" role="group" aria-label="상태로 거르기" hidden></div>
         <div id="backupHint" hidden></div>
       </div>
       <div class="listhead"><p id="lineInfo" class="hint"></p><button type="button" id="lineAddBtn" class="btn sm">＋ 회선 등록</button></div>
@@ -203,22 +203,21 @@
             <div id="ldBtns" class="row"></div>
           </div>
           <p id="ldMeta" class="hint"></p>
-          <p id="ldStat" class="hint"></p>
         </div>
         <div class="card">
-          <h3>가입 기록</h3>
-          <p id="ldSubsEmpty" class="hint" hidden>아직 가입 기록이 없습니다. 이 회선이 어느 행사로 가입했는지 아래에서 넣어 주세요.</p>
-          <ul id="ldSubs" class="elist"></ul>
-          <div class="lbl">가입 추가</div>
-          <div class="row wrap">
-            <button type="button" id="subPickBtn" class="btn sm">행사 찾기</button>
-            <button type="button" id="subAddBtn" class="btn ghost sm">직접 입력</button>
+          <div class="cardhead">
+            <h3>가입 기록</h3>
+            <div class="row">
+              <button type="button" id="subPickBtn" class="btn sm">행사 찾기</button>
+              <button type="button" id="subAddBtn" class="btn ghost sm">직접 입력</button>
+            </div>
           </div>
+          <p id="ldSubsEmpty" class="hint" hidden>아직 가입 기록이 없습니다. 이 회선이 어느 행사로 가입했는지 위 버튼으로 넣어 주세요.</p>
+          <ul id="ldSubs" class="elist"></ul>
+          <div id="ldSubBtns" class="row wrap subbtns"></div>
         </div>
         <div id="ldSub" class="card" hidden>
-          <h3 id="lsTitle"></h3>
-          <p id="lsMeta" class="hint"></p>
-          <p id="lsSum" class="sumline"></p>
+          <div id="lsBox" class="sumbox"></div>
           <div id="lsSwitch"></div>
           <ul id="lsMonths" class="mlist"></ul>
           <div id="lsBtns" class="row wrap"></div>

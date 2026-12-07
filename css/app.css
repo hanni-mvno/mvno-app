@@ -248,3 +248,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b4
 .ldtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3rem .6rem}
 .ldtop .evtitle{margin:0;flex:1 1 auto;min-width:0}
 #ldBtns{margin-left:auto}
+
+/* w4.10.5 회선 자세히: 거르기 버튼 한 줄(좌우로 밀기, 오른쪽 끝 흐림), 목록 둘째 줄 간격, 가입 기록 머리줄, 요약 칸(칸 안의 칸), 혜택 줄 이름 1줄 */
+.chips.one{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 1.5rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 1.5rem),transparent);padding-right:1.5rem}
+.chips.one::-webkit-scrollbar{display:none}
+.chips.one .chip{flex:0 0 auto;white-space:nowrap}
+#lineList .s{gap:.3rem .55rem}
+.cardhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .6rem;margin-bottom:.5rem}
+.cardhead h3{margin:0}
+.cardhead .row{margin-left:auto}
+#ldSubs .s{gap:.3rem .55rem}
+.subbtns{justify-content:flex-end;margin-top:-.25rem}
+.sumbox{background:var(--soft);border-radius:.7rem;padding:.55rem .75rem;margin-bottom:.6rem;display:grid;gap:.3rem}
+.sumbox .sr{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:.5rem;align-items:baseline;font-size:.88rem}
+.sumbox .k{color:var(--sub);font-size:.8rem}
+.sumbox .v{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sumbox .v.scroll{overflow-x:auto;text-overflow:clip;scrollbar-width:none}
+.sumbox .v.scroll::-webkit-scrollbar{display:none}
+.sumbox .sr.warn .v{color:var(--unk)}
+.pay .payl{min-width:0}
+.pay .payl .pn{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
