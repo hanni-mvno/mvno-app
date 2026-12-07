@@ -221,35 +221,36 @@
     </section>
   </main>
 
-  <!-- 현황 탭(예전 이름 조회): 한 달씩, 명의자·회선으로 거르기, 같은 단위끼리 합계 -->
+  <!-- 현황 탭: 왼쪽 = 지금 할 일(달과 무관: 할 일·이동 시점), 오른쪽 = 월별 보기(고른 달 합계·종류별·혜택 목록). 명의자·회선 거르기는 둘 다에 적용 -->
   <main id="sumPanes" class="panes stack" hidden>
-    <section class="pane pl" aria-label="현황 조건과 합계">
+    <section class="pane pl" aria-label="지금 할 일">
       <div class="card">
+        <div id="sumOwners" class="chips one first" role="group" aria-label="명의자"></div>
+        <select id="sumLine" aria-label="회선" class="mt"></select>
+      </div>
+      <div class="card" id="todoCard">
+        <div class="cardhead">
+          <h3>할 일</h3>
+          <button type="button" id="icsBtn" class="btn ghost sm" title="지급 예정일·번호이동을 폰 캘린더 파일(.ics)로 — 앞으로 6개월, 그날 오전 9시 알림, 번호는 뒤 4자리만">📅 캘린더로</button>
+        </div>
+        <p id="todoInfo" class="hint"></p>
+        <div id="todoList" class="todogroups"></div>
+      </div>
+      <div class="card" id="switchCard">
+        <h3>이동 시점</h3>
+        <p id="switchInfo" class="hint"></p>
+        <ul id="switchList" class="elist switchlist"></ul>
+      </div>
+    </section>
+    <section class="pane pd" aria-label="월별 보기">
+      <div class="card sumtotal">
         <div class="monthnav">
           <button type="button" id="sumPrev" class="btn ghost sm" aria-label="이전 달">◀</button>
           <strong id="sumYm"></strong>
           <button type="button" id="sumNext" class="btn ghost sm" aria-label="다음 달">▶</button>
           <button type="button" id="sumNow" class="btn ghost sm">이번 달</button>
         </div>
-        <div class="lbl">명의자</div>
-        <div id="sumOwners" class="chips" role="group" aria-label="명의자"></div>
-        <label class="f" for="sumLine">회선</label>
-        <select id="sumLine" aria-label="회선"></select>
-      </div>
-      <div class="card" id="todoCard">
-        <h3>할 일 (지난달까지·이번 달·다음 달)</h3>
-        <p id="todoInfo" class="hint"></p>
-        <ul id="todoList" class="elist todolist"></ul>
-        <button type="button" id="icsBtn" class="btn ghost sm">캘린더로 내보내기(앞으로 6개월)</button>
-        <p class="hint">지급 예정일·번호이동 달을 폰 캘린더 파일(.ics)로 만듭니다. 그날 오전 9시 알림. 위에서 고른 명의자·회선만. 번호는 뒤 4자리만 넣습니다.</p>
-      </div>
-      <div class="card" id="switchCard">
-        <h3>갈아탈 시점</h3>
-        <p id="switchInfo" class="hint"></p>
-        <ul id="switchList" class="elist switchlist"></ul>
-      </div>
-      <div class="card sumtotal">
-        <div class="lbl">이번 달 받을 혜택(같은 단위끼리)</div>
+        <div class="lbl">받을 혜택(같은 단위끼리)</div>
         <div id="sumPlan" class="big"></div>
         <div id="sumSub" class="hint"></div>
       </div>
@@ -259,8 +260,6 @@
         <h3>명의자별</h3>
         <ul id="sumOwnersBar" class="bars"></ul>
       </div>
-    </section>
-    <section class="pane pd" aria-label="이번 달 혜택 목록">
       <p id="sumInfo" class="hint pad"></p>
       <div id="sumList"></div>
     </section>
