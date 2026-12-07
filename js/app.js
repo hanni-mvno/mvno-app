@@ -4,7 +4,6 @@ import { Store } from './store.mjs';
 import { $, el, toast, modal, banner, registerSW, checkUpdate, APP_VERSION } from './shell.mjs';
 import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions, usageDaysDefault, benefitKind, officialBadge, applyListView, ssBadges, ssOf, planNumbers, planSS, bestPlanIndex, discoveredView, signed, DEFAULT_THRESHOLD } from './view.mjs';
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
-import { DEFAULT_MODELS, isKeyShape, maskKey, keyKind, testConnection, testImageUrl, readEventImages } from './ai.mjs';
 import { loadWait, renderWait } from './wait-ui.mjs';
 import { loadKtm, renderKtm, initKtm } from './ktm-ui.mjs';
 import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES, normalizeRead, COUPON_PACK_NOTE } from '../lib/interpret/reading.mjs';
@@ -208,7 +207,6 @@ async function renderNew() {
   $('ndImages').replaceChildren(...imgs.map((u, i) => el('a', { href: u, target: '_blank', rel: 'noopener noreferrer', text: `이미지 ${i + 1} ↗` })));
   const lines = e.readLines ?? [];
   $('ndLines').replaceChildren(...(lines.length ? lines : ['(아직 공식 페이지를 읽지 않음 — 다음 수집 때 채워짐)']).map((l) => el('li', { text: l })));
-  const st = await aiState();
   const rd = readOf(e);
   const srvErr = e.official?.ai?.error;
   $('ndReadBadge').textContent = rd ? `${rd.confirmedAt ? `✔ 확인 ${fmtTime(rd.confirmedAt)}` : rd.source === 'server' ? 'AI 판독 · 확인 전' : '확인 전'}${rd.editedAt ? ' · 직접 고침' : ''}` : '판독 안 함';
@@ -216,9 +214,8 @@ async function renderNew() {
   $('ndReadHint').textContent = rd?.source === 'server'
     ? `수집 때 서버(GitHub)에서 Gemini가 공식 글자 전부와 이미지 ${rd.images.length}조각을 읽은 결과입니다. 아직 '확인 전'이니 공식 이미지와 맞춰 보고 '맞음'을 눌러 주세요.`
     : rd ? '이 폰에서 읽은 결과입니다.'
-    : `아직 판독 전입니다 — 다음 수집(하루 두 번) 때 서버에서 자동으로 읽습니다.${srvErr ? ` (지난 서버 판독 실패: ${srvErr})` : ''}${st.key ? ' 급하면 폰에서 바로 읽을 수도 있습니다(정확도는 서버 판독보다 낮음).' : ''}`;
+    : `아직 판독 전입니다 — 다음 수집(하루 두 번) 때 서버에서 자동으로 읽습니다.${srvErr ? ` (지난 서버 판독 실패: ${srvErr})` : ''}`;
   const btns = [];
-  if (st.key) btns.push(el('button', { type: 'button', class: 'btn ghost', id: 'ndReadBtn', text: rd ? '폰에서 다시 읽기' : `폰에서 바로 읽기${imgs.length ? ` (이미지 ${imgs.length}장)` : ' (글자만)'}`, disabled: !imgs.length && !lines.length, onclick: () => runRead(e) }));
   if (rd) btns.push(el('button', { type: 'button', class: 'btn ghost', text: '값 수정', onclick: () => editReadForm(rd) }));
   if (rd && !rd.confirmedAt) btns.push(el('button', { type: 'button', class: 'btn', text: '맞음(확인)', onclick: () => { rd.confirmedAt = new Date().toISOString(); keepRead(rd); renderNew(); renderDiscovered(); toast('판독을 확인으로 표시했습니다'); } }));
   if (rd?.confirmedAt) btns.push(el('button', { type: 'button', class: 'btn ghost', text: '확인 취소', onclick: () => { rd.confirmedAt = null; saveReads(); renderNew(); renderDiscovered(); } }));
@@ -324,26 +321,6 @@ function renderReadResult(rd) {
     ...r.warnings.map((w) => el('p', { class: 'warn', text: `⚠ ${w}` })),
     ...r.notes.map((n) => el('p', { class: 'hint', text: `AI 메모: ${n}` })));
 }
-async function runRead(e) {
-  const st = await aiState();
-  if (!st.key) { openSettings(); return; }
-  const btn = $('ndReadBtn');
-  if (btn) btn.disabled = true;
-  const imgs = newImages(e);
-  $('ndReadStatus').textContent = `읽는 중… 이미지 ${imgs.length}장 — 30초~2분 걸릴 수 있습니다`;
-  try {
-    const prompt = buildReadPrompt({ carrier: e.carrier, title: e.title, startDate: e.startDate, endDate: e.endDate, lines: e.readLines ?? [] });
-    const got = await readEventImages(st.key, { prompt, images: imgs }, { models: modelsOf(st) });
-    const result = parseReadResponse(got.text);
-    S.reads[newKeyOf(e)] = { key: newKeyOf(e), source: 'phone', at: new Date().toISOString(), model: got.model, images: got.images, result, confirmedAt: null };
-    await saveReads();
-    $('ndReadStatus').textContent = `완료 — 요금제 ${result.plans.length}개 · 사은품 ${result.benefits.length}줄${result.warnings.length ? ` · 확인할 점 ${result.warnings.length}` : ''}`;
-  } catch (err) {
-    $('ndReadStatus').textContent = `판독 실패: ${err.message}`;
-  }
-  if (S.newKey === newKeyOf(e)) renderNew();
-  renderDiscovered();
-}
 
 async function loadRecord(key) {
   if (S.pasted[key]) return S.pasted[key];
@@ -435,14 +412,16 @@ function renderList() {
 
 // ── 탭(행사·회선) ──
 function switchTab(tab) {
-  S.tab = ['lines', 'summary', 'wait'].includes(tab) ? tab : 'events';
+  S.tab = ['lines', 'summary', 'wait', 'settings'].includes(tab) ? tab : 'events';
   $('panes').hidden = S.tab !== 'events';
   $('linePanes').hidden = S.tab !== 'lines';
   $('sumPanes').hidden = S.tab !== 'summary';
   $('waitPanes').hidden = S.tab !== 'wait';
+  $('setPanes').hidden = S.tab !== 'settings';
   for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-current', b.dataset.tab === S.tab ? 'page' : 'false');
   if (S.tab === 'lines') { renderLines(); renderBackupHint(); showLineDetail(lineDetailOpen()); $('topTitle').textContent = '내 회선'; }
   else if (S.tab === 'summary') { renderSummary(); $('backBtn').hidden = true; $('topTitle').textContent = '내 혜택 현황'; }
+  else if (S.tab === 'settings') { $('backBtn').hidden = true; $('topTitle').textContent = '설정'; renderSettings(); }
   else if (S.tab === 'wait') { $('backBtn').hidden = true; $('topTitle').textContent = '대기 요금제'; renderWait(); loadWait().then(renderWait); }
   else { showDetail($('panes').classList.contains('show-detail')); }
   window.scrollTo(0, 0);
@@ -887,7 +866,7 @@ function thresholdRow() {
     if (S.record) renderNumbers();
     toast(`기준을 ${won(n)}원으로 바꿨습니다`);
   });
-  return el('div', { class: 'row' }, el('label', { class: 'f', for: 'thr', text: '월 평균 기준' }), inp, el('span', { class: 'unit', text: '원' }));
+  return el('div', { class: 'row' }, el('label', { class: 'f', for: 'thr', text: '기준 금액' }), inp, el('span', { class: 'unit', text: '원' }));
 }
 // 글씨 크기(설정): 보통 = 여행 가계부 앱과 같은 크기(기본 16px). 화면 전체가 rem이라 한 번에 바뀜
 const TEXT_SIZES = { s: ['작게', '15px'], m: ['보통', '16px'], l: ['크게', '17.5px'], xl: ['아주 크게', '19px'] };
@@ -905,153 +884,49 @@ function syncListControls() {
   $('sortSel').value = S.prefs.sort;
   $('minOnlyText').textContent = `월 평균 ${won(S.prefs.threshold)}원 이상만(친구초대 제외)`;
 }
-async function openSettings() {
+/** 설정 탭(2단): 왼쪽 = 백업, 오른쪽 = 최소 쌀먹 기준·글씨 크기·앱 정보·행사 자료 */
+async function renderSettings() {
   const persisted = await Store.persisted();
   const kv = (k, v) => el('div', { class: 'kv' }, el('span', { text: k }), el('b', { text: v }));
   const stamp = todayStr().replace(/-/g, '');
-  const file = el('input', { type: 'file', accept: 'application/json,.json' });
+  const file = el('input', { type: 'file', accept: 'application/json,.json', hidden: true });
+  file.addEventListener('change', async () => { const f = file.files?.[0]; if (f) { await restoreFrom(await f.text()); file.value = ''; } });
   const autoList = el('div', { class: 'autobk' }, el('h4', { text: '자동 저장본(이 폰 안, 최근 7일)' }), el('p', { class: 'hint', text: '앱을 열 때 하루 1번, 내용이 바뀌었으면 자동으로 남깁니다. 실수로 지우거나 잘못 합쳤을 때 되돌리기용이고, 브라우저 데이터가 지워지면 함께 사라집니다(파일 백업은 따로 해 두세요).' }));
   Store.get('autoBackups').then((list) => {
     const rows = (list ?? []).map((b) => el('div', { class: 'autorow' }, el('span', { text: `${fmtTime(b.at)} · 회선 ${b.lines}개` }), el('button', { type: 'button', class: 'linkbtn', text: '이걸로 되돌리기', onclick: () => restoreFrom(b.json) })));
     autoList.append(...(rows.length ? rows : [el('p', { class: 'hint', text: '아직 없음' })]));
   }).catch(() => {});
-  file.addEventListener('change', async () => { const f = file.files?.[0]; if (f) { await restoreFrom(await f.text()); file.value = ''; } });
-  const body = el('div', {},
-    el('div', { class: 'setsec' }, el('h3', { text: '앱 정보' }),
-      kv('버전', APP_VERSION),
-      kv('화면 크기(CSS px)', `${innerWidth} × ${innerHeight}`),
-      kv('픽셀 배율', String(devicePixelRatio)),
-      kv('화면 배치', WIDE.matches ? '2단(펼친 화면)' : '1단(접은 화면)'),
-      el('button', { type: 'button', class: 'btn ghost block', text: '업데이트 확인', onclick: async () => {
-        const r = await checkUpdate();
-        toast({ applying: '새 버전을 적용합니다', installing: '새 버전을 받는 중입니다', latest: '최신 버전입니다', offline: '인터넷 연결을 확인하세요', unsupported: '이 화면에서는 확인할 수 없습니다' }[r]);
-      } })),
-    el('div', { class: 'setsec' }, el('h3', { text: '글씨 크기' }), textSizeRow(), el('p', { class: 'hint', text: '보통이 여행 가계부 앱과 같은 크기입니다.' })),
-    el('div', { class: 'setsec' }, el('h3', { text: '행사 찾기 기준' }), thresholdRow(),
-      el('p', { class: 'hint', text: '쌀먹 1위 요금제의 월 평균(순이익 ÷ 유지 개월)에서 친구초대·추천 혜택을 뺀 값으로 비교합니다. 내가 검토·확정한 행사는 기준과 관계없이 항상 보입니다.' })),
-    await aiSection(),
-    el('div', { class: 'setsec' }, el('h3', { text: '저장' }),
-      kv('저장 방식', { indexeddb: '폰 안(IndexedDB)', localstorage: '폰 안(localStorage)', memory: '임시(창 닫으면 사라짐)' }[Store.mode()]),
-      kv('삭제 방지', persisted === true ? '켜짐' : persisted === false ? '꺼짐' : '확인 불가'),
-      kv('검토·확정 / 붙여넣기', `${Object.keys(S.reviews).length}건 / ${Object.keys(S.pasted).length}건`),
-      persisted === true ? null : el('button', { type: 'button', class: 'btn ghost block', text: '삭제 방지 요청', onclick: async () => toast((await Store.persist()) ? '삭제 방지가 켜졌습니다' : '브라우저가 허용하지 않았습니다(홈 화면에 설치하면 켜지기 쉬움)') })),
-    el('div', { class: 'setsec' }, el('h3', { text: '백업' }),
-      el('p', { class: 'hint', text: '검토·확정 내용은 이 폰에만 있습니다. 브라우저 데이터를 지우면 함께 사라지므로 가끔 백업하세요. 백업 파일에는 개통일 등 개인 자료가 들어 있으니 안전한 곳에 보관하세요.' }),
-      el('p', { class: 'hint', text: `마지막 백업: ${S.prefs.lastBackupAt ? fmtTime(S.prefs.lastBackupAt) : '없음(이 폰)'}` }),
-      el('button', { type: 'button', class: 'btn block', text: '백업 파일 저장', onclick: () => { download(`알뜰폰앱백업_클로드_${stamp}.json`, backupJson()); S.prefs.lastBackupAt = new Date().toISOString(); savePrefs(); renderBackupHint(); } }),
-      el('button', { type: 'button', class: 'btn ghost block', text: '백업 내용 복사', onclick: async () => { try { await navigator.clipboard.writeText(backupJson()); S.prefs.lastBackupAt = new Date().toISOString(); savePrefs(); renderBackupHint(); toast('복사했습니다'); } catch { toast('복사하지 못했습니다'); } } }),
+  const backedUp = () => { S.prefs.lastBackupAt = new Date().toISOString(); savePrefs(); renderBackupHint(); renderSettings(); };
+  $('setL').replaceChildren(
+    el('div', { class: 'card setsec' }, el('h3', { text: '백업' }),
+      el('p', { class: 'hint', text: '회선·가입·검토 내용은 이 폰에만 있습니다. 브라우저 데이터를 지우면 함께 사라지므로 가끔 백업하세요. 백업 파일에는 번호·개통일 등 개인 자료가 들어 있으니 안전한 곳에 보관하세요.' }),
+      kv('마지막 백업', S.prefs.lastBackupAt ? fmtTime(S.prefs.lastBackupAt) : '없음(이 폰)'),
+      kv('삭제 방지', persisted === true ? '켜짐' : persisted === false ? '꺼짐 — 브라우저가 자료를 지울 수 있음' : '확인 불가'),
+      persisted === true ? null : el('button', { type: 'button', class: 'btn ghost block', text: '삭제 방지 켜기', onclick: async () => { toast((await Store.persist()) ? '삭제 방지가 켜졌습니다' : '브라우저가 허용하지 않았습니다(홈 화면에 설치하면 켜지기 쉬움)'); renderSettings(); } }),
+      el('button', { type: 'button', class: 'btn block', text: '백업 파일 저장', onclick: () => { download(`알뜰폰앱백업_클로드_${stamp}.json`, backupJson()); backedUp(); } }),
       canShareFiles() ? el('button', { type: 'button', class: 'btn ghost block', text: '백업 보내기(드라이브·카톡 등)', onclick: () => shareBackup(stamp) }) : null,
-      el('label', { class: 'f', text: '백업 불러오기(현재 내용을 바꿈)' }), file,
-      autoList),
-    el('div', { class: 'setsec' }, el('h3', { text: '행사 자료' }),
+      el('button', { type: 'button', class: 'btn ghost block', text: '백업 내용 복사', onclick: async () => { try { await navigator.clipboard.writeText(backupJson()); backedUp(); toast('복사했습니다'); } catch { toast('복사하지 못했습니다'); } } }),
+      el('button', { type: 'button', class: 'btn ghost block', text: '백업 불러오기(파일 고르기)', onclick: () => file.click() }), file,
+      autoList));
+  $('setR').replaceChildren(
+    el('div', { class: 'card setsec' }, el('h3', { text: '최소 쌀먹 기준(월)' }), thresholdRow(),
+      el('p', { class: 'hint', text: '두 곳에 쓰입니다. ① 행사 탭: 쌀먹 1위 요금제의 월 평균(순이익 ÷ 유지 개월, 친구초대·추천 혜택 제외)이 이 금액 이상인 행사만 보기(내가 검토·확정한 행사는 항상 보임). ② 회선·현황 탭: 해당 월 이득(혜택 − 요금)이 이 금액 밑으로 떨어지기 전까지 유지 → 이동 시점 계산. 바꾸면 이동 시점도 바뀝니다.' })),
+    el('div', { class: 'card setsec' }, el('h3', { text: '글씨 크기' }), textSizeRow()),
+    el('div', { class: 'card setsec' }, el('h3', { text: '앱 정보' }),
+      el('div', { class: 'row verrow' }, el('span', { text: `버전 ${APP_VERSION}` }),
+        el('button', { type: 'button', class: 'btn ghost sm', text: '업데이트 확인', onclick: async () => {
+          const r = await checkUpdate();
+          toast({ applying: '새 버전을 적용합니다', installing: '새 버전을 받는 중입니다', latest: '최신 버전입니다', offline: '인터넷 연결을 확인하세요', unsupported: '이 화면에서는 확인할 수 없습니다' }[r]);
+        } })),
+      el('details', { class: 'more' }, el('summary', { text: '자세히' }),
+        kv('화면 크기(CSS px)', `${innerWidth} × ${innerHeight}`),
+        kv('픽셀 배율', String(devicePixelRatio)),
+        kv('화면 배치', WIDE.matches ? '2단(펼친 화면)' : '1단(접은 화면)'),
+        kv('저장 방식', { indexeddb: '폰 안(IndexedDB)', localstorage: '폰 안(localStorage)', memory: '임시(창 닫으면 사라짐)' }[Store.mode()]),
+        kv('검토·확정 / 붙여넣기', `${Object.keys(S.reviews).length}건 / ${Object.keys(S.pasted).length}건`))),
+    el('div', { class: 'card setsec' }, el('h3', { text: '행사 자료' }),
       kv('목록', `${S.index.count ?? S.index.events.length}건 · ${S.indexFrom}`),
-      el('p', { class: 'hint', text: '행사 자료는 공개 저장소(hanni-mvno/mvno-app)에서 받습니다. 개인 자료는 어디로도 보내지 않습니다.' })),
-  );
-  modal('설정', body, [{ label: '닫기' }]);
-}
-
-// ── 행사 이미지 AI 판독(선택) — 여행 가계부 '영수증 AI 인식'과 같은 방식 ──
-// 키는 폰 저장소 'ai'에만(백업 파일에 안 들어감). 보내는 것은 공개 행사 이미지 주소와 질문 글자뿐.
-const MODEL_AUTO = '자동';
-async function aiState() { return (await Store.get('ai')) || { key: '', model: MODEL_AUTO, last: null }; }
-const modelsOf = (st) => (st.model && st.model !== MODEL_AUTO ? [st.model, ...DEFAULT_MODELS.filter((m) => m !== st.model)] : DEFAULT_MODELS);
-
-/** 시험용 공식 이미지 주소: 통신사별 1장(KT·헬로·U+), 진행 중 회차 우선 */
-async function sampleImages() {
-  const out = [];
-  for (const slug of ['ktmmobile', 'hellomobile', 'umobile']) {
-    const evs = S.index.events.filter((e) => e.slug === slug).sort((a, b) => Number(Boolean(b.officialActive)) - Number(Boolean(a.officialActive)));
-    for (const e of evs) {
-      try {
-        const r = await loadRecord(e.key);
-        const us = (r.officialRead?.images?.urls || []).slice(0, 3);
-        if (us.length) { out.push({ slug, carrier: e.carrier, urls: us }); break; }
-      } catch { /* 다음 행사 */ }
-    }
-  }
-  return out;
-}
-
-async function aiSection() {
-  const st = await aiState();
-  const status = el('p', { class: 'hint' });
-  const showStatus = (s2) => {
-    const l = s2.last;
-    status.textContent = !s2.key ? '키 없음 — 이미지 판독을 쓰지 않습니다(무료 OCR 후보는 준비 중).'
-      : l ? `${l.ok ? '사용 중' : '확인 실패'} · ${maskKey(s2.key)}(${keyKind(s2.key)}) · ${l.model || ''} · ${fmtTime(l.at)}${l.ok ? '' : ` — ${l.msg}`}`
-        : `키 저장됨 ${maskKey(s2.key)} — [확인]을 눌러 연결을 시험하세요.`;
-    status.className = `hint${l && !l.ok ? ' warn' : ''}`;
-  };
-  showStatus(st);
-  const keyIn = el('input', { type: 'password', autocomplete: 'off', placeholder: st.key ? `저장됨 ${maskKey(st.key)} (바꾸려면 새로 입력)` : 'AQ. 또는 AIza로 시작하는 키', 'aria-label': 'Gemini API 키', spellcheck: 'false' });
-  const modelSel = el('select', { 'aria-label': '모델' }, ...[MODEL_AUTO, ...DEFAULT_MODELS].map((m) => el('option', { value: m, text: m === MODEL_AUTO ? `자동(${DEFAULT_MODELS.join(' → ')})` : m })));
-  modelSel.value = st.model || MODEL_AUTO;
-  modelSel.addEventListener('change', async () => { const s2 = await aiState(); s2.model = modelSel.value; await Store.set('ai', s2); toast('모델을 바꿨습니다'); });
-  const busy = (btn, on) => { btn.disabled = on; btn.textContent = on ? '확인 중…' : btn.dataset.label; };
-  const checkBtn = el('button', { type: 'button', class: 'btn ghost', text: '확인', 'data-label': '확인' });
-  checkBtn.addEventListener('click', async () => {
-    const s2 = await aiState();
-    const typed = keyIn.value.trim();
-    if (typed) {
-      if (!isKeyShape(typed)) { toast('키 모양이 아닙니다. 앞뒤 공백 없이 붙여 넣어 주세요.'); return; }
-      s2.key = typed;
-    }
-    if (!s2.key) { toast('키를 먼저 넣어 주세요'); return; }
-    busy(checkBtn, true);
-    try {
-      const r = await testConnection(s2.key, { models: modelsOf(s2) });
-      s2.last = { ok: true, model: r.model, at: new Date().toISOString(), msg: '' };
-      toast(`연결 성공(${r.model})`);
-    } catch (e) {
-      s2.last = { ok: false, model: '', at: new Date().toISOString(), msg: e.message };
-      toast('연결 실패 — 아래 상태를 확인하세요');
-    }
-    await Store.set('ai', s2);
-    keyIn.value = '';
-    keyIn.placeholder = `저장됨 ${maskKey(s2.key)} (바꾸려면 새로 입력)`;
-    busy(checkBtn, false);
-    showStatus(s2);
-  });
-  const results = el('ul', { class: 'hint aitest' });
-  const imgBtn = el('button', { type: 'button', class: 'btn ghost block', text: '이미지 주소 시험(KT·헬로·U+ 각 1장)', 'data-label': '이미지 주소 시험(KT·헬로·U+ 각 1장)' });
-  imgBtn.addEventListener('click', async () => {
-    const s2 = await aiState();
-    if (!s2.key) { toast('키를 먼저 넣고 [확인]을 눌러 주세요'); return; }
-    busy(imgBtn, true);
-    results.replaceChildren(el('li', { text: '공식 이미지 주소를 찾는 중…' }));
-    const samples = await sampleImages();
-    if (!samples.length) { results.replaceChildren(el('li', { text: '시험할 공식 이미지 주소가 없습니다(행사 자료를 먼저 받아 주세요).' })); busy(imgBtn, false); return; }
-    const lines = [];
-    for (const smp of samples) {
-      // 끊김·시간 초과면 같은 통신사의 다른 이미지로 한 번 더(최대 2장) — 일시적인지, 그 통신사 전체 문제인지 가리기
-      const tried = [];
-      let done = null;
-      for (const url of smp.urls.slice(0, 2)) {
-        try {
-          const r = await testImageUrl(s2.key, url, { models: modelsOf(s2) });
-          done = { ok: true, text: `✔ ${smp.carrier}: 읽힘(${r.model}${tried.length ? `, ${tried.length + 1}번째 이미지` : ''}) — ${r.text.slice(0, 60)}` };
-          break;
-        } catch (e) {
-          tried.push(e.message);
-          if (!['network', 'timeout'].includes(e.kind)) break;
-        }
-      }
-      lines.push(done ?? { ok: false, text: `✖ ${smp.carrier}: ${tried.length > 1 ? `이미지 ${tried.length}장 모두 실패 — ` : ''}${tried.at(-1)}` });
-      results.replaceChildren(...lines.map((l) => el('li', { class: l.ok ? '' : 'warn', text: l.text })));
-    }
-    s2.imageTest = { at: new Date().toISOString(), lines: lines.map((l) => l.text) };
-    await Store.set('ai', s2);
-    busy(imgBtn, false);
-  });
-  const delBtn = st.key ? el('button', { type: 'button', class: 'btn danger block', text: '키 삭제', onclick: () => modal('키 삭제', '이 폰에 저장된 Gemini 키를 지웁니다. 판독 결과는 남습니다.', [{ label: '취소' }, { label: '삭제', cls: 'danger', fn: async () => { await Store.del('ai'); toast('키를 지웠습니다'); openSettings(); } }]) }) : null;
-  if (st.imageTest?.lines?.length) results.replaceChildren(...st.imageTest.lines.map((t) => el('li', { class: t.startsWith('✖') ? 'warn' : '', text: t })));
-  return el('div', { class: 'setsec' }, el('h3', { text: '행사 이미지 AI 판독 (선택)' }),
-    el('p', { class: 'hint', text: 'Google AI Studio(aistudio.google.com)에서 무료로 받은 Gemini API 키를 넣으면, 통신사 공식 행사 이미지에서 요금제별 사은품 금액을 읽습니다. 키가 없으면 무료 OCR 후보만 씁니다(준비 중).' }),
-    el('p', { class: 'hint warn', text: '주의: 무료 등급에서는 보낸 이미지와 결과를 Google이 서비스 개선에 쓰고 사람이 검토할 수 있습니다. 이 앱은 공개된 행사 이미지 주소만 보내고 회선·명의 정보는 보내지 않습니다. 키는 이 기기에만 저장되고 백업 파일에는 들어가지 않습니다.' }),
-    el('label', { class: 'f', text: 'Gemini API 키' }),
-    el('div', { class: 'row keyrow' }, keyIn, checkBtn),
-    el('label', { class: 'f', text: '모델' }), modelSel,
-    status, imgBtn, results, delBtn);
+      el('p', { class: 'hint', text: '행사 자료와 AI 판독 결과는 공개 저장소(hanni-mvno/mvno-app)에서 받습니다. 판독은 수집 서버(GitHub)가 하루 두 번 합니다. 개인 자료는 어디로도 보내지 않습니다.' })));
 }
 
 // ── 시작 ──
@@ -1101,7 +976,7 @@ async function start() {
     if (history.state?.detail) history.back(); else showDetail(false);
   });
   window.addEventListener('popstate', () => { if (WIDE.matches) return; if (S.tab === 'lines') showLineDetail(false); else showDetail(false); });
-  for (const b of document.querySelectorAll('#tabs button')) b.addEventListener('click', () => (b.dataset.tab === 'settings' ? openSettings() : switchTab(b.dataset.tab)));
+  for (const b of document.querySelectorAll('#tabs button')) b.addEventListener('click', () => switchTab(b.dataset.tab));
   $('subFromEventBtn').addEventListener('click', subFromEvent);
   $('subFromNewBtn').addEventListener('click', subFromNew);
   await loadLines();

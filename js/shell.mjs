@@ -1,6 +1,6 @@
 // 웹앱 껍데기: 공통 UI(토스트·확인 창·배너), 서비스워커 등록·업데이트(여행 가계부 shell.js 구조).
 // 화면에 넣는 글자는 모두 textContent로 넣는다.
-export const APP_VERSION = 'w4.10.10'; // sw.js의 VERSION과 항상 같게 올린다(tests/app-files.test.mjs가 확인)
+export const APP_VERSION = 'w4.10.11'; // sw.js의 VERSION과 항상 같게 올린다(tests/app-files.test.mjs가 확인)
 
 export const $ = (id) => document.getElementById(id);
 

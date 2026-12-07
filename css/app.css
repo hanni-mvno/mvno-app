@@ -327,3 +327,11 @@ select.mt{margin-top:.55rem}
 .hint.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .switchlist .s{flex-wrap:nowrap}
 .switchlist .s .one{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* w4.10.11 설정 탭(2단) */
+#setPanes .setsec h3{margin:0 0 .5rem}
+#setPanes .setsec .btn.block{margin-top:.45rem}
+.verrow{justify-content:space-between;font-weight:650}
+details.more{margin-top:.5rem}
+details.more>summary{font-size:.85rem;color:var(--accent);cursor:pointer;margin-bottom:.3rem}
+#setPanes .setsec{margin-top:0}
