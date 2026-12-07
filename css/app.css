@@ -268,3 +268,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b4
 .sumbox .sr.warn .v{color:var(--unk)}
 .pay .payl{min-width:0}
 .pay .payl .pn{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* w4.10.6 직접 입력: 받을 혜택 줄 */
+.giftbox{border-top:1px dashed var(--line);padding-top:.5rem;margin-top:.3rem;display:grid;gap:.45rem}
+.giftrows{display:grid;gap:.5rem}
+.giftrow{background:var(--canvas);border-radius:.6rem;padding:.45rem .55rem;display:grid;gap:.35rem}
+.giftrow .gr1{display:flex;gap:.5rem;align-items:center}
+.giftrow .gr1 input{flex:1;min-width:0}
+.giftrow .gr2{display:grid;grid-template-columns:minmax(5.5rem,1fr) 3.9rem 5.6rem auto;gap:.3rem;align-items:center}
+.giftrow .gr2 select{padding-left:.45rem;padding-right:1.4rem}
+.giftrow .gr2 input,.giftrow .gr2 select{min-width:0}
+.giftrow .times{display:flex;align-items:center;gap:.2rem;white-space:nowrap;font-size:.85rem}
+.giftrow .times input{width:3.4rem}

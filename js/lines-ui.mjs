@@ -210,18 +210,74 @@ export function startSubFromEvent(p) {
   ]);
 }
 
+/**
+ * 직접 입력 창의 '받을 혜택' 칸. 혜택마다 이름·1회 금액·단위·시작(개통 몇 달 뒤)·횟수.
+ * build(개통일) → 지급 건 목록(달마다 1줄). 이름·금액이 다 빈 줄은 건너뜀.
+ */
+function giftRows(act) {
+  const list = el('div', { class: 'giftrows' });
+  const preview = el('p', { class: 'hint' });
+  const rows = [];
+  const START = ['개통 달', '다음 달', '2달 뒤', '3달 뒤', '4달 뒤', '5달 뒤', '6달 뒤'];
+  const build = (date) => {
+    const ym0 = /^\d{4}-\d{2}/.test(date ?? '') ? date.slice(0, 7) : null;
+    const out = [];
+    for (const r of rows) {
+      const name = r.name.value.trim();
+      const a = String(r.amount.value).replace(/[^\d]/g, '');
+      if (!name && !a) continue;
+      const n = Math.min(60, Math.max(1, Number(r.times.value) || 1));
+      const start = Number(r.start.value) || 0;
+      for (let i = 0; i < n; i++) out.push({ ym: ym0 ? shiftYm(ym0, start + i) : null, rel: `${i + 1}회차`, label: name || '(이름 없음)', kind: '', amount: a === '' ? null : Number(a), unit: r.unit.value, whenRaw: n > 1 ? `${START[start]}부터 ${n}회` : START[start] });
+    }
+    return out;
+  };
+  const upd = () => {
+    const ps = build(act.value);
+    preview.textContent = ps.length ? `받을 혜택 ${ps.length}줄 · 합계 ${unitsText(sumByUnit(ps.map((x) => ({ ...x, status: 'pending' }))).plan)}` : '혜택을 넣지 않으면 가입만 만들어집니다(나중에 "혜택 줄 추가"로 넣을 수 있음).';
+  };
+  const addRow = () => {
+    const r = {
+      name: el('input', { type: 'text', maxlength: '40', placeholder: '혜택 이름(예: 네이버페이, 윌)', 'aria-label': '혜택 이름' }),
+      amount: el('input', { type: 'text', inputmode: 'numeric', placeholder: '1회 금액·개수', 'aria-label': '1회 금액' }),
+      unit: el('select', { 'aria-label': '단위' }, ...['원', 'P', '개'].map((u) => el('option', { value: u, text: u }))),
+      start: el('select', { 'aria-label': '시작 달' }, ...START.map((t, i) => el('option', { value: String(i), text: t }))),
+      times: el('input', { type: 'number', min: '1', max: '60', value: '1', inputmode: 'numeric', 'aria-label': '횟수(개월)' }),
+    };
+    r.start.value = '1';
+    const box = el('div', { class: 'giftrow' },
+      el('div', { class: 'gr1' }, r.name, el('button', { type: 'button', class: 'linkbtn', text: '빼기', 'aria-label': '이 혜택 빼기', onclick: () => { rows.splice(rows.indexOf(r), 1); box.remove(); upd(); } })),
+      el('div', { class: 'gr2' }, r.amount, r.unit, r.start, el('label', { class: 'times' }, r.times, '회')));
+    for (const x of [r.name, r.amount, r.unit, r.start, r.times]) x.addEventListener('input', upd);
+    rows.push(r);
+    list.append(box);
+    upd();
+  };
+  act.addEventListener('change', upd);
+  addRow();
+  const box = el('div', { class: 'giftbox' },
+    el('div', { class: 'lbl', text: '받을 혜택(매달 같은 혜택은 횟수로)' }),
+    list,
+    el('button', { type: 'button', class: 'btn ghost sm', text: '＋ 혜택 하나 더', onclick: addRow }),
+    preview,
+    el('p', { class: 'hint', text: '예: 네이버페이 30,000원 · 다음 달 · 6회 → 다음 달부터 6달 동안 한 줄씩. 행사 탭에서 "행사 찾기"로 고르면 혜택이 자동으로 채워집니다.' }));
+  return { box, build };
+}
+
 function manualSubForm(sub = null) {
   const f = (v, ph, extra = {}) => el('input', { type: 'text', value: v ?? '', placeholder: ph, ...extra });
   const carrier = f(sub?.carrier ?? L.lines.find((l) => l.id === L.lineId)?.carrier, '통신사');
   const title = f(sub?.title, '행사 이름');
   const plan = f(sub?.plan, '요금제');
   const fee = f(sub?.fee ?? '', '월 요금(원)', { inputmode: 'numeric' });
-  const code = f(sub?.code, '프로모션 코드(있으면)');
+  const code = f(sub?.code, '가입(프로모션) 코드, 있으면');
   const act = el('input', { type: 'date', value: sub?.activationDate ?? todayStr() });
+  // 새 가입(직접 입력)은 받을 혜택까지 한 번에: 혜택마다 이름·1회 금액·단위·시작 달·횟수 → 달별 혜택 줄로 펼침
+  const gifts = sub ? null : giftRows(act);
   const body = el('div', { class: 'form' },
     el('label', { class: 'f' }, '통신사', carrier), el('label', { class: 'f' }, '행사', title), el('label', { class: 'f' }, '요금제', plan),
-    el('label', { class: 'f' }, '월 요금', fee), el('label', { class: 'f' }, '코드', code), el('label', { class: 'f' }, '개통일(YYYY-MM-DD)', act),
-    sub ? null : el('p', { class: 'hint', text: '직접 입력은 혜택 줄이 비어 있습니다. 만든 뒤 "혜택 줄 추가"로 넣어 주세요. 행사 탭에서 행사를 열고 "이 행사로 가입 기록"을 누르면 혜택이 자동으로 채워집니다.' }));
+    el('label', { class: 'f' }, '월 요금', fee), el('label', { class: 'f' }, '가입코드', code), el('label', { class: 'f' }, '개통일(YYYY-MM-DD)', act),
+    gifts ? gifts.box : null);
   modal(sub ? '가입 기록 수정' : '가입 추가(직접 입력)', body, [
     { label: '취소' },
     { label: '저장', cls: '', fn: async () => {
@@ -231,7 +287,11 @@ function manualSubForm(sub = null) {
       const changed = sub && (sub.activationDate !== v.activationDate || (sub.plan ?? '') !== v.plan);
       let created = null;
       if (sub) Object.assign(sub, v);
-      else { created = { id: newId('sb'), lineId: L.lineId, source: 'manual', eventKey: null, holdUntilYm: null, status: 'active', endedAt: null, memo: '', createdAt: new Date().toISOString(), ...v }; L.subs.push(created); L.subId = created.id; }
+      else {
+        created = { id: newId('sb'), lineId: L.lineId, source: 'manual', eventKey: null, holdUntilYm: null, status: 'active', endedAt: null, memo: '', createdAt: new Date().toISOString(), ...v };
+        L.subs.push(created); L.subId = created.id;
+        L.payouts.push(...toPayouts(created.id, gifts.build(v.activationDate)).map((x) => ({ ...x, manual: true })));
+      }
       const ask = created ? syncLineCarrier(created) : null;
       await save();
       renderLines();
@@ -424,7 +484,12 @@ function summaryBox(sub, ps) {
   const groups = benefitGroups(inRange);
   const cum = kept.at(-1)?.cum ?? 0;
   const per = Math.round(cum / months);
-  const perOther = groups.filter((g) => !MONEY_UNITS.includes(g.unit) && g.unit !== '단위 미상').map((g) => `${g.name} ${Math.round((g.total / months) * 10) / 10}${g.unit}`);
+  // 개수 혜택(윌 등)은 평균 대신 '한 번에 받는 양(횟수)'으로: 윌 10개(3회)
+  const perOther = groups.filter((g) => !MONEY_UNITS.includes(g.unit) && g.unit !== '단위 미상').map((g) => {
+    const xs = inRange.filter((p) => p.status !== 'skip' && p.amount && (p.unit || '단위 미상') === g.unit && ((String(p.kind ?? '').trim() || cleanLabel(p.label) || '(이름 없음)') === g.name));
+    const same = xs.length && xs.every((p) => p.amount === xs[0].amount);
+    return same ? `${g.name} ${won(xs[0].amount)}${g.unit}(${xs.length}회)` : `${g.name} 모두 ${won(g.total)}${g.unit}`;
+  });
   const sign = (n) => `${n < 0 ? '−' : ''}${won(Math.abs(n))}`;
   const when = r.status === 'done' ? `혜택이 모두 지남(마지막 ${ymLabel(r.rows.at(-1).ym)}) — 번호이동 대상`
     : `${ymLabel(r.untilYm)} 혜택 받고 → ${r.moveYm.slice(0, 4) === r.untilYm.slice(0, 4) ? `${Number(r.moveYm.slice(5))}월` : ymLabel(r.moveYm)} 번호이동`;
