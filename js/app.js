@@ -287,7 +287,7 @@ function holdSection(rd) {
         td(p.ssalmukStyle.k === p.recommend.k ? '같음' : `${p.ssalmukStyle.months}개월 · ${signed(p.ssalmukStyle.avg)}원`))
       : el('tr', {}, td(p.name), td(`계산 불가: ${p.reason}`), td(''), td(''), td(''))))));
   const b = calc.best;
-  const monthly = b ? el('details', {}, el('summary', { text: `월별 손익 보기(${b.name})` }), el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
+  const monthly = b ? el('details', {}, el('summary', { text: `월별 혜택 보기(${b.name})` }), el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
     el('thead', {}, el('tr', {}, th('달'), th('요금'), th('사은품'), th('해당 월 이득'), th('누적'), th('월 평균'))),
     el('tbody', {}, ...b.rows.map((r) => el('tr', { class: r.k === b.recommend.k ? 'sel' : '' },
       td(`${ymK(r.ym)}${r.k === 0 ? ' (일할)' : ''}`), td(won(r.fee)), td(r.gift ? won(r.gift) : '—'),

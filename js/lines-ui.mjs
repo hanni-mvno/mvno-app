@@ -444,12 +444,11 @@ function renderLineDetail() {
   $('ldSubs').replaceChildren(...subs.map((s) => el('li', { 'aria-current': String(s.id === L.subId) },
     el('button', { type: 'button', onclick: () => { L.subId = s.id; renderLineDetail(); } },
       el('div', { class: 't one', text: s.title }),
-      // 윗줄: 상태·개통일·가입코드 / 아랫줄: (예전 가입이면 통신사) 요금제 월 요금 — 항상 2줄
-      el('div', { class: 's' },
+      // 상태 원 오른쪽에 2줄을 같은 시작점으로: 개통일 · 통신사 · 가입코드 / 월 요금 · 요금제
+      el('div', { class: 'subinfo' },
         el('span', { class: `badge ${s.status === 'active' ? 'okb' : 'gray'}`, text: s.status === 'active' ? '진행' : `종료${s.endReason ? ` · ${END_REASON[s.endReason]}` : ''}${s.endedAt ? ` ${shortDate(s.endedAt)}` : ''}` }),
-        el('span', { text: `개통일 ${shortDate(s.activationDate) ?? '?'}` }),
-        s.code ? el('span', { text: `가입코드 ${s.code}` }) : null),
-      el('div', { class: 's2', text: [s.carrier && s.carrier !== line.carrier ? `${s.carrier} ·` : null, s.plan || null, s.fee ? `월 ${won(s.fee)}원` : null].filter(Boolean).join(' ') || '요금제·월 요금 미입력' })),
+        el('div', { class: 'l1', text: [`개통일 ${shortDate(s.activationDate) ?? '?'}`, s.carrier || null, s.code ? `가입코드 ${s.code}` : null].filter(Boolean).join(' · ') }),
+        el('div', { class: 'l2', text: [s.fee ? `월 ${won(s.fee)}원` : null, s.plan || null].filter(Boolean).join(' · ') || '월 요금·요금제 미입력' }))),
     s.id === L.subId ? subActions(s) : null)));
   renderSub();
 }
@@ -565,13 +564,13 @@ function renderSub() {
       return el('li', { class: `pay ${p.status}` },
         el('label', { class: 'payl' }, cb, el('span', { class: 'pn', text: payName(p), title: `${p.kind ? `${p.kind} · ` : ''}${p.label}` })),
         el('span', { class: 'amt', text: amt(p.amount, p.unit) }),
-        el('button', { type: 'button', class: 'more', text: '⋯', 'aria-label': `${p.label} 더 보기`, onclick: () => payMenu(p) }),
         el('div', { class: 'paym' },
           p.status === 'partial' ? el('span', { class: 'badge warnb', text: `일부 ${won(p.received)}${p.unit ?? ''}` }) : null,
           p.status === 'done' && p.receivedDate ? el('span', { class: 'hint', text: `받음 ${p.receivedDate}` }) : null,
           p.status === 'skip' ? el('span', { class: 'badge gray', text: '못 받음' }) : null,
           late ? el('span', { class: 'badge warnb', text: '지난달 — 확인' }) : null,
-          p.whenRaw ? el('span', { class: 'hint', text: p.whenRaw }) : null));
+          p.whenRaw ? el('span', { class: 'hint', text: p.whenRaw }) : null,
+          el('button', { type: 'button', class: 'more', text: '⋯', 'aria-label': `${p.label} 더 보기`, onclick: () => payMenu(p) })));
     })))));
   if (!ps.length) $('lsMonths').replaceChildren(el('li', { class: 'hint', text: '혜택 줄이 없습니다. 위 가입 줄의 [혜택 추가]로 넣어 주세요.' }));
 }
@@ -615,7 +614,7 @@ function switchDetail(sub) {
   const th = (t) => el('th', { text: t });
   const td = (t, cls = '') => el('td', { text: t, class: cls });
   const sign = (n) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${won(Math.abs(n))}`;
-  return [el('details', {}, el('summary', { text: '월별 손익 보기' }), el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
+  return [el('details', {}, el('summary', { text: '월별 혜택 보기' }), el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
       el('thead', {}, el('tr', {}, th('달'), th('요금'), th('혜택'), th('해당 월 이득'), th('누적'))),
       el('tbody', {}, ...r.rows.map((x) => el('tr', { class: x.ym === r.untilYm ? 'sel' : '' },
         td(`${ymLabel(x.ym)}${x.k === 0 ? ' (일할)' : ''}`), td(won(x.fee)), td(x.gift ? won(x.gift) : '—'), td(sign(x.gain), x.k > 0 && x.gain < thr ? 'neg' : ''), td(sign(x.cum))))))),
