@@ -68,7 +68,7 @@ function renderWaitList() {
     `${d.source?.name ?? '알뜰폰허브'} 요금제 ${won(d.total)}개 중 청구 ${WAIT_MAX_FEE}원 이하 ${won(d.count)}개 → 조건에 맞는 ${won(shown.length)}개. `,
     at ? `확인 ${at.getMonth() + 1}/${at.getDate()} ${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}. ` : '',
     stale ? el('strong', { text: '⚠️ 이틀 넘게 갱신 안 됨. ' }) : '',
-    line ? (hidden ? `이 회선과 같은 통신사·같은 망 ${hidden}개를 뺐습니다. ` : lineNet(line.network) ? '' : '이 회선은 망이 통신 3사 직접 가입이거나 비어 있어 빼지 않았습니다(회선 고치기에서 망을 넣어 주세요). ') : '같은 통신사·같은 망끼리는 번호이동이 안 됩니다(위에서 옮길 회선을 고르면 자동으로 뺌). ',
+    line ? (hidden ? `이 회선과 같은 통신사·같은 망 ${hidden}개를 뺐습니다. ` : lineNet(line.network) ? '' : '이 회선은 망이 통신 3사 직접 가입이거나 비어 있어 빼지 않았습니다(회선 수정에서 망을 넣어 주세요). ') : '같은 통신사·같은 망끼리는 번호이동이 안 됩니다(위에서 옮길 회선을 고르면 자동으로 뺌). ',
     '할인 기간·요금은 가입 전에 링크에서 다시 확인하세요.',
   );
   const t = line?.moveYm && line.moveYm > today().slice(0, 7) ? `${line.moveYm}-01` : today();

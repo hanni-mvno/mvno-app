@@ -219,14 +219,14 @@ async function renderNew() {
     : `아직 판독 전입니다 — 다음 수집(하루 두 번) 때 서버에서 자동으로 읽습니다.${srvErr ? ` (지난 서버 판독 실패: ${srvErr})` : ''}${st.key ? ' 급하면 폰에서 바로 읽을 수도 있습니다(정확도는 서버 판독보다 낮음).' : ''}`;
   const btns = [];
   if (st.key) btns.push(el('button', { type: 'button', class: 'btn ghost', id: 'ndReadBtn', text: rd ? '폰에서 다시 읽기' : `폰에서 바로 읽기${imgs.length ? ` (이미지 ${imgs.length}장)` : ' (글자만)'}`, disabled: !imgs.length && !lines.length, onclick: () => runRead(e) }));
-  if (rd) btns.push(el('button', { type: 'button', class: 'btn ghost', text: '값 고치기', onclick: () => editReadForm(rd) }));
+  if (rd) btns.push(el('button', { type: 'button', class: 'btn ghost', text: '값 수정', onclick: () => editReadForm(rd) }));
   if (rd && !rd.confirmedAt) btns.push(el('button', { type: 'button', class: 'btn', text: '맞음(확인)', onclick: () => { rd.confirmedAt = new Date().toISOString(); keepRead(rd); renderNew(); renderDiscovered(); toast('판독을 확인으로 표시했습니다'); } }));
   if (rd?.confirmedAt) btns.push(el('button', { type: 'button', class: 'btn ghost', text: '확인 취소', onclick: () => { rd.confirmedAt = null; saveReads(); renderNew(); renderDiscovered(); } }));
-  if (S.reads[S.newKey]) btns.push(el('button', { type: 'button', class: 'btn danger', text: rd?.source === 'server' ? (rd.editedAt ? '고친 값·확인 지우기' : '확인·개통일 지우기') : '판독 지우기', onclick: () => modal('폰 기록 지우기', rd?.source === 'server' ? '이 행사의 고친 값·확인 표시·개통 예정일을 폰에서 지웁니다(서버 판독 원래 값으로 돌아갑니다).' : '이 폰에서 읽은 판독 결과를 지웁니다(서버 판독이 있으면 그것이 보입니다).', [{ label: '취소' }, { label: '지우기', cls: 'danger', fn: () => { delete S.reads[S.newKey]; saveReads(); renderNew(); renderDiscovered(); } }]) }));
+  if (S.reads[S.newKey]) btns.push(el('button', { type: 'button', class: 'btn danger', text: rd?.source === 'server' ? (rd.editedAt ? '수정한 값·확인 지우기' : '확인·개통일 지우기') : '판독 지우기', onclick: () => modal('폰 기록 지우기', rd?.source === 'server' ? '이 행사의 수정한 값·확인 표시·개통 예정일을 폰에서 지웁니다(서버 판독 원래 값으로 돌아갑니다).' : '이 폰에서 읽은 판독 결과를 지웁니다(서버 판독이 있으면 그것이 보입니다).', [{ label: '취소' }, { label: '지우기', cls: 'danger', fn: () => { delete S.reads[S.newKey]; saveReads(); renderNew(); renderDiscovered(); } }]) }));
   $('ndReadBtns').replaceChildren(...btns);
   renderReadResult(rd);
 }
-/** 판독 값 직접 고치기: 요금제 요금, 사은품 종류·1회 금액·횟수·총액·조건. 고친 값은 폰에만 저장(새 서버 판독이 와도 덮지 않음) */
+/** 판독 값 직접 수정: 요금제 요금, 사은품 종류·1회 금액·횟수·총액·조건. 수정한 값은 폰에만 저장(새 서버 판독이 와도 덮지 않음) */
 const MEDIA_CHOICES = ['네이버페이', '상품권', '현금', '포인트', '쿠폰팩', '쿠폰', '요금할인', '현물', '기타'];
 const COND_CHOICES = [['none', '조건 없음'], ['friend', '친구초대'], ['phone', '휴대폰 구매'], ['bundle', '결합'], ['other', '별도 조건']];
 function editReadForm(rd) {
@@ -246,8 +246,8 @@ function editReadForm(rd) {
     ...r.benefits.map((b, i) => el('fieldset', { class: 'benedit' }, el('legend', { text: b.name }),
       el('label', { class: 'f' }, '종류', bRows[i].medium), el('label', { class: 'f' }, '조건', bRows[i].cond),
       el('div', { class: 'row3' }, el('label', { class: 'f' }, '1회 금액', bRows[i].perMonth), el('label', { class: 'f' }, '횟수', bRows[i].months), el('label', { class: 'f' }, '총액(비우면 1회×횟수)', bRows[i].total)))),
-    el('p', { class: 'hint', text: '고친 값은 이 폰에만 저장되고 계산(현금성 합계·유지 기간)에 바로 쓰입니다. 서버 판독이 새로 와도 덮어쓰지 않습니다. 원래 값으로 돌리려면 "고친 값·확인 지우기".' }));
-  modal('판독 값 고치기', body, [
+    el('p', { class: 'hint', text: '수정한 값은 이 폰에만 저장되고 계산(현금성 합계·유지 기간)에 바로 쓰입니다. 서버 판독이 새로 와도 덮어쓰지 않습니다. 원래 값으로 돌리려면 "수정한 값·확인 지우기".' }));
+  modal('판독 값 수정', body, [
     { label: '취소' },
     { label: '저장', cls: '', fn: () => {
       const plans = r.plans.map((p, i) => ({ ...p, fee: toN(feeIns[i]) }));
@@ -262,7 +262,7 @@ function editReadForm(rd) {
       rd.result = { ...r, plans, benefits };
       rd.editedAt = new Date().toISOString();
       if (S.reads[rd.key] === rd) saveReads(); else keepRead(rd);
-      renderNew(); renderDiscovered(); toast('고친 값을 저장했습니다');
+      renderNew(); renderDiscovered(); toast('수정한 값을 저장했습니다');
     } },
   ]);
 }
@@ -442,7 +442,7 @@ function switchTab(tab) {
   $('waitPanes').hidden = S.tab !== 'wait';
   for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-current', b.dataset.tab === S.tab ? 'page' : 'false');
   if (S.tab === 'lines') { renderLines(); renderBackupHint(); showLineDetail(lineDetailOpen()); $('topTitle').textContent = '내 회선'; }
-  else if (S.tab === 'summary') { renderSummary(); $('backBtn').hidden = true; $('topTitle').textContent = '월별 조회'; }
+  else if (S.tab === 'summary') { renderSummary(); $('backBtn').hidden = true; $('topTitle').textContent = '내 혜택 현황'; }
   else if (S.tab === 'wait') { $('backBtn').hidden = true; $('topTitle').textContent = '대기 요금제'; renderWait(); loadWait().then(renderWait); }
   else { showDetail($('panes').classList.contains('show-detail')); }
   window.scrollTo(0, 0);
@@ -624,7 +624,7 @@ function renderConditions() {
   $('usageDays').value = saved ?? def.days ?? '';
   $('usageFrom').textContent = saved !== null
     ? `직접 입력한 값${def.days && def.days !== saved ? ` (자동: ${def.from} ${def.days}일)` : ''}`
-    : def.days ? `${def.from} 글자에서 읽음 — 다르면 고쳐 쓰세요` : def.hint ? `${def.hint} — 이번 회차 값은 원문에서 확인 후 입력` : '원문에서 기간을 찾지 못했습니다. 알면 입력하세요(사용량 마감일 계산에 씀).';
+    : def.days ? `${def.from} 글자에서 읽음 — 다르면 수정하세요` : def.hint ? `${def.hint} — 이번 회차 값은 원문에서 확인 후 입력` : '원문에서 기간을 찾지 못했습니다. 알면 입력하세요(사용량 마감일 계산에 씀).';
 }
 
 function usageDaysValue() {
@@ -715,7 +715,7 @@ function benefitItem(r) {
     r.checked = box.checked; renderMonths(); renderList();
   });
   const k = S.kinds?.[r.index];
-  const kindBtn = el('button', { type: 'button', class: `kindbtn${k?.edited ? ' edited' : ''}`, text: `${k?.label ?? '종류'} ✎`, 'aria-label': `${r.name} 종류 고치기`, onclick: () => editKind(r.index, r.name) });
+  const kindBtn = el('button', { type: 'button', class: `kindbtn${k?.edited ? ' edited' : ''}`, text: `${k?.label ?? '종류'} ✎`, 'aria-label': `${r.name} 종류 수정`, onclick: () => editKind(r.index, r.name) });
   const tags = [];
   if (r.kindRaw) tags.push(el('span', { class: 'badge gray', text: `쌀먹 종류: ${r.kindRaw}` }));
   if (k && !k.edited && k.source !== '쌀먹 이름') tags.push(el('span', { class: 'badge gray', text: `종류 출처: ${k.source}` }));
@@ -728,7 +728,7 @@ function benefitItem(r) {
   return el('li', {},
     el('div', { class: 'r1' }, box, el('span', { class: 'name', text: r.name }), kindBtn, el('span', { class: 'amt', text: amountText(r.amount) })),
     tags.length ? el('div', { class: 'tags' }, tags) : null,
-    k?.officialOther?.length ? el('div', { class: 'w', text: `⚠ 공식 글자(관련 섹션)에는: ${k.officialOther.join(', ')} — 확인 후 종류를 고치세요` }) : null,
+    k?.officialOther?.length ? el('div', { class: 'w', text: `⚠ 공식 글자(관련 섹션)에는: ${k.officialOther.join(', ')} — 확인 후 종류를 수정하세요` }) : null,
     el('div', { class: 'sub', text: sched }),
     ...warns.map((w) => el('div', { class: 'w', text: `⚠ ${w}` })),
     r.basis === '가격 기준' ? el('div', { class: 'sub', text: '가격 기준 판정 — 쌀먹 표시 요금으로 비교, 공식 미확인' }) : null,
@@ -781,7 +781,7 @@ function onPlanOrDate() {
   renderList();
 }
 
-// ── 혜택 종류 고치기(확정 뒤에도 가능 — 확정 잠금 대상 아님) ──
+// ── 혜택 종류 수정(확정 뒤에도 가능 — 확정 잠금 대상 아님) ──
 function editKind(index, name) {
   const k = S.kinds[index];
   const input = el('input', { type: 'text', value: k.label, maxlength: '30', 'aria-label': '종류 이름', autocomplete: 'off' });

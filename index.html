@@ -181,11 +181,12 @@
   <main id="linePanes" class="panes" hidden>
     <section id="lineListPane" class="pane pl" aria-label="회선 목록">
       <div class="card">
-        <input id="lineQ" type="search" placeholder="번호·별칭·명의자·통신사 검색" autocomplete="off" aria-label="회선 검색">
-        <button type="button" id="lineAddBtn" class="btn block">회선 등록</button>
+        <input id="lineQ" type="search" placeholder="번호(뒤 4자리)·별칭·명의자·통신사 검색" autocomplete="off" aria-label="회선 검색">
+        <div id="lineOwners" class="chips" role="group" aria-label="명의자로 거르기" hidden></div>
+        <div id="lineTags" class="chips" role="group" aria-label="상태로 거르기" hidden></div>
         <div id="backupHint" hidden></div>
       </div>
-      <p id="lineInfo" class="hint pad"></p>
+      <div class="listhead"><p id="lineInfo" class="hint"></p><button type="button" id="lineAddBtn" class="btn sm">＋ 회선 등록</button></div>
       <ul id="lineList" class="elist"></ul>
       <div id="lineEmpty" class="card">
         <p>등록한 회선이 없습니다.</p>
@@ -197,9 +198,12 @@
       <div id="lineEmptyDetail" class="empty"><p>왼쪽에서 회선을 고르세요.</p></div>
       <div id="lineDetail" hidden>
         <div class="card">
-          <h2 id="ldTitle" class="evtitle"></h2>
+          <div class="ldtop">
+            <h2 id="ldTitle" class="evtitle"></h2>
+            <div id="ldBtns" class="row"></div>
+          </div>
           <p id="ldMeta" class="hint"></p>
-          <div id="ldBtns" class="row wrap"></div>
+          <p id="ldStat" class="hint"></p>
         </div>
         <div class="card">
           <h3>가입 기록</h3>
@@ -223,9 +227,9 @@
     </section>
   </main>
 
-  <!-- 조회 탭: 한 달씩, 명의자·회선으로 거르기, 같은 단위끼리 합계 -->
+  <!-- 현황 탭(예전 이름 조회): 한 달씩, 명의자·회선으로 거르기, 같은 단위끼리 합계 -->
   <main id="sumPanes" class="panes stack" hidden>
-    <section class="pane pl" aria-label="조회 조건과 합계">
+    <section class="pane pl" aria-label="현황 조건과 합계">
       <div class="card">
         <div class="monthnav">
           <button type="button" id="sumPrev" class="btn ghost sm" aria-label="이전 달">◀</button>
@@ -286,7 +290,7 @@
     <button type="button" data-tab="events" aria-current="page"><span class="ti" aria-hidden="true">🎁</span><span class="tl">행사</span></button>
     <button type="button" data-tab="wait"><span class="ti" aria-hidden="true">⏳</span><span class="tl">대기</span></button>
     <button type="button" data-tab="lines"><span class="ti" aria-hidden="true">📱</span><span class="tl">회선</span></button>
-    <button type="button" data-tab="summary"><span class="ti" aria-hidden="true">📊</span><span class="tl">조회</span></button>
+    <button type="button" data-tab="summary"><span class="ti" aria-hidden="true">📊</span><span class="tl">현황</span></button>
     <button type="button" data-tab="settings"><span class="ti" aria-hidden="true">⚙️</span><span class="tl">설정</span></button>
   </nav>
 

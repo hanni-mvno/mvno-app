@@ -240,3 +240,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b4
 .ktmlist details>summary{cursor:pointer;list-style:none;padding:.5rem .2rem}
 .ktmlist .ktmdet{padding:.2rem .6rem .7rem}
 .ktmlist .ktmdet ul{margin:.2rem 0 .5rem;padding-left:1.1rem}
+
+/* w4.10.4 회선 탭: 목록 머리줄(개수 + 등록), 행사 이름 1줄, 오른쪽 위 칸(글 왼쪽·버튼 오른쪽) */
+.listhead{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 .25rem .5rem}
+.listhead .hint{margin:0}
+.elist .u{font-size:.78rem;color:var(--sub);margin-top:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ldtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3rem .6rem}
+.ldtop .evtitle{margin:0;flex:1 1 auto;min-width:0}
+#ldBtns{margin-left:auto}
