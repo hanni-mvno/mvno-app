@@ -290,3 +290,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b4
 .pay .paym{padding-left:calc(1.25rem + .45rem)}
 #ldSubs .subbtns .btn{display:inline-flex;width:auto;padding:.2rem .7rem;text-align:center;border:1px solid #bccbdc;background:#f6f9fd;color:var(--accent)}
 #ldSubs .subbtns .btn.danger{background:#fff;color:var(--bad);border-color:#e3b5b1}
+
+/* w4.10.8 가입 이력 줄 고정(제목 1줄 + 작은 글씨 2줄), 요약 칸 '더 있음' 흐림, 혜택 줄 [⋯] */
+.elist .t.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.elist .s2{font-size:.78rem;color:var(--sub);margin-top:.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sumbox .v.scroll.more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 1.5rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 1.5rem),transparent)}
+.pay{grid-template-columns:minmax(0,1fr) auto auto}
+.pay .more{border:0;background:none;color:var(--sub);font-size:1.15rem;line-height:1;padding:.1rem .35rem;border-radius:.4rem;min-width:2rem;min-height:1.9rem}
+.pay .more:active{background:var(--soft)}
+.pay .paym:empty{display:none}
+.menu .btn.block{margin-top:.45rem}
