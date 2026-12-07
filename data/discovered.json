@@ -1,6 +1,6 @@
 {
  "version": 1,
- "checkedAt": "2026-12-06T22:58:33.703Z",
+ "checkedAt": "2026-12-07T11:21:28.302Z",
  "sources": [
   {
    "slug": "hellomobile",
@@ -9,7 +9,7 @@
    "listed": 12,
    "notInSsalmuk": 11,
    "windowDays": 30,
-   "at": "2026-12-06T22:58:23.384Z"
+   "at": "2026-12-07T11:21:19.089Z"
   },
   {
    "slug": "sk7mobile",
@@ -18,7 +18,7 @@
    "listed": 24,
    "notInSsalmuk": 20,
    "windowDays": 30,
-   "at": "2026-12-06T22:58:28.554Z"
+   "at": "2026-12-07T11:21:23.991Z"
   },
   {
    "slug": "umobile",
@@ -27,7 +27,7 @@
    "listed": 33,
    "notInSsalmuk": 8,
    "windowDays": 30,
-   "at": "2026-12-06T22:58:33.698Z"
+   "at": "2026-12-07T11:21:28.296Z"
   }
  ],
  "items": [
@@ -42,11 +42,11 @@
    "firstSeen": "2026-12-03T13:32:22.063Z",
    "official": {
     "status": "ok",
-    "lastStatus": "ok",
-    "lastError": null,
+    "lastStatus": "fetch_fail",
+    "lastError": "network: 연결 실패: UND_ERR_CONNECT_TIMEOUT",
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8954",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-06T11:04:18.022Z",
+    "triedAt": "2026-12-07T11:22:46.814Z",
     "readAt": "2026-12-06T11:04:18.022Z",
     "editions": 1,
     "currentStart": "2026-12-02",
@@ -399,7 +399,7 @@
     "lastError": "network: 연결 실패: UND_ERR_CONNECT_TIMEOUT",
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=586",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-06T11:03:34.113Z",
+    "triedAt": "2026-12-07T11:22:03.626Z",
     "readAt": "2026-12-03T11:12:17.391Z",
     "editions": 1,
     "currentStart": "2026-12-02",
@@ -976,8 +976,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8231",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-06T11:04:09.270Z",
-    "readAt": "2026-12-06T11:04:09.270Z",
+    "triedAt": "2026-12-07T11:22:38.611Z",
+    "readAt": "2026-12-07T11:22:38.611Z",
     "editions": 1,
     "currentStart": "2026-12-02",
     "currentEnd": "2026-12-10",
@@ -1444,8 +1444,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8515",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-06T11:04:13.659Z",
-    "readAt": "2026-12-06T11:04:13.659Z",
+    "triedAt": "2026-12-07T11:22:42.801Z",
+    "readAt": "2026-12-07T11:22:42.801Z",
     "editions": 1,
     "currentStart": "2026-12-02",
     "currentEnd": "2026-12-10",
@@ -1895,8 +1895,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=7711",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-06T11:04:01.107Z",
-    "readAt": "2026-12-06T11:04:01.107Z",
+    "triedAt": "2026-12-07T11:22:30.617Z",
+    "readAt": "2026-12-07T11:22:30.617Z",
     "editions": 1,
     "currentStart": "2026-12-02",
     "currentEnd": "2026-12-10",
@@ -2154,7 +2154,7 @@
     "lastError": "network: 연결 실패: UND_ERR_CONNECT_TIMEOUT",
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=2018",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-06T11:03:00.068Z",
+    "triedAt": "2026-12-07T11:21:29.953Z",
     "readAt": "2026-12-05T11:07:22.943Z",
     "editions": 1,
     "currentStart": "2026-12-02",
@@ -2718,8 +2718,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=2193",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-06T11:03:13.564Z",
-    "readAt": "2026-12-06T11:03:13.564Z",
+    "triedAt": "2026-12-07T11:21:43.449Z",
+    "readAt": "2026-12-07T11:21:43.449Z",
     "editions": 1,
     "currentStart": "2026-12-02",
     "currentEnd": "2026-12-10",
@@ -3191,7 +3191,7 @@
     "lastError": "network: 연결 실패: UND_ERR_CONNECT_TIMEOUT",
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=6691",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-06T11:03:47.610Z",
+    "triedAt": "2026-12-07T11:22:17.120Z",
     "readAt": "2026-12-05T11:08:03.025Z",
     "editions": 1,
     "currentStart": "2026-12-02",
@@ -3704,8 +3704,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4071",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-06T11:03:25.319Z",
-    "readAt": "2026-12-06T11:03:25.319Z",
+    "triedAt": "2026-12-07T11:21:55.206Z",
+    "readAt": "2026-12-07T11:21:55.206Z",
     "editions": 1,
     "currentStart": "2026-12-02",
     "currentEnd": "2026-12-10",
@@ -4230,8 +4230,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4631",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-06T11:03:29.939Z",
-    "readAt": "2026-12-06T11:03:29.939Z",
+    "triedAt": "2026-12-07T11:21:59.658Z",
+    "readAt": "2026-12-07T11:21:59.658Z",
     "editions": 1,
     "currentStart": "2026-12-02",
     "currentEnd": "2026-12-10",
@@ -4661,7 +4661,7 @@
     "lastError": "network: 연결 실패: UND_ERR_CONNECT_TIMEOUT",
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8012",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-06T11:04:22.039Z",
+    "triedAt": "2026-12-07T11:23:00.310Z",
     "readAt": "2026-12-05T11:08:47.724Z",
     "editions": 1,
     "currentStart": "2026-12-01",
@@ -5268,8 +5268,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=06fdf00d474f38097d0ad76fa351a161",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=06fdf00d474f38097d0ad76fa351a161",
-    "triedAt": "2026-12-06T11:04:39.820Z",
-    "readAt": "2026-12-06T11:04:39.820Z",
+    "triedAt": "2026-12-07T11:23:17.883Z",
+    "readAt": "2026-12-07T11:23:17.883Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -6299,7 +6299,19 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-07T11:29:00.116Z",
+     "input": {
+      "lines": 66,
+      "images": 10,
+      "mode": "sliced"
+     },
+     "error": "시간 초과(180초) — 구글이 이미지를 받는 데 오래 걸림",
+     "tries": 1
+    }
    },
    "readLines": [
     "이벤트별 진행 기간 및 사은품 발송일이 다르므로 각 이벤트별 유의사항을 확인해 주세요.",
@@ -6359,8 +6371,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=187ab63f1cde7d34166f8ae0c02138b5",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=187ab63f1cde7d34166f8ae0c02138b5",
-    "triedAt": "2026-12-06T11:04:46.641Z",
-    "readAt": "2026-12-06T11:04:46.641Z",
+    "triedAt": "2026-12-07T11:23:24.580Z",
+    "readAt": "2026-12-07T11:23:24.580Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -7156,7 +7168,19 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-07T11:28:14.997Z",
+     "input": {
+      "lines": 42,
+      "images": 9,
+      "mode": "sliced"
+     },
+     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+     "tries": 1
+    }
    },
    "readLines": [
     "이벤트별 진행 기간 및 사은품 발송일이 다르므로 각 이벤트별 유의사항을 확인해 주세요.",
@@ -7568,7 +7592,19 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-07T11:32:37.977Z",
+     "input": {
+      "lines": 46,
+      "images": 9,
+      "mode": "sliced"
+     },
+     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+     "tries": 1
+    }
    },
    "readLines": [
     "이벤트별 진행 기간 및 사은품 발송일이 다르므로 각 이벤트별 유의사항을 확인해 주세요.",
@@ -7792,8 +7828,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=0b36fa35c4e2d08126b2ae8b2249c7f1",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=0b36fa35c4e2d08126b2ae8b2249c7f1",
-    "triedAt": "2026-12-06T11:04:43.215Z",
-    "readAt": "2026-12-06T11:04:43.215Z",
+    "triedAt": "2026-12-07T11:23:21.220Z",
+    "readAt": "2026-12-07T11:23:21.220Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -8847,8 +8883,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=001012fb780a258336607b7751ef04dc",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=001012fb780a258336607b7751ef04dc",
-    "triedAt": "2026-12-06T11:04:35.536Z",
-    "readAt": "2026-12-06T11:04:35.536Z",
+    "triedAt": "2026-12-07T11:23:13.806Z",
+    "readAt": "2026-12-07T11:23:13.806Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -10018,7 +10054,19 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-07T11:33:38.095Z",
+     "input": {
+      "lines": 45,
+      "images": 16,
+      "mode": "sliced"
+     },
+     "error": "시간 초과(180초) — 구글이 이미지를 받는 데 오래 걸림",
+     "tries": 1
+    }
    },
    "readLines": [
     "이벤트별 진행 기간 및 사은품 발송일이 다르므로 각 이벤트별 유의사항을 확인해 주세요.",
@@ -10218,7 +10266,19 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-07T11:23:28.116Z",
+     "input": {
+      "lines": 77,
+      "images": 9,
+      "mode": "sliced"
+     },
+     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+     "tries": 1
+    }
    },
    "readLines": [
     "본 요금제 프로모션 할인 이벤트는 개통일 기준입니다",
