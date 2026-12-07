@@ -208,6 +208,6 @@ test('할 일 모아보기: 지난달 미확인 → 번호이동 → 쿠폰팩 �
   const ps = [pay('a', '2026-11', '네이버페이', 30000), pay('b', '2026-12', '쿠폰팩', 5000), pay('c', '2026-12', '네이버페이', 30000), pay('d', '2027-01', '네이버페이', 10000), pay('e', '2026-12', '포인트', 1000, 'skip'), { ...pay('f', '2026-12', '네이버페이', 1), subId: 'x' }];
   const t = todoItems(lines, subs, ps, { today: '2026-12-10', threshold: 15000 });
   assert.deepEqual(t.map((x) => x.kind), ['overdue', 'move', 'pack', 'due', 'soon']);
-  assert.match(t[1].text, /27년 1월 번호이동/);
+  assert.match(t[1].text, /26년 12월 혜택 수령 후 번호이동/);
   assert.match(t[2].text, /30일/);
 });

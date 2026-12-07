@@ -287,8 +287,8 @@ function holdSection(rd) {
         td(p.ssalmukStyle.k === p.recommend.k ? '같음' : `${p.ssalmukStyle.months}개월 · ${signed(p.ssalmukStyle.avg)}원`))
       : el('tr', {}, td(p.name), td(`계산 불가: ${p.reason}`), td(''), td(''), td(''))))));
   const b = calc.best;
-  const monthly = b ? el('details', {}, el('summary', { text: `달별 이득 보기(${b.name})` }), el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
-    el('thead', {}, el('tr', {}, th('달'), th('요금'), th('사은품'), th('그달 이득'), th('누적'), th('월 평균'))),
+  const monthly = b ? el('details', {}, el('summary', { text: `월별 손익 보기(${b.name})` }), el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
+    el('thead', {}, el('tr', {}, th('달'), th('요금'), th('사은품'), th('해당 월 이득'), th('누적'), th('월 평균'))),
     el('tbody', {}, ...b.rows.map((r) => el('tr', { class: r.k === b.recommend.k ? 'sel' : '' },
       td(`${ymK(r.ym)}${r.k === 0 ? ' (일할)' : ''}`), td(won(r.fee)), td(r.gift ? won(r.gift) : '—'),
       td(signed(r.gain), r.k > 0 && r.gain < thr ? 'neg' : ''), td(signed(r.cum)), td(signed(r.avg)))))))) : null;
@@ -296,7 +296,7 @@ function holdSection(rd) {
   return el('div', { class: 'holdbox' },
     el('h4', { text: '유지 기간·월 평균(판독 값으로 계산)' }),
     el('label', { class: 'f' }, '가입(개통) 예정일 ', dateIn),
-    el('p', { class: 'hint', text: `그달 받는 사은품 − 그달 요금이 기준(${won(thr)}원) 이상인 동안 유지하고, 기준 밑으로 떨어지기 전에 번호이동하는 것으로 계산합니다. 가입월 요금은 일할, 사은품은 지급되는 달에 셉니다(지급일에 회선 유지 필요). 판독이 '확인 전'이면 숫자도 추정입니다.` }),
+    el('p', { class: 'hint', text: `해당 월 받는 사은품 − 해당 월 요금이 기준(${won(thr)}원) 이상인 동안 유지하고, 기준 밑으로 떨어지기 전에 번호이동하는 것으로 계산합니다. 가입월 요금은 일할, 사은품은 지급되는 달에 셉니다(지급일에 회선 유지 필요). 판독이 '확인 전'이면 숫자도 추정입니다.` }),
     sum, monthly,
     ...warns.map((w) => el('p', { class: 'warn', text: `⚠ ${w}` })));
 }
