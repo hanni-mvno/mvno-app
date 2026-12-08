@@ -14,7 +14,7 @@ import { parseSitemap } from './sitemap.mjs';
 import { buildRecord, buildIndex, officialSummary } from './record.mjs';
 import { runDiscover, discoverSummaryText, enrichDiscovered } from './discover.mjs';
 import { runOfficial, officialResultPath, officialKey, officialSummaryText, kstDate, monthsBefore } from './official.mjs';
-import { runAiRead, aiSummaryText, AI_MAX_PER_RUN } from './ai-read.mjs';
+import { runAiRead, aiSummaryText, aiOverview, AI_MAX_PER_RUN } from './ai-read.mjs';
 import { runWaitPlans, waitSummaryText } from './waitplans.mjs';
 import { runKtmPlans, ktmSummaryText } from './ktm-plans.mjs';
 
@@ -181,6 +181,11 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
     try { report.ai = await runAiRead({ archiveDir, key: aiKey, max: aiMax, today: kstDate(now()), priorityKeys, now, ...(aiModel ? { model: aiModel } : {}), ...(aiImpl ? { generateImpl: aiImpl.generate, prepare: aiImpl.prepare, gapMs: 0 } : {}) }); } catch (e) { report.aiError = String(e?.message ?? e).slice(0, 160); }
   }
 
+  // 판독 상태(대기·포기·불완전) — 키가 없어도 보관된 결과로 셈
+  if (official) {
+    try { report.aiState = aiOverview(archiveDir, { today: kstDate(now()), ...(aiModel ? { model: aiModel } : {}) }); } catch (e) { report.aiStateError = String(e?.message ?? e).slice(0, 160); }
+  }
+
   // archive/records(+공식 요지) → app/data 동기화(앱 쪽이 한 번 실패해도 다음 실행에서 맞춰짐)
   const dataDir = join(appDir, 'data');
   const want = new Set();
@@ -243,8 +248,15 @@ export function buildHealth(r, { now = new Date(), url = null } = {}) {
   if (r.discoverError) add('warn', `새 행사 찾기 실패: ${r.discoverError}`);
   const o = r.official;
   if (o && o.picked >= 3 && o.ok.length === 0) add('warn', `공식 페이지 ${o.picked}건을 모두 못 읽음(읽기 실패 ${o.readFail.length}·접속 실패 ${o.fetchFail.length})`);
-  if (r.ai?.stopped && /quota/.test(r.ai.stopped)) add('info', `서버 판독: 무료 하루 한도에 걸려 ${r.ai.read.length}건만 읽음 — 다음 수집 때 이어서(대기 ${r.ai.waiting + r.ai.failed.length}건)`);
+  // 대기 수: 실행 뒤 보관 기록을 다시 세어 '다음 수집에서 읽을 건'(시도 횟수가 남은 실패 포함, 다 쓴 실패 제외). 없으면 실행 보고로 짐작
+  const st = r.aiState;
+  const pending = st ? st.pending : (r.ai ? r.ai.waiting + r.ai.failed.length : 0);
+  if (r.ai?.stopped && /quota/.test(r.ai.stopped)) add('info', `서버 판독: 무료 하루 한도에 걸려 ${r.ai.read.length}건만 읽음 — 다음 수집 때 이어서(판독 대기 ${pending}건)`);
   else if (r.ai?.stopped && !/키 없음/.test(r.ai.stopped)) add('warn', `서버 판독 중단: ${r.ai.stopped}`);
+  else if (r.ai && pending > 0) add('info', `서버 판독: 판독 대기 ${pending}건 — 다음 수집 때 이어서`);
+  if (st?.givenUp.length) add('info', `서버 판독: ${st.givenUp.length}건은 같은 내용으로 여러 번 실패해 더 읽지 않음(공식 페이지가 바뀌면 다시) — ${st.givenUp.map((x) => x.key).join(', ')}`);
+  if (st?.incomplete.length) add('warn', `판독 불완전 ${st.incomplete.length}건: 요금제 요금·현금성 금액이 모두 비어 있음 — 수집기가 금액을 놓쳤을 수 있음(공식 페이지 확인) — ${st.incomplete.map((x) => `${x.key} ${x.title}`).join(' / ')}`);
+  if (r.aiStateError) add('warn', `판독 상태 집계 오류: ${r.aiStateError}`);
   if (r.aiError) add('warn', `서버 판독 오류: ${r.aiError}`);
   if (r.wait && !r.wait.ok) add('warn', `대기 요금제(알뜰폰허브) 받기 실패 — ${r.wait.error} — 지난 목록을 보여 줌`);
   else if (r.wait?.warn) add('warn', `대기 요금제(알뜰폰허브) ${r.wait.warn}`);

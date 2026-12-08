@@ -107,3 +107,33 @@ test('대기 수: 한도로 중간에 멈추면 못 읽은 건도 대기로 셈(
   const r2 = await runAiRead({ archiveDir: fixture(), key: 'k', today: '2026-12-05', max: 1, generateImpl: async ({ models }) => ({ text: ANSWER, model: models[0], raw: {} }), prepare: fakePrepare, gapMs: 0 });
   assert.equal(r2.waiting, 1);
 });
+
+test('판독 상태 집계: 대기(시도 남은 실패 포함)·여러 번 실패(포기)·요금·현금성 금액이 모두 빈 판독(불완전) → 수집 상태 경고', async () => {
+  const { aiOverview, inputHash, usableImages, AI_MAX_TRIES } = await import('../collector/ai-read.mjs');
+  const { buildHealth } = await import('../collector/collect.mjs');
+  const dir = fixture();
+  const set = (path, fn) => { const p = join(dir, path); const d = JSON.parse(readFileSync(p, 'utf8')); fn(d.editions[d.latest], d); writeFileSync(p, JSON.stringify(d)); };
+  const hashOf = (ed) => inputHash(allLines(ed.extracted), usableImages(dir, ed));
+  // 헬로 9151: 판독됐지만 요금·현금성 금액이 모두 빔 → 불완전
+  set('official/hellomobile/9151.json', (ed) => { ed.ai = { version: READ_VERSION, model: 'gemini-3.8-flash', inputHash: hashOf(ed), read: { plans: [{ name: '유심', fee: null }], benefits: [{ name: '네이버페이', medium: '네이버페이', total: null }, { name: '정수기', medium: '현물', total: 300000 }] } }; });
+  // 유모바일 12713: 같은 입력으로 3번 실패 → 포기
+  set('official/umobile/12713.json', (ed) => { ed.ai = { version: READ_VERSION, model: 'gemini-3.8-flash', inputHash: hashOf(ed), read: null, error: '시간 초과(180초)', tries: AI_MAX_TRIES }; });
+  let o = aiOverview(dir, { today: '2026-12-05' });
+  assert.equal(o.pending, 0);
+  assert.deepEqual(o.incomplete.map((x) => x.key), ['hellomobile/9151']);
+  assert.deepEqual(o.givenUp.map((x) => x.key), ['umobile/12713']);
+  const t = buildHealth({ picked: 0, failed: [], ai: { stopped: null, read: [], failed: [], waiting: 0 }, aiState: o }).warnings.map((x) => `${x.level}:${x.text}`).join('\n');
+  assert.match(t, /warn:판독 불완전 1건: .*hellomobile\/9151 타임딜/);
+  assert.match(t, /info:서버 판독: 1건은 같은 내용으로 여러 번 실패/);
+  assert.doesNotMatch(t, /판독 대기/);
+  // 시도 횟수가 남은 실패는 대기로 셈, 금액 하나라도 있으면 불완전 아님, 사은품 무관 제목은 불완전에서 뺌
+  set('official/umobile/12713.json', (ed) => { ed.ai.tries = 1; });
+  set('official/hellomobile/9151.json', (ed) => { ed.ai.read.benefits[0].total = 210000; });
+  o = aiOverview(dir, { today: '2026-12-05' });
+  assert.equal(o.pending, 1);
+  assert.equal(o.incomplete.length, 0);
+  assert.match(buildHealth({ picked: 0, failed: [], ai: { stopped: 'quota: 한도', read: [], failed: [], waiting: 0 }, aiState: o }).warnings[0].text, /판독 대기 1건/);
+  assert.match(buildHealth({ picked: 0, failed: [], ai: { stopped: null, read: ['a'], failed: [], waiting: 0 }, aiState: o }).warnings[0].text, /info|판독 대기 1건/);
+  set('official/hellomobile/9151.json', (ed, d) => { ed.ai.read.benefits[0].total = null; ed.extracted.title = '중고폰 구매 이벤트'; });
+  assert.equal(aiOverview(dir, { today: '2026-12-05' }).incomplete.length, 0);
+});

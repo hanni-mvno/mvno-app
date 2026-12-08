@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { generate } from '../js/ai.mjs';
-import { buildReadPrompt, parseReadResponse, READ_VERSION } from '../lib/interpret/reading.mjs';
+import { buildReadPrompt, parseReadResponse, readIncomplete, READ_VERSION } from '../lib/interpret/reading.mjs';
 
 export const AI_MODEL = 'gemini-3.8-flash';
 export const AI_MAX_PER_RUN = 15; // 무료 하루 약 20건: 저녁 수집(17시 초기화 뒤)이 15건, 아침 수집이 남은 몫
@@ -107,7 +107,8 @@ export async function runAiRead({ archiveDir, key, model = AI_MODEL, max = AI_MA
     const prep = prepare(archiveDir, usableImages(archiveDir, ed));
     const prompt = buildReadPrompt({ carrier: CARRIER_NAMES[t.slug] ?? t.slug, title: ex.title ?? '', startDate: ex.start, endDate: ex.end, lines });
     const parts = [{ text: prompt }, ...prep.parts.map((p) => ({ inline_data: { mime_type: p.mime, data: p.data.toString('base64') } }))];
-    const base = { version: READ_VERSION, inputHash: t.hash, at: now().toISOString(), input: { lines: lines.length, images: prep.parts.length, mode: prep.mode }, state: 'ai' };
+    const base = { version: READ_VERSION, inputHash: t.hash, at: now().toISOString(), input: { lines: lines.length, images: prep.parts.length, mode: prep.mode, kb: Math.round(prep.parts.reduce((a, p) => a + p.data.length, 0) / 1024) }, state: 'ai' };
+    const t0 = Date.now(); // 걸린 시간(시간 초과 원인 살피기용: 조각 수·용량과 함께 봄)
     try {
       let r;
       try { r = await generateImpl({ key, models: [model], parts, maxTokens: 8192, json: true, timeoutMs: 180000 }); } catch (e1) {
@@ -119,7 +120,7 @@ export async function runAiRead({ archiveDir, key, model = AI_MODEL, max = AI_MA
       const read = parseReadResponse(r.text);
       const u = r.raw?.usageMetadata ?? {};
       report.tokens.in += u.promptTokenCount ?? 0; report.tokens.out += u.candidatesTokenCount ?? 0;
-      ed.ai = { ...base, model: r.model ?? model, read, tokens: { in: u.promptTokenCount ?? null, out: u.candidatesTokenCount ?? null } };
+      ed.ai = { ...base, model: r.model ?? model, read, tokens: { in: u.promptTokenCount ?? null, out: u.candidatesTokenCount ?? null }, sec: Math.round((Date.now() - t0) / 1000) };
       report.read.push(t.key);
       log(`판독 ${t.key}: 요금제 ${read.plans.length} · 사은품 ${read.benefits.length}`);
     } catch (e) {
@@ -129,7 +130,7 @@ export async function runAiRead({ archiveDir, key, model = AI_MODEL, max = AI_MA
         break; // finally에서 이미지 정리
       }
       const prevTries = ed.ai && ed.ai.inputHash === t.hash && ed.ai.version === READ_VERSION ? (ed.ai.tries ?? 1) : 0;
-      ed.ai = { ...base, model, error: String(e?.message ?? e).slice(0, 200), errorKind: e?.kind ?? null, tries: prevTries + 1, read: null };
+      ed.ai = { ...base, model, error: String(e?.message ?? e).slice(0, 200), errorKind: e?.kind ?? null, tries: prevTries + 1, read: null, sec: Math.round((Date.now() - t0) / 1000) };
       report.failed.push({ key: t.key, error: ed.ai.error });
     } finally {
       prep.cleanup();
@@ -139,6 +140,38 @@ export async function runAiRead({ archiveDir, key, model = AI_MODEL, max = AI_MA
   }
   report.waiting = Math.max(0, targets.length - report.read.length - report.failed.length);
   return report;
+}
+
+/**
+ * 판독 상태 한눈에(수집 상태 경고용). 진행 중 회차만 본다. Gemini를 부르지 않음(키 없어도 됨).
+ * - pending: 다음 수집에서 읽을 건(아직 안 읽음 + 실패했지만 시도 횟수가 남은 것) — pickAiTargets와 같은 기준
+ * - givenUp: 같은 입력으로 AI_MAX_TRIES번 실패해 더는 안 읽는 건
+ * - incomplete: 판독은 됐는데 요금제 요금도 현금성 금액도 하나도 없는 건(수집기가 금액을 놓쳤을 수 있음, 12-08 유모바일 HTML형).
+ *   사은품과 무관해 보이는 제목(LOW_VALUE: 중고폰·가전 등)은 원래 금액이 없을 수 있어 뺀다.
+ */
+export function aiOverview(archiveDir, { today, model = AI_MODEL }) {
+  const out = { pending: pickAiTargets(archiveDir, { today, model }).length, givenUp: [], incomplete: [] };
+  const dir = join(archiveDir, 'official');
+  if (!existsSync(dir)) return out;
+  for (const slug of readdirSync(dir)) {
+    if (slug.startsWith('.')) continue;
+    let files = [];
+    try { files = readdirSync(join(dir, slug)).filter((f) => f.endsWith('.json')); } catch { continue; }
+    for (const f of files) {
+      let d;
+      try { d = JSON.parse(readFileSync(join(dir, slug, f), 'utf8')); } catch { continue; }
+      const ed = d.editions?.[d.latest];
+      const ex = ed?.extracted;
+      if (!ex || (ex.end && ex.end < today) || !ed.ai) continue;
+      const key = `${slug}/${f.replace(/\.json$/, '')}`;
+      const title = String(ex.title ?? '').slice(0, 40);
+      const hash = inputHash(allLines(ex), usableImages(archiveDir, ed));
+      const same = ed.ai.version === READ_VERSION && ed.ai.model === model && ed.ai.inputHash === hash;
+      if (same && !ed.ai.read && (ed.ai.tries ?? 0) >= AI_MAX_TRIES) out.givenUp.push({ key, title, error: String(ed.ai.error ?? '').slice(0, 60) });
+      if (ed.ai.read && readIncomplete(ed.ai.read) && !LOW_VALUE.test(ex.title ?? '')) out.incomplete.push({ key, title });
+    }
+  }
+  return out;
 }
 
 export function aiSummaryText(r) {

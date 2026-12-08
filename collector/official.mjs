@@ -88,12 +88,14 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
   const statePath = join(archiveDir, 'state', 'official.json');
   const state = readJson(statePath, { version: 1, ids: {}, images: {} });
   state.images ??= {};
-  const report = { picked: 0, ok: [], changed: [], readFail: [], fetchFail: [], images: { saved: 0, bytes: 0, skipped: 0, failed: 0 } };
+  const report = { picked: 0, ok: [], changed: [], readFail: [], fetchFail: [], imageOnly: [], images: { saved: 0, bytes: 0, skipped: 0, failed: 0 } };
   const targets = pickOfficialTargets(records, state, { forced, max, nowMs: now().getTime() });
   report.picked = targets.length;
   let budget = imageBudget;
   let first = true;
   const wait = async (ms) => { if (!first) await sleep(ms); first = false; };
+
+  const ctx = { archiveDir, state, report, fetchImpl, wait: (ms) => wait(ms), imageGapMs, now, budget: () => budget, spend: (n) => { budget -= n; } };
 
   for (const t of targets) {
     const plan = officialRequests(t.slug, t.extId);
@@ -122,7 +124,21 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
       state.ids[t.key] = { ...prev, triedAt, lastError: errors.join(' / '), lastStatus: 'fetch_fail' };
       if (!prev.status) state.ids[t.key].status = 'fetch_fail';
       report.fetchFail.push(`${t.key} — ${errors.join(' / ')}`);
-      writeResult(archiveDir, t, plan, state.ids[t.key], null);
+      // 페이지는 못 받았어도, 지난번에 읽어 둔 진행 중 회차에 못 받은 이미지가 있으면 그 주소로 이미지만 다시 받는다
+      // (헬로 586: 12-03 이미지 8장이 예전 형식 검사로 실패 → 그 뒤 페이지 연결 실패만 반복해 이미지 재시도까지 못 감).
+      // 이미지 서버(CDN)는 페이지 서버와 다르고, 같은 공개 주소를 같은 방식으로 한 번씩 받을 뿐 — 차단 우회 아님.
+      const old = migrateResult(readJson(officialResultPath(archiveDir, t.slug, t.extId), null));
+      const ed = old?.editions?.[old.latest];
+      const today = kstDate(now());
+      if (ed?.extracted && ed.extracted.end && ed.extracted.end >= today && (ed.images || []).some((i) => !i.sha)) {
+        const prevImgs = (prev.images?.length ? prev.images : ed.images).map((i) => ({ ...i }));
+        const imgs = await fetchImages(t, (ed.extracted.images || []).slice(0, MAX_IMAGES), prevImgs, ctx);
+        state.ids[t.key].images = imgs;
+        report.imageOnly.push(`${t.key} — 이미지 ${imgs.filter((i) => i.sha).length}/${imgs.length}장`);
+        writeResult(archiveDir, t, plan, state.ids[t.key], null, { images: imgs });
+      } else {
+        writeResult(archiveDir, t, plan, state.ids[t.key], null);
+      }
       continue;
     }
     const format = plan.requests.find((r) => r.url === usedUrl).format;
@@ -151,40 +167,7 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
     // 이미지: 진행 중(또는 기간 미상) 회차만, 아직 안 받은 것만
     const today = kstDate(now());
     if (extracted && (!extracted.end || extracted.end >= today)) {
-      // 받은 이미지는 건너뛰고, 실패한 이미지는 3번까지 다시 시도(예전 형식 검사로 실패한 헬로 이미지 등)
-      const IMAGE_TRIES = 3;
-      const prevFail = new Map((entry.images || []).filter((i) => !i.sha).map((i) => [i.url, i.tries ?? 1]));
-      entry.images = (entry.images || []).filter((i) => i.sha || (prevFail.get(i.url) ?? 1) >= IMAGE_TRIES);
-      const have = new Set(entry.images.map((i) => i.url));
-      for (const url of extracted.images.slice(0, MAX_IMAGES)) {
-        if (have.has(url)) continue;
-        const known = state.images[url];
-        if (known?.sha) { entry.images.push({ url, sha: known.sha, bytes: known.bytes, file: known.file }); continue; }
-        if (budget <= 0) { report.images.skipped++; continue; }
-        await wait(imageGapMs);
-        try {
-          // 헬로 CDN은 형식(content-type)을 안 보내는 경우가 있어 비어 있으면 파일 앞부분으로 확인
-          const img = await getOnce(url, { accept: /^(image\/|$)/i, maxBytes: Math.min(IMAGE_MAX_BYTES, budget), fetchImpl });
-          const sniffed = sniffImage(img.body);
-          if (!sniffed) throw new FetchError('type', `이미지가 아님(${img.type || '형식 없음'})`);
-          if (!img.type) img.type = sniffed;
-          const sha = sha256(img.body);
-          const file = join('snapshots', 'official-img', t.slug, `${sha}.${extOf(img.type, url)}`);
-          if (!existsSync(join(archiveDir, file))) {
-            mkdirSync(dirname(join(archiveDir, file)), { recursive: true });
-            writeFileSync(join(archiveDir, file), img.body);
-            budget -= img.body.length;
-            report.images.saved++;
-            report.images.bytes += img.body.length;
-          }
-          state.images[url] = { sha, bytes: img.body.length, file, at: triedAt };
-          entry.images.push({ url, sha, bytes: img.body.length, file });
-        } catch (e) {
-          if (!(e instanceof FetchError)) throw e;
-          entry.images.push({ url, error: `${e.kind}: ${e.message}`, tries: (prevFail.get(url) ?? 0) + 1 });
-          report.images.failed++;
-        }
-      }
+      entry.images = await fetchImages(t, extracted.images.slice(0, MAX_IMAGES), entry.images || [], ctx);
     }
     state.ids[t.key] = entry;
     writeResult(archiveDir, t, plan, entry, extracted ? { extracted, read } : null);
@@ -194,6 +177,52 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
   Object.assign(report, retentionReport(archiveDir, records, kstDate(now())));
   log(officialSummaryText(report));
   return report;
+}
+
+/**
+ * 회차 이미지 받기. urls = 지금 회차의 이미지 주소(순서대로). prevImages = 지난번 결과({url, sha|error, tries}).
+ * - 받은 것은 그대로(지금 목록에 없는 주소는 뺌 — 추천 배너 거르기 등으로 목록이 바뀐 경우)
+ * - 실패한 것은 3번까지 다시(예전 형식 검사로 실패한 헬로 이미지 등)
+ */
+const IMAGE_TRIES = 3;
+async function fetchImages(t, urls, prevImages, { archiveDir, state, report, fetchImpl, wait, imageGapMs, now, budget, spend }) {
+  const want = new Set(urls);
+  const prevFail = new Map(prevImages.filter((i) => !i.sha).map((i) => [i.url, i.tries ?? 1]));
+  const out = prevImages.filter((i) => want.has(i.url) && (i.sha || (prevFail.get(i.url) ?? 1) >= IMAGE_TRIES));
+  const have = new Set(out.map((i) => i.url));
+  const at = now().toISOString();
+  for (const url of urls) {
+    if (have.has(url)) continue;
+    const known = state.images[url];
+    if (known?.sha) { out.push({ url, sha: known.sha, bytes: known.bytes, file: known.file }); continue; }
+    if (budget() <= 0) { report.images.skipped++; continue; }
+    await wait(imageGapMs);
+    try {
+      // 헬로 CDN은 형식(content-type)을 안 보내는 경우가 있어 비어 있으면 파일 앞부분으로 확인
+      const img = await getOnce(url, { accept: /^(image\/|$)/i, maxBytes: Math.min(IMAGE_MAX_BYTES, budget()), fetchImpl });
+      const sniffed = sniffImage(img.body);
+      if (!sniffed) throw new FetchError('type', `이미지가 아님(${img.type || '형식 없음'})`);
+      if (!img.type) img.type = sniffed;
+      const sha = sha256(img.body);
+      const file = join('snapshots', 'official-img', t.slug, `${sha}.${extOf(img.type, url)}`);
+      if (!existsSync(join(archiveDir, file))) {
+        mkdirSync(dirname(join(archiveDir, file)), { recursive: true });
+        writeFileSync(join(archiveDir, file), img.body);
+        spend(img.body.length);
+        report.images.saved++;
+        report.images.bytes += img.body.length;
+      }
+      state.images[url] = { sha, bytes: img.body.length, file, at };
+      out.push({ url, sha, bytes: img.body.length, file });
+    } catch (e) {
+      if (!(e instanceof FetchError)) throw e;
+      out.push({ url, error: `${e.kind}: ${e.message}`, tries: (prevFail.get(url) ?? 0) + 1 });
+      report.images.failed++;
+    }
+  }
+  // 받은 순서가 아니라 페이지 순서로(판독에 보내는 이미지 순서가 페이지와 같도록)
+  const pos = new Map(urls.map((u, i) => [u, i]));
+  return out.sort((a, b) => pos.get(a.url) - pos.get(b.url));
 }
 
 const dirBytes = (d) => {
@@ -247,7 +276,7 @@ export function migrateResult(old) {
  * archive/official/{통신사}/{번호}.json — 회차별로 쌓는다(같은 번호에 새 회차가 덮어써져도 지난 회차 읽기 결과가 남음).
  * 같은 시작일 회차를 다시 읽으면 그 회차만 최신으로 바꾼다. 실패해도 지난 회차들은 지우지 않는다.
  */
-function writeResult(archiveDir, t, plan, entry, fresh) {
+function writeResult(archiveDir, t, plan, entry, fresh, { images = null } = {}) {
   const p = officialResultPath(archiveDir, t.slug, t.extId);
   const old = migrateResult(readJson(p, null));
   const editions = { ...(old?.editions || {}) };
@@ -264,6 +293,9 @@ function writeResult(archiveDir, t, plan, entry, fresh) {
       // 서버 판독 결과는 유지한다. 페이지 HTML은 매번 조금씩 달라지므로, 다시 읽을지는 판독 입력(글자·이미지) 해시로만 판단한다
       ...(prevEd?.ai ? { ai: prevEd.ai } : {}),
     };
+  } else if (images && latest && editions[latest]) {
+    // 페이지는 실패했지만 이미지만 다시 받은 경우: 그 회차의 이미지 칸만 바꾼다(글자·판독 결과는 그대로)
+    editions[latest] = { ...editions[latest], images: images.map((i) => ({ url: i.url, sha: i.sha ?? null, bytes: i.bytes ?? null, file: i.file ?? null, error: i.error ?? null })) };
   }
   writeJson(p, {
     schema: 2, slug: t.slug, extId: t.extId, page: plan.page,
@@ -274,10 +306,10 @@ function writeResult(archiveDir, t, plan, entry, fresh) {
 }
 
 export function officialSummaryText(r) {
-  const lines = ['', '## 공식 페이지', '', `- 이번에 확인: ${r.picked}건 · 읽기 성공 ${r.ok.length}(내용 바뀜 ${r.changed.length}) · 읽기 실패 ${r.readFail.length} · 접속 실패 ${r.fetchFail.length}`,
+  const lines = ['', '## 공식 페이지', '', `- 이번에 확인: ${r.picked}건 · 읽기 성공 ${r.ok.length}(내용 바뀜 ${r.changed.length}) · 읽기 실패 ${r.readFail.length} · 접속 실패 ${r.fetchFail.length}${r.imageOnly?.length ? `(그중 이미지만 다시 받음 ${r.imageOnly.length})` : ''}`,
     `- 이미지: 새로 보관 ${r.images.saved}장(${(r.images.bytes / 1048576).toFixed(1)}MB) · 실패 ${r.images.failed} · 용량 상한으로 건너뜀 ${r.images.skipped}`];
   const sec = (title, list) => (list.length ? ['', `### ${title}`, ...list.map((x) => `- ${x}`)] : []);
-  lines.push(...sec('내용 바뀜', r.changed), ...sec('읽기 실패', r.readFail), ...sec('접속 실패', r.fetchFail));
+  lines.push(...sec('내용 바뀜', r.changed), ...sec('읽기 실패', r.readFail), ...sec('접속 실패', r.fetchFail), ...sec('페이지 실패 → 지난 주소로 이미지만 다시 받음', r.imageOnly ?? []));
   if (r.storage) lines.push('', `- 비공개 저장소 원문 용량: ${r.storage}`);
   if (r.purgeCandidates?.length) lines.push('', `### 보관 기간(회차 종료 후 ${ORIGINAL_KEEP_MONTHS}개월) 지난 원문 — 삭제 후보(아직 지우지 않음)`, ...r.purgeCandidates.slice(0, 30).map((x) => `- ${x}`));
   return lines.join('\n');

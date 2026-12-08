@@ -13,7 +13,7 @@ import { mergeConditions, usageDaysDefault, benefitKind, computeMatch, buildMont
 
 // ── 가짜 공식 페이지 ──
 const SK7_HTML = `<html><body><div class="view-head"><strong class="title">세븐 가짜 행사</strong><p class="date">기간 2026-11-06 ~ 2026-11-10</p></div>
-<div class="view-body"><div class="eventCont"><img src="/telink/upload/event/1/main.png"><img src="/telink/upload/banner/9/b.png"><img src="/telink/upload/event/1/share_icon_url.jpg"></div>
+<div class="view-body"><div class="eventCont"><img src="/telink/upload/event/1/main.png"><img src="/telink/upload/banner/9/b.png"><img src="/telink/upload/event/1/share_icon_url.jpg"><img src="/telink/upload/event-recommend/19/2611301630575776419.png"></div>
 <div class="noticeContainer evt"><h3 class="title">유의사항</h3>
 <dl class="acc-item"><dt class="acc-head"><button>이벤트 공통 유의 사항</button></dt><dd class="acc-body"><ul>
 <li>개통 후부터 사은품 지급까지 해지, 명의변경 또는 이벤트 대상 외 요금제로 변경한 이력이 1회라도 있는 경우 사은품이 지급되지 않습니다.</li>
@@ -73,7 +73,7 @@ test('공식 글자 꺼내기: 4개 통신사 가짜 페이지', () => {
   const sk = extractOfficial('sk7mobile', SK7_HTML, 'https://www.sk7mobile.com/bnef/event/eventEndView.do?cntId=a');
   assert.equal(sk.title, '세븐 가짜 행사');
   assert.equal(sk.start, '2026-11-06');
-  assert.deepEqual(sk.images, ['https://www.sk7mobile.com/telink/upload/event/1/main.png']); // 배너·공유 아이콘 제외
+  assert.deepEqual(sk.images, ['https://www.sk7mobile.com/telink/upload/event/1/main.png']); // 배너·공유 아이콘·다른 이벤트 추천 배너 제외
   assert.deepEqual(sk.sections.map((s) => s.heading), ['이벤트 공통 유의 사항', '[11월] 세븐가짜 코드 프로모션 이벤트 유의사항']);
   const kt = extractOfficial('ktmmobile', KT_HTML, 'https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1');
   assert.equal(kt.title, 'KT 가짜 행사');
@@ -441,4 +441,66 @@ test('수집: 공식 페이지 연결 실패는 잠깐 뒤 1번만 다시(12-08,
   const r2 = await runOfficial({ archiveDir: arc2, records: recs, gapMs: 0, retryGapMs: 0, fetchImpl: fakeFetch({}, calls2), now: () => new Date('2026-12-03T10:00:00Z') });
   assert.deepEqual(calls2, [`GET ${SK_ING}`, `GET ${SK_END}`]);
   assert.equal(r2.fetchFail.length, 1);
+});
+
+test('수집: 페이지가 연결 실패여도 진행 중 회차에 못 받은 이미지가 있으면 지난 주소로 이미지만 다시 받음(12-08 헬로 586), 글자·판독은 그대로', async () => {
+  const arc = mkdtempSync(join(tmpdir(), 'arc-'));
+  const recs = [{ slug: 'sk7mobile', extId: 'abc', startDate: '2026-12-01', endDate: '2026-12-31' }];
+  let pageUp = true;
+  let imgOk = false;
+  const calls = [];
+  const fetchImpl = async (url) => {
+    calls.push(url);
+    if (url === SK_ING || url === SK_END) { if (!pageUp) throw new TypeError('fetch failed'); return new Response(ACTIVE_SK7, { headers: { 'content-type': 'text/html' } }); }
+    if (url === SK_IMG) return imgOk ? new Response(PNG) : new Response('<html>오류</html>', { headers: { 'content-type': '' } });
+    return new Response('x', { status: 404, headers: { 'content-type': 'text/html' } });
+  };
+  await runOfficial({ archiveDir: arc, records: recs, gapMs: 0, retryGapMs: 0, imageGapMs: 0, fetchImpl, now: () => new Date('2026-12-03T10:00:00Z') });
+  const p = join(arc, 'official', 'sk7mobile', 'abc.json');
+  const d1 = JSON.parse(readFileSync(p, 'utf8'));
+  assert.equal(d1.editions[d1.latest].images[0].sha, null);
+  const ai = { version: 'read-3', inputHash: 'h1', model: 'm', read: { plans: [] } };
+  d1.editions[d1.latest].ai = ai;
+  writeFileSync(p, JSON.stringify(d1));
+  pageUp = false; imgOk = true; calls.length = 0;
+  const r = await runOfficial({ archiveDir: arc, records: recs, gapMs: 0, retryGapMs: 0, imageGapMs: 0, fetchImpl, now: () => new Date('2026-12-04T08:00:00Z') });
+  assert.equal(r.fetchFail.length, 1);
+  assert.equal(r.imageOnly.length, 1);
+  assert.equal(r.images.saved, 1);
+  assert.equal(calls.at(-1), SK_IMG);
+  const d2 = JSON.parse(readFileSync(p, 'utf8'));
+  const ed = d2.editions[d2.latest];
+  assert.equal(ed.images.filter((i) => i.sha).length, 1);
+  assert.deepEqual(ed.ai, ai);
+  assert.deepEqual(ed.extracted, d1.editions[d1.latest].extracted);
+  assert.equal(d2.lastStatus, 'fetch_fail');
+  // 이미지를 다 받았으면 다음 페이지 실패 때는 이미지 요청 없음
+  calls.length = 0;
+  const r2 = await runOfficial({ archiveDir: arc, records: recs, gapMs: 0, retryGapMs: 0, imageGapMs: 0, fetchImpl, now: () => new Date('2026-12-05T08:00:00Z') });
+  assert.equal(r2.imageOnly.length, 0);
+  assert.ok(!calls.includes(SK_IMG));
+  // 끝난 회차는 이미지만 다시 받지 않음
+  const arc2 = mkdtempSync(join(tmpdir(), 'arc-'));
+  pageUp = true; imgOk = false;
+  await runOfficial({ archiveDir: arc2, records: recs, gapMs: 0, retryGapMs: 0, imageGapMs: 0, fetchImpl, now: () => new Date('2026-12-03T10:00:00Z') });
+  pageUp = false; imgOk = true; calls.length = 0;
+  const r3 = await runOfficial({ archiveDir: arc2, records: recs, gapMs: 0, retryGapMs: 0, imageGapMs: 0, fetchImpl, now: () => new Date('2027-01-05T08:00:00Z') });
+  assert.equal(r3.imageOnly.length, 0);
+  assert.ok(!calls.includes(SK_IMG));
+});
+
+test('수집: 받아 둔 이미지라도 지금 이미지 목록에서 빠진 주소(SK세븐 추천 배너 등)는 회차 이미지에서 뺌', async () => {
+  const arc = mkdtempSync(join(tmpdir(), 'arc-'));
+  const REC = 'https://www.sk7mobile.com/telink/upload/event-recommend/19/x.png';
+  const recs = [{ slug: 'sk7mobile', extId: 'abc', startDate: '2026-12-01', endDate: '2026-12-31' }];
+  const fetchImpl = fakeFetch({ [SK_ING]: { body: ACTIVE_SK7, type: 'text/html' }, [SK_IMG]: { body: PNG, type: 'image/png' } }, []);
+  await runOfficial({ archiveDir: arc, records: recs, gapMs: 0, imageGapMs: 0, fetchImpl, now: () => new Date('2026-12-03T10:00:00Z') });
+  // 예전 판(추천 배너를 받던 때)의 기록을 흉내
+  const sp = join(arc, 'state', 'official.json');
+  const st = JSON.parse(readFileSync(sp, 'utf8'));
+  st.ids['sk7mobile/abc'].images.push({ url: REC, sha: 'bb', bytes: 70000, file: 'x.png' });
+  writeFileSync(sp, JSON.stringify(st));
+  await runOfficial({ archiveDir: arc, records: recs, gapMs: 0, imageGapMs: 0, fetchImpl, now: () => new Date('2026-12-04T08:00:00Z') });
+  const d = JSON.parse(readFileSync(join(arc, 'official', 'sk7mobile', 'abc.json'), 'utf8'));
+  assert.deepEqual(d.editions[d.latest].images.map((i) => i.url), [SK_IMG]);
 });
