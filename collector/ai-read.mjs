@@ -131,7 +131,7 @@ export async function runAiRead({ archiveDir, key, model = AI_MODEL, max = AI_MA
       }
       const prevTries = ed.ai && ed.ai.inputHash === t.hash && ed.ai.version === READ_VERSION ? (ed.ai.tries ?? 1) : 0;
       ed.ai = { ...base, model, error: String(e?.message ?? e).slice(0, 200), errorKind: e?.kind ?? null, tries: prevTries + 1, read: null, sec: Math.round((Date.now() - t0) / 1000) };
-      report.failed.push({ key: t.key, error: ed.ai.error });
+      report.failed.push({ key: t.key, error: ed.ai.error, sec: ed.ai.sec });
     } finally {
       prep.cleanup();
     }
@@ -177,5 +177,5 @@ export function aiOverview(archiveDir, { today, model = AI_MODEL }) {
 export function aiSummaryText(r) {
   if (!r) return '';
   if (r.stopped && !r.read.length && !r.failed.length) return `- 서버 판독: 건너뜀(${r.stopped})`;
-  return `- 서버 판독(${r.model}): ${r.read.length}건 완료${r.failed.length ? `, 실패 ${r.failed.length}(${r.failed.map((f) => f.key).join(', ')})` : ''}${r.waiting ? `, 다음 실행 대기 ${r.waiting}` : ''}${r.stopped ? `, 중단: ${r.stopped}` : ''} · 토큰 ${r.tokens.in}+${r.tokens.out}`;
+  return `- 서버 판독(${r.model}): ${r.read.length}건 완료${r.failed.length ? `, 실패 ${r.failed.length}(${r.failed.map((f) => `${f.key} — ${String(f.error ?? '').slice(0, 40)}${f.sec != null ? ` ${f.sec}초` : ''}`).join(', ')})` : ''}${r.waiting ? `, 다음 실행 대기 ${r.waiting}` : ''}${r.stopped ? `, 중단: ${r.stopped}` : ''} · 토큰 ${r.tokens.in}+${r.tokens.out}`;
 }
