@@ -1,7 +1,38 @@
 {
  "schema": 1,
- "count": 31,
+ "count": 32,
  "events": [
+  {
+   "key": "ktmmobile/1764/2026-12-09",
+   "slug": "ktmmobile",
+   "carrier": "KT M모바일",
+   "title": "[파티] 1만원대 요금제 6개월간 매월 4.5만원 혜택!",
+   "startDate": "2026-12-09",
+   "endDate": "2026-12-15",
+   "codes": [
+    "파티"
+   ],
+   "plans": 6,
+   "benefits": 7,
+   "ss": {
+    "plan": "5G 통화 맘껏 30GB",
+    "hold": 8,
+    "profit": 164271,
+    "monthlyFull": 20534,
+    "monthly": 20534,
+    "friend": 0,
+    "naverPay": 0,
+    "warn": 0
+   },
+   "inSitemap": true,
+   "fetchedAt": "2026-12-08T23:16:04.775Z",
+   "official": "ok",
+   "officialActive": true,
+   "officialMatch": "same",
+   "officialCurrent": "2026-12-09~2026-12-15",
+   "rev": "1f277cf81af6",
+   "path": "events/ktmmobile/1764/2026-12-09.json"
+  },
   {
    "key": "ktmmobile/1764/2026-12-04",
    "slug": "ktmmobile",
@@ -29,8 +60,8 @@
    "official": "ok",
    "officialActive": true,
    "officialMatch": "same",
-   "officialCurrent": "2026-12-04~2026-12-08",
-   "rev": "8de528704313",
+   "officialCurrent": "2026-12-09~2026-12-15",
+   "rev": "78685e8f8928",
    "path": "events/ktmmobile/1764/2026-12-04.json"
   },
   {
@@ -91,8 +122,8 @@
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
-   "officialCurrent": "2026-12-04~2026-12-08",
-   "rev": "189f591463ea",
+   "officialCurrent": "2026-12-09~2026-12-15",
+   "rev": "daa7e67f5887",
    "path": "events/ktmmobile/1764/2026-11-27.json"
   },
   {
@@ -153,8 +184,8 @@
    "official": "ok",
    "officialActive": true,
    "officialMatch": "same",
-   "officialCurrent": "2026-12-04~2026-12-08",
-   "rev": "c11ed30488ea",
+   "officialCurrent": "2026-12-09~2026-12-15",
+   "rev": "3d066ad492bd",
    "path": "events/ktmmobile/1764/2026-11-17.json"
   },
   {
@@ -245,7 +276,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "93bb85db4514",
+   "rev": "a6e363eeb2d5",
    "path": "events/hellomobile/586/2026-11-09.json"
   },
   {
@@ -276,7 +307,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "cb0723f9a9dd",
+   "rev": "637386c73971",
    "path": "events/hellomobile/8231/2026-11-09.json"
   },
   {
@@ -338,7 +369,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "5fdc3e2821bf",
+   "rev": "8ce8862cbc60",
    "path": "events/hellomobile/586/2026-11-02.json"
   },
   {
@@ -369,7 +400,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "95104e7fbedb",
+   "rev": "de3e9545934d",
    "path": "events/hellomobile/8231/2026-11-02.json"
   },
   {
@@ -553,7 +584,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "67d4aa84ca74",
+   "rev": "68a6e6af473c",
    "path": "events/hellomobile/4071/2026-10-16.json"
   },
   {
@@ -584,7 +615,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "5e9d4670a6c7",
+   "rev": "92fa7f681f4c",
    "path": "events/hellomobile/586/2026-10-16.json"
   },
   {
@@ -615,7 +646,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "808b393bb36d",
+   "rev": "37447529db49",
    "path": "events/hellomobile/6691/2026-10-16.json"
   },
   {
@@ -830,7 +861,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "74481786fd48",
+   "rev": "6eb7793d00f2",
    "path": "events/hellomobile/4071/2026-10-01.json"
   },
   {
@@ -861,7 +892,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "f8f00b794912",
+   "rev": "abdd75b368bb",
    "path": "events/hellomobile/586/2026-10-01.json"
   },
   {

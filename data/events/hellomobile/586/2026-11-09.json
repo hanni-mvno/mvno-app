@@ -710,12 +710,12 @@
  "warnings": [],
  "officialRead": {
   "status": "ok",
-  "lastStatus": "fetch_fail",
-  "lastError": "network: 연결 실패: UND_ERR_CONNECT_TIMEOUT",
+  "lastStatus": "ok",
+  "lastError": null,
   "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=586",
   "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-  "triedAt": "2026-12-07T11:22:03.626Z",
-  "readAt": "2026-12-03T11:12:17.391Z",
+  "triedAt": "2026-12-08T23:17:45.491Z",
+  "readAt": "2026-12-08T23:17:45.491Z",
   "editions": 1,
   "currentStart": "2026-12-02",
   "currentEnd": "2026-12-10",
@@ -856,7 +856,7 @@
     "heading": "프로모션 코드 [셀프개통] 입력 사은품 안내"
    },
    {
-    "raw": "*아래 요금제 6종은 지급에서 제외됩니다.",
+    "raw": "*아래 [혜택형] 요금제 6종은 지급에서 제외됩니다.",
     "heading": "프로모션 코드 [셀프개통] 입력 사은품 안내"
    },
    {
@@ -956,7 +956,7 @@
   ],
   "images": {
    "found": 8,
-   "saved": 0,
+   "saved": 8,
    "urls": [
     "https://directcdn.lghellovision.net/upload/atcfile/board/20261202081115364.png",
     "https://directcdn.lghellovision.net/upload/atcfile/board/20261202083947135.png",
