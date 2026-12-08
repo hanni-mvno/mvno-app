@@ -407,3 +407,21 @@ test('앱 목록: 종료 후 7개월 지난 행사는 공개 data에서 빠짐(�
   assert.deepEqual(idx.events.map((e) => e.key), ['sk7mobile/abc/2026-11-06']);
   assert.ok(existsSync(join(arc, 'records', 'sk7mobile', 'abc', '2026-04-01.json')));
 });
+
+// 12-08: 유모바일 'HTML형' 행사(카드 이미지 alt에 요금·N페이) — 예전에는 alt를 안 읽어 판독에 금액이 없었음
+const UPLUS_CARD_HTML = `<section class="template-tit"><div class="title-wrap"><h2 class="tit evnt_title_">[가짜] 24개월 N페이 요금제</h2><p class="period"><span>2026-12-01</span> ~ <span>2026-12-08</span></p></div></section>
+<div class="event-section-wrap"><img src="/upload/event/images/x-title.png" alt="가짜 요금제 카드">
+<img src="/upload/event/images/x-card-1.png" alt="추천 요금제 가짜 5G [혜택형] 통화 기본제공.">
+<img src="/upload/event/images/x-card-1-open.png" alt="추천 요금제 가짜 5G [혜택형] 통화 기본제공. 월 57,200원에서 월 47,300원. N페이 4만원 X 3개월 + 2만원 X 21개월">
+<img src="/upload/event/images/x-card-1-open.png" alt="추천 요금제 가짜 5G [혜택형] 통화 기본제공. 월 57,200원에서 월 47,300원. N페이 4만원 X 3개월 + 2만원 X 21개월"></div>
+<section class="template-info"><ul class="accordian-list"><li class="accordian type-01"><button class="title acc-trigger">이벤트 공통 유의사항</button><div class="acc-conts"><ul><li>마케팅 수신 동의 필수</li></ul></div></li></ul></section>
+<section><h2 class="tit">다른 이벤트도 살펴보세요.</h2></section>`;
+
+test('U+ HTML형: 카드 이미지 alt 글자를 본문 섹션으로(짧은 중복·같은 글 제거), 이미지형은 그대로', () => {
+  const u = extractOfficial('umobile', UPLUS_CARD_HTML, 'https://www.uplusumobile.com/');
+  assert.equal(u.sections[0].heading, '본문(이미지 설명)');
+  assert.deepEqual(u.sections[0].lines, ['추천 요금제 가짜 5G [혜택형] 통화 기본제공. 월 57,200원에서 월 47,300원. N페이 4만원 X 3개월 + 2만원 X 21개월']);
+  assert.equal(u.images.length, 0);
+  const old = extractOfficial('umobile', UPLUS_HTML, 'https://www.uplusumobile.com/');
+  assert.ok(!old.sections.some((s) => s.heading.startsWith('본문')));
+});
