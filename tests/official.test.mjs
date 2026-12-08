@@ -425,3 +425,20 @@ test('U+ HTML형: 카드 이미지 alt 글자를 본문 섹션으로(짧은 중�
   const old = extractOfficial('umobile', UPLUS_HTML, 'https://www.uplusumobile.com/');
   assert.ok(!old.sections.some((s) => s.heading.startsWith('본문')));
 });
+
+test('수집: 공식 페이지 연결 실패는 잠깐 뒤 1번만 다시(12-08, 헬로 연속 연결 실패), 404 같은 응답 오류는 다시 안 함', async () => {
+  const arc = mkdtempSync(join(tmpdir(), 'arc-'));
+  const calls = [];
+  let n = 0;
+  const base = fakeFetch({ [SK_ING]: { body: ACTIVE_SK7, type: 'text/html' }, [SK_IMG]: { body: PNG, type: 'image/png' } }, calls);
+  const flaky = async (url, init) => { if (url === SK_ING && n++ === 0) { calls.push(`GET ${url}`); throw new TypeError('fetch failed'); } return base(url, init); };
+  const recs = [{ slug: 'sk7mobile', extId: 'abc', startDate: '2026-11-06', endDate: '2026-11-10' }];
+  const r = await runOfficial({ archiveDir: arc, records: recs, gapMs: 0, retryGapMs: 0, imageGapMs: 0, fetchImpl: flaky, now: () => new Date('2026-12-03T10:00:00Z') });
+  assert.deepEqual(calls, [`GET ${SK_ING}`, `GET ${SK_ING}`, `GET ${SK_IMG}`]);
+  assert.equal(r.ok.length, 1);
+  const arc2 = mkdtempSync(join(tmpdir(), 'arc-'));
+  const calls2 = [];
+  const r2 = await runOfficial({ archiveDir: arc2, records: recs, gapMs: 0, retryGapMs: 0, fetchImpl: fakeFetch({}, calls2), now: () => new Date('2026-12-03T10:00:00Z') });
+  assert.deepEqual(calls2, [`GET ${SK_ING}`, `GET ${SK_END}`]);
+  assert.equal(r2.fetchFail.length, 1);
+});

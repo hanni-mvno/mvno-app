@@ -2,7 +2,7 @@
 // 흐름: 쌀먹 기록의 통신사·행사 번호 → 공식 페이지(헬로는 JSON) 1건 → 원문 보관(바뀔 때만)
 //       → 글자 읽기(조건·지급·유효기간·종류 단서) → archive/official/{통신사}/{번호}.json
 //       → (진행 중 회차일 때만) 본문 이미지 최대 12장 보관(장당 5MB, 1회 실행 총량 상한)
-// 원칙: 요청 간격 지킴, 재시도 없음, 실패는 기록만. 회선·명의 등 개인정보는 어떤 요청에도 넣지 않는다.
+// 원칙: 요청 간격 지킴, 재시도는 연결 실패·시간 초과 때 15초 뒤 1번만, 실패는 기록만. 회선·명의 등 개인정보는 어떤 요청에도 넣지 않는다.
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
@@ -84,7 +84,7 @@ function extOf(type, url) {
  * @param {{archiveDir: string, records: object[], forced?: Set<string>, max?: number, gapMs?: number, imageGapMs?: number,
  *          imageBudget?: number, fetchImpl?: typeof fetch, now?: () => Date, log?: Function}} opt
  */
-export async function runOfficial({ archiveDir, records, forced = new Set(), max = 16, gapMs = 3000, imageGapMs = 1500, imageBudget = IMAGE_RUN_BUDGET, fetchImpl, now = () => new Date(), log = () => {} }) {
+export async function runOfficial({ archiveDir, records, forced = new Set(), max = 16, gapMs = 3000, retryGapMs = 15000, imageGapMs = 1500, imageBudget = IMAGE_RUN_BUDGET, fetchImpl, now = () => new Date(), log = () => {} }) {
   const statePath = join(archiveDir, 'state', 'official.json');
   const state = readJson(statePath, { version: 1, ids: {}, images: {} });
   state.images ??= {};
@@ -104,14 +104,19 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
     const errors = [];
     for (const rq of plan.requests) {
       await wait(gapMs);
-      try {
-        got = await getOnce(rq.url, { accept: rq.accept, method: rq.method, form: rq.form ?? null, fetchImpl });
-        usedUrl = rq.url;
-        break;
-      } catch (e) {
-        if (!(e instanceof FetchError)) throw e;
-        errors.push(`${e.kind}: ${e.message}`);
+      // 연결 실패·시간 초과는 일시적인 경우가 많아(헬로 12-05~07: 같은 행사가 연속 연결 실패 → 이미지를 못 받아 판독에 금액 없음) 잠깐 뒤 한 번만 더
+      for (let attempt = 1; attempt <= 2 && !got; attempt++) {
+        if (attempt === 2) await sleep(retryGapMs);
+        try {
+          got = await getOnce(rq.url, { accept: rq.accept, method: rq.method, form: rq.form ?? null, fetchImpl });
+          usedUrl = rq.url;
+        } catch (e) {
+          if (!(e instanceof FetchError)) throw e;
+          errors.push(`${e.kind}: ${e.message}${attempt === 2 ? '(다시 시도)' : ''}`);
+          if (!['network', 'timeout'].includes(e.kind)) break;
+        }
       }
+      if (got) break;
     }
     if (!got) {
       state.ids[t.key] = { ...prev, triedAt, lastError: errors.join(' / '), lastStatus: 'fetch_fail' };
