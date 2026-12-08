@@ -6,7 +6,7 @@ import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { loadWait, renderWait } from './wait-ui.mjs';
 import { loadKtm, renderKtm, initKtm } from './ktm-ui.mjs';
-import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES, normalizeRead, COUPON_PACK_NOTE } from '../lib/interpret/reading.mjs';
+import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES, normalizeRead, COUPON_PACK_NOTE, readIncomplete } from '../lib/interpret/reading.mjs';
 import { holdAll } from '../lib/interpret/hold.mjs';
 import { crossCheck } from '../lib/interpret/read-eval.mjs';
 import { loadLines, renderLines, renderSummary, initLines, openLineById, mergeLinesFrom, linesCount, startSubFromEvent, showLineDetail, lineDetailOpen, linesBackup, restoreLines } from './lines-ui.mjs';
@@ -138,12 +138,13 @@ function renderDiscovered() {
     const rd = readOf(e);
     const tot = rd ? planTotals(rd.result) : null;
     const best = tot ? Math.max(...tot.map((t) => t.total)) : 0;
+    const st = readState(e, rd);
     let calc = null;
-    try { calc = rd ? holdAll(rd.result, { joinDate: rd.joinDate || todayStr(), threshold: S.prefs.threshold }).best : null; } catch { calc = null; }
+    try { calc = rd && st.kind !== 'incomplete' ? holdAll(rd.result, { joinDate: rd.joinDate || todayStr(), threshold: S.prefs.threshold }).best : null; } catch { calc = null; }
     return el('li', { 'aria-current': String(newKeyOf(e) === S.newKey) }, el('button', { type: 'button', onclick: () => openNew(e, true) },
       el('div', { class: 't', text: e.title || `행사 ${e.extId}` }),
       el('div', { class: 's' },
-        rd ? el('span', { class: `badge ${rd.confirmedAt ? 'okb' : 'warnb'}`, text: rd.confirmedAt ? `✔ 판독 확인${best ? ` · 사은품 ${won(best)}원` : ''}` : `${rd.source === 'server' ? 'AI 판독' : '판독'} 확인 전${best ? ` · 사은품 ${won(best)}원?` : ''}` }) : (e.official?.ai?.error ? el('span', { class: 'badge gray', text: 'AI 판독 실패' }) : null),
+        el('span', { class: `badge ${st.cls}`, text: st.kind === 'confirmed' ? `${st.label}${best ? ` · 사은품 ${won(best)}원` : ''}` : st.kind === 'ai' ? `${st.label}${best ? ` · 사은품 ${won(best)}원?` : ''}` : st.label }),
         calc ? el('span', { class: `badge ${calc.recommend.avg >= S.prefs.threshold ? 'okb' : 'gray'}`, text: `월 ${signed(calc.recommend.avg)}원 · ${calc.recommend.months}개월${rd.confirmedAt ? '' : '?'}`, title: `판독 값으로 계산(친구초대 제외, 가입월 일할). ${calc.name}, ${calc.recommend.untilYm}까지 유지 → ${calc.recommend.moveYm} 번호이동` }) : null,
         el('span', { class: 'badge', text: e.carrier }),
         el('span', { class: 'badge gray', text: '쌀먹에 없음' }),
@@ -162,6 +163,15 @@ function serverReadOf(e) {
   const ai = e?.official?.ai;
   if (!ai?.plans?.length && !ai?.benefits?.length) return null;
   return { key: newKeyOf(e), source: 'server', at: ai.at, model: ai.model, images: Array.from({ length: ai.input?.images ?? 0 }, () => ''), result: normalizeRead({ version: ai.version, plans: ai.plans ?? [], benefits: ai.benefits ?? [], notes: ai.notes ?? [], warnings: ai.warnings ?? [] }), confirmedAt: null };
+}
+/** 판독 상태(목록 배지·자세히 배지 공통).
+ *  none 판독 전 / failed AI 판독 실패 / incomplete 요금·현금성 금액이 모두 비어 '확인' 불가 / ai 내 확인 전 / confirmed 확인함 */
+function readState(e, rd) {
+  if (rd?.confirmedAt) return { kind: 'confirmed', label: '✔ 판독 확인', cls: 'okb' };
+  if (rd && readIncomplete(rd.result)) return { kind: 'incomplete', label: '판독 불완전 · 공식 페이지 확인', cls: 'warnb' };
+  if (rd) return { kind: 'ai', label: rd.source === 'server' ? 'AI 판독됨 · 내 확인 전' : '판독됨 · 내 확인 전', cls: 'warnb' };
+  if (e?.official?.ai?.error) return { kind: 'failed', label: 'AI 판독 실패', cls: 'gray' };
+  return { kind: 'none', label: '판독 전', cls: 'gray' };
 }
 /** 이 행사에 쓸 판독: 폰에 저장된 것(직접 읽었거나 확인·개통일을 넣은 것) → 없으면 서버 판독.
  *  폰에 저장된 서버 판독이 확인 전이고 서버에 더 새 판독이 있으면 새 것(개통일은 유지) */
@@ -209,15 +219,19 @@ async function renderNew() {
   $('ndLines').replaceChildren(...(lines.length ? lines : ['(아직 공식 페이지를 읽지 않음 — 다음 수집 때 채워짐)']).map((l) => el('li', { text: l })));
   const rd = readOf(e);
   const srvErr = e.official?.ai?.error;
-  $('ndReadBadge').textContent = rd ? `${rd.confirmedAt ? `✔ 확인 ${fmtTime(rd.confirmedAt)}` : rd.source === 'server' ? 'AI 판독 · 확인 전' : '확인 전'}${rd.editedAt ? ' · 직접 고침' : ''}` : '판독 안 함';
-  $('ndReadBadge').className = `badge ${rd?.confirmedAt ? 'okb' : rd ? 'warnb' : 'gray'}`;
-  $('ndReadHint').textContent = rd?.source === 'server'
+  const st = readState(e, rd);
+  $('ndReadBadge').textContent = `${st.kind === 'confirmed' ? `✔ 확인 ${fmtTime(rd.confirmedAt)}` : st.label}${rd?.editedAt ? ' · 직접 고침' : ''}`;
+  $('ndReadBadge').className = `badge ${st.cls}`;
+  $('ndReadHint').textContent = st.kind === 'incomplete'
+    ? `서버(GitHub)에서 Gemini가 읽었지만 요금제 월 요금과 현금성 사은품 금액을 하나도 찾지 못했습니다(공식 글자·이미지에 숫자가 없거나 못 읽음). 계산할 수 없으니 '공식 페이지 열기'로 직접 확인하고, 필요하면 '값 수정'으로 금액을 넣어 주세요 — 금액을 넣으면 '맞음(확인)'이 다시 보입니다.`
+    : rd?.source === 'server'
     ? `수집 때 서버(GitHub)에서 Gemini가 공식 글자 전부와 이미지 ${rd.images.length}조각을 읽은 결과입니다. 아직 '확인 전'이니 공식 이미지와 맞춰 보고 '맞음'을 눌러 주세요.`
     : rd ? '이 폰에서 읽은 결과입니다.'
-    : `아직 판독 전입니다 — 다음 수집(하루 두 번) 때 서버에서 자동으로 읽습니다.${srvErr ? ` (지난 서버 판독 실패: ${srvErr})` : ''}`;
+    : srvErr ? `서버 판독에 실패했습니다(${srvErr}) — 다음 수집(하루 두 번) 때 정해진 횟수까지 다시 읽습니다. 그동안은 공식 페이지를 직접 확인해 주세요.`
+    : '아직 판독 전입니다 — 다음 수집(하루 두 번) 때 서버에서 자동으로 읽습니다.';
   const btns = [];
   if (rd) btns.push(el('button', { type: 'button', class: 'btn ghost', text: '값 수정', onclick: () => editReadForm(rd) }));
-  if (rd && !rd.confirmedAt) btns.push(el('button', { type: 'button', class: 'btn', text: '맞음(확인)', onclick: () => { rd.confirmedAt = new Date().toISOString(); keepRead(rd); renderNew(); renderDiscovered(); toast('판독을 확인으로 표시했습니다'); } }));
+  if (rd && st.kind === 'ai') btns.push(el('button', { type: 'button', class: 'btn', text: '맞음(확인)', onclick: () => { rd.confirmedAt = new Date().toISOString(); keepRead(rd); renderNew(); renderDiscovered(); toast('판독을 확인으로 표시했습니다'); } }));
   if (rd?.confirmedAt) btns.push(el('button', { type: 'button', class: 'btn ghost', text: '확인 취소', onclick: () => { rd.confirmedAt = null; saveReads(); renderNew(); renderDiscovered(); } }));
   if (S.reads[S.newKey]) btns.push(el('button', { type: 'button', class: 'btn danger', text: rd?.source === 'server' ? (rd.editedAt ? '수정한 값·확인 지우기' : '확인·개통일 지우기') : '판독 지우기', onclick: () => modal('폰 기록 지우기', rd?.source === 'server' ? '이 행사의 수정한 값·확인 표시·개통 예정일을 폰에서 지웁니다(서버 판독 원래 값으로 돌아갑니다).' : '이 폰에서 읽은 판독 결과를 지웁니다(서버 판독이 있으면 그것이 보입니다).', [{ label: '취소' }, { label: '지우기', cls: 'danger', fn: () => { delete S.reads[S.newKey]; saveReads(); renderNew(); renderDiscovered(); } }]) }));
   $('ndReadBtns').replaceChildren(...btns);

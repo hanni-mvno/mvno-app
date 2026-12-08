@@ -98,7 +98,7 @@ export async function runAiRead({ archiveDir, key, model = AI_MODEL, max = AI_MA
   const report = { model, read: [], failed: [], waiting: 0, stopped: null, tokens: { in: 0, out: 0 } };
   if (!key) { report.stopped = '키 없음(GEMINI_API_KEY)'; return report; }
   const targets = pickAiTargets(archiveDir, { today, model, priorityKeys });
-  report.waiting = Math.max(0, targets.length - max);
+  // 대기 = 이번 실행에서 손대지 못한 건(한 번에 읽는 수를 넘은 것 + 한도·키 문제로 중간에 멈춰 못 읽은 것). 실패는 따로(failed)
   for (const t of targets.slice(0, max)) {
     const d = JSON.parse(readFileSync(t.path, 'utf8'));
     const ed = d.editions[t.edKey];
@@ -137,6 +137,7 @@ export async function runAiRead({ archiveDir, key, model = AI_MODEL, max = AI_MA
     writeFileSync(t.path, JSON.stringify(d, null, 1) + '\n');
     if (gapMs) await new Promise((res) => setTimeout(res, gapMs));
   }
+  report.waiting = Math.max(0, targets.length - report.read.length - report.failed.length);
   return report;
 }
 

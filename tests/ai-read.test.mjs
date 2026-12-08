@@ -93,3 +93,17 @@ test('수집 상태 경고: sitemap 실패·목록 0건·공식 모두 실패·�
   assert.equal(h.checkedAt, '2026-12-05T10:00:00.000Z');
   assert.equal(buildHealth({ sitemap: '행사 31건', picked: 0, failed: [] }).warnings.length, 0);
 });
+
+test('대기 수: 한도로 중간에 멈추면 못 읽은 건도 대기로 셈(한 번에 읽는 수 안쪽이라도)', async () => {
+  const dir = fixture();
+  let n = 0;
+  const gen = async ({ models }) => { if (n++ >= 1) throw Object.assign(new Error('한도 초과'), { kind: 'quota' }); return { text: ANSWER, model: models[0], raw: {} }; };
+  const r = await runAiRead({ archiveDir: dir, key: 'k', today: '2026-12-05', max: 20, generateImpl: gen, prepare: fakePrepare, gapMs: 0 });
+  assert.equal(r.read.length, 1);
+  assert.equal(r.waiting, 1); // 예전: 대상 2건 − 한 번에 20건 → 0건으로 나옴
+  const { buildHealth } = await import('../collector/collect.mjs');
+  assert.match(buildHealth({ picked: 0, failed: [], ai: r }).warnings[0].text, /대기 1건/);
+  // 한 번에 읽는 수를 넘는 건도 그대로 셈
+  const r2 = await runAiRead({ archiveDir: fixture(), key: 'k', today: '2026-12-05', max: 1, generateImpl: async ({ models }) => ({ text: ANSWER, model: models[0], raw: {} }), prepare: fakePrepare, gapMs: 0 });
+  assert.equal(r2.waiting, 1);
+});

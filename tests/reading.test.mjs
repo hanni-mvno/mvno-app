@@ -127,3 +127,15 @@ test('쿠폰팩: 판독이 쿠폰·네이버페이로 적어도 이름이 쿠폰
   const p = parseReadResponse(JSON.stringify({ plans: [{ name: 'A', fee: 1 }], benefits: [{ name: '쿠폰팩', medium: '쿠폰팩', perMonth: 5000, months: 24, plans: 'all' }] }));
   assert.equal(p.benefits[0].medium, '쿠폰팩');
 });
+
+test('판독 불완전: 요금(fee)과 현금성 총액(total)이 모두 비면 true — 유모바일 12711·12503 모양', async () => {
+  const { readIncomplete } = await import('../lib/interpret/reading.mjs');
+  const r12711 = { plans: [], benefits: [{ name: 'N페이', medium: '네이버페이', perMonth: null, months: 24, total: null, plans: 'all', condition: 'none' }] };
+  assert.equal(readIncomplete(r12711), true);
+  const r12503 = { plans: [], benefits: [{ name: '추가 데이터 10GB', medium: '현물', total: 30000, plans: 'all' }, { name: '모바일 상품권', medium: '상품권', total: null, plans: 'all' }] };
+  assert.equal(readIncomplete(r12503), true); // 현물 금액만 있으면 여전히 불완전
+  assert.equal(readIncomplete({ plans: [{ name: 'a', fee: 16900 }], benefits: [] }), false);
+  assert.equal(readIncomplete({ plans: [], benefits: [{ name: 'N페이', medium: '네이버페이', total: 210000, plans: 'all' }] }), false);
+  assert.equal(readIncomplete({ plans: [{ name: 'a', fee: 0 }], benefits: [] }), false); // 0원 요금도 값
+  assert.equal(readIncomplete(null), false);
+});
