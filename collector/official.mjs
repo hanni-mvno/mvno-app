@@ -33,7 +33,8 @@ export const officialKey = (slug, extId) => `${slug}/${extId}`;
 export const officialResultPath = (archiveDir, slug, extId) => join(archiveDir, 'official', slug, `${extId}.json`);
 
 /** 공식 수집 대상 고르기(순수 함수 — 테스트 대상) */
-export function pickOfficialTargets(records, state, { forced = new Set(), max = 16, nowMs }) {
+export const OFFICIAL_MAX_PER_RUN = 24; // 진행 중 약 40건 × 하루 1번(20시간마다) ÷ 하루 2회 수집 + 여유
+export function pickOfficialTargets(records, state, { forced = new Set(), max = OFFICIAL_MAX_PER_RUN, nowMs }) {
   const today = kstDate(new Date(nowMs));
   const byId = new Map();
   for (const r of records) {
@@ -58,7 +59,10 @@ export function pickOfficialTargets(records, state, { forced = new Set(), max = 
     return Boolean(recent) && since >= RECHECK_IDLE_MS;
   });
   const rank = (t) => (forced.has(t.key) ? 0 : !state.ids[t.key] ? 1 : t.active ? 2 : 3);
-  due.sort((a, b) => rank(a) - rank(b) || b.latestStart.localeCompare(a.latestStart) || a.key.localeCompare(b.key));
+  // 같은 묶음 안에서는 '가장 오래전에 본 것'부터(12-09: 시작일 최신순으로만 고르니 진행 중 38건 중 헬로·유모바일만 매번 뽑히고
+  // SK세븐 20건은 28~40시간째 못 봄). 처음 보는 번호(묶음 1)는 기록이 없으니 시작일 최신순.
+  const tried = (t) => state.ids[t.key]?.triedAt ?? '';
+  due.sort((a, b) => rank(a) - rank(b) || tried(a).localeCompare(tried(b)) || b.latestStart.localeCompare(a.latestStart) || a.key.localeCompare(b.key));
   return due.slice(0, max);
 }
 
@@ -84,7 +88,7 @@ function extOf(type, url) {
  * @param {{archiveDir: string, records: object[], forced?: Set<string>, max?: number, gapMs?: number, imageGapMs?: number,
  *          imageBudget?: number, fetchImpl?: typeof fetch, now?: () => Date, log?: Function}} opt
  */
-export async function runOfficial({ archiveDir, records, forced = new Set(), max = 16, gapMs = 3000, retryGapMs = 15000, imageGapMs = 1500, imageBudget = IMAGE_RUN_BUDGET, fetchImpl, now = () => new Date(), log = () => {} }) {
+export async function runOfficial({ archiveDir, records, forced = new Set(), max = OFFICIAL_MAX_PER_RUN, gapMs = 3000, retryGapMs = 15000, imageGapMs = 1500, imageBudget = IMAGE_RUN_BUDGET, fetchImpl, now = () => new Date(), log = () => {} }) {
   const statePath = join(archiveDir, 'state', 'official.json');
   const state = readJson(statePath, { version: 1, ids: {}, images: {} });
   state.images ??= {};

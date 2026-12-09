@@ -504,3 +504,23 @@ test('수집: 받아 둔 이미지라도 지금 이미지 목록에서 빠진 �
   const d = JSON.parse(readFileSync(join(arc, 'official', 'sk7mobile', 'abc.json'), 'utf8'));
   assert.deepEqual(d.editions[d.latest].images.map((i) => i.url), [SK_IMG]);
 });
+
+test('공식 대상 고르기: 한 번에 볼 수보다 많으면 가장 오래전에 본 것부터(12-09 SK세븐이 시작일이 오래돼 계속 밀림)', () => {
+  const now = Date.parse('2026-12-09T00:00:00Z');
+  const recs = [
+    { slug: 'hellomobile', extId: 'new1', startDate: '2026-12-08', endDate: '2026-12-31' },
+    { slug: 'hellomobile', extId: 'new2', startDate: '2026-12-07', endDate: '2026-12-31' },
+    { slug: 'sk7mobile', extId: 'old1', startDate: '2026-11-01', endDate: '2026-12-31' },
+    { slug: 'sk7mobile', extId: 'old2', startDate: '2026-11-02', endDate: '2026-12-31' },
+    { slug: 'umobile', extId: 'fresh', startDate: '2026-12-09', endDate: '2026-12-31' },
+  ];
+  const st = { ids: {
+    'hellomobile/new1': { triedAt: '2026-12-07T23:00:00Z', end: '2026-12-31' },
+    'hellomobile/new2': { triedAt: '2026-12-07T23:00:00Z', end: '2026-12-31' },
+    'sk7mobile/old1': { triedAt: '2026-12-07T11:00:00Z', end: '2026-12-31' },
+    'sk7mobile/old2': { triedAt: '2026-12-06T23:00:00Z', end: '2026-12-31' },
+  }, images: {} };
+  // 처음 보는 번호(fresh)가 먼저, 그다음 오래전에 본 순서
+  assert.deepEqual(pickOfficialTargets(recs, st, { nowMs: now, max: 3 }).map((t) => t.key), ['umobile/fresh', 'sk7mobile/old2', 'sk7mobile/old1']);
+  assert.equal(pickOfficialTargets(recs, st, { nowMs: now }).length, 5); // 기본 한도(24) 안
+});

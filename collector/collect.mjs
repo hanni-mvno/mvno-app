@@ -13,7 +13,7 @@ import { parseEventPage, validateEventUrl, ParseError, PARSER_VERSION } from '..
 import { parseSitemap } from './sitemap.mjs';
 import { buildRecord, buildIndex, officialSummary } from './record.mjs';
 import { runDiscover, discoverSummaryText, enrichDiscovered } from './discover.mjs';
-import { runOfficial, officialResultPath, officialKey, officialSummaryText, kstDate, monthsBefore } from './official.mjs';
+import { runOfficial, officialResultPath, officialKey, officialSummaryText, kstDate, monthsBefore, OFFICIAL_MAX_PER_RUN } from './official.mjs';
 import { runAiRead, aiSummaryText, aiOverview, AI_MAX_PER_RUN } from './ai-read.mjs';
 import { runWaitPlans, waitSummaryText } from './waitplans.mjs';
 import { runKtmPlans, ktmSummaryText } from './ktm-plans.mjs';
@@ -91,7 +91,7 @@ export function pickTargets(entries, state, { max, nowMs }) {
   return due.slice(0, max);
 }
 
-export async function runCollect({ appDir, archiveDir, url = null, max = 30, gapMs = 3000, official = true, discover = true, officialMax = 16, imageGapMs = 1500, fetchImpl, now = () => new Date(), log = console.log, aiKey = null, aiMax = AI_MAX_PER_RUN, aiModel, aiImpl, waitPlans = true, ktmPlans = true, ktmListImpl }) {
+export async function runCollect({ appDir, archiveDir, url = null, max = 30, gapMs = 3000, official = true, discover = true, officialMax = OFFICIAL_MAX_PER_RUN, imageGapMs = 1500, fetchImpl, now = () => new Date(), log = console.log, aiKey = null, aiMax = AI_MAX_PER_RUN, aiModel, aiImpl, waitPlans = true, ktmPlans = true, ktmListImpl }) {
   const statePath = join(archiveDir, 'state', 'ssalmuk.json');
   const state = readJson(statePath, { version: 1, events: {}, sitemap: null });
   const report = { sitemap: null, picked: 0, created: [], updated: [], unchanged: [], failed: [], privacy: [], official: null };
@@ -290,7 +290,7 @@ export function summaryText(r) {
 
 // 명령줄 실행
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { values } = parseArgs({ options: { app: { type: 'string' }, archive: { type: 'string' }, url: { type: 'string' }, max: { type: 'string', default: '30' }, gap: { type: 'string', default: '3000' }, 'no-official': { type: 'boolean', default: false }, 'official-max': { type: 'string', default: '16' }, 'ai-max': { type: 'string', default: String(AI_MAX_PER_RUN) } } });
+  const { values } = parseArgs({ options: { app: { type: 'string' }, archive: { type: 'string' }, url: { type: 'string' }, max: { type: 'string', default: '30' }, gap: { type: 'string', default: '3000' }, 'no-official': { type: 'boolean', default: false }, 'official-max': { type: 'string', default: String(OFFICIAL_MAX_PER_RUN) }, 'ai-max': { type: 'string', default: String(AI_MAX_PER_RUN) } } });
   if (!values.app || !values.archive) { console.error('--app 과 --archive 폴더를 지정하세요.'); process.exit(64); }
   const max = Math.min(Math.max(Number.parseInt(values.max, 10) || 30, 1), 60);
   const gapMs = Math.max(Number.parseInt(values.gap, 10) || 3000, 2000);
