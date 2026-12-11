@@ -524,3 +524,36 @@ test('공식 대상 고르기: 한 번에 볼 수보다 많으면 가장 오래�
   assert.deepEqual(pickOfficialTargets(recs, st, { nowMs: now, max: 3 }).map((t) => t.key), ['umobile/fresh', 'sk7mobile/old2', 'sk7mobile/old1']);
   assert.equal(pickOfficialTargets(recs, st, { nowMs: now }).length, 5); // 기본 한도(24) 안
 });
+
+test('기간: 물결 뒤에 날짜가 없으면(응모 마감까지) 끝 날짜 모름, 날짜 하나뿐이면 그날 하루(12-11 유모바일 12422가 11-17 종료로 잘못 읽힘)', () => {
+  assert.deepEqual(parsePeriod('2026-11-17 ~ 응모 마감까지'), { start: '2026-11-17', end: null });
+  assert.deepEqual(parsePeriod('2026.12.11'), { start: '2026-12-11', end: '2026-12-11' });
+  assert.deepEqual(parsePeriod('2026-12-09 ~ 2026-12-31'), { start: '2026-12-09', end: '2026-12-31' });
+});
+
+test('U+: 유의사항이 하나뿐인 섹션·예전 제목 틀·글자형 본문, 헬로: 바깥 페이지형(12-11 읽기 실패 4건)', () => {
+  const u = `<section class="template-tit unit-origin"><div class="title-wrap"><h2 class="tit">아이폰 쓰면서 월 7,500원!</h2><p class="period"><span>2026-12-09</span> ~ <span>2026-12-31</span></p></div></section>
+<div><p>LTE (4+10)GB 7,500원</p><p>5G 5GB 7,900원</p><p>쓰던 폰 반납 시 10만원 추가 보상</p></div>
+<section class="template-info"><div class="fix-info-tit"><h2 class="tit">유의사항</h2></div><ul><li>가입 후 해지 시 할인 종료</li><li>상품권 유효기간 60일</li></ul></section>
+<section><h2 class="tit">다른 이벤트도 살펴보세요.</h2></section>`;
+  const r = extractOfficial('umobile', u, 'https://www.uplusumobile.com/event-benefit/event/ongoing/1');
+  assert.equal(r.title, '아이폰 쓰면서 월 7,500원!');
+  assert.equal(r.end, '2026-12-31');
+  assert.deepEqual(r.sections.map((s) => s.heading), ['본문(글자)', '유의사항']);
+  assert.ok(r.sections[0].lines.some((l) => /7,500원/.test(l)));
+  assert.ok(r.sections[1].lines.some((l) => /60일/.test(l)));
+  const h = JSON.stringify({ noticeList: [], list: [{ title: '친구추천 이벤트', sDate: '2026.12.11', eDate: '2026.12.17', viewType: 'U', viewUrl: 'https://direct.lghellovision.net/mgm/x' }] });
+  const hr = extractOfficial('hellomobile', h, 'https://direct.lghellovision.net/event/ajaxEventDetail.do');
+  assert.equal(hr.end, '2026-12-17');
+  assert.match(hr.sections[0].lines[0], /바깥 페이지/);
+});
+
+test('공식 대상 고르기: 읽기 실패한 번호는 읽는 규칙(모듈 판)이 바뀌면 20시간을 안 기다림', () => {
+  const now = Date.parse('2026-12-11T23:30:00Z');
+  const recs = [{ slug: 'umobile', extId: '1', startDate: '2026-12-09', endDate: '2026-12-31' }, { slug: 'umobile', extId: '2', startDate: '2026-12-09', endDate: '2026-12-31' }];
+  const st = { ids: {
+    'umobile/1': { triedAt: '2026-12-11T11:49:00Z', lastStatus: 'read_fail', end: null },
+    'umobile/2': { triedAt: '2026-12-11T11:49:00Z', lastStatus: 'ok', end: '2026-12-31' },
+  }, images: {} };
+  assert.deepEqual(pickOfficialTargets(recs, st, { nowMs: now }).map((t) => t.key), ['umobile/1']);
+});

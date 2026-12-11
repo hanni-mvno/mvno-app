@@ -8,7 +8,7 @@ import { gzipSync } from 'node:zlib';
 import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { getOnce, FetchError } from './http.mjs';
-import { officialRequests, extractOfficial, hasOfficialModule, OfficialReadError, MAX_IMAGES } from '../lib/official/carriers.mjs';
+import { officialRequests, extractOfficial, hasOfficialModule, OfficialReadError, MAX_IMAGES, OFFICIAL_MODULE_VERSION } from '../lib/official/carriers.mjs';
 import { readOfficial } from '../lib/official/read.mjs';
 
 export const RECHECK_AFTER_MS = 20 * 60 * 60 * 1000;
@@ -51,6 +51,10 @@ export function pickOfficialTargets(records, state, { forced = new Set(), max = 
     const s = state.ids[t.key];
     if (!s) return true;
     const since = nowMs - Date.parse(s.triedAt);
+    // 읽는 규칙(모듈 판)이 바뀌면 20시간을 기다리지 않음: 읽기 실패한 번호, 진행 중인 번호(12-11: 읽기 실패 4건을 고친 뒤 다음 날 저녁까지 기다리던 문제)
+    // (판 기록이 없는 예전 기록은 읽기 실패만 해당 — 정상 기록을 한꺼번에 다시 받지 않게)
+    if (s.lastStatus === 'read_fail' && s.moduleVersion !== OFFICIAL_MODULE_VERSION) return true;
+    if (s.moduleVersion && s.moduleVersion !== OFFICIAL_MODULE_VERSION && (t.active || Boolean(s.end && s.end >= today))) return true;
     if (since < RECHECK_AFTER_MS) return false;
     if (t.active || Boolean(s.end && s.end >= today)) return true;
     // 끝난 번호: 최근 7개월 안에 쌀먹·공식 기간이 있었으면 3일마다 새 회차 확인
@@ -160,12 +164,12 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
     try {
       extracted = extractOfficial(t.slug, got.body.toString('utf8'), usedUrl);
       read = readOfficial(extracted);
-      entry = { status: 'ok', lastStatus: 'ok', triedAt, fetchedAt: triedAt, url: usedUrl, contentSha, start: extracted.start, end: extracted.end, title: extracted.title, images: prev.contentSha === contentSha ? (prev.images ?? []).filter((i) => i.sha) : [] }; // 실패한 이미지는 다음 확인 때 다시
+      entry = { status: 'ok', lastStatus: 'ok', triedAt, fetchedAt: triedAt, url: usedUrl, contentSha, moduleVersion: OFFICIAL_MODULE_VERSION, start: extracted.start, end: extracted.end, title: extracted.title, images: prev.contentSha === contentSha ? (prev.images ?? []).filter((i) => i.sha) : [] }; // 실패한 이미지는 다음 확인 때 다시
       report.ok.push(t.key);
       if (changed) report.changed.push(`${t.key} ${extracted.title}`);
     } catch (e) {
       if (!(e instanceof OfficialReadError)) throw e;
-      entry = { ...prev, status: 'read_fail', lastStatus: 'read_fail', triedAt, fetchedAt: triedAt, url: usedUrl, contentSha, lastError: e.message, images: [] };
+      entry = { ...prev, status: 'read_fail', lastStatus: 'read_fail', triedAt, fetchedAt: triedAt, url: usedUrl, contentSha, moduleVersion: OFFICIAL_MODULE_VERSION, lastError: e.message, images: [] };
       report.readFail.push(`${t.key} — ${e.message}`);
     }
     // 이미지: 진행 중(또는 기간 미상) 회차만, 아직 안 받은 것만
