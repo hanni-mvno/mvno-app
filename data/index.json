@@ -123,7 +123,7 @@
    "officialActive": true,
    "officialMatch": "same",
    "officialCurrent": "2026-12-09~2026-12-15",
-   "rev": "1f277cf81af6",
+   "rev": "a927bbbdeab5",
    "path": "events/ktmmobile/1764/2026-12-09.json"
   },
   {
@@ -138,13 +138,13 @@
    "benefits": 3,
    "ss": {
     "plan": "우리WON LTE 500MB/50분",
-    "hold": 24,
-    "profit": 160277,
+    "hold": 5,
+    "profit": 75177,
     "monthlyFull": 15035,
-    "monthly": 6678,
+    "monthly": 15035,
     "friend": 0,
     "naverPay": 30000,
-    "warn": 4
+    "warn": 2
    },
    "inSitemap": true,
    "fetchedAt": "2026-12-11T11:47:45.587Z",
@@ -183,7 +183,7 @@
    "officialActive": true,
    "officialMatch": "same",
    "officialCurrent": "2026-12-09~2026-12-15",
-   "rev": "78685e8f8928",
+   "rev": "71b444b11464",
    "path": "events/ktmmobile/1764/2026-12-04.json"
   },
   {
@@ -307,7 +307,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-09~2026-12-15",
-   "rev": "daa7e67f5887",
+   "rev": "4abda947a403",
    "path": "events/ktmmobile/1764/2026-11-27.json"
   },
   {
@@ -369,7 +369,7 @@
    "officialActive": true,
    "officialMatch": "same",
    "officialCurrent": "2026-12-09~2026-12-15",
-   "rev": "3d066ad492bd",
+   "rev": "14d3a9f16299",
    "path": "events/ktmmobile/1764/2026-11-17.json"
   },
   {
@@ -765,10 +765,10 @@
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:52.525Z",
    "official": "ok",
-   "officialActive": false,
+   "officialActive": true,
    "officialMatch": "different",
-   "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "68a6e6af473c",
+   "officialCurrent": "2026-12-11~2026-12-17",
+   "rev": "7cd3becd17ea",
    "path": "events/hellomobile/4071/2026-10-16.json"
   },
   {
@@ -827,10 +827,10 @@
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:55.781Z",
    "official": "ok",
-   "officialActive": false,
+   "officialActive": true,
    "officialMatch": "different",
-   "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "37447529db49",
+   "officialCurrent": "2026-12-11~2026-12-17",
+   "rev": "7a281e5bc338",
    "path": "events/hellomobile/6691/2026-10-16.json"
   },
   {
@@ -1042,10 +1042,10 @@
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:31.674Z",
    "official": "ok",
-   "officialActive": false,
+   "officialActive": true,
    "officialMatch": "different",
-   "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "6eb7793d00f2",
+   "officialCurrent": "2026-12-11~2026-12-17",
+   "rev": "8e1c1cb2854d",
    "path": "events/hellomobile/4071/2026-10-01.json"
   },
   {

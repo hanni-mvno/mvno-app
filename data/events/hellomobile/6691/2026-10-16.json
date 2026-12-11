@@ -325,15 +325,15 @@
   "lastError": null,
   "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=6691",
   "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-  "triedAt": "2026-12-08T23:18:07.097Z",
-  "readAt": "2026-12-08T23:18:07.097Z",
-  "editions": 1,
-  "currentStart": "2026-12-02",
-  "currentEnd": "2026-12-10",
+  "triedAt": "2026-12-11T23:25:00.973Z",
+  "readAt": "2026-12-11T23:25:00.973Z",
+  "editions": 2,
+  "currentStart": "2026-12-11",
+  "currentEnd": "2026-12-17",
   "title": "[알뜰폰, 알뜰요금제] 올리브영 부터 네이버페이까지 2년간 매월 쿠폰을 드려요!",
-  "periodRaw": "2026.12.02 ~ 2026.12.10",
-  "start": "2026-12-02",
-  "end": "2026-12-10",
+  "periodRaw": "2026.12.11 ~ 2026.12.17",
+  "start": "2026-12-11",
+  "end": "2026-12-17",
   "periodMatch": "different",
   "conditions": [
    {
@@ -471,11 +471,11 @@
     "heading": "hy프레딧 할인쿠폰&무료교환쿠폰 지급 및 사용 안내"
    },
    {
-    "raw": "①15,900원 이상 요금제 가입 시 : 네이버페이 18만원(3만원*6개월 증정)",
+    "raw": "①15,900원 이상 요금제 가입 시 : 네이버페이 12만원(2만원*6개월 증정)",
     "heading": "프로모션 코드 [셀프개통] 입력 사은품 안내"
    },
    {
-    "raw": "① 12/2 ~ 12/10 기간 내 15,900원 이상 요금제로 개통",
+    "raw": "① 12/11 ~ 12/17 기간 내 15,900원 이상 요금제로 개통",
     "heading": "프로모션 코드 [셀프개통] 입력 사은품 안내"
    },
    {
@@ -559,225 +559,23 @@
    {
     "heading": "친구추천 데이터 추가증정 프로모션 안내",
     "brands": [
+     "hy 프레딧",
+     "이마트24",
+     "Hmall 적립금·쿠폰",
      "추가 데이터"
     ]
    }
   ],
   "images": {
-   "found": 7,
-   "saved": 7,
+   "found": 3,
+   "saved": 3,
    "urls": [
     "https://directcdn.lghellovision.net/upload/atcfile/board/20250818105005483.png",
-    "https://directcdn.lghellovision.net/upload/atcfile/board/20260123103704494.png",
-    "https://directcdn.lghellovision.net/upload/atcfile/board/2026012310370455.png",
-    "https://directcdn.lghellovision.net/upload/atcfile/board/20260123103704546.png",
-    "https://directcdn.lghellovision.net/upload/atcfile/board/20260123103704577.png",
-    "https://directcdn.lghellovision.net/upload/atcfile/board/20261116095112558.png",
-    "https://directcdn.lghellovision.net/upload/atcfile/board/2026100110454339.png"
+    "https://directcdn.lghellovision.net/upload/atcfile/board/20261211154450464.png",
+    "https://directcdn.lghellovision.net/upload/atcfile/board/20261211091950638.png"
    ]
   },
   "version": "official-read-1",
-  "ai": {
-   "state": "ai",
-   "version": "read-3",
-   "model": "gemini-3.8-flash",
-   "at": "2026-12-05T11:16:23.635Z",
-   "input": {
-    "lines": 278,
-    "images": 8,
-    "mode": "sliced"
-   },
-   "plans": [
-    {
-     "name": "7GB+ / 무제한",
-     "fee": 18330,
-     "feeNote": "월 18,330원"
-    },
-    {
-     "name": "15GB+ / 100분",
-     "fee": 31220,
-     "feeNote": "월 31,220원"
-    },
-    {
-     "name": "11GB+ / 무제한",
-     "fee": 35730,
-     "feeNote": "월 35,730원"
-    },
-    {
-     "name": "일5GB+ / 무제한",
-     "fee": 41390,
-     "feeNote": "월 41,390원"
-    },
-    {
-     "name": "쿠폰팩 데이터 더주는 7GB",
-     "fee": 19800,
-     "feeNote": "월 19,800원"
-    },
-    {
-     "name": "쿠폰팩 데이터 더주는 15GB",
-     "fee": 32300,
-     "feeNote": "월 32,300원"
-    },
-    {
-     "name": "쿠폰팩 데이터 더주는 11GB",
-     "fee": 37330,
-     "feeNote": "월 37,330원"
-    },
-    {
-     "name": "쿠폰팩 데이터 더주는 일5GB",
-     "fee": 43050,
-     "feeNote": "월 43,050원"
-    }
-   ],
-   "benefits": [
-    {
-     "name": "쿠폰팩 매월 5천원(네이버페이/이마트/배달의민족/올리브영/CU/다이소/해피콘/뚜레쥬르 매월 택1)",
-     "medium": "쿠폰팩",
-     "perMonth": 5000,
-     "months": 24,
-     "total": 120000,
-     "plans": [
-      "7GB+ / 무제한",
-      "15GB+ / 100분",
-      "11GB+ / 무제한",
-      "일5GB+ / 무제한",
-      "쿠폰팩 데이터 더주는 7GB",
-      "쿠폰팩 데이터 더주는 15GB",
-      "쿠폰팩 데이터 더주는 11GB",
-      "쿠폰팩 데이터 더주는 일5GB"
-     ],
-     "friend": false,
-     "condition": "none",
-     "when": "개통 후 익월 말 (20일~23일 경)",
-     "note": "쿠폰팩 대상 요금제 가입 시 24개월간 매월 증정"
-    },
-    {
-     "name": "매월 +10GB 데이터 추가 제공",
-     "medium": "현물",
-     "perMonth": null,
-     "months": 24,
-     "total": null,
-     "plans": [
-      "쿠폰팩 데이터 더주는 7GB",
-      "쿠폰팩 데이터 더주는 15GB",
-      "쿠폰팩 데이터 더주는 11GB",
-      "쿠폰팩 데이터 더주는 일5GB"
-     ],
-     "friend": false,
-     "condition": "bundle",
-     "when": "1회차 : 개통일 익일 지급 / 2~24개월차 : 매월 1일 지급",
-     "note": "프로모션 기간 내 대상 요금제 개통 후 링크를 통해 결합신청 필요"
-    },
-    {
-     "name": "네이버페이 18만원",
-     "medium": "네이버페이",
-     "perMonth": 30000,
-     "months": 6,
-     "total": 180000,
-     "plans": [
-      "7GB+ / 무제한",
-      "15GB+ / 100분",
-      "11GB+ / 무제한",
-      "일5GB+ / 무제한",
-      "쿠폰팩 데이터 더주는 7GB",
-      "쿠폰팩 데이터 더주는 15GB",
-      "쿠폰팩 데이터 더주는 11GB",
-      "쿠폰팩 데이터 더주는 일5GB"
-     ],
-     "friend": false,
-     "condition": "none",
-     "when": "27년 2월 23일 이후 매월 23일 발송",
-     "note": "12/2~12/10 기간 내 15,900원 이상 요금제 개통, 프로모션 코드 '셀프개통' 입력 및 셀프개통 필수 (혜택형 6종 제외)"
-    },
-    {
-     "name": "휴대폰 지원금 쿠폰 10만원 (네이버페이)",
-     "medium": "네이버페이",
-     "perMonth": 100000,
-     "months": 1,
-     "total": 100000,
-     "plans": "all",
-     "friend": false,
-     "condition": "phone",
-     "when": "휴대폰 개통 완료 익월",
-     "note": "유심/eSIM 개통 익월 쿠폰 발급 후 3개월 내 직영몰에서 기기변경 및 휴대폰 개통 완료 시 일시 지급"
-    },
-    {
-     "name": "프레딧 할인쿠폰 2만원",
-     "medium": "쿠폰",
-     "perMonth": 5000,
-     "months": 4,
-     "total": 20000,
-     "plans": [
-      "15GB+ / 100분",
-      "11GB+ / 무제한",
-      "일5GB+ / 무제한",
-      "쿠폰팩 데이터 더주는 15GB",
-      "쿠폰팩 데이터 더주는 11GB",
-      "쿠폰팩 데이터 더주는 일5GB"
-     ],
-     "friend": false,
-     "condition": "none",
-     "when": "1개월차 : 27년 1월 3주차 / 2~4개월차 : 매월 3주차 발송",
-     "note": "15,900원 미만 또는 28,820원 이상 요금제 가입 시 증정 (2만원 이상 구매 시 사용 가능)"
-    },
-    {
-     "name": "야쿠르트 X.0 2개 무료교환쿠폰",
-     "medium": "쿠폰",
-     "perMonth": null,
-     "months": 1,
-     "total": null,
-     "plans": [
-      "15GB+ / 100분",
-      "11GB+ / 무제한",
-      "일5GB+ / 무제한",
-      "쿠폰팩 데이터 더주는 15GB",
-      "쿠폰팩 데이터 더주는 11GB",
-      "쿠폰팩 데이터 더주는 일5GB"
-     ],
-     "friend": false,
-     "condition": "none",
-     "when": "1개월차(27년 1월 3주차)에 지급",
-     "note": "15,900원 미만 또는 28,820원 이상 요금제 가입 시 증정"
-    },
-    {
-     "name": "피추천인 네이버페이 9만원 또는 CU 상품권 9만원 (택1)",
-     "medium": "네이버페이",
-     "perMonth": 15000,
-     "months": 6,
-     "total": 90000,
-     "plans": [
-      "7GB+ / 무제한",
-      "15GB+ / 100분",
-      "11GB+ / 무제한",
-      "일5GB+ / 무제한",
-      "쿠폰팩 데이터 더주는 7GB",
-      "쿠폰팩 데이터 더주는 15GB",
-      "쿠폰팩 데이터 더주는 11GB",
-      "쿠폰팩 데이터 더주는 일5GB"
-     ],
-     "friend": true,
-     "condition": "friend",
-     "when": "27년 2월 부터 매월 23일",
-     "note": "친구추천 링크를 통해 5,000원 이상 요금제 개통 시 1.5만원씩 6개월간 지급"
-    },
-    {
-     "name": "헬로인터넷 결합할인 매월 2,200원 추가 할인",
-     "medium": "요금할인",
-     "perMonth": 2200,
-     "months": 36,
-     "total": 79200,
-     "plans": "all",
-     "friend": false,
-     "condition": "bundle",
-     "when": null,
-     "note": "헬로모바일 모든 요금제 대상 헬로인터넷 결합 시 3년간 매월 추가 할인"
-    }
-   ],
-   "notes": [
-    "이미지 중 일부 배너('11월에 가입하면 39만원! 매월 5만원 증정! 11.16~11.23')는 행사 기간(12/2~12/10)과 상이한 지난 프로모션 배너로 추정되어 혜택 집계에서 제외함",
-    "쿠폰팩 요금제 외 15,900원 미만 요금제 대상 혜택(토스미/오픽미)은 본문 목록의 요금제들이 모두 15,900원 이상이므로 제외함"
-   ],
-   "warnings": []
-  }
+  "ai": null
  }
 }

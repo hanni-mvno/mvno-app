@@ -285,8 +285,8 @@
   "lastError": null,
   "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1764",
   "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1764",
-  "triedAt": "2026-12-08T23:16:15.561Z",
-  "readAt": "2026-12-08T23:16:15.561Z",
+  "triedAt": "2026-12-11T23:23:19.066Z",
+  "readAt": "2026-12-11T23:23:19.066Z",
   "editions": 3,
   "currentStart": "2026-12-09",
   "currentEnd": "2026-12-15",
@@ -351,18 +351,18 @@
    "found": 30,
    "saved": 12,
    "urls": [
-    "https://img.ktmmobile.com/resources/upload/editor/202612081759170768/20261208175917354cfc57b08648ac87e651f350893f0f.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612081759170852/20261208175917468943f4b884495a929eed61beb8a137.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612081759170502/20261208175917734ed160c5674ff292534c36d3da5fdf.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612081759170446/202612081759178c360036365f45fd93c7f4eb4c1215b1.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612081759170512/202612081759175f8b390d434e4940852bad370685e292.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612081759170440/20261208175917a5de81b9e0834a1dabddb0acdee3b65e.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612081759170500/20261208175917c4900a2a6371481692754cbe2ad4c53c.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612081759170471/20261208175917c1fd61da70a54020ae71203234250ab4.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612081759170562/202612081759172513455babd741c79cb63b9d3d0048c0.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612081759170551/20261208175917c903e084e5a54b81878e430185d641a0.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612081759170586/20261208175917e4ac99bc9aaa44618a66ef94888e614d.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612081759170607/20261208175917a137dba66b4d4c16a88532dc24214c76.png"
+    "https://img.ktmmobile.com/resources/upload/editor/202612101020060269/20261210102006a3d8d254202641439e9e8398ea99c85f.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612101020060360/202612101020068090e65533fd43a2b5f159ab020669cd.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612101020050618/2026121010200590431f9d44ab4db4baa3c0fd55861f56.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612101020050625/20261210102005dbacf563420c4a2cb199cdb62d20f78f.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612101020050631/20261210102005ca5aa401729f4c26af0c5f0a1af694bd.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612101020050599/20261210102005764a8c77a72b4a58bab589a1253491b6.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612101020050631/20261210102005a3dd05e1f8444da088c0f3b910ffdc36.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612101020050704/202612101020057836d0bbe7864c31829f380c661927e2.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612101020050637/20261210102005f532349438d34da48fd53cc2b2f544d7.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612101020050749/202612101020059fb1a1b8a6ba43ce87b62f1dcccc89d6.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612101020050760/202612101020052a7f9c9366814ec086501f1a40083176.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612101020050751/2026121010200572db0791681945d893abf02286588056.png"
    ]
   },
   "version": "official-read-1",
@@ -370,12 +370,12 @@
    "state": "ai",
    "version": "read-3",
    "model": "gemini-3.8-flash",
-   "at": "2026-12-08T23:19:22.210Z",
+   "at": "2026-12-11T23:28:05.180Z",
    "input": {
     "lines": 123,
     "images": 9,
     "mode": "sliced",
-    "kb": 387
+    "kb": 394
    },
    "plans": [
     {
@@ -399,20 +399,20 @@
      "feeNote": "14,400원 월 체감가 0원"
     },
     {
-     "name": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
-     "fee": 18500,
-     "feeNote": "18,500원 월 체감가 0원"
-    },
-    {
      "name": "5G 통화 맘껏 30GB",
      "fee": 17400,
      "feeNote": "월 17,400원 월 체감가 0원*"
+    },
+    {
+     "name": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+     "fee": 18500,
+     "feeNote": "18,500원 월 체감가 0원"
     }
    ],
    "benefits": [
     {
-     "name": "M마켓 포인트쿠폰 18만원",
-     "medium": "네이버페이",
+     "name": "M마켓 포인트쿠폰",
+     "medium": "포인트",
      "perMonth": 30000,
      "months": 6,
      "total": 180000,
@@ -422,12 +422,12 @@
      ],
      "friend": false,
      "condition": "none",
-     "when": null,
-     "note": "이벤트코드 ‘파티’ 입력 후 셀프개통 시 (3만원 x 6개월, 네이버페이/쿠팡캐시/배달의민족 상품권 등 교환 가능)"
+     "when": "27년 2월부터 6개월간 매월 지급",
+     "note": "이벤트코드 '파티' 입력 및 셀프개통 시"
     },
     {
-     "name": "M마켓 포인트쿠폰 21만원",
-     "medium": "네이버페이",
+     "name": "M마켓 포인트쿠폰",
+     "medium": "포인트",
      "perMonth": 35000,
      "months": 6,
      "total": 210000,
@@ -436,12 +436,12 @@
      ],
      "friend": false,
      "condition": "none",
-     "when": null,
-     "note": "이벤트코드 ‘파티’ 입력 후 셀프개통 시 (3.5만원 x 6개월, 네이버페이/쿠팡캐시/배달의민족 상품권 등 교환 가능)"
+     "when": "27년 2월부터 6개월간 매월 지급",
+     "note": "이벤트코드 '파티' 입력 및 셀프개통 시"
     },
     {
-     "name": "M마켓 포인트쿠폰 24만원",
-     "medium": "네이버페이",
+     "name": "M마켓 포인트쿠폰",
+     "medium": "포인트",
      "perMonth": 40000,
      "months": 6,
      "total": 240000,
@@ -451,12 +451,12 @@
      ],
      "friend": false,
      "condition": "none",
-     "when": null,
-     "note": "이벤트코드 ‘파티’ 입력 후 셀프개통 시 (4만원 x 6개월, 네이버페이/쿠팡캐시/배달의민족 상품권 등 교환 가능)"
+     "when": "27년 2월부터 6개월간 매월 지급",
+     "note": "이벤트코드 '파티' 입력 및 셀프개통 시"
     },
     {
-     "name": "M마켓 포인트쿠폰 27만원",
-     "medium": "네이버페이",
+     "name": "M마켓 포인트쿠폰",
+     "medium": "포인트",
      "perMonth": 45000,
      "months": 6,
      "total": 270000,
@@ -465,11 +465,11 @@
      ],
      "friend": false,
      "condition": "none",
-     "when": "27년 2월부터 27년 7월까지 매월 45,000원 지급",
-     "note": "이벤트코드 ‘파티’ 입력 후 셀프개통 시 (4.5만원 x 6개월, 네이버페이/쿠팡캐시/배달의민족 상품권 등 교환 가능)"
+     "when": "27년 2월부터 6개월간 매월 지급",
+     "note": "이벤트코드 '파티' 입력 및 셀프개통 시"
     },
     {
-     "name": "바로배송유심/바로유심 2만원 (3대마트 + 네이버페이)",
+     "name": "바로배송유심/편의점 바로유심 혜택 (3대마트 + 네이버페이)",
      "medium": "네이버페이",
      "perMonth": 10000,
      "months": 2,
@@ -492,7 +492,7 @@
      "friend": false,
      "condition": "none",
      "when": null,
-     "note": "네이버페이 매월 5,000P 쿠폰 제공"
+     "note": null
     },
     {
      "name": "데이터 추가제공 10GB",
@@ -506,21 +506,7 @@
      "friend": false,
      "condition": "none",
      "when": null,
-     "note": "데이터 추가제공 10GB(24개월)"
-    },
-    {
-     "name": "아무나SOLO결합 +5GB",
-     "medium": "현물",
-     "perMonth": null,
-     "months": null,
-     "total": null,
-     "plans": [
-      "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
-     ],
-     "friend": false,
-     "condition": "bundle",
-     "when": null,
-     "note": "아무나SOLO결합 시 데이터 5GB 추가 제공"
+     "note": "24개월간 제공"
     }
    ],
    "notes": [],
