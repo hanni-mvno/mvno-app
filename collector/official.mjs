@@ -4,9 +4,12 @@
 //       → (진행 중 회차일 때만) 본문 이미지 최대 12장 보관(장당 5MB, 1회 실행 총량 상한)
 // 원칙: 요청 간격 지킴, 재시도는 연결 실패·시간 초과 때 15초 뒤 1번만, 실패는 기록만. 회선·명의 등 개인정보는 어떤 요청에도 넣지 않는다.
 import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+const HERE = dirname(fileURLToPath(import.meta.url));
 import { getOnce, FetchError } from './http.mjs';
 import { officialRequests, extractOfficial, hasOfficialModule, OfficialReadError, MAX_IMAGES, OFFICIAL_MODULE_VERSION } from '../lib/official/carriers.mjs';
 import { readOfficial } from '../lib/official/read.mjs';
@@ -96,7 +99,7 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
   const statePath = join(archiveDir, 'state', 'official.json');
   const state = readJson(statePath, { version: 1, ids: {}, images: {} });
   state.images ??= {};
-  const report = { picked: 0, ok: [], changed: [], readFail: [], fetchFail: [], imageOnly: [], images: { saved: 0, bytes: 0, skipped: 0, failed: 0 } };
+  const report = { picked: 0, ok: [], changed: [], readFail: [], fetchFail: [], imageOnly: [], images: { saved: 0, bytes: 0, skipped: 0, failed: 0 }, cards: { made: 0, failed: 0, error: null } };
   const targets = pickOfficialTargets(records, state, { forced, max, nowMs: now().getTime() });
   report.picked = targets.length;
   let budget = imageBudget;
@@ -176,9 +179,18 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
     const today = kstDate(now());
     if (extracted && (!extracted.end || extracted.end >= today)) {
       entry.images = await fetchImages(t, extracted.images.slice(0, MAX_IMAGES), entry.images || [], ctx);
+      // 요금제 카드 잘라 두기(좌표가 있는 카드만, 헬로 image map) — 판독 입력엔 안 넣음, 판독 쪽이 쓸지 정함
+      if (extracted.cards?.some((c) => c.coords)) {
+        const cc = cropCards(archiveDir, t.slug, extracted.cards, entry.images);
+        entry.cardCrops = cc.crops;
+        report.cards.made += cc.made;
+        report.cards.failed += cc.failed;
+        if (cc.error) report.cards.error = cc.error;
+      }
     }
     state.ids[t.key] = entry;
     writeResult(archiveDir, t, plan, entry, extracted ? { extracted, read } : null);
+    delete entry.cardCrops; // 카드 목록은 회차 기록에만(상태 파일은 가볍게)
   }
   state.lastRunAt = now().toISOString();
   writeJson(statePath, state);
@@ -231,6 +243,43 @@ async function fetchImages(t, urls, prevImages, { archiveDir, state, report, fet
   // 받은 순서가 아니라 페이지 순서로(판독에 보내는 이미지 순서가 페이지와 같도록)
   const pos = new Map(urls.map((u, i) => [u, i]));
   return out.sort((a, b) => pos.get(a.url) - pos.get(b.url));
+}
+
+/**
+ * 요금제 카드 잘라 두기(12-11): 헬로 image map 좌표로 카드 하나씩 잘라 snapshots/official-cards/<통신사>/<해시>.png.
+ * 카드 하나에 요금제 이름·월 요금·혜택이 함께 있어, 큰 그림 전체보다 짝 맞추기가 쉬움(무료 OCR·이미지 AI용 재료).
+ * 같은 그림·같은 좌표면 같은 파일(다시 만들지 않음). Python Pillow가 없으면 건너뜀(수집은 계속).
+ */
+export function cropCards(archiveDir, slug, cards, images, { python = process.env.PYTHON ?? 'python3' } = {}) {
+  const shaOf = new Map((images || []).filter((i) => i.sha && i.file).map((i) => [i.url, i]));
+  const jobs = [];
+  const crops = [];
+  for (const c of cards || []) {
+    if (!c.coords) continue;
+    const img = shaOf.get(c.image);
+    if (!img) { crops.push({ code: c.code ?? null, image: c.image, coords: c.coords, file: null, error: '그림을 아직 못 받음' }); continue; }
+    const key = sha256(Buffer.from(`${img.sha}:${c.coords.join(',')}`)).slice(0, 40);
+    const file = join('snapshots', 'official-cards', slug, `${key}.png`);
+    jobs.push({ src: join(archiveDir, img.file), box: c.coords, out: join(archiveDir, file) });
+    crops.push({ code: c.code ?? null, image: c.image, coords: c.coords, file });
+  }
+  if (!jobs.length) return { crops, made: 0, failed: crops.filter((x) => x.error).length, error: null };
+  let res = [];
+  let error = null;
+  try {
+    const r = spawnSync(python, [join(HERE, 'crop-cards.py')], { input: JSON.stringify(jobs), encoding: 'utf8', timeout: 60000 });
+    if (r.status === 0) res = JSON.parse(r.stdout.trim().split('\n').at(-1) || '[]');
+    else error = `카드 자르기 실패: ${String(r.stderr || r.error || '').slice(0, 120)}`;
+  } catch (e) { error = `카드 자르기 실패: ${String(e?.message ?? e).slice(0, 120)}`; }
+  const byOut = new Map(res.map((x) => [x.out, x]));
+  let made = 0;
+  let failed = 0;
+  for (const c of crops) {
+    if (!c.file) { failed++; continue; }
+    const x = byOut.get(join(archiveDir, c.file));
+    if (x && !x.error) { c.w = x.w; c.h = x.h; c.bytes = x.bytes; made++; } else { c.error = x?.error ?? error ?? '만들지 못함'; c.file = null; failed++; }
+  }
+  return { crops, made, failed, error };
 }
 
 const dirBytes = (d) => {
@@ -298,6 +347,7 @@ function writeResult(archiveDir, t, plan, entry, fresh, { images = null } = {}) 
       firstSeenAt: prevEd?.firstSeenAt ?? prevEd?.readAt ?? entry.fetchedAt,
       lastSeenAt: entry.fetchedAt, contentSha: entry.contentSha,
       images: (entry.images || []).map((i) => ({ url: i.url, sha: i.sha ?? null, bytes: i.bytes ?? null, file: i.file ?? null, error: i.error ?? null })),
+      ...(entry.cardCrops?.length ? { cardCrops: entry.cardCrops } : {}),
       // 서버 판독 결과는 유지한다. 페이지 HTML은 매번 조금씩 달라지므로, 다시 읽을지는 판독 입력(글자·이미지) 해시로만 판단한다
       ...(prevEd?.ai ? { ai: prevEd.ai } : {}),
     };
@@ -317,6 +367,7 @@ export function officialSummaryText(r) {
   const lines = ['', '## 공식 페이지', '', `- 이번에 확인: ${r.picked}건 · 읽기 성공 ${r.ok.length}(내용 바뀜 ${r.changed.length}) · 읽기 실패 ${r.readFail.length} · 접속 실패 ${r.fetchFail.length}${r.imageOnly?.length ? `(그중 이미지만 다시 받음 ${r.imageOnly.length})` : ''}`,
     `- 이미지: 새로 보관 ${r.images.saved}장(${(r.images.bytes / 1048576).toFixed(1)}MB) · 실패 ${r.images.failed} · 용량 상한으로 건너뜀 ${r.images.skipped}`];
   const sec = (title, list) => (list.length ? ['', `### ${title}`, ...list.map((x) => `- ${x}`)] : []);
+  if (r.cards && (r.cards.made || r.cards.failed)) lines.push(`- 요금제 카드 잘라 두기: ${r.cards.made}장${r.cards.failed ? ` · 못 만듦 ${r.cards.failed}` : ''}${r.cards.error ? ` (${r.cards.error})` : ''}`);
   lines.push(...sec('내용 바뀜', r.changed), ...sec('읽기 실패', r.readFail), ...sec('접속 실패', r.fetchFail), ...sec('페이지 실패 → 지난 주소로 이미지만 다시 받음', r.imageOnly ?? []));
   if (r.storage) lines.push('', `- 비공개 저장소 원문 용량: ${r.storage}`);
   if (r.purgeCandidates?.length) lines.push('', `### 보관 기간(회차 종료 후 ${ORIGINAL_KEEP_MONTHS}개월) 지난 원문 — 삭제 후보(아직 지우지 않음)`, ...r.purgeCandidates.slice(0, 30).map((x) => `- ${x}`));

@@ -557,3 +557,32 @@ test('공식 대상 고르기: 읽기 실패한 번호는 읽는 규칙(모듈 �
   }, images: {} };
   assert.deepEqual(pickOfficialTargets(recs, st, { nowMs: now }).map((t) => t.key), ['umobile/1']);
 });
+
+test('요금제 카드 연결 정보: 헬로 image map(코드·라벨·좌표) → cards, 좌표로 카드 잘라 두기 → 회차 cardCrops(판독 입력엔 안 들어감)', async () => {
+  const { parseImageMapAreas } = await import('../lib/official/carriers.mjs');
+  const areas = parseImageMapAreas('<area shape="rect" coords="91,580,395,825"alt="PC_상단_1,700"title="hello" href="#none" onclick="newOpenPop(this);" data-detail="PDLB000042"><area coords="0,0,0,0" alt="map 없음" href=""><area coords="14,200,1032,456" alt="PC_상세혜택" href="https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8934" />');
+  assert.deepEqual(areas, [
+    { code: 'PDLB000042', label: 'PC_상단_1,700', amount: 1700, coords: [91, 580, 395, 825], link: null },
+    { code: null, label: 'PC_상세혜택', amount: null, coords: [14, 200, 1032, 456], link: 'https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8934' },
+  ]);
+  const json = JSON.stringify({ noticeList: [{ noticeTitle: '유의', noticeContent: '<p>가입 후 유지</p>' }], list: [{ title: '카드 시험', sDate: '2026.12.01', eDate: '2026.12.31', mobileDetail: JSON.stringify({ attachFiles: [{ fileName: 'card.png', txtAlt: '요금제' }] }) }],
+    imgMapList: [{ fileName: 'card.png', txtAlt: '요금제', viewImgMap: '<area coords="10,10,60,50" alt="PC_8,900" data-detail="PDLB000001">' }] });
+  const ex = extractOfficial('hellomobile', json, 'https://direct.lghellovision.net/event/ajaxEventDetail.do');
+  assert.equal(ex.cards.length, 1);
+  assert.equal(ex.cards[0].image, 'https://directcdn.lghellovision.net/upload/atcfile/board/card.png');
+  assert.ok(!ex.sections.some((s) => s.lines.some((l) => /PDLB/.test(l))), '판독 입력(섹션 글자)에는 안 들어감');
+  // 잘라 두기: 실제 PNG(100x80)
+  const { cropCards } = await import('../collector/official.mjs');
+  const arc = mkdtempSync(join(tmpdir(), 'arc-'));
+  const { spawnSync } = await import('node:child_process');
+  const png = join(arc, 'src.png');
+  const mk = spawnSync('python3', ['-c', `from PIL import Image; Image.new('RGB',(100,80),(200,0,0)).save(${JSON.stringify(png)})`]);
+  if (mk.status !== 0) return; // Pillow 없는 환경이면 자르기 시험은 건너뜀
+  const r = cropCards(arc, 'hellomobile', ex.cards, [{ url: ex.cards[0].image, sha: 'aa', file: 'src.png' }]);
+  assert.equal(r.made, 1);
+  assert.equal(r.crops[0].w, 50);
+  assert.equal(r.crops[0].h, 40);
+  assert.ok(existsSync(join(arc, r.crops[0].file)));
+  // 다시 하면 같은 파일(새로 만들지 않음)
+  assert.equal(cropCards(arc, 'hellomobile', ex.cards, [{ url: ex.cards[0].image, sha: 'aa', file: 'src.png' }]).crops[0].file, r.crops[0].file);
+});
