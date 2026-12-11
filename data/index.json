@@ -1,7 +1,100 @@
 {
  "schema": 1,
- "count": 32,
+ "count": 38,
  "events": [
+  {
+   "key": "hellomobile/586/2026-12-11",
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "title": "[알뜰폰, 알뜰요금제] 매월 4만원 네이버페이 혜택 12월 최대 혜택!",
+   "startDate": "2026-12-11",
+   "endDate": "2026-12-17",
+   "codes": [
+    "셀프개통"
+   ],
+   "plans": 13,
+   "benefits": 10,
+   "ss": {
+    "plan": "쿠폰팩 데이터 더주는 유심 7GB",
+    "hold": 8,
+    "profit": 98097,
+    "monthlyFull": 12262,
+    "monthly": 1012,
+    "friend": 90000,
+    "naverPay": 120000,
+    "warn": 0
+   },
+   "inSitemap": true,
+   "fetchedAt": "2026-12-11T11:47:32.479Z",
+   "official": "ok",
+   "officialActive": true,
+   "officialMatch": "same",
+   "officialCurrent": "2026-12-11~2026-12-17",
+   "rev": "ee791454e3db",
+   "path": "events/hellomobile/586/2026-12-11.json"
+  },
+  {
+   "key": "hellomobile/8231/2026-12-11",
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "title": "[알뜰폰요금제] 지금 현대홈쇼핑 요금제 가입 시 추가 5만원 일시증정!",
+   "startDate": "2026-12-11",
+   "endDate": "2026-12-17",
+   "codes": [
+    "셀프개통"
+   ],
+   "plans": 5,
+   "benefits": 11,
+   "ss": {
+    "plan": "현대홈쇼핑 유심 7GB",
+    "hold": 8,
+    "profit": 146519,
+    "monthlyFull": 18315,
+    "monthly": 7065,
+    "friend": 90000,
+    "naverPay": 170000,
+    "warn": 0
+   },
+   "inSitemap": true,
+   "fetchedAt": "2026-12-11T11:47:28.801Z",
+   "official": "ok",
+   "officialActive": true,
+   "officialMatch": "same",
+   "officialCurrent": "2026-12-11~2026-12-17",
+   "rev": "06af0ff27003",
+   "path": "events/hellomobile/8231/2026-12-11.json"
+  },
+  {
+   "key": "sk7mobile/350966c9bb136dcb6fa41af3bedec11a/2026-12-10",
+   "slug": "sk7mobile",
+   "carrier": "SK 7모바일",
+   "title": "[혜택 증가] 월 2천원 요금제 가입하고 월 2.5만원 혜택받자!",
+   "startDate": "2026-12-10",
+   "endDate": "2026-12-14",
+   "codes": [
+    "연말깜짝선물"
+   ],
+   "plans": 6,
+   "benefits": 1,
+   "ss": {
+    "plan": "LTE 유심 (500MB/60분)",
+    "hold": 5,
+    "profit": 91113,
+    "monthlyFull": 18223,
+    "monthly": 18223,
+    "friend": 0,
+    "naverPay": 0,
+    "warn": 0
+   },
+   "inSitemap": true,
+   "fetchedAt": "2026-12-11T11:47:42.403Z",
+   "official": "ok",
+   "officialActive": true,
+   "officialMatch": "same",
+   "officialCurrent": "2026-12-10~2026-12-14",
+   "rev": "30bbb8d52398",
+   "path": "events/sk7mobile/350966c9bb136dcb6fa41af3bedec11a/2026-12-10.json"
+  },
   {
    "key": "ktmmobile/1764/2026-12-09",
    "slug": "ktmmobile",
@@ -32,6 +125,35 @@
    "officialCurrent": "2026-12-09~2026-12-15",
    "rev": "1f277cf81af6",
    "path": "events/ktmmobile/1764/2026-12-09.json"
+  },
+  {
+   "key": "wooriwon/EVT0015406/2026-12-09",
+   "slug": "wooriwon",
+   "carrier": "우리WON모바일",
+   "title": "ദ്ദി･ᴗ･) 선착순 2,OOO명 l 최대 21만원 상당 혜택받아 가세요!",
+   "startDate": "2026-12-09",
+   "endDate": "2026-12-31",
+   "codes": [],
+   "plans": 1,
+   "benefits": 3,
+   "ss": {
+    "plan": "우리WON LTE 500MB/50분",
+    "hold": 24,
+    "profit": 160277,
+    "monthlyFull": 15035,
+    "monthly": 6678,
+    "friend": 0,
+    "naverPay": 30000,
+    "warn": 4
+   },
+   "inSitemap": true,
+   "fetchedAt": "2026-12-11T11:47:45.587Z",
+   "official": "none",
+   "officialActive": false,
+   "officialMatch": null,
+   "officialCurrent": null,
+   "rev": "80b8902a6ea0",
+   "path": "events/wooriwon/EVT0015406/2026-12-09.json"
   },
   {
    "key": "ktmmobile/1764/2026-12-04",
@@ -94,6 +216,68 @@
    "officialCurrent": "2026-12-03~2026-12-04",
    "rev": "6325ec303b20",
    "path": "events/hellomobile/9151/2026-12-03.json"
+  },
+  {
+   "key": "hellomobile/586/2026-12-02",
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "title": "[알뜰폰, 알뜰요금제] 매월 5만원 네이버페이 혜택 12월 최대 혜택!",
+   "startDate": "2026-12-02",
+   "endDate": "2026-12-11",
+   "codes": [
+    "셀프개통"
+   ],
+   "plans": 13,
+   "benefits": 9,
+   "ss": {
+    "plan": "쿠폰팩 데이터 더주는 유심 7GB",
+    "hold": 8,
+    "profit": 146600,
+    "monthlyFull": 18325,
+    "monthly": 7075,
+    "friend": 90000,
+    "naverPay": 180000,
+    "warn": 0
+   },
+   "inSitemap": true,
+   "fetchedAt": "2026-12-11T11:47:39.128Z",
+   "official": "ok",
+   "officialActive": true,
+   "officialMatch": "same",
+   "officialCurrent": "2026-12-11~2026-12-17",
+   "rev": "d900310db196",
+   "path": "events/hellomobile/586/2026-12-02.json"
+  },
+  {
+   "key": "hellomobile/8231/2026-12-02",
+   "slug": "hellomobile",
+   "carrier": "헬로모바일",
+   "title": "[알뜰폰요금제] 지금 현대홈쇼핑 요금제 가입 시 추가 5만원 일시증정!",
+   "startDate": "2026-12-02",
+   "endDate": "2026-12-11",
+   "codes": [
+    "셀프개통"
+   ],
+   "plans": 5,
+   "benefits": 9,
+   "ss": {
+    "plan": "현대홈쇼핑 유심 7GB",
+    "hold": 8,
+    "profit": 194200,
+    "monthlyFull": 24275,
+    "monthly": 13025,
+    "friend": 90000,
+    "naverPay": 230000,
+    "warn": 0
+   },
+   "inSitemap": true,
+   "fetchedAt": "2026-12-11T11:47:35.885Z",
+   "official": "ok",
+   "officialActive": true,
+   "officialMatch": "same",
+   "officialCurrent": "2026-12-11~2026-12-17",
+   "rev": "d3a6659b108f",
+   "path": "events/hellomobile/8231/2026-12-02.json"
   },
   {
    "key": "ktmmobile/1764/2026-11-27",
@@ -275,8 +459,8 @@
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
-   "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "a6e363eeb2d5",
+   "officialCurrent": "2026-12-11~2026-12-17",
+   "rev": "d99c83b10977",
    "path": "events/hellomobile/586/2026-11-09.json"
   },
   {
@@ -306,8 +490,8 @@
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
-   "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "637386c73971",
+   "officialCurrent": "2026-12-11~2026-12-17",
+   "rev": "2c622464a308",
    "path": "events/hellomobile/8231/2026-11-09.json"
   },
   {
@@ -368,8 +552,8 @@
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
-   "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "8ce8862cbc60",
+   "officialCurrent": "2026-12-11~2026-12-17",
+   "rev": "e2d0def4b055",
    "path": "events/hellomobile/586/2026-11-02.json"
   },
   {
@@ -399,8 +583,8 @@
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
-   "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "de3e9545934d",
+   "officialCurrent": "2026-12-11~2026-12-17",
+   "rev": "2e7a5f7bf409",
    "path": "events/hellomobile/8231/2026-11-02.json"
   },
   {
@@ -581,7 +765,7 @@
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:52.525Z",
    "official": "ok",
-   "officialActive": true,
+   "officialActive": false,
    "officialMatch": "different",
    "officialCurrent": "2026-12-02~2026-12-10",
    "rev": "68a6e6af473c",
@@ -614,8 +798,8 @@
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
-   "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "92fa7f681f4c",
+   "officialCurrent": "2026-12-11~2026-12-17",
+   "rev": "a14b2524d5e6",
    "path": "events/hellomobile/586/2026-10-16.json"
   },
   {
@@ -643,7 +827,7 @@
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:55.781Z",
    "official": "ok",
-   "officialActive": true,
+   "officialActive": false,
    "officialMatch": "different",
    "officialCurrent": "2026-12-02~2026-12-10",
    "rev": "37447529db49",
@@ -858,7 +1042,7 @@
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:31.674Z",
    "official": "ok",
-   "officialActive": true,
+   "officialActive": false,
    "officialMatch": "different",
    "officialCurrent": "2026-12-02~2026-12-10",
    "rev": "6eb7793d00f2",
@@ -891,8 +1075,8 @@
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
-   "officialCurrent": "2026-12-02~2026-12-10",
-   "rev": "abdd75b368bb",
+   "officialCurrent": "2026-12-11~2026-12-17",
+   "rev": "9eebe829f784",
    "path": "events/hellomobile/586/2026-10-01.json"
   },
   {

@@ -369,15 +369,15 @@
   "lastError": null,
   "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=586",
   "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-  "triedAt": "2026-12-08T23:17:45.491Z",
-  "readAt": "2026-12-08T23:17:45.491Z",
-  "editions": 1,
-  "currentStart": "2026-12-02",
-  "currentEnd": "2026-12-10",
-  "title": "[알뜰폰, 알뜰요금제] 매월 5만원 네이버페이 혜택 12월 최대 혜택!",
-  "periodRaw": "2026.12.02 ~ 2026.12.10",
-  "start": "2026-12-02",
-  "end": "2026-12-10",
+  "triedAt": "2026-12-11T11:48:00.134Z",
+  "readAt": "2026-12-11T11:48:00.134Z",
+  "editions": 2,
+  "currentStart": "2026-12-11",
+  "currentEnd": "2026-12-17",
+  "title": "[알뜰폰, 알뜰요금제] 매월 4만원 네이버페이 혜택 12월 최대 혜택!",
+  "periodRaw": "2026.12.11 ~ 2026.12.17",
+  "start": "2026-12-11",
+  "end": "2026-12-17",
   "periodMatch": "different",
   "conditions": [
    {
@@ -503,11 +503,11 @@
   ],
   "targets": [
    {
-    "raw": "①15,900원 이상 요금제 가입 시 : 네이버페이 18만원(3만원*6개월 증정)",
+    "raw": "①15,900원 이상 요금제 가입 시 : 네이버페이 12만원(2만원*6개월 증정)",
     "heading": "프로모션 코드 [셀프개통] 입력 사은품 안내"
    },
    {
-    "raw": "① 12/2 ~ 12/10 기간 내 15,900원 이상 요금제로 개통",
+    "raw": "① 12/11 ~ 12/17 기간 내 15,900원 이상 요금제로 개통",
     "heading": "프로모션 코드 [셀프개통] 입력 사은품 안내"
    },
    {
@@ -599,6 +599,9 @@
    {
     "heading": "친구추천 데이터 추가증정 프로모션 안내",
     "brands": [
+     "hy 프레딧",
+     "이마트24",
+     "Hmall 적립금·쿠폰",
      "추가 데이터"
     ]
    },
@@ -613,12 +616,12 @@
    "found": 8,
    "saved": 8,
    "urls": [
-    "https://directcdn.lghellovision.net/upload/atcfile/board/20261202081115364.png",
-    "https://directcdn.lghellovision.net/upload/atcfile/board/20261202083947135.png",
-    "https://directcdn.lghellovision.net/upload/atcfile/board/20261202084532496.png",
-    "https://directcdn.lghellovision.net/upload/atcfile/board/20261202085806628.png",
-    "https://directcdn.lghellovision.net/upload/atcfile/board/20261202085806659.png",
-    "https://directcdn.lghellovision.net/upload/atcfile/board/202612020858066710.png",
+    "https://directcdn.lghellovision.net/upload/atcfile/board/20261211092109894.png",
+    "https://directcdn.lghellovision.net/upload/atcfile/board/20261211100055165.png",
+    "https://directcdn.lghellovision.net/upload/atcfile/board/20261211095107766.png",
+    "https://directcdn.lghellovision.net/upload/atcfile/board/20261211094815138.png",
+    "https://directcdn.lghellovision.net/upload/atcfile/board/20261211094815169.png",
+    "https://directcdn.lghellovision.net/upload/atcfile/board/202612110948151910.png",
     "https://directcdn.lghellovision.net/upload/atcfile/board/202610220901486312.png",
     "https://directcdn.lghellovision.net/upload/atcfile/board/202610220901486413.png"
    ]
@@ -628,264 +631,15 @@
    "state": "ai",
    "version": "read-3",
    "model": "gemini-3.8-flash",
-   "at": "2026-12-05T10:06:02.402Z",
+   "at": "2026-12-11T11:51:39.556Z",
    "input": {
-    "lines": 270,
-    "images": 0,
-    "mode": "sliced"
+    "lines": 310,
+    "images": 10,
+    "mode": "sliced",
+    "kb": 1055
    },
-   "plans": [
-    {
-     "name": "DATA 걱정없는 유심 1GB",
-     "fee": null,
-     "feeNote": "가입한 날부터 7개월간 할인된 금액으로 이용, 8개월차부터는 할인이 미적용된 기존 요금 부과"
-    },
-    {
-     "name": "쿠폰팩 유심 1GB",
-     "fee": null,
-     "feeNote": "가입한 날부터 7개월간 할인된 금액으로 이용, 8개월차부터는 할인이 미적용된 기존 요금 부과"
-    },
-    {
-     "name": "현대홈쇼핑 유심 1GB",
-     "fee": null,
-     "feeNote": null
-    },
-    {
-     "name": "현대홈쇼핑 유심 7GB",
-     "fee": null,
-     "feeNote": null
-    },
-    {
-     "name": "현대홈쇼핑 데이터 더주는 유심 7GB",
-     "fee": null,
-     "feeNote": null
-    },
-    {
-     "name": "현대홈쇼핑 유심 11GB",
-     "fee": null,
-     "feeNote": null
-    },
-    {
-     "name": "현대홈쇼핑 유심 100GB",
-     "fee": null,
-     "feeNote": null
-    },
-    {
-     "name": "현대홈쇼핑 1GB",
-     "fee": null,
-     "feeNote": null
-    },
-    {
-     "name": "현대홈쇼핑 5GB",
-     "fee": null,
-     "feeNote": null
-    },
-    {
-     "name": "현대홈쇼핑 11GB",
-     "fee": null,
-     "feeNote": null
-    },
-    {
-     "name": "현대홈쇼핑 데이터 더주는 10GB",
-     "fee": null,
-     "feeNote": null
-    },
-    {
-     "name": "현대홈쇼핑 5G 통화 맘편히 9GB",
-     "fee": null,
-     "feeNote": null
-    }
-   ],
-   "benefits": [
-    {
-     "name": "네이버페이 18만원",
-     "medium": "네이버페이",
-     "perMonth": 30000,
-     "months": 6,
-     "total": 180000,
-     "plans": "all",
-     "friend": false,
-     "condition": "none",
-     "when": "27년 2월 23일 이후 매월 23일 발송",
-     "note": "15,900원 이상 요금제 개통, 프로모션 코드 '셀프개통' 입력 후 셀프개통 필수"
-    },
-    {
-     "name": "네이버페이 5만원",
-     "medium": "네이버페이",
-     "perMonth": 50000,
-     "months": 1,
-     "total": 50000,
-     "plans": [
-      "현대홈쇼핑 유심 1GB",
-      "현대홈쇼핑 유심 7GB",
-      "현대홈쇼핑 데이터 더주는 유심 7GB",
-      "현대홈쇼핑 유심 11GB",
-      "현대홈쇼핑 유심 100GB"
-     ],
-     "friend": false,
-     "condition": "none",
-     "when": "'27년 3월 23일경 (일시증정)",
-     "note": "기간 내 현대홈쇼핑 대상 요금제 개통 시 일시 증정"
-    },
-    {
-     "name": "Hmall 적립금",
-     "medium": "포인트",
-     "perMonth": 5000,
-     "months": null,
-     "total": null,
-     "plans": [
-      "현대홈쇼핑 유심 1GB",
-      "현대홈쇼핑 유심 7GB",
-      "현대홈쇼핑 데이터더주는 유심 7GB",
-      "현대홈쇼핑 유심 11GB",
-      "현대홈쇼핑 유심 100GB",
-      "현대홈쇼핑 1GB",
-      "현대홈쇼핑 5GB",
-      "현대홈쇼핑 11GB",
-      "현대홈쇼핑 데이터 더주는 10GB",
-      "현대홈쇼핑 5G 통화 맘편히 9GB"
-     ],
-     "friend": false,
-     "condition": "other",
-     "when": "요금제 개통 익월 부터 매월 22일",
-     "note": "현대홈쇼핑(Hmall) 회원계정 필요"
-    },
-    {
-     "name": "hmall 할인쿠폰 5,000원권",
-     "medium": "쿠폰",
-     "perMonth": 5000,
-     "months": null,
-     "total": null,
-     "plans": [
-      "현대홈쇼핑 유심 1GB",
-      "현대홈쇼핑 유심 7GB",
-      "현대홈쇼핑 데이터더주는 유심 7GB",
-      "현대홈쇼핑 유심 11GB",
-      "현대홈쇼핑 유심 100GB",
-      "현대홈쇼핑 1GB",
-      "현대홈쇼핑 5GB",
-      "현대홈쇼핑 11GB",
-      "현대홈쇼핑 데이터 더주는 10GB",
-      "현대홈쇼핑 5G 통화 맘편히 9GB"
-     ],
-     "friend": false,
-     "condition": "other",
-     "when": "요금제 개통 익월 부터 매월 22일",
-     "note": "5만원 이상 구매시, 일부상품 제외"
-    },
-    {
-     "name": "hmall 할인쿠폰 10,000원권",
-     "medium": "쿠폰",
-     "perMonth": 10000,
-     "months": null,
-     "total": null,
-     "plans": [
-      "현대홈쇼핑 유심 1GB",
-      "현대홈쇼핑 유심 7GB",
-      "현대홈쇼핑 데이터더주는 유심 7GB",
-      "현대홈쇼핑 유심 11GB",
-      "현대홈쇼핑 유심 100GB",
-      "현대홈쇼핑 1GB",
-      "현대홈쇼핑 5GB",
-      "현대홈쇼핑 11GB",
-      "현대홈쇼핑 데이터 더주는 10GB",
-      "현대홈쇼핑 5G 통화 맘편히 9GB"
-     ],
-     "friend": false,
-     "condition": "other",
-     "when": "요금제 개통 익월 부터 매월 22일",
-     "note": "3만원 이상 구매시, TV방송상품 전용"
-    },
-    {
-     "name": "휴대폰 지원금 쿠폰 10만원 (네이버페이)",
-     "medium": "네이버페이",
-     "perMonth": 100000,
-     "months": 1,
-     "total": 100000,
-     "plans": "all",
-     "friend": false,
-     "condition": "phone",
-     "when": "휴대폰 개통 완료 익월 일시 지급",
-     "note": "유심/eSIM 가입 익월 쿠폰 발행 후 3개월 내 휴대폰 기기변경 개통 시 지급"
-    },
-    {
-     "name": "토스미, 오픽미 AI 모의고사 응시권",
-     "medium": "쿠폰",
-     "perMonth": null,
-     "months": 1,
-     "total": null,
-     "plans": "all",
-     "friend": false,
-     "condition": "none",
-     "when": "27년 1월 3주차",
-     "note": "15,900원 미만 요금제 대상, 총 4회 증정(토스미 2회+오픽미 2회)"
-    },
-    {
-     "name": "토스미, 오픽미 최대 15만원 할인쿠폰팩",
-     "medium": "쿠폰",
-     "perMonth": null,
-     "months": 1,
-     "total": 150000,
-     "plans": "all",
-     "friend": false,
-     "condition": "other",
-     "when": "AI 모의고사 무료쿠폰 등록 후 3영업일 이내",
-     "note": "15,900원 미만 요금제 대상, AI 모의고사 무료 쿠폰 등록 시 자동 발급"
-    },
-    {
-     "name": "프레딧 할인쿠폰 2만원",
-     "medium": "쿠폰",
-     "perMonth": 5000,
-     "months": 4,
-     "total": 20000,
-     "plans": "all",
-     "friend": false,
-     "condition": "none",
-     "when": "1개월차: 27년 1월 3주차, 2~4개월차: 매월 3주차",
-     "note": "15,900원 미만 및 28,820원 이상 요금제 대상, 2만원 이상 구매시 사용 가능"
-    },
-    {
-     "name": "야쿠르트 X.0 2개 무료교환쿠폰",
-     "medium": "쿠폰",
-     "perMonth": null,
-     "months": 1,
-     "total": null,
-     "plans": "all",
-     "friend": false,
-     "condition": "none",
-     "when": "1개월차 (27년 1월 3주차)",
-     "note": "15,900원 미만 및 28,820원 이상 요금제 대상"
-    },
-    {
-     "name": "친구추천 피추천인 사은품 (네이버페이 또는 CU 상품권 택1)",
-     "medium": "네이버페이",
-     "perMonth": 15000,
-     "months": 6,
-     "total": 90000,
-     "plans": "all",
-     "friend": true,
-     "condition": "friend",
-     "when": "27년 2월 부터 매월 23일",
-     "note": "친구추천 링크를 통해 5,000원 이상 요금제 가입 시 (제외 요금제 6종 제외)"
-    },
-    {
-     "name": "친구추천 피추천인 사은품 (네이버페이 또는 CU 상품권 택1)",
-     "medium": "네이버페이",
-     "perMonth": 2000,
-     "months": 6,
-     "total": 12000,
-     "plans": "all",
-     "friend": true,
-     "condition": "friend",
-     "when": "27년 2월 부터 매월 23일",
-     "note": "친구추천 링크를 통해 5,000원 미만 요금제 가입 시 (제외 요금제 6종 제외)"
-    }
-   ],
-   "notes": [
-    "개별 요금제의 기본 월 요금(fee)은 본문에 명시되지 않아 null로 표기함",
-    "지급 대상 제외 요금제 6종은 혜택 plans 목록에서 배제함"
-   ],
-   "warnings": []
+   "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "tries": 1
   }
  }
 }

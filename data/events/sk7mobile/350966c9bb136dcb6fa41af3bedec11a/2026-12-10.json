@@ -1,0 +1,376 @@
+{
+ "schema": 1,
+ "key": "sk7mobile/350966c9bb136dcb6fa41af3bedec11a/2026-12-10",
+ "slug": "sk7mobile",
+ "extId": "350966c9bb136dcb6fa41af3bedec11a",
+ "carrier": "SK 7모바일",
+ "title": "[혜택 증가] 월 2천원 요금제 가입하고 월 2.5만원 혜택받자!",
+ "statusRaw": "",
+ "startDate": "2026-12-10",
+ "endDate": "2026-12-14",
+ "source": {
+  "kind": "ssalmuk",
+  "url": "https://ssalmuk.life/events/sk7mobile/350966c9bb136dcb6fa41af3bedec11a/2026-12-10",
+  "fetchedAt": "2026-12-11T11:47:42.403Z",
+  "lastmod": "2026-12-10",
+  "parserVersion": "ssalmuk-2",
+  "contentSha": "42876f393154a17d78ecac8c409ddb7b185b52a5b1471865eaf6b834e273b764"
+ },
+ "official": [
+  {
+   "label": "SK세븐모바일 공식(진행 중)",
+   "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=350966c9bb136dcb6fa41af3bedec11a"
+  },
+  {
+   "label": "SK세븐모바일 공식(종료)",
+   "url": "https://www.sk7mobile.com/bnef/event/eventEndView.do?cntId=350966c9bb136dcb6fa41af3bedec11a"
+  }
+ ],
+ "codes": [
+  "연말깜짝선물"
+ ],
+ "plans": [
+  {
+   "name": "LTE 유심 (500MB/60분)",
+   "priceRaw": "1,900",
+   "holdingRaw": "5개월"
+  },
+  {
+   "name": "LTE 유심 (500MB/100분)",
+   "priceRaw": "2,900",
+   "holdingRaw": "5개월"
+  },
+  {
+   "name": "LTE 유심 (1GB/50분)",
+   "priceRaw": "3,300",
+   "holdingRaw": "5개월"
+  },
+  {
+   "name": "LTE 유심 (1GB/100분)",
+   "priceRaw": "3,900",
+   "holdingRaw": "5개월"
+  },
+  {
+   "name": "LTE 유심 (1GB/200분)",
+   "priceRaw": "4,510",
+   "holdingRaw": "5개월"
+  },
+  {
+   "name": "LTE 유심 (3GB/100분)",
+   "priceRaw": "4,900",
+   "holdingRaw": "5개월"
+  }
+ ],
+ "benefits": [
+  {
+   "name": "신세계 상품권",
+   "kind": "상품권 · 5,000원 미만",
+   "amount": "25,000",
+   "count": "4",
+   "total": "100,000",
+   "payout": "M+1 2027년 1월 셋째주 중",
+   "targets": [
+    "5,000원 미만"
+   ]
+  }
+ ],
+ "notices": [
+  {
+   "heading": "사은품 받으려면",
+   "text": "가입신청서 '코드이벤트'란에 [연말깜짝선물] 코드 입력 후 개통"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "'[선택] 고객 혜택 제공을 위한 정보수집 및 이용동의' 및 '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의' 동의"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용"
+  },
+  {
+   "heading": "주의",
+   "text": "사은품마다 개통·신청 기한이 이벤트 기간과 다를 수 있습니다."
+  },
+  {
+   "heading": "주의",
+   "text": "연말깜짝선물 코드 혜택: 12/10~12/14 접수 후 12/18까지 개통"
+  },
+  {
+   "heading": "지급일",
+   "text": "신세계 상품권: 2027년 1월부터 매월 셋째주 중 발송"
+  },
+  {
+   "heading": "지급일",
+   "text": "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용 시 지급 (M+1회차는 사용량 무관)"
+  }
+ ],
+ "summary": {
+  "rows": [
+   {
+    "name": "LTE 유심 (500MB/60분)",
+    "feeRaw": "1,900",
+    "holdRaw": "5개월",
+    "feeTotalRaw": "8,887",
+    "giftTotalRaw": "100,000",
+    "profitRaw": "+91,113",
+    "best": true,
+    "giftLines": [
+     "요금제 신세계 상품권 25,000원 x 4개월"
+    ]
+   },
+   {
+    "name": "LTE 유심 (500MB/100분)",
+    "feeRaw": "2,900",
+    "holdRaw": "5개월",
+    "feeTotalRaw": "13,565",
+    "giftTotalRaw": "100,000",
+    "profitRaw": "+86,435",
+    "best": false,
+    "giftLines": [
+     "요금제 신세계 상품권 25,000원 x 4개월"
+    ]
+   },
+   {
+    "name": "LTE 유심 (1GB/50분)",
+    "feeRaw": "3,300",
+    "holdRaw": "5개월",
+    "feeTotalRaw": "15,435",
+    "giftTotalRaw": "100,000",
+    "profitRaw": "+84,565",
+    "best": false,
+    "giftLines": [
+     "요금제 신세계 상품권 25,000원 x 4개월"
+    ]
+   },
+   {
+    "name": "LTE 유심 (1GB/100분)",
+    "feeRaw": "3,900",
+    "holdRaw": "5개월",
+    "feeTotalRaw": "18,242",
+    "giftTotalRaw": "100,000",
+    "profitRaw": "+81,758",
+    "best": false,
+    "giftLines": [
+     "요금제 신세계 상품권 25,000원 x 4개월"
+    ]
+   },
+   {
+    "name": "LTE 유심 (1GB/200분)",
+    "feeRaw": "4,510",
+    "holdRaw": "5개월",
+    "feeTotalRaw": "21,095",
+    "giftTotalRaw": "100,000",
+    "profitRaw": "+78,905",
+    "best": false,
+    "giftLines": [
+     "요금제 신세계 상품권 25,000원 x 4개월"
+    ]
+   },
+   {
+    "name": "LTE 유심 (3GB/100분)",
+    "feeRaw": "4,900",
+    "holdRaw": "5개월",
+    "feeTotalRaw": "22,919",
+    "giftTotalRaw": "100,000",
+    "profitRaw": "+77,081",
+    "best": false,
+    "giftLines": [
+     "요금제 신세계 상품권 25,000원 x 4개월"
+    ]
+   }
+  ],
+  "holdRaw": "5",
+  "feeTotalRaw": "8,887원",
+  "giftTotalRaw": "100,000원",
+  "giftLines": [
+   "요금제 신세계 상품권 25,000원 x 4개월"
+  ],
+  "profitRaw": "+91,113원 · 쌀먹",
+  "monthlyRaw": "+18,223원"
+ },
+ "conditions": [
+  {
+   "type": "code",
+   "spec": {},
+   "raw": "가입신청서 '코드이벤트'란에 [연말깜짝선물] 코드 입력 후 개통",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "consent",
+   "spec": {},
+   "raw": "'[선택] 고객 혜택 제공을 위한 정보수집 및 이용동의' 및 '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의' 동의",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "usage",
+   "spec": {
+    "any_of": [
+     {
+      "metric": "voice",
+      "min": 15,
+      "unit": "분"
+     },
+     {
+      "metric": "data",
+      "min": 100,
+      "unit": "MB"
+     }
+    ],
+    "from_round": 2
+   },
+   "raw": "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용",
+   "heading": "사은품 받으려면"
+  },
+  {
+   "type": "other",
+   "spec": {
+    "kind": "signup_deadline"
+   },
+   "raw": "연말깜짝선물 코드 혜택: 12/10~12/14 접수 후 12/18까지 개통",
+   "heading": "주의"
+  }
+ ],
+ "warnings": [],
+ "officialRead": {
+  "status": "ok",
+  "lastStatus": "ok",
+  "lastError": null,
+  "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=350966c9bb136dcb6fa41af3bedec11a",
+  "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=350966c9bb136dcb6fa41af3bedec11a",
+  "triedAt": "2026-12-11T11:47:55.936Z",
+  "readAt": "2026-12-11T11:47:55.936Z",
+  "editions": 1,
+  "currentStart": "2026-12-10",
+  "currentEnd": "2026-12-14",
+  "title": "[혜택 증가] 월 2천원 요금제 가입하고 월 2.5만원 혜택받자!",
+  "periodRaw": "2026-12-10 ~ 2026-12-14",
+  "start": "2026-12-10",
+  "end": "2026-12-14",
+  "periodMatch": "same",
+  "conditions": [
+   {
+    "type": "usage",
+    "spec": {
+     "any_of": [
+      {
+       "metric": "voice",
+       "min": 15,
+       "unit": "분"
+      },
+      {
+       "metric": "data",
+       "min": 100,
+       "unit": "MB"
+      }
+     ],
+     "from_round": 2,
+     "window_days": 90,
+     "includes_suspension": true,
+     "summed": true
+    },
+    "raw": "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용 시 사은품 혜택이 지급됩니다.",
+    "heading": "이벤트 공통 유의 사항",
+    "related": [
+     {
+      "raw": "개통일로부터 90일이 지난 시점까지 사용량 조건을 충족하지 못한 경우 남은 회차는 모두 지급되지 않습니다.",
+      "heading": "이벤트 공통 유의 사항"
+     },
+     {
+      "raw": "정지 기간도 90일 계산에 포함",
+      "heading": "이벤트 공통 유의 사항"
+     },
+     {
+      "raw": "사용량은 90일 이내 발생분을 합산하여 판단",
+      "heading": "이벤트 공통 유의 사항"
+     }
+    ]
+   },
+   {
+    "type": "consent",
+    "spec": {
+     "kind": "marketing",
+     "required": true
+    },
+    "raw": "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
+    "heading": "이벤트 공통 유의 사항",
+    "related": [
+     {
+      "raw": "사은품 지급을 위해 신청서 작성 시 '[선택] 고객 혜택 제공을 위한 정보 수집 및 이용 동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해 주세요.",
+      "heading": "이벤트 공통 유의 사항"
+     },
+     {
+      "raw": "아직 개통 전이라면 신청서 작성 시 '[선택] 고객 혜택 제공을 위한 정보 수집 및 이용 동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의 후 개통해 주세요.",
+      "heading": "이벤트 공통 유의 사항"
+     },
+     {
+      "raw": "가입신청서 작성 시 약관동의 페이지의 '[선택] 고객 혜택 제공을 위한 정보수집 및 이용동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해야만 사은품 혜택이 제공됩니다.",
+      "heading": "[12월] 연말깜짝선물 코드 프로모션 이벤트 유의사항"
+     }
+    ]
+   },
+   {
+    "type": "retention",
+    "spec": {
+     "kind": "no_change_until_paid",
+     "events": [
+      "요금제 변경",
+      "해지",
+      "일시정지",
+      "명의변경"
+     ]
+    },
+    "raw": "개통 후부터 사은품 지급까지 해지, 명의변경 또는 이벤트 대상 외 요금제로 변경한 이력이 1회라도 있는 경우 사은품이 지급되지 않습니다.",
+    "heading": "이벤트 공통 유의 사항",
+    "related": [
+     {
+      "raw": "이벤트 혜택 및 조건은 가입(개통) 시점을 기준으로 적용됩니다. 이후 요금제 변경으로 최초 가입 조건이 유지되지 않거나, 중복 적용이 불가한 다른 이벤트 구간으로 변경되는 경우 혜택 지급 대상에서 제외됩니다.",
+      "heading": "이벤트 공통 유의 사항"
+     },
+     {
+      "raw": "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
+      "heading": "이벤트 공통 유의 사항"
+     },
+     {
+      "raw": "동일 명의로 반복적인 해지 후 재가입 등 기타 변칙적이거나 부정한 방법으로 가입한 경우 당사 규정에 따라 혜택 지급 대상에서 제외될 수 있습니다.",
+      "heading": "이벤트 공통 유의 사항"
+     },
+     {
+      "raw": "3개월 내 해지 이력이 있을 경우 프로모션 혜택이 제공되지 않습니다.",
+      "heading": "이벤트 공통 유의 사항"
+     }
+    ]
+   }
+  ],
+  "payouts": [
+   {
+    "raw": "사은품 발송일 : 2027년 1월부터 매월 셋째주 중 발송",
+    "heading": "[12월] 연말깜짝선물 코드 프로모션 이벤트 유의사항"
+   }
+  ],
+  "targets": [],
+  "expiries": [
+   {
+    "days": 30,
+    "raw": "모바일 상품권은 발송일로부터 30일간 사용할 수 있습니다. 사용기한이 지난 경우 재발송되지 않으니 수령 여부를 꼭 확인해 주세요.",
+    "heading": "이벤트 공통 유의 사항"
+   }
+  ],
+  "sectionBrands": [
+   {
+    "heading": "[12월] 연말깜짝선물 코드 프로모션 이벤트 유의사항",
+    "brands": [
+     "신세계상품권"
+    ]
+   }
+  ],
+  "images": {
+   "found": 1,
+   "saved": 1,
+   "urls": [
+    "https://www.sk7mobile.com/telink/upload/event/1004400/261212_code.jpg"
+   ]
+  },
+  "version": "official-read-1",
+  "ai": null
+ }
+}
