@@ -12,6 +12,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { generate } from '../js/ai.mjs';
 import { buildReadPrompt, parseReadResponse, readIncomplete, READ_VERSION } from '../lib/interpret/reading.mjs';
+import { freeRead, FREE_MODEL } from '../lib/interpret/free-read.mjs';
 
 export const AI_MODEL = 'gemini-3.8-flash';
 export const AI_MAX_PER_RUN = 15; // 무료 하루 약 20건: 저녁 수집(17시 초기화 뒤)이 15건, 아침 수집이 남은 몫
@@ -63,7 +64,7 @@ export function pickAiTargets(archiveDir, { today, model = AI_MODEL, priorityKey
       if (!lines.length && !imgs.length) continue;
       const hash = inputHash(lines, imgs);
       const ai = ed.ai;
-      const same = ai && ai.version === READ_VERSION && ai.model === model && ai.inputHash === hash;
+      const same = ai && ai.version === READ_VERSION && (ai.model === model || ai.model === FREE_MODEL) && ai.inputHash === hash;
       if (same && (ai.read || (ai.tries ?? 0) >= AI_MAX_TRIES)) continue;
       const extId = f.replace(/\.json$/, '');
       out.push({ slug, extId, edKey, path, hash, start: ex.start ?? '', end: ex.end ?? '9999-12-31', key: `${slug}/${extId}`, retry: Boolean(same && ai.error), low: LOW_VALUE.test(ex.title ?? '') });
@@ -88,6 +89,72 @@ export function prepareImages(archiveDir, imgs, { python = process.env.PYTHON ??
   } catch { /* 아래 원본으로 */ }
   rmSync(tmp, { recursive: true, force: true });
   return { mode: 'raw', parts: files.slice(0, RAW_FALLBACK).map((p) => ({ mime: /\.png$/i.test(p) ? 'image/png' : 'image/jpeg', data: readFileSync(p) })), cleanup: () => {} };
+}
+
+/** 무료 판독기가 '형식을 못 찾음' 말고 '페이지 안에서 숫자가 서로 다름'으로 넘긴 사유만 (경고로 붙일 것) */
+export const isInconsistency = (reason) => /(≠|다름|서로 다른|카드에 없음|묶음에 카드|카드는 \d+종)/.test(reason);
+
+/**
+ * 무료 판독(12-12~): Gemini를 부르기 전에 공식 글자만으로 읽을 수 있는 행사(KT M·유모바일 HTML형·SK세븐)를 규칙으로 읽는다.
+ * - 받아들이면(accept) 회차의 ai 칸에 model=FREE_MODEL로 적음 → pickAiTargets가 같은 입력이면 Gemini를 건너뜀(한도·503과 무관).
+ * - 같은 입력의 Gemini 판독이 이미 있으면 무료 판독의 빈 요금만 이름이 똑같은 요금제의 Gemini 요금으로 채움(SK세븐 이미지 카드 요금).
+ * - 넘기면(defer) 그대로 Gemini 차례. 사유가 '페이지 안 불일치'면 freeCheck에 남겨 Gemini 판독 경고로 붙임.
+ * 키·네트워크 불필요. 정답지 16건: Gemini만 75.8 → 무료 우선 91.7(scripts/hybrid-score.mjs, 12-11).
+ */
+export function runFreeRead(archiveDir, { today, now = () => new Date(), log = () => {} } = {}) {
+  const report = { read: [], deferred: 0, filled: 0, flagged: [] };
+  const dir = join(archiveDir, 'official');
+  if (!existsSync(dir)) return report;
+  for (const slug of readdirSync(dir)) {
+    if (slug.startsWith('.') || !['ktmmobile', 'umobile', 'sk7mobile'].includes(slug)) continue;
+    let files = [];
+    try { files = readdirSync(join(dir, slug)).filter((f) => f.endsWith('.json')); } catch { continue; }
+    for (const f of files) {
+      const path = join(dir, slug, f);
+      let d;
+      try { d = JSON.parse(readFileSync(path, 'utf8')); } catch { continue; }
+      const ed = d.editions?.[d.latest];
+      const ex = ed?.extracted;
+      if (!ex?.sections || (ex.end && ex.end < today)) continue;
+      const hash = inputHash(allLines(ex), usableImages(archiveDir, ed));
+      if (ed.ai?.model === FREE_MODEL && ed.ai.version === READ_VERSION && ed.ai.inputHash === hash) continue;
+      if (ed.freeCheck?.inputHash === hash && ed.freeCheck.version === READ_VERSION) continue; // 같은 입력으로 이미 넘김
+      const key = `${slug}/${f.replace(/\.json$/, '')}`;
+      let r;
+      try { r = freeRead(slug, ex); } catch (e) { r = { status: 'defer', reasons: [`무료 판독 오류: ${String(e?.message ?? e).slice(0, 80)}`], warnings: [], read: null }; }
+      if (r.status !== 'accept') {
+        report.deferred++;
+        const reasons = r.reasons.filter(isInconsistency);
+        ed.freeCheck = { version: READ_VERSION, inputHash: hash, at: now().toISOString(), reasons };
+        // 같은 입력의 Gemini 판독이 이미 있으면 그 경고에 바로 붙임
+        if (reasons.length && ed.ai?.read && ed.ai.inputHash === hash) {
+          for (const w of reasons) { const t = `페이지 안 불일치(무료 판독 확인): ${w}`; if (!ed.ai.read.warnings.includes(t)) ed.ai.read.warnings.push(t); }
+        }
+        if (reasons.length) report.flagged.push(key);
+        writeFileSync(path, JSON.stringify(d, null, 1) + '\n');
+        continue;
+      }
+      const read = { version: READ_VERSION, plans: r.read.plans.map((p) => ({ name: p.name, fee: p.fee ?? null, feeNote: null })), benefits: r.read.benefits.map((b) => ({ ...b, when: b.when ?? null, note: b.note ?? null })), notes: ['무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)'], warnings: [...r.warnings] };
+      const gem = ed.ai?.read && ed.ai.model !== FREE_MODEL && ed.ai.inputHash === hash ? ed.ai : null;
+      if (gem) {
+        const fee = new Map(gem.read.plans.filter((p) => p.fee != null).map((p) => [p.name, p]));
+        let n = 0;
+        for (const p of read.plans) if (p.fee == null && fee.has(p.name)) { p.fee = fee.get(p.name).fee; p.feeNote = fee.get(p.name).feeNote ?? null; n++; }
+        if (n) { read.notes.push(`월 요금 ${n}개는 같은 입력의 Gemini 판독(${gem.model})에서 가져옴(이미지 카드)`); report.filled += n; }
+      }
+      ed.ai = { version: READ_VERSION, inputHash: hash, at: now().toISOString(), model: FREE_MODEL, state: 'free', input: { lines: allLines(ex).length, images: 0, mode: 'free' }, read, sec: 0, ...(gem ? { gemini: { model: gem.model, at: gem.at } } : {}) };
+      delete ed.freeCheck;
+      writeFileSync(path, JSON.stringify(d, null, 1) + '\n');
+      report.read.push(key);
+      log(`무료 판독 ${key}: 요금제 ${read.plans.length} · 사은품 ${read.benefits.length}`);
+    }
+  }
+  return report;
+}
+
+export function freeSummaryText(r) {
+  if (!r) return '';
+  return `- 무료 판독(${FREE_MODEL}, Gemini 안 씀): ${r.read.length}건${r.filled ? `(요금 ${r.filled}개는 Gemini 판독에서)` : ''}, 넘김 ${r.deferred}${r.flagged.length ? `, 페이지 안 불일치 ${r.flagged.length}건(${r.flagged.join(', ')})` : ''}`;
 }
 
 /**
@@ -118,6 +185,8 @@ export async function runAiRead({ archiveDir, key, model = AI_MODEL, max = AI_MA
         r = await generateImpl({ key, models: [model], parts, maxTokens: 8192, json: true, timeoutMs: 180000 });
       }
       const read = parseReadResponse(r.text);
+      // 무료 판독기가 찾은 '페이지 안 불일치'(카드≠유의사항 등)는 Gemini도 알려 주지 않으니 경고로 붙임
+      if (ed.freeCheck?.inputHash === t.hash) for (const w of ed.freeCheck.reasons) read.warnings.push(`페이지 안 불일치(무료 판독 확인): ${w}`);
       const u = r.raw?.usageMetadata ?? {};
       report.tokens.in += u.promptTokenCount ?? 0; report.tokens.out += u.candidatesTokenCount ?? 0;
       ed.ai = { ...base, model: r.model ?? model, read, tokens: { in: u.promptTokenCount ?? null, out: u.candidatesTokenCount ?? null }, sec: Math.round((Date.now() - t0) / 1000) };
@@ -166,7 +235,7 @@ export function aiOverview(archiveDir, { today, model = AI_MODEL }) {
       const key = `${slug}/${f.replace(/\.json$/, '')}`;
       const title = String(ex.title ?? '').slice(0, 40);
       const hash = inputHash(allLines(ex), usableImages(archiveDir, ed));
-      const same = ed.ai.version === READ_VERSION && ed.ai.model === model && ed.ai.inputHash === hash;
+      const same = ed.ai.version === READ_VERSION && (ed.ai.model === model || ed.ai.model === FREE_MODEL) && ed.ai.inputHash === hash;
       if (same && !ed.ai.read && (ed.ai.tries ?? 0) >= AI_MAX_TRIES) out.givenUp.push({ key, title, error: String(ed.ai.error ?? '').slice(0, 60) });
       if (ed.ai.read && readIncomplete(ed.ai.read) && !LOW_VALUE.test(ex.title ?? '')) out.incomplete.push({ key, title });
     }

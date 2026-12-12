@@ -9,7 +9,7 @@ const FILES = [
   './js/app.js', './js/shell.mjs', './js/store.mjs', './js/view.mjs', './js/ai.mjs', './js/lines-ui.mjs', './js/wait-ui.mjs', './js/ktm-ui.mjs',
   './lib/parse-ssalmuk.mjs', './lib/match.mjs', './lib/schedule.mjs',
   './lib/interpret/amount.mjs', './lib/interpret/benefit.mjs', './lib/interpret/conditions.mjs', './lib/interpret/count.mjs',
-  './lib/interpret/payout.mjs', './lib/interpret/profit.mjs', './lib/interpret/reading.mjs', './lib/interpret/read-eval.mjs', './lib/interpret/hold.mjs', './lib/lines.mjs', './lib/waitplans.mjs', './lib/ics.mjs', './lib/interpret/target.mjs', './lib/interpret/text.mjs', './lib/interpret/variable.mjs',
+  './lib/interpret/payout.mjs', './lib/interpret/profit.mjs', './lib/interpret/reading.mjs', './lib/interpret/read-eval.mjs', './lib/interpret/free-read.mjs', './lib/interpret/hold.mjs', './lib/lines.mjs', './lib/waitplans.mjs', './lib/ics.mjs', './lib/interpret/target.mjs', './lib/interpret/text.mjs', './lib/interpret/variable.mjs',
   './lib/official/html.mjs', './lib/official/carriers.mjs', './lib/official/read.mjs',
   './collector/record.mjs', './collector/official-link.mjs',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',

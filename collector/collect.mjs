@@ -14,7 +14,7 @@ import { parseSitemap } from './sitemap.mjs';
 import { buildRecord, buildIndex, officialSummary } from './record.mjs';
 import { runDiscover, discoverSummaryText, enrichDiscovered } from './discover.mjs';
 import { runOfficial, officialResultPath, officialKey, officialSummaryText, kstDate, monthsBefore, OFFICIAL_MAX_PER_RUN } from './official.mjs';
-import { runAiRead, aiSummaryText, aiOverview, AI_MAX_PER_RUN } from './ai-read.mjs';
+import { runAiRead, aiSummaryText, aiOverview, AI_MAX_PER_RUN, runFreeRead, freeSummaryText } from './ai-read.mjs';
 import { runWaitPlans, waitSummaryText } from './waitplans.mjs';
 import { runKtmPlans, ktmSummaryText } from './ktm-plans.mjs';
 import { runPlanPages, planPagesSummaryText } from './plan-pages.mjs';
@@ -176,6 +176,11 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
     report.official = await runOfficial({ archiveDir, records: [...records, ...extra], forced: touchedIds, max: officialMax, gapMs, imageGapMs, fetchImpl, now, log: () => {} });
   }
 
+  // 무료 판독(12-12~): 글자만으로 읽히는 행사(KT M·유모바일 HTML형·SK세븐)는 규칙으로 먼저 읽어 Gemini를 건너뜀. 키 불필요
+  if (official) {
+    try { report.free = runFreeRead(archiveDir, { today: kstDate(now()), now }); } catch (e) { report.freeError = String(e?.message ?? e).slice(0, 160); }
+  }
+
   // 서버 판독: 보관된 공식 글자·이미지를 AI로 읽음(키가 있을 때만, 실행당 상한). 실패해도 수집은 계속
   if (aiKey && aiMax > 0) {
     const priorityKeys = new Set((discovered?.items ?? []).map((e) => `${e.slug}/${e.extId}`));
@@ -285,6 +290,8 @@ export function summaryText(r) {
   if (r.discover) lines.push(`- ${discoverSummaryText(r.discover)}`);
   if (r.discoverError) lines.push(`- 새 행사 찾기 실패: ${r.discoverError}`);
   if (r.official) lines.push(officialSummaryText(r.official));
+  if (r.free) lines.push(freeSummaryText(r.free));
+  if (r.freeError) lines.push(`- 무료 판독 오류: ${r.freeError}`);
   if (r.ai) lines.push(aiSummaryText(r.ai));
   if (r.aiError) lines.push(`- 서버 판독 오류: ${r.aiError}`);
   if (r.wait) lines.push(waitSummaryText(r.wait));

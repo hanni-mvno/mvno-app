@@ -137,3 +137,69 @@ test('판독 상태 집계: 대기(시도 남은 실패 포함)·여러 번 실�
   set('official/hellomobile/9151.json', (ed, d) => { ed.ai.read.benefits[0].total = null; ed.extracted.title = '중고폰 구매 이벤트'; });
   assert.equal(aiOverview(dir, { today: '2026-12-05' }).incomplete.length, 0);
 });
+
+// ── 무료 판독(12-12): 글자만으로 읽히는 행사는 Gemini 없이 ──
+import { runFreeRead, freeSummaryText } from '../collector/ai-read.mjs';
+import { freeRead, FREE_MODEL } from '../lib/interpret/free-read.mjs';
+
+const SK7_SECTIONS = [{ heading: '[12월] 무제한 요금제 코드 프로모션 이벤트 유의사항', lines: [
+  '신세계 상품권 20만원 (2만원 X 10개월) : 7GB+ 이상 요금제 총 3종',
+  'LTE 유심 (7GB+/통화맘껏), 5G 유심 (110GB+/통화맘껏), 번개 유심 15GB+',
+  '이벤트 대상 요금제: 1만원 미만 요금제 2종',
+  'LTE 유심 (1GB/100분), 5G 유심 (3GB/200분)',
+  '사은품: 신세계 상품권 10만원 (1만원 X 10개월)' ] }];
+
+test('무료 판독기 SK세븐: 사은품(1회×횟수)·대상 요금제 목록을 그대로, N종≠목록이면 경고', () => {
+  const r = freeRead('sk7mobile', { sections: SK7_SECTIONS });
+  assert.equal(r.status, 'accept');
+  assert.equal(r.read.plans.length, 5);
+  assert.deepEqual(r.read.benefits.map((b) => [b.medium, b.perMonth, b.months, b.total, b.plans.length]), [['상품권', 20000, 10, 200000, 3], ['상품권', 10000, 10, 100000, 2]]);
+  const bad = freeRead('sk7mobile', { sections: [{ heading: 'x', lines: ['신세계 상품권 20만원 (2만원 X 10개월) : 총 4종', 'LTE 유심 (7GB+/통화맘껏), 5G 유심 (110GB+/통화맘껏)'] }] });
+  assert.equal(bad.status, 'accept');
+  assert.match(bad.warnings.join(), /4인데 목록은 2개/);
+  assert.equal(freeRead('hellomobile', { sections: SK7_SECTIONS }).status, 'defer'); // 헬로는 아직 무료 판독기 없음 → Gemini
+});
+
+test('runFreeRead: 받아들이면 ai에 무료 판독(Gemini 대상에서 빠짐), 같은 입력의 Gemini 요금은 이름이 같으면 채움, 불일치 넘김은 Gemini 경고로', async () => {
+  const dir = fixture();
+  mkdirSync(join(dir, 'official/sk7mobile'), { recursive: true });
+  const gemRead = { version: READ_VERSION, plans: [{ name: '5G 유심 (110GB+/통화맘껏)', fee: 41500, feeNote: '41,500원' }], benefits: [], notes: [], warnings: [] };
+  const sk7 = { slug: 'sk7mobile', extId: 'abc', status: 'ok', latest: '2026-12-01', editions: { '2026-12-01': { extracted: { title: '무제한', start: '2026-12-01', end: '2026-12-31', sections: SK7_SECTIONS, images: [] }, images: [] } } };
+  writeFileSync(join(dir, 'official/sk7mobile/abc.json'), JSON.stringify(sk7));
+  // 먼저 Gemini로 읽힌 상태를 만들고(같은 입력), 무료 판독이 요금을 이어받는지
+  const t0 = pickAiTargets(dir, { today: '2026-12-05' }).find((t) => t.key === 'sk7mobile/abc');
+  const rec = JSON.parse(readFileSync(join(dir, 'official/sk7mobile/abc.json'), 'utf8'));
+  rec.editions['2026-12-01'].ai = { version: READ_VERSION, inputHash: t0.hash, model: 'gemini-3.8-flash', at: 'x', read: gemRead };
+  writeFileSync(join(dir, 'official/sk7mobile/abc.json'), JSON.stringify(rec));
+  // 유모바일 HTML형인데 카드와 유의사항이 다름 → 넘김 + 불일치 기록
+  const um = { slug: 'umobile', extId: '1', status: 'ok', latest: '2026-12-01', editions: { '2026-12-01': { extracted: { title: 'N페이', start: '2026-12-01', end: '2026-12-31', images: [], sections: [
+    { heading: '본문(이미지 설명)', lines: ['데이터 걱정 없이 쓰는 분께 추천 데이터플러스 (7GB+/통화기본) 통화 기본제공. 월 25,000원에서 월 17,500원. N페이 2만원 X 7개월'] },
+    { heading: '혜택 유의사항', lines: ['- 데이터플러스 (7GB+/통화기본) : N페이 17.5만원 (2.5만원 x 7개월)'] }] }, images: [] } } };
+  writeFileSync(join(dir, 'official/umobile/1.json'), JSON.stringify(um));
+  const r = runFreeRead(dir, { today: '2026-12-05', now: () => new Date('2026-12-05T00:00:00Z') });
+  assert.deepEqual(r.read, ['sk7mobile/abc']);
+  assert.equal(r.filled, 1);
+  assert.deepEqual(r.flagged, ['umobile/1']);
+  const ed = JSON.parse(readFileSync(join(dir, 'official/sk7mobile/abc.json'), 'utf8')).editions['2026-12-01'];
+  assert.equal(ed.ai.model, FREE_MODEL);
+  assert.equal(ed.ai.read.plans.find((p) => p.name === '5G 유심 (110GB+/통화맘껏)').fee, 41500);
+  assert.equal(ed.ai.read.plans.find((p) => p.name === 'LTE 유심 (7GB+/통화맘껏)').fee, null);
+  assert.ok(!pickAiTargets(dir, { today: '2026-12-05' }).some((t) => t.key === 'sk7mobile/abc')); // Gemini 건너뜀
+  assert.ok(pickAiTargets(dir, { today: '2026-12-05' }).some((t) => t.key === 'umobile/1')); // 넘긴 건 Gemini 차례
+  // 같은 입력이면 다시 안 함
+  assert.equal(runFreeRead(dir, { today: '2026-12-05' }).read.length, 0);
+  // 넘긴 행사를 Gemini가 읽으면 불일치 경고가 붙음
+  const gen = async ({ models }) => ({ text: JSON.stringify({ plans: [{ name: '데이터플러스 (7GB+/통화기본)', fee: 17500 }], benefits: [{ name: 'N페이', medium: '네이버페이', perMonth: 25000, months: 7, plans: 'all', condition: 'none' }] }), model: models[0], raw: {} });
+  await runAiRead({ archiveDir: dir, key: 'k', today: '2026-12-05', max: 20, generateImpl: gen, prepare: fakePrepare, gapMs: 0 });
+  const umEd = JSON.parse(readFileSync(join(dir, 'official/umobile/1.json'), 'utf8')).editions['2026-12-01'];
+  assert.match(umEd.ai.read.warnings.join(), /페이지 안 불일치\(무료 판독 확인\): '데이터플러스/);
+  assert.match(freeSummaryText(r), /무료 판독\(free-rules-1, Gemini 안 씀\): 1건\(요금 1개는 Gemini 판독에서\), 넘김 2, 페이지 안 불일치 1건\(umobile\/1\)/);
+});
+
+test('판독 답 요금제·대상 요금제 목록을 20개에서 자르지 않음(SK세븐 47~114개)', async () => {
+  const { parseReadResponse } = await import('../lib/interpret/reading.mjs');
+  const names = Array.from({ length: 50 }, (_, i) => `요금제 ${i + 1}`);
+  const r = parseReadResponse(JSON.stringify({ plans: names.map((n) => ({ name: n, fee: 10000 })), benefits: [{ name: '상품권', medium: '상품권', perMonth: 10000, months: 10, plans: names, condition: 'none' }] }));
+  assert.equal(r.plans.length, 50);
+  assert.equal(r.benefits[0].plans.length, 50);
+});
