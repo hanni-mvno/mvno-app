@@ -1,6 +1,6 @@
 {
  "version": 1,
- "checkedAt": "2026-12-11T23:22:57.521Z",
+ "checkedAt": "2026-12-12T11:20:43.238Z",
  "sources": [
   {
    "slug": "hellomobile",
@@ -9,7 +9,7 @@
    "listed": 12,
    "notInSsalmuk": 9,
    "windowDays": 30,
-   "at": "2026-12-11T23:22:47.825Z"
+   "at": "2026-12-12T11:20:33.414Z"
   },
   {
    "slug": "sk7mobile",
@@ -18,7 +18,7 @@
    "listed": 25,
    "notInSsalmuk": 21,
    "windowDays": 30,
-   "at": "2026-12-11T23:22:52.813Z"
+   "at": "2026-12-12T11:20:38.544Z"
   },
   {
    "slug": "umobile",
@@ -27,7 +27,7 @@
    "listed": 35,
    "notInSsalmuk": 10,
    "windowDays": 30,
-   "at": "2026-12-11T23:22:57.513Z"
+   "at": "2026-12-12T11:20:43.232Z"
   }
  ],
  "items": [
@@ -229,7 +229,121 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-12T11:25:33.237Z",
+     "input": {
+      "lines": 173,
+      "images": 4,
+      "mode": "sliced",
+      "kb": 560
+     },
+     "plans": [
+      {
+       "name": "데이터 속도 걱정없는 유심 7GB",
+       "fee": 22900,
+       "feeNote": "평생 동일가격 월 22,900원"
+      },
+      {
+       "name": "월 데이터 11GB",
+       "fee": 33290,
+       "feeNote": "평생 동일가격 월 33,290원"
+      },
+      {
+       "name": "월 데이터 10GB",
+       "fee": 18500,
+       "feeNote": "평생 동일가격 월 18,500원"
+      },
+      {
+       "name": "월 데이터 500MB",
+       "fee": 1900,
+       "feeNote": "평생 동일가격 월 1,900원"
+      }
+     ],
+     "benefits": [
+      {
+       "name": "네이버페이 12만원(2만원*6개월 증정)",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 6,
+       "total": 120000,
+       "plans": [
+        "데이터 속도 걱정없는 유심 7GB",
+        "월 데이터 11GB",
+        "월 데이터 10GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "27년 2월 23일 이후 매월 23일 발송",
+       "note": "15,900원 이상 요금제 개통, 신청서 내 프로모션 코드 '셀프개통' 입력 및 셀프개통 완료 시"
+      },
+      {
+       "name": "네이버페이 9만원 또는 CU 상품권 9만원 (택1)",
+       "medium": "네이버페이",
+       "perMonth": 15000,
+       "months": 6,
+       "total": 90000,
+       "plans": [
+        "데이터 속도 걱정없는 유심 7GB",
+        "월 데이터 11GB",
+        "월 데이터 10GB"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": "27년 2월 부터 매월 23일",
+       "note": "친구추천 링크를 통해 5,000원 이상 요금제 개통 및 셀프개통 완료 시"
+      },
+      {
+       "name": "네이버페이 1.2만원 또는 CU 상품권 1.2만원 (택1)",
+       "medium": "네이버페이",
+       "perMonth": 2000,
+       "months": 6,
+       "total": 12000,
+       "plans": [
+        "월 데이터 500MB"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": "27년 2월 부터 매월 23일",
+       "note": "친구추천 링크를 통해 5,000원 미만 요금제 개통 및 셀프개통 완료 시"
+      },
+      {
+       "name": "매월 추가 데이터 10GB",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "데이터 속도 걱정없는 유심 7GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "가입월 익월 5영업일 이내",
+       "note": "외국인 전용 요금제 가입 고객 전원 대상 24개월간 지급"
+      },
+      {
+       "name": "친구추천 추가 데이터 5GB",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "데이터 속도 걱정없는 유심 7GB"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": "1회차 개통일 익일, 2~24개월차 매월 1일 지급",
+       "note": "친구추천 링크 가입 시 24개월간 추가 제공"
+      }
+     ],
+     "notes": [
+      "이미지 1의 외국인 전용 요금제는 본문 텍스트의 '데이터 속도 걱정없는 유심 7GB' 요금제로 매월 추가 데이터 10GB가 더해져 '월 데이터 17GB'로 표기됨",
+      "이미지 2의 인기 요금제 TOP3는 카드에 적힌 요금제 표기(월 데이터 11GB, 월 데이터 10GB, 월 데이터 500MB)를 따름"
+     ],
+     "warnings": []
+    }
    },
    "readLines": [
     "외국인 전용 요금제 가입시 매월 추가 데이터 10GB를 드려요",
@@ -546,7 +660,151 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-12T11:24:48.869Z",
+     "input": {
+      "lines": 320,
+      "images": 6,
+      "mode": "sliced",
+      "kb": 926
+     },
+     "plans": [
+      {
+       "name": "교보문고 유심 1GB",
+       "fee": 8800,
+       "feeNote": "7개월간 월 8,800원"
+      },
+      {
+       "name": "교보문고 유심 7GB",
+       "fee": 17200,
+       "feeNote": "평생 요금 월 17,200원"
+      },
+      {
+       "name": "교보문고 유심 11GB",
+       "fee": 34290,
+       "feeNote": "평생 요금 월 34,290원"
+      },
+      {
+       "name": "교보문고 1GB",
+       "fee": 26200,
+       "feeNote": "기본 요금 26,200원"
+      },
+      {
+       "name": "교보문고 5GB",
+       "fee": 34200,
+       "feeNote": "기본 요금 34,200원"
+      },
+      {
+       "name": "교보문고 11GB",
+       "fee": null,
+       "feeNote": null
+      }
+     ],
+     "benefits": [
+      {
+       "name": "sam 무제한 이용권",
+       "medium": "쿠폰",
+       "perMonth": 9900,
+       "months": 24,
+       "total": 237600,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": "요금제 개통 익월부터 매월 3주차",
+       "note": "교보문고 전자책 sam 무제한 이용권(월 9,900원 상당) 24개월간 매월 제공"
+      },
+      {
+       "name": "교보문고 e교환권 1천원권",
+       "medium": "쿠폰",
+       "perMonth": 1000,
+       "months": 24,
+       "total": 24000,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": "요금제 개통 익월부터 매월 3주차",
+       "note": "매월 교보문고 온라인몰 1천원 할인 쿠폰 제공(1만원 이상 결제 시 사용 가능)"
+      },
+      {
+       "name": "네이버페이 12만원",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 6,
+       "total": 120000,
+       "plans": [
+        "교보문고 유심 7GB",
+        "교보문고 유심 11GB",
+        "교보문고 1GB",
+        "교보문고 5GB",
+        "교보문고 11GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "27년 2월 23일 이후 매월 23일 발송",
+       "note": "15,900원 이상 요금제 개통 및 가입신청서 내 프로모션 코드 '셀프개통' 입력 후 셀프개통 완료"
+      },
+      {
+       "name": "휴대폰 지원금 쿠폰 10만원",
+       "medium": "네이버페이",
+       "perMonth": 100000,
+       "months": 1,
+       "total": 100000,
+       "plans": [
+        "교보문고 유심 1GB",
+        "교보문고 유심 7GB",
+        "교보문고 유심 11GB"
+       ],
+       "friend": false,
+       "condition": "phone",
+       "when": "휴대폰 개통 완료 익월",
+       "note": "유심/eSIM 가입 익월 쿠폰 발급 후 3개월 내 휴대폰 기기변경 개통 완료 시 네이버페이 10만원 일시 지급"
+      },
+      {
+       "name": "프레딧 할인쿠폰 2만원",
+       "medium": "쿠폰",
+       "perMonth": 5000,
+       "months": 4,
+       "total": 20000,
+       "plans": [
+        "교보문고 유심 1GB",
+        "교보문고 유심 11GB",
+        "교보문고 1GB",
+        "교보문고 5GB",
+        "교보문고 11GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "1개월차: 27년 1월 3주차, 2~4개월차: 매월 3주차",
+       "note": "15,900원 미만 또는 28,820원 이상 유심/eSIM 및 휴대폰 요금제 개통 고객 대상(2만원 이상 구매 시 사용 가능)"
+      },
+      {
+       "name": "야쿠르트 X.0 2개 무료교환쿠폰",
+       "medium": "쿠폰",
+       "perMonth": null,
+       "months": 1,
+       "total": null,
+       "plans": [
+        "교보문고 유심 1GB",
+        "교보문고 유심 11GB",
+        "교보문고 1GB",
+        "교보문고 5GB",
+        "교보문고 11GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "1개월차(27년 1월 3주차)",
+       "note": "프레딧 마이페이지 내 등록 후 주소지 입력 시 무료배송"
+      }
+     ],
+     "notes": [
+      "단말요금제 교보문고 11GB의 통신 요금 정보는 제공된 텍스트 및 이미지에서 확인되지 않아 fee를 null로 처리했습니다.",
+      "배너 상단의 '친구추천 가입 혜택 최대 9만원'은 상세 지급 기준 및 세부 내용이 본문에 명시되지 않아 제외했습니다."
+     ],
+     "warnings": []
+    }
    },
    "readLines": [
     "- 모든 이벤트 혜택은 헬로모바일 다이렉트몰에서 가입한 고객 기준으로 지급됩니다.",
@@ -706,7 +964,106 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-12T11:23:57.708Z",
+     "input": {
+      "lines": 41,
+      "images": 6,
+      "mode": "sliced",
+      "kb": 454
+     },
+     "plans": [
+      {
+       "name": "DATA 걱정없는 유심 7GB",
+       "fee": 15900,
+       "feeNote": "평생요금 월 15,900원"
+      },
+      {
+       "name": "15GB + 3Mbps + 통화 100분",
+       "fee": 28820,
+       "feeNote": "월 28,820원, 월 체감가 0원"
+      },
+      {
+       "name": "쿠폰팩 15GB + 3Mbps + 통화 100분",
+       "fee": 31220,
+       "feeNote": "월 31,220원, 월 체감가 0원"
+      },
+      {
+       "name": "11GB + 일2GB + 3Mbps + 통화 기본제공",
+       "fee": 32990,
+       "feeNote": "월 32,990원, 월 체감가 0원"
+      }
+     ],
+     "benefits": [
+      {
+       "name": "네이버페이 12만원(2만원*6개월 증정)",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 6,
+       "total": 120000,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": "27년 2월 23일 이후 매월 23일 발송",
+       "note": "15,900원 이상 요금제 가입 시 가입신청서 내 프로모션 코드 '셀프개통' 입력 및 셀프개통 완료 필수"
+      },
+      {
+       "name": "기본 가입혜택 10만원",
+       "medium": "상품권",
+       "perMonth": null,
+       "months": null,
+       "total": 100000,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "친구추천 링크 가입 혜택 9만원",
+       "medium": "상품권",
+       "perMonth": null,
+       "months": null,
+       "total": 90000,
+       "plans": "all",
+       "friend": true,
+       "condition": "friend",
+       "when": "개통일 기준 D+5,6,7일 알림톡 발송",
+       "note": "친구추천 링크로 가입 시"
+      },
+      {
+       "name": "쿠폰팩 요금제 혜택 12만원",
+       "medium": "쿠폰팩",
+       "perMonth": null,
+       "months": null,
+       "total": 120000,
+       "plans": [
+        "쿠폰팩 15GB + 3Mbps + 통화 100분"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "쿠폰팩 요금제 대상 혜택"
+      },
+      {
+       "name": "헬로인터넷 결합할인",
+       "medium": "요금할인",
+       "perMonth": 2200,
+       "months": 36,
+       "total": 79200,
+       "plans": "all",
+       "friend": false,
+       "condition": "bundle",
+       "when": null,
+       "note": "헬로인터넷 결합 시 3년간 매월 2,200원 추가 할인"
+      }
+     ],
+     "notes": [],
+     "warnings": []
+    }
    },
    "readLines": [
     "1. 사은품",
@@ -1481,7 +1838,268 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-12T11:23:20.235Z",
+     "input": {
+      "lines": 316,
+      "images": 4,
+      "mode": "sliced",
+      "kb": 652
+     },
+     "plans": [
+      {
+       "name": "쿠폰팩 유심 7GB",
+       "fee": 18330,
+       "feeNote": "월 18,330원"
+      },
+      {
+       "name": "쿠폰팩 유심 15GB 100분",
+       "fee": 31220,
+       "feeNote": "월 31,220원"
+      },
+      {
+       "name": "쿠폰팩 유심 11GB",
+       "fee": 35720,
+       "feeNote": "월 35,720원"
+      },
+      {
+       "name": "쿠폰팩 유심 일5GB",
+       "fee": 41390,
+       "feeNote": "월 41,390원"
+      },
+      {
+       "name": "쿠폰팩 데이터 더주는 유심 7GB",
+       "fee": 19800,
+       "feeNote": "월 19,800원"
+      },
+      {
+       "name": "쿠폰팩 데이터 더주는 유심 15GB 100분",
+       "fee": 32300,
+       "feeNote": "월 32,300원"
+      },
+      {
+       "name": "쿠폰팩 데이터 더주는 유심 11GB",
+       "fee": 37330,
+       "feeNote": "월 37,330원"
+      },
+      {
+       "name": "쿠폰팩 데이터 더주는 유심 일5GB",
+       "fee": 43050,
+       "feeNote": "월 43,050원"
+      },
+      {
+       "name": "쿠폰팩 데이터 더주는 유심 15GB",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "쿠폰팩 데이터 더주는 유심 10GB",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "쿠폰팩 유심 4.5GB",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "쿠폰팩 유심 1GB",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "쿠폰팩 유심 15GB",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "쿠폰팩 유심 10GB",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "쿠폰팩 유심 5GB",
+       "fee": null,
+       "feeNote": null
+      }
+     ],
+     "benefits": [
+      {
+       "name": "매월 5천원 쿠폰팩",
+       "medium": "쿠폰팩",
+       "perMonth": 5000,
+       "months": 24,
+       "total": 120000,
+       "plans": [
+        "쿠폰팩 유심 7GB",
+        "쿠폰팩 유심 15GB 100분",
+        "쿠폰팩 유심 11GB",
+        "쿠폰팩 유심 일5GB",
+        "쿠폰팩 데이터 더주는 유심 7GB",
+        "쿠폰팩 데이터 더주는 유심 15GB 100분",
+        "쿠폰팩 데이터 더주는 유심 11GB",
+        "쿠폰팩 데이터 더주는 유심 일5GB",
+        "쿠폰팩 데이터 더주는 유심 15GB",
+        "쿠폰팩 데이터 더주는 유심 10GB",
+        "쿠폰팩 유심 4.5GB",
+        "쿠폰팩 유심 1GB",
+        "쿠폰팩 유심 15GB",
+        "쿠폰팩 유심 10GB",
+        "쿠폰팩 유심 5GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "개통 후 익월 말 (20일~23일 경)",
+       "note": "8종 제휴처 쿠폰 중 매월 택1, 24개월간 지급 (5GB 요금제는 6종 중 택1)"
+      },
+      {
+       "name": "2년간 추가 +10GB 증정",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "쿠폰팩 데이터 더주는 유심 7GB",
+        "쿠폰팩 데이터 더주는 유심 15GB 100분",
+        "쿠폰팩 데이터 더주는 유심 11GB",
+        "쿠폰팩 데이터 더주는 유심 일5GB",
+        "쿠폰팩 데이터 더주는 유심 15GB",
+        "쿠폰팩 데이터 더주는 유심 10GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "1회차 : 개통일 익일 지급, 2~24개월차 : 매월 1일 지급",
+       "note": "쿠폰팩 데이터 더주는 요금제 대상 결합신청 시 24개월간 매월 10GB 추가 제공"
+      },
+      {
+       "name": "네이버페이 12만원",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 6,
+       "total": 120000,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": "27년 2월 23일 이후 매월 23일 발송",
+       "note": "12/11~12/17 기간 내 15,900원 이상 요금제 가입 시 프로모션 코드 '셀프개통' 입력 및 셀프개통 완료 필수 (혜택형 6종 제외)"
+      },
+      {
+       "name": "휴대폰 지원금 쿠폰 10만원 (네이버페이)",
+       "medium": "네이버페이",
+       "perMonth": 100000,
+       "months": 1,
+       "total": 100000,
+       "plans": "all",
+       "friend": false,
+       "condition": "phone",
+       "when": "휴대폰 개통 완료 익월 네이버페이 10만원 일시 지급",
+       "note": "유심/eSIM 가입 익월 쿠폰 발행 후 3개월 내 쿠폰 코드 입력하여 휴대폰 기기변경 개통 시 지급"
+      },
+      {
+       "name": "네이버페이 10만원 또는 CU 상품권 10만원 (택 1)",
+       "medium": "네이버페이",
+       "perMonth": 10000,
+       "months": 10,
+       "total": 100000,
+       "plans": "all",
+       "friend": false,
+       "condition": "phone",
+       "when": "27년 1월 23일(매월 23일)",
+       "note": "15,900원 이상 요금제 개통 후 갤럭시Z8 및 아이폰18 시리즈로 기기등록(확정기변) 완료 고객"
+      },
+      {
+       "name": "토스미, 오픽미 AI 모의고사 응시권",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 1,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": "27년 1월 3주차",
+       "note": "15,900원 미만 요금제 가입 고객 대상 (15,900원 이상 요금제 미제공), 총 4회 응시권"
+      },
+      {
+       "name": "토스미, 오픽미 최대 15만원 할인쿠폰팩",
+       "medium": "쿠폰",
+       "perMonth": null,
+       "months": 1,
+       "total": 150000,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": "AI 모의고사 무료쿠폰 등록 후 3영업일 이내 계정 발급",
+       "note": "15,900원 미만 요금제 가입 고객 대상 (15,900원 이상 요금제 미제공)"
+      },
+      {
+       "name": "프레딧 할인쿠폰 2만원",
+       "medium": "쿠폰",
+       "perMonth": 5000,
+       "months": 4,
+       "total": 20000,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": "1개월차 : 27년 1월 3주차, 2개월 ~ 4개월차 : 매월 3주차",
+       "note": "15,900원 미만 또는 28,820원 이상 요금제 가입 시 (15,900원 이상 28,820원 미만 미제공), 2만원 이상 구매 시 사용 가능"
+      },
+      {
+       "name": "야쿠르트 X.0 2개 무료교환쿠폰",
+       "medium": "쿠폰",
+       "perMonth": null,
+       "months": 1,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": "1개월차(27년 1월 3주차) 지급",
+       "note": "15,900원 미만 또는 28,820원 이상 요금제 가입 시 제공"
+      },
+      {
+       "name": "피추천인 사은품 (5,000원 이상 요금제)",
+       "medium": "네이버페이",
+       "perMonth": 15000,
+       "months": 6,
+       "total": 90000,
+       "plans": "all",
+       "friend": true,
+       "condition": "friend",
+       "when": "27년 2월 부터 매월 23일",
+       "note": "친구추천 링크를 통해 5,000원 이상 요금제 가입 시 네이버페이 9만원 또는 CU 상품권 9만원 중 택1 (혜택형 6종 제외)"
+      },
+      {
+       "name": "피추천인 사은품 (5,000원 미만 요금제)",
+       "medium": "네이버페이",
+       "perMonth": 2000,
+       "months": 6,
+       "total": 12000,
+       "plans": "all",
+       "friend": true,
+       "condition": "friend",
+       "when": "27년 2월 부터 매월 23일",
+       "note": "친구추천 링크를 통해 5,000원 미만 요금제 가입 시 네이버페이 1.2만원 또는 CU 상품권 1.2만원 중 택1 (혜택형 6종 제외)"
+      },
+      {
+       "name": "헬로인터넷 결합할인",
+       "medium": "요금할인",
+       "perMonth": 2200,
+       "months": 36,
+       "total": 79200,
+       "plans": "all",
+       "friend": false,
+       "condition": "bundle",
+       "when": null,
+       "note": "헬로인터넷 결합 시 3년간 매월 2,200원 추가 할인"
+      }
+     ],
+     "notes": [
+      "일부 요금제는 공식 텍스트 명단에만 표기되어 있어 월 기본 요금을 확인할 수 없음"
+     ],
+     "warnings": []
+    }
    },
    "readLines": [
     "1. 사은품 : 휴대폰 지원금 쿠폰 10만원 (네이버페이)",
@@ -2463,7 +3081,20 @@
      "urls": []
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-12T11:26:00.739Z",
+     "input": {
+      "lines": 1,
+      "images": 0,
+      "mode": "sliced",
+      "kb": 0
+     },
+     "error": "판독 답에 요금제·사은품이 하나도 없음",
+     "tries": 1
+    }
    },
    "readLines": []
   },
@@ -2482,8 +3113,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12738",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12738",
-    "triedAt": "2026-12-11T11:49:20.166Z",
-    "readAt": "2026-12-11T11:49:20.166Z",
+    "triedAt": "2026-12-12T11:21:21.382Z",
+    "readAt": "2026-12-12T11:21:21.382Z",
     "editions": 1,
     "currentStart": "2026-12-11",
     "currentEnd": "2026-12-31",
@@ -2608,15 +3239,216 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-11T11:55:49.510Z",
+     "at": "2026-12-12T11:28:45.901Z",
      "input": {
       "lines": 92,
       "images": 12,
       "mode": "sliced",
       "kb": 807
      },
-     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-     "tries": 1
+     "plans": [
+      {
+       "name": "5G 스페셜",
+       "fee": 47300,
+       "feeNote": "월 47,300원, 체감 월 27,300원"
+      },
+      {
+       "name": "5G 125GB+",
+       "fee": 42100,
+       "feeNote": "월 42,100원, 체감 월 22,100원"
+      },
+      {
+       "name": "5G 95GB+",
+       "fee": 40900,
+       "feeNote": "월 40,900원, 체감 월 20,900원"
+      },
+      {
+       "name": "LTE 스페셜 플러스",
+       "fee": 38200,
+       "feeNote": "월 38,200원, 체감 월 18,200원"
+      },
+      {
+       "name": "LTE 스페셜",
+       "fee": 32990,
+       "feeNote": "월 32,990원, 체감 월 12,990원"
+      },
+      {
+       "name": "데이터플러스 15GB+",
+       "fee": 21900,
+       "feeNote": "월 21,900원, 체감 월 1,900원"
+      },
+      {
+       "name": "LTE 15GB+",
+       "fee": 20900,
+       "feeNote": "월 20,900원, 체감 월 900원"
+      },
+      {
+       "name": "데이터플러스 7GB+",
+       "fee": 17500,
+       "feeNote": "월 17,500원, 체감 월 0원"
+      },
+      {
+       "name": "LTE 4.5GB+",
+       "fee": 13900,
+       "feeNote": "월 13,900원, 체감 월 0원"
+      },
+      {
+       "name": "5G 10GB",
+       "fee": 12500,
+       "feeNote": "월 12,500원, 체감 월 0원"
+      }
+     ],
+     "benefits": [
+      {
+       "name": "U포인트",
+       "medium": "포인트",
+       "perMonth": 10000,
+       "months": 1,
+       "total": 10000,
+       "plans": "all",
+       "friend": true,
+       "condition": "friend",
+       "when": null,
+       "note": "기존 친구추천 혜택 (가족 1명 추천 시)"
+      },
+      {
+       "name": "네이버페이",
+       "medium": "네이버페이",
+       "perMonth": 10000,
+       "months": 1,
+       "total": 10000,
+       "plans": "all",
+       "friend": true,
+       "condition": "friend",
+       "when": "2027.01.20 일괄 발송",
+       "note": "가족 1명 추천 더 받아요! 첫 추천 1회에 한해 지급, 피추천인 월 9,900원 이상 요금제 가입 필요"
+      },
+      {
+       "name": "아웃백 가족 식사권",
+       "medium": "쿠폰",
+       "perMonth": 100000,
+       "months": 1,
+       "total": 100000,
+       "plans": "all",
+       "friend": true,
+       "condition": "friend",
+       "when": "2027.01.20 일괄 발송",
+       "note": "이벤트 기간 내 가족 2명 추천 달성 시 1회 지급, 제세공과금 당사 대납"
+      },
+      {
+       "name": "네이버페이",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 24,
+       "total": 480000,
+       "plans": [
+        "5G 스페셜",
+        "5G 125GB+",
+        "5G 95GB+",
+        "LTE 스페셜 플러스",
+        "LTE 스페셜"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "매달",
+       "note": "혜택형 요금제 가입 시 이벤트코드 '혜택형' 입력"
+      },
+      {
+       "name": "네이버페이",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 7,
+       "total": 140000,
+       "plans": [
+        "데이터플러스 15GB+",
+        "LTE 15GB+",
+        "데이터플러스 7GB+"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "매달",
+       "note": "무제한 요금제 가입 시 이벤트코드 '무제한' 입력"
+      },
+      {
+       "name": "네이버페이",
+       "medium": "네이버페이",
+       "perMonth": 15000,
+       "months": 7,
+       "total": 105000,
+       "plans": [
+        "LTE 4.5GB+",
+        "5G 10GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "매달",
+       "note": "가성비 요금제 가입 시 이벤트코드 '가성비' 입력"
+      },
+      {
+       "name": "데이터 추가 20GB",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "5G 스페셜",
+        "5G 125GB+",
+        "LTE 스페셜 플러스",
+        "LTE 스페셜"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": "피추천인 가입월부터 24개월간",
+       "note": "추천받아 가입 시 24개월간 매월 데이터 20GB 추가 증정"
+      },
+      {
+       "name": "데이터 추가 10GB",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "5G 95GB+",
+        "데이터플러스 15GB+",
+        "LTE 15GB+"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": "피추천인 가입월부터 24개월간",
+       "note": "추천받아 가입 시 24개월간 매월 데이터 10GB 추가 증정"
+      },
+      {
+       "name": "데이터 추가 5GB",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "데이터플러스 7GB+"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": "피추천인 가입월부터 24개월간",
+       "note": "추천받아 가입 시 24개월간 매월 데이터 5GB 추가 증정"
+      },
+      {
+       "name": "다모아 결합 각자 요금의 10% 네이버페이",
+       "medium": "네이버페이",
+       "perMonth": null,
+       "months": 8,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "bundle",
+       "when": "3개월마다 24개월 동안 지급",
+       "note": "2~10명 다모아 결합 시"
+      }
+     ],
+     "notes": [
+      "공식 본문 글자 일부의 [혜택 지급] 항목에서 은 첫 추천 1회...', '은 기간 내 2명 추천 달성 시...'와 같이 주어 단어가 누락되어 있으나 이미지 상에서 네이버페이 1만원권, 아웃백 식사권 10만원권으로 확인됨",
+      "추가 데이터 증정 대상 요금제 목록은 매우 방대하며, 요금제 목록(plans)에는 이미지에 요금 정보가 명시된 요금제들만 기재함"
+     ],
+     "warnings": []
     }
    },
    "readLines": [
@@ -2798,15 +3630,93 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-11T11:54:26.775Z",
+     "at": "2026-12-12T11:28:06.754Z",
      "input": {
       "lines": 54,
       "images": 0,
       "mode": "sliced",
       "kb": 0
      },
-     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-     "tries": 1
+     "plans": [
+      {
+       "name": "5G 스페셜 [혜택형]",
+       "fee": 47300,
+       "feeNote": "월 57,200원에서 월 47,300원, N페이 적용 체감가 월 27,300원"
+      },
+      {
+       "name": "5G (125GB+/통화기본) [혜택형]",
+       "fee": 42100,
+       "feeNote": "월 52,000원에서 월 42,100원, N페이 적용 체감가 월 22,100원"
+      },
+      {
+       "name": "5G (95GB+/통화기본) [혜택형]",
+       "fee": 40900,
+       "feeNote": "월 50,800원에서 월 40,900원, N페이 적용 체감가 월 20,900원"
+      },
+      {
+       "name": "LTE 스페셜 [혜택형]",
+       "fee": 32990,
+       "feeNote": "월 42,890원에서 월 32,990원, N페이 적용 체감가 월 12,990원"
+      },
+      {
+       "name": "LTE 스페셜 플러스 [혜택형]",
+       "fee": 38200,
+       "feeNote": "월 48,100원에서 월 38,200원, N페이 적용 체감가 월 18,200원"
+      }
+     ],
+     "benefits": [
+      {
+       "name": "N페이",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 24,
+       "total": 480000,
+       "plans": [
+        "5G 스페셜 [혜택형]",
+        "5G (125GB+/통화기본) [혜택형]",
+        "5G (95GB+/통화기본) [혜택형]",
+        "LTE 스페셜 [혜택형]",
+        "LTE 스페셜 플러스 [혜택형]"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "가입 익월부터 매달 20일경",
+       "note": "이벤트 코드(혜택형) 입력 + 마케팅 수신 동의 필수, 24개월간 분할 지급"
+      },
+      {
+       "name": "데이터 매달 20GB 추가",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "5G 스페셜 [혜택형]",
+        "5G (125GB+/통화기본) [혜택형]",
+        "LTE 스페셜 [혜택형]",
+        "LTE 스페셜 플러스 [혜택형]"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": null,
+       "note": "신청서에 추천인 입력시 매달 데이터 20GB 추가 (24개월 제공)"
+      },
+      {
+       "name": "데이터 매달 10GB 추가",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "5G (95GB+/통화기본) [혜택형]"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": null,
+       "note": "신청서에 추천인 입력시 매달 데이터 10GB 추가 (24개월 제공)"
+      }
+     ],
+     "notes": [],
+     "warnings": []
     }
    },
    "readLines": [
@@ -2954,15 +3864,87 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-11T11:55:09.714Z",
+     "at": "2026-12-12T11:28:25.172Z",
      "input": {
       "lines": 39,
       "images": 6,
       "mode": "sliced",
       "kb": 379
      },
-     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-     "tries": 1
+     "plans": [
+      {
+       "name": "5G (15GB+/300분)",
+       "fee": 16900,
+       "feeNote": "기본료 16,900원, 최종혜택가 0원"
+      },
+      {
+       "name": "플러스알파 (7GB+/통화기본)",
+       "fee": 17500,
+       "feeNote": "기본료 17,500원, 최종혜택가 0원"
+      }
+     ],
+     "benefits": [
+      {
+       "name": "N페이 최대 14만원",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 7,
+       "total": 140000,
+       "plans": [
+        "5G (15GB+/300분)",
+        "플러스알파 (7GB+/통화기본)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "가입월 기준 M+2개월 후부터 매월 20일경 지급됩니다.",
+       "note": "이벤트코드 [타임딜] 입력 시, 7개월간 분할 제공"
+      },
+      {
+       "name": "추가데이터 10GB",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "5G (15GB+/300분)",
+        "플러스알파 (7GB+/통화기본)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "24개월간 제공"
+      },
+      {
+       "name": "월야쿠르트 10개x24개월",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "플러스알파 (7GB+/통화기본)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "요금제 가입 혜택, 매월 야쿠르트 10개 제공"
+      },
+      {
+       "name": "추천인 입력 시 데이터 5GB 추가",
+       "medium": "현물",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": [
+        "플러스알파 (7GB+/통화기본)"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": null,
+       "note": "추천인 입력 시 제공"
+      }
+     ],
+     "notes": [],
+     "warnings": []
     }
    },
    "readLines": [
@@ -3669,7 +4651,65 @@
      "urls": []
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-12T11:26:54.052Z",
+     "input": {
+      "lines": 121,
+      "images": 0,
+      "mode": "sliced",
+      "kb": 0
+     },
+     "plans": [
+      {
+       "name": "LTE ((4+10)GB/통화기본)",
+       "fee": 7500,
+       "feeNote": "14GB 요금제 월 7,500원"
+      },
+      {
+       "name": "5G 5GB",
+       "fee": 7900,
+       "feeNote": "5G 5GB 7,900원"
+      },
+      {
+       "name": "LTE 7GB+",
+       "fee": 15900,
+       "feeNote": "LTE 7GB+ 15,900원"
+      }
+     ],
+     "benefits": [
+      {
+       "name": "N페이 10만원 더 받아요 (쓰던 폰 반납 시 추가 보상)",
+       "medium": "네이버페이",
+       "perMonth": 100000,
+       "months": 1,
+       "total": 100000,
+       "plans": "all",
+       "friend": false,
+       "condition": "phone",
+       "when": null,
+       "note": "유픽 휴대폰 가입 및 쓰던 폰 반납/중고폰 보상 판매 신청 시 10만원 추가 보상"
+      },
+      {
+       "name": "매달 10GB 추가 프로모션",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "LTE ((4+10)GB/통화기본)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "기본 4GB + 매달 10GB 추가 프로모션(24개월간)"
+      }
+     ],
+     "notes": [],
+     "warnings": []
+    }
    },
    "readLines": [
     "갤럭시 S25로 바꾸고, 14GB 요금제 월 7,500원!",
@@ -3811,7 +4851,65 @@
      "urls": []
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-12T11:27:04.346Z",
+     "input": {
+      "lines": 121,
+      "images": 0,
+      "mode": "sliced",
+      "kb": 0
+     },
+     "plans": [
+      {
+       "name": "LTE ((4+10)GB/통화기본)",
+       "fee": 7500,
+       "feeNote": "월 7,500원"
+      },
+      {
+       "name": "5G 5GB",
+       "fee": 7900,
+       "feeNote": "7,900원"
+      },
+      {
+       "name": "LTE 7GB+",
+       "fee": 15900,
+       "feeNote": "15,900원"
+      }
+     ],
+     "benefits": [
+      {
+       "name": "쓰던 폰 반납하면 N페이 10만원 더 받아요",
+       "medium": "네이버페이",
+       "perMonth": 100000,
+       "months": 1,
+       "total": 100000,
+       "plans": "all",
+       "friend": false,
+       "condition": "phone",
+       "when": null,
+       "note": "쓰던 폰 반납 시 N페이 10만원 추가 보상"
+      },
+      {
+       "name": "매달 10GB 추가 프로모션",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "LTE ((4+10)GB/통화기본)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "기본 데이터에 매달 10GB 추가 프로모션(24개월)"
+      }
+     ],
+     "notes": [],
+     "warnings": []
+    }
    },
    "readLines": [
     "아이폰 16 쓰면서 요금제는 월 7,500원!",
@@ -4215,8 +5313,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=45a44b7fe87c60dc0dbbe82efb13e63b",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=45a44b7fe87c60dc0dbbe82efb13e63b",
-    "triedAt": "2026-12-11T11:51:22.434Z",
-    "readAt": "2026-12-11T11:51:22.434Z",
+    "triedAt": "2026-12-12T11:22:40.482Z",
+    "readAt": "2026-12-12T11:22:40.482Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -4474,8 +5572,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=06fdf00d474f38097d0ad76fa351a161",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=06fdf00d474f38097d0ad76fa351a161",
-    "triedAt": "2026-12-11T11:50:58.921Z",
-    "readAt": "2026-12-11T11:50:58.921Z",
+    "triedAt": "2026-12-12T11:22:16.444Z",
+    "readAt": "2026-12-12T11:22:16.444Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -4646,8 +5744,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=6539d79bd5e3e5467a272e01d5183143",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=6539d79bd5e3e5467a272e01d5183143",
-    "triedAt": "2026-12-11T11:51:25.803Z",
-    "readAt": "2026-12-11T11:51:25.803Z",
+    "triedAt": "2026-12-12T11:22:43.930Z",
+    "readAt": "2026-12-12T11:22:43.930Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -4790,57 +5888,58 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-06T11:41:20.680Z",
+     "at": "2026-12-12T11:29:09.250Z",
      "input": {
       "lines": 49,
-      "images": 14,
-      "mode": "sliced"
+      "images": 9,
+      "mode": "sliced",
+      "kb": 1228
      },
      "plans": [
       {
        "name": "[셀프] LTE 유심 (7GB+)",
        "fee": 16900,
-       "feeNote": "16,900원 (월 체감 0원)"
+       "feeNote": "16,900원 / 월 체감 0원"
       },
       {
        "name": "[셀프] LTE 유심 (10GB+)",
        "fee": 18900,
-       "feeNote": "18,900원 (월 체감 0원)"
+       "feeNote": "18,900원 / 월 체감 0원"
       },
       {
        "name": "[셀프] LTE 유심 (1GB+)",
        "fee": 9920,
-       "feeNote": "9,920원 (월 체감 0원)"
+       "feeNote": "9,920원 / 월 체감 0원"
       },
       {
        "name": "[셀프] LTE 유심 (11GB+)",
        "fee": 33000,
-       "feeNote": "33,000원 (월 체감 13,000원)"
+       "feeNote": "33,000원 / 월 체감 13,000원"
       },
       {
        "name": "[셀프] LTE 유심 (100GB+)",
        "fee": 40900,
-       "feeNote": "40,900원 (월 체감 20,900원)"
+       "feeNote": "40,900원 / 월 체감 20,900원"
       },
       {
        "name": "5G 유심 (110GB+/통화맘껏)",
        "fee": 41500,
-       "feeNote": "41,500원 (기존 45,100원, 월 체감 21,500원)"
+       "feeNote": "45,100원 → 41,500원 / 월 체감 21,500원"
       },
       {
        "name": "5G 유심 (200GB+/통화맘껏)",
        "fee": 47700,
-       "feeNote": "47,700원 (기존 49,500원, 월 체감 27,700원)"
+       "feeNote": "49,500원 → 47,700원 / 월 체감 27,700원"
       },
       {
        "name": "롯데시네마 (11GB+/통화맘껏)",
        "fee": 37600,
-       "feeNote": "37,600원 (월 체감 17,600원)"
+       "feeNote": "37,600원 / 월 체감 17,600원"
       },
       {
        "name": "FLO 유심 (11GB+/통화맘껏)",
        "fee": 39300,
-       "feeNote": "39,300원 (월 체감 19,300원)"
+       "feeNote": "39,300원 / 월 체감 19,300원"
       },
       {
        "name": "[Online] CMLink (100GB+)",
@@ -4930,7 +6029,7 @@
        "friend": false,
        "condition": "none",
        "when": "2027년 1월부터 매월 셋째주 중 발송",
-       "note": "신청서 '코드이벤트'에 [무제한찬스] 입력 필수, 마케팅 수신동의 필수, 개통 기준 M+2회차부터 음성 15분 또는 데이터 100MB 이상 사용 조건(M+1회차는 조건 없이 지급)"
+       "note": "가입신청서 '코드이벤트'에 [무제한찬스] 입력 및 개통, 필수 동의 항목 동의, 개통일 기준 M+2회차부터 음성 15분 또는 데이터 100MB 이상 사용 조건 등"
       },
       {
        "name": "신세계 상품권 12만원 (1만원 X 12개월)",
@@ -4950,59 +6049,11 @@
        "friend": false,
        "condition": "none",
        "when": "2027년 1월부터 매월 셋째주 중 발송",
-       "note": "신청서 '코드이벤트'에 [무제한찬스] 입력 필수, 마케팅 수신동의 필수, 개통 기준 M+2회차부터 음성 15분 또는 데이터 100MB 이상 사용 조건(M+1회차는 조건 없이 지급)"
-      },
-      {
-       "name": "구매후기 GS25 모바일상품권 2천원",
-       "medium": "쿠폰",
-       "perMonth": null,
-       "months": null,
-       "total": 2000,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
-       "when": null,
-       "note": "구매후기 작성 시 100% 증정"
-      },
-      {
-       "name": "모두의결합 추가 데이터 매월 최대 20GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "모두의결합 신청 시 매월 최대 20GB 추가 데이터 제공"
-      },
-      {
-       "name": "인터넷 가입 결합 혜택 최대 111만원+추가 12만원",
-       "medium": "기타",
-       "perMonth": null,
-       "months": null,
-       "total": 1230000,
-       "plans": "all",
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "인터넷 가입하고 결합 시 제공"
-      },
-      {
-       "name": "SK 7mobile 제휴 카드 청구할인 최대 2.5만원",
-       "medium": "요금할인",
-       "perMonth": 25000,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "제휴 카드 실적 조건 충족 시 청구할인"
+       "note": "가입신청서 '코드이벤트'에 [무제한찬스] 입력 및 개통, 필수 동의 항목 동의, 개통일 기준 M+2회차부터 음성 15분 또는 데이터 100MB 이상 사용 조건 등"
       }
      ],
      "notes": [
-      "이미지에 직접 노출된 9개 요금제 외 대상 요금제 목록의 월 요금(fee)은 텍스트 및 이미지에 기재되어 있지 않아 null로 처리함"
+      "이미지에 카드 형태로 노출된 요금제 외 본문 텍스트에 나열된 대상 요금제는 기본 월 요금 표기가 없어 fee를 null로 처리함."
      ],
      "warnings": []
     }
@@ -5558,8 +6609,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=187ab63f1cde7d34166f8ae0c02138b5",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=187ab63f1cde7d34166f8ae0c02138b5",
-    "triedAt": "2026-12-11T11:51:05.628Z",
-    "readAt": "2026-12-11T11:51:05.628Z",
+    "triedAt": "2026-12-12T11:22:23.275Z",
+    "readAt": "2026-12-12T11:22:23.275Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -5777,8 +6828,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=9132af107c90a1f31d9bcf3986eb1887",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=9132af107c90a1f31d9bcf3986eb1887",
-    "triedAt": "2026-12-11T11:51:32.509Z",
-    "readAt": "2026-12-11T11:51:32.509Z",
+    "triedAt": "2026-12-12T11:22:50.795Z",
+    "readAt": "2026-12-12T11:22:50.795Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -5930,13 +6981,14 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-06T11:43:36.983Z",
+     "at": "2026-12-12T11:29:53.846Z",
      "input": {
       "lines": 73,
-      "images": 12,
-      "mode": "sliced"
+      "images": 7,
+      "mode": "sliced",
+      "kb": 823
      },
-     "error": "시간 초과(180초) — 구글이 이미지를 받는 데 오래 걸림",
+     "error": "판독 답 JSON이 깨짐(다시 읽어 주세요)",
      "tries": 1
     }
    },
@@ -6183,8 +7235,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=812d8b69c912225cffa1f66242cf8921",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=812d8b69c912225cffa1f66242cf8921",
-    "triedAt": "2026-12-11T11:51:29.144Z",
-    "readAt": "2026-12-11T11:51:29.144Z",
+    "triedAt": "2026-12-12T11:22:47.363Z",
+    "readAt": "2026-12-12T11:22:47.363Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -6400,8 +7452,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=91e4ae4d9146335d06b1c326d511b9a7",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=91e4ae4d9146335d06b1c326d511b9a7",
-    "triedAt": "2026-12-11T11:51:35.848Z",
-    "readAt": "2026-12-11T11:51:35.848Z",
+    "triedAt": "2026-12-12T11:22:54.209Z",
+    "readAt": "2026-12-12T11:22:54.209Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -6766,8 +7818,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=4125c97e1ad709090d01ff15b3f72196",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=4125c97e1ad709090d01ff15b3f72196",
-    "triedAt": "2026-12-11T11:50:04.302Z",
-    "readAt": "2026-12-11T11:50:04.302Z",
+    "triedAt": "2026-12-12T11:21:26.020Z",
+    "readAt": "2026-12-12T11:21:26.020Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -6935,8 +7987,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=0b36fa35c4e2d08126b2ae8b2249c7f1",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=0b36fa35c4e2d08126b2ae8b2249c7f1",
-    "triedAt": "2026-12-11T11:51:02.264Z",
-    "readAt": "2026-12-11T11:51:02.264Z",
+    "triedAt": "2026-12-12T11:22:19.864Z",
+    "readAt": "2026-12-12T11:22:19.864Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -7160,8 +8212,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3f48c6e50b701ab0ea7b953bf210e030",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3f48c6e50b701ab0ea7b953bf210e030",
-    "triedAt": "2026-12-11T11:51:15.712Z",
-    "readAt": "2026-12-11T11:51:15.712Z",
+    "triedAt": "2026-12-12T11:22:33.607Z",
+    "readAt": "2026-12-12T11:22:33.607Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -7541,8 +8593,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=1cb708c65e82ff7cc2e544c6aa33ef30",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=1cb708c65e82ff7cc2e544c6aa33ef30",
-    "triedAt": "2026-12-11T11:51:08.969Z",
-    "readAt": "2026-12-11T11:51:08.969Z",
+    "triedAt": "2026-12-12T11:22:26.698Z",
+    "readAt": "2026-12-12T11:22:26.698Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -7980,8 +9032,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=001012fb780a258336607b7751ef04dc",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=001012fb780a258336607b7751ef04dc",
-    "triedAt": "2026-12-11T11:50:39.514Z",
-    "readAt": "2026-12-11T11:50:39.514Z",
+    "triedAt": "2026-12-12T11:21:56.274Z",
+    "readAt": "2026-12-12T11:21:56.274Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -8205,8 +9257,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3cd529f1f7291aa968b97631c7d8fe52",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3cd529f1f7291aa968b97631c7d8fe52",
-    "triedAt": "2026-12-11T11:51:12.359Z",
-    "readAt": "2026-12-11T11:51:12.359Z",
+    "triedAt": "2026-12-12T11:22:30.112Z",
+    "readAt": "2026-12-12T11:22:30.112Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -8485,8 +9537,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=418424b584452b471bfd6c835a70abae",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=418424b584452b471bfd6c835a70abae",
-    "triedAt": "2026-12-11T11:51:19.052Z",
-    "readAt": "2026-12-11T11:51:19.052Z",
+    "triedAt": "2026-12-12T11:22:37.054Z",
+    "readAt": "2026-12-12T11:22:37.054Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -9249,8 +10301,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12419",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12419",
-    "triedAt": "2026-12-11T11:50:24.582Z",
-    "readAt": "2026-12-11T11:50:24.582Z",
+    "triedAt": "2026-12-12T11:21:46.177Z",
+    "readAt": "2026-12-12T11:21:46.177Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -9575,15 +10627,15 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12422",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12422",
-    "triedAt": "2026-12-11T11:50:28.999Z",
-    "readAt": "2026-12-11T11:50:28.999Z",
+    "triedAt": "2026-12-12T11:21:50.853Z",
+    "readAt": "2026-12-12T11:21:50.853Z",
     "editions": 1,
     "currentStart": "2026-11-17",
-    "currentEnd": "2026-11-17",
+    "currentEnd": null,
     "title": "고정비 고민 끝! 티머니 K-패스 요금제",
     "periodRaw": "2026-11-17 ~ 응모 마감까지",
     "start": "2026-11-17",
-    "end": "2026-11-17",
+    "end": null,
     "periodMatch": "same",
     "conditions": [
      {
@@ -9622,7 +10674,43 @@
      "urls": []
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-12T11:27:52.934Z",
+     "input": {
+      "lines": 65,
+      "images": 0,
+      "mode": "sliced",
+      "kb": 0
+     },
+     "plans": [
+      {
+       "name": "티머니 모두의카드 요금제",
+       "fee": null,
+       "feeNote": "체감가 900원 요금제부터!"
+      }
+     ],
+     "benefits": [
+      {
+       "name": "모바일티머니 적립 쿠폰 1만원",
+       "medium": "쿠폰",
+       "perMonth": 10000,
+       "months": 12,
+       "total": 120000,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": "개통 익월부터 매월 16일 경 알림톡 혹은 문자로 발송",
+       "note": "쿠폰 유효기간: 쿠폰 지급일의 익월 말일. 모바일티머니 앱 등록 후 충전하여 교통비 사용"
+      }
+     ],
+     "notes": [
+      "상세 요금제 종류 및 실제 월 통신 요금(기본료)은 텍스트에 구체적으로 명시되지 않고 '체감가 900원 요금제부터'로만 기재되어 fee는 null 처리함"
+     ],
+     "warnings": []
+    }
    },
    "readLines": [
     "티머니 모두의카드 요금제-통신비 절약은 시작일 뿐. 이제 교통비까지. 26년 3월 출시",
