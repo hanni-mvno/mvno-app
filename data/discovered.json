@@ -1,6 +1,6 @@
 {
  "version": 1,
- "checkedAt": "2026-12-12T11:20:43.238Z",
+ "checkedAt": "2026-12-12T23:11:23.036Z",
  "sources": [
   {
    "slug": "hellomobile",
@@ -9,7 +9,7 @@
    "listed": 12,
    "notInSsalmuk": 9,
    "windowDays": 30,
-   "at": "2026-12-12T11:20:33.414Z"
+   "at": "2026-12-12T23:11:13.412Z"
   },
   {
    "slug": "sk7mobile",
@@ -18,7 +18,7 @@
    "listed": 25,
    "notInSsalmuk": 21,
    "windowDays": 30,
-   "at": "2026-12-12T11:20:38.544Z"
+   "at": "2026-12-12T23:11:18.496Z"
   },
   {
    "slug": "umobile",
@@ -27,7 +27,7 @@
    "listed": 35,
    "notInSsalmuk": 10,
    "windowDays": 30,
-   "at": "2026-12-12T11:20:43.232Z"
+   "at": "2026-12-12T23:11:23.030Z"
   }
  ],
  "items": [
@@ -46,8 +46,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8954",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-11T23:26:54.971Z",
-    "readAt": "2026-12-11T23:26:54.971Z",
+    "triedAt": "2026-12-12T23:13:01.041Z",
+    "readAt": "2026-12-12T23:13:01.041Z",
     "editions": 2,
     "currentStart": "2026-12-11",
     "currentEnd": "2026-12-17",
@@ -403,8 +403,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8515",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-11T23:26:19.883Z",
-    "readAt": "2026-12-11T23:26:19.883Z",
+    "triedAt": "2026-12-12T23:12:56.565Z",
+    "readAt": "2026-12-12T23:12:56.565Z",
     "editions": 2,
     "currentStart": "2026-12-11",
     "currentEnd": "2026-12-17",
@@ -864,8 +864,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=7711",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-11T23:25:38.295Z",
-    "readAt": "2026-12-11T23:25:38.295Z",
+    "triedAt": "2026-12-12T23:12:52.583Z",
+    "readAt": "2026-12-12T23:12:52.583Z",
     "editions": 2,
     "currentStart": "2026-12-11",
     "currentEnd": "2026-12-17",
@@ -1114,8 +1114,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=2193",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-11T23:24:02.872Z",
-    "readAt": "2026-12-11T23:24:02.872Z",
+    "triedAt": "2026-12-12T23:12:09.573Z",
+    "readAt": "2026-12-12T23:12:09.573Z",
     "editions": 2,
     "currentStart": "2026-12-11",
     "currentEnd": "2026-12-17",
@@ -1587,8 +1587,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=6691",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-11T23:25:00.973Z",
-    "readAt": "2026-12-11T23:25:00.973Z",
+    "triedAt": "2026-12-12T23:12:22.650Z",
+    "readAt": "2026-12-12T23:12:22.650Z",
     "editions": 2,
     "currentStart": "2026-12-11",
     "currentEnd": "2026-12-17",
@@ -2159,8 +2159,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4071",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-11T23:24:21.114Z",
-    "readAt": "2026-12-11T23:24:21.114Z",
+    "triedAt": "2026-12-12T23:12:13.825Z",
+    "readAt": "2026-12-12T23:12:13.825Z",
     "editions": 2,
     "currentStart": "2026-12-11",
     "currentEnd": "2026-12-17",
@@ -2664,8 +2664,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4631",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-11T23:24:55.723Z",
-    "readAt": "2026-12-11T23:24:55.723Z",
+    "triedAt": "2026-12-12T23:12:18.403Z",
+    "readAt": "2026-12-12T23:12:18.403Z",
     "editions": 2,
     "currentStart": "2026-12-11",
     "currentEnd": "2026-12-17",
@@ -3060,8 +3060,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=926",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-11T23:27:34.221Z",
-    "readAt": "2026-12-11T23:27:34.221Z",
+    "triedAt": "2026-12-12T23:13:34.706Z",
+    "readAt": "2026-12-12T23:13:34.706Z",
     "editions": 1,
     "currentStart": "2026-12-11",
     "currentEnd": "2026-12-17",
@@ -3085,7 +3085,7 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-12T11:26:00.739Z",
+     "at": "2026-12-12T23:13:57.140Z",
      "input": {
       "lines": 1,
       "images": 0,
@@ -3093,7 +3093,7 @@
       "kb": 0
      },
      "error": "판독 답에 요금제·사은품이 하나도 없음",
-     "tries": 1
+     "tries": 2
     }
    },
    "readLines": []
@@ -3509,8 +3509,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
-    "triedAt": "2026-12-11T23:23:53.310Z",
-    "readAt": "2026-12-11T23:23:53.310Z",
+    "triedAt": "2026-12-12T23:11:59.856Z",
+    "readAt": "2026-12-12T23:11:59.856Z",
     "editions": 2,
     "currentStart": "2026-12-09",
     "currentEnd": "2026-12-22",
@@ -3627,95 +3627,117 @@
     },
     "version": "official-read-1",
     "ai": {
-     "state": "ai",
+     "state": "free",
      "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-12T11:28:06.754Z",
+     "model": "free-rules-1",
+     "at": "2026-12-12T23:13:57.087Z",
      "input": {
       "lines": 54,
       "images": 0,
-      "mode": "sliced",
-      "kb": 0
+      "mode": "free"
      },
      "plans": [
       {
        "name": "5G 스페셜 [혜택형]",
        "fee": 47300,
-       "feeNote": "월 57,200원에서 월 47,300원, N페이 적용 체감가 월 27,300원"
+       "feeNote": null
       },
       {
        "name": "5G (125GB+/통화기본) [혜택형]",
        "fee": 42100,
-       "feeNote": "월 52,000원에서 월 42,100원, N페이 적용 체감가 월 22,100원"
+       "feeNote": null
       },
       {
        "name": "5G (95GB+/통화기본) [혜택형]",
        "fee": 40900,
-       "feeNote": "월 50,800원에서 월 40,900원, N페이 적용 체감가 월 20,900원"
+       "feeNote": null
       },
       {
        "name": "LTE 스페셜 [혜택형]",
        "fee": 32990,
-       "feeNote": "월 42,890원에서 월 32,990원, N페이 적용 체감가 월 12,990원"
+       "feeNote": null
       },
       {
        "name": "LTE 스페셜 플러스 [혜택형]",
        "fee": 38200,
-       "feeNote": "월 48,100원에서 월 38,200원, N페이 적용 체감가 월 18,200원"
+       "feeNote": null
       }
      ],
      "benefits": [
       {
-       "name": "N페이",
+       "name": "N페이 2만원 X 24개월",
        "medium": "네이버페이",
        "perMonth": 20000,
        "months": 24,
        "total": 480000,
        "plans": [
-        "5G 스페셜 [혜택형]",
-        "5G (125GB+/통화기본) [혜택형]",
-        "5G (95GB+/통화기본) [혜택형]",
-        "LTE 스페셜 [혜택형]",
+        "5G 스페셜 [혜택형]"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "N페이 2만원 X 24개월",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 24,
+       "total": 480000,
+       "plans": [
+        "5G (125GB+/통화기본) [혜택형]"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "N페이 2만원 X 24개월",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 24,
+       "total": 480000,
+       "plans": [
+        "5G (95GB+/통화기본) [혜택형]"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "N페이 2만원 X 24개월",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 24,
+       "total": 480000,
+       "plans": [
+        "LTE 스페셜 [혜택형]"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "N페이 2만원 X 24개월",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 24,
+       "total": 480000,
+       "plans": [
         "LTE 스페셜 플러스 [혜택형]"
        ],
        "friend": false,
        "condition": "none",
-       "when": "가입 익월부터 매달 20일경",
-       "note": "이벤트 코드(혜택형) 입력 + 마케팅 수신 동의 필수, 24개월간 분할 지급"
-      },
-      {
-       "name": "데이터 매달 20GB 추가",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": [
-        "5G 스페셜 [혜택형]",
-        "5G (125GB+/통화기본) [혜택형]",
-        "LTE 스페셜 [혜택형]",
-        "LTE 스페셜 플러스 [혜택형]"
-       ],
-       "friend": true,
-       "condition": "friend",
        "when": null,
-       "note": "신청서에 추천인 입력시 매달 데이터 20GB 추가 (24개월 제공)"
-      },
-      {
-       "name": "데이터 매달 10GB 추가",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": [
-        "5G (95GB+/통화기본) [혜택형]"
-       ],
-       "friend": true,
-       "condition": "friend",
-       "when": null,
-       "note": "신청서에 추천인 입력시 매달 데이터 10GB 추가 (24개월 제공)"
+       "note": null
       }
      ],
-     "notes": [],
+     "notes": [
+      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)"
+     ],
      "warnings": []
     }
    },
@@ -3775,8 +3797,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12713",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12713",
-    "triedAt": "2026-12-11T23:23:58.521Z",
-    "readAt": "2026-12-11T23:23:58.521Z",
+    "triedAt": "2026-12-12T23:12:05.016Z",
+    "readAt": "2026-12-12T23:12:05.016Z",
     "editions": 2,
     "currentStart": "2026-12-09",
     "currentEnd": "2026-12-22",
@@ -3990,8 +4012,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12503",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12503",
-    "triedAt": "2026-12-11T23:23:48.097Z",
-    "readAt": "2026-12-11T23:23:48.097Z",
+    "triedAt": "2026-12-12T23:11:54.667Z",
+    "readAt": "2026-12-12T23:11:54.667Z",
     "editions": 2,
     "currentStart": "2026-12-09",
     "currentEnd": "2026-12-22",
@@ -4092,56 +4114,55 @@
     },
     "version": "official-read-1",
     "ai": {
-     "state": "ai",
+     "state": "free",
      "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-11T11:54:05.398Z",
+     "model": "free-rules-1",
+     "at": "2026-12-12T23:13:57.085Z",
      "input": {
       "lines": 56,
       "images": 0,
-      "mode": "sliced",
-      "kb": 0
+      "mode": "free"
      },
      "plans": [
       {
        "name": "5G (10GB/통화기본)",
        "fee": 12500,
-       "feeNote": "월 35,200원에서 월 12,500원, 혜택 적용 7개월 체감가 월 0원"
+       "feeNote": null
       },
       {
        "name": "LTE (4.5GB+/통화기본)",
        "fee": 13900,
-       "feeNote": "월 36,600원에서 월 13,900원, 혜택 적용 7개월 체감가 월 0원"
+       "feeNote": null
       },
       {
        "name": "LTE (6GB/통화기본)",
        "fee": 9500,
-       "feeNote": "월 35,000원에서 월 9,500원, 혜택 적용 7개월 체감가 월 0원"
+       "feeNote": null
       },
       {
        "name": "5G (10GB/200분)",
        "fee": 9900,
-       "feeNote": "월 30,800원에서 월 9,900원, 혜택 적용 7개월 체감가 월 0원"
+       "feeNote": null
       },
       {
        "name": "5G (5GB/통화기본)",
        "fee": 9900,
-       "feeNote": "월 27,700원에서 월 9,900원, 혜택 적용 7개월 체감가 월 0원"
+       "feeNote": null
       },
       {
        "name": "LTE (4GB/통화기본)",
        "fee": 7500,
-       "feeNote": "월 33,500원에서 월 7,500원, 혜택 적용 7개월 체감가 월 2,500원"
+       "feeNote": null
       },
       {
        "name": "LTE (1.5GB/통화기본)",
        "fee": 5900,
-       "feeNote": "월 23,000원에서 월 5,900원, 혜택 적용 7개월 체감가 월 900원"
+       "feeNote": null
       },
       {
        "name": "데이터차단 (0GB/통화기본)",
        "fee": 4900,
-       "feeNote": "월 13,000원에서 월 4,900원, 혜택 적용 7개월 체감가 월 0원"
+       "feeNote": null
       }
      ],
      "benefits": [
@@ -4152,13 +4173,26 @@
        "months": 7,
        "total": 105000,
        "plans": [
-        "5G (10GB/통화기본)",
+        "5G (10GB/통화기본)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "N페이 1.5만원 X 7개월",
+       "medium": "네이버페이",
+       "perMonth": 15000,
+       "months": 7,
+       "total": 105000,
+       "plans": [
         "LTE (4.5GB+/통화기본)"
        ],
        "friend": false,
        "condition": "none",
-       "when": "M+2개월부터 매월 20일경",
-       "note": "이벤트 코드(가성비) 입력 및 마케팅 수신 동의 필수"
+       "when": null,
+       "note": null
       },
       {
        "name": "N페이 1만원 X 7개월",
@@ -4167,14 +4201,40 @@
        "months": 7,
        "total": 70000,
        "plans": [
-        "LTE (6GB/통화기본)",
-        "5G (10GB/200분)",
+        "LTE (6GB/통화기본)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "N페이 1만원 X 7개월",
+       "medium": "네이버페이",
+       "perMonth": 10000,
+       "months": 7,
+       "total": 70000,
+       "plans": [
+        "5G (10GB/200분)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "N페이 1만원 X 7개월",
+       "medium": "네이버페이",
+       "perMonth": 10000,
+       "months": 7,
+       "total": 70000,
+       "plans": [
         "5G (5GB/통화기본)"
        ],
        "friend": false,
        "condition": "none",
-       "when": "M+2개월부터 매월 20일경",
-       "note": "이벤트 코드(가성비) 입력 및 마케팅 수신 동의 필수"
+       "when": null,
+       "note": null
       },
       {
        "name": "N페이 5천원 X 7개월",
@@ -4183,35 +4243,45 @@
        "months": 7,
        "total": 35000,
        "plans": [
-        "LTE (4GB/통화기본)",
-        "LTE (1.5GB/통화기본)",
+        "LTE (4GB/통화기본)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "N페이 5천원 X 7개월",
+       "medium": "네이버페이",
+       "perMonth": 5000,
+       "months": 7,
+       "total": 35000,
+       "plans": [
+        "LTE (1.5GB/통화기본)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "N페이 5천원 X 7개월",
+       "medium": "네이버페이",
+       "perMonth": 5000,
+       "months": 7,
+       "total": 35000,
+       "plans": [
         "데이터차단 (0GB/통화기본)"
        ],
        "friend": false,
        "condition": "none",
-       "when": "M+2개월부터 매월 20일경",
-       "note": "이벤트 코드(가성비) 입력 및 마케팅 수신 동의 필수"
-      },
-      {
-       "name": "매달 데이터 10GB 추가 (10GB X 24개월)",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": [
-        "5G (10GB/통화기본)",
-        "LTE (4.5GB+/통화기본)",
-        "LTE (6GB/통화기본)",
-        "5G (10GB/200분)",
-        "5G (5GB/통화기본)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": "개통 후 1시간 이내 지급",
-       "note": "가입 시 자동 적용, 24개월간 제공 (LTE 4GB/기본·1.5GB/기본, 데이터차단 제외)"
+       "when": null,
+       "note": null
       }
      ],
-     "notes": [],
+     "notes": [
+      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)"
+     ],
      "warnings": []
     }
    },
@@ -4273,8 +4343,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/10314",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/10314",
-    "triedAt": "2026-12-11T23:23:42.896Z",
-    "readAt": "2026-12-11T23:23:42.896Z",
+    "triedAt": "2026-12-12T23:11:49.485Z",
+    "readAt": "2026-12-12T23:11:49.485Z",
     "editions": 2,
     "currentStart": "2026-12-09",
     "currentEnd": "2026-12-22",
@@ -4384,130 +4454,126 @@
     },
     "version": "official-read-1",
     "ai": {
-     "state": "ai",
+     "state": "free",
      "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-11T11:53:05.922Z",
+     "model": "free-rules-1",
+     "at": "2026-12-12T23:13:57.082Z",
      "input": {
       "lines": 73,
       "images": 0,
-      "mode": "sliced",
-      "kb": 0
+      "mode": "free"
      },
      "plans": [
       {
        "name": "데이터플러스 (7GB+/통화기본)",
        "fee": 17500,
-       "feeNote": "월 41,400원에서 월 17,500원, 혜택 적용 7개월 체감가 월 0원"
+       "feeNote": null
       },
       {
        "name": "데이터플러스 (15GB+/통화기본)",
        "fee": 21900,
-       "feeNote": "월 50,000원에서 월 21,900원, 혜택 적용 7개월 체감가 월 1,900원"
+       "feeNote": null
       },
       {
        "name": "LTE (7GB+/통화기본)",
        "fee": 15900,
-       "feeNote": "월 39,800원에서 월 15,900원, 혜택 적용 7개월 체감가 월 0원"
+       "feeNote": null
       },
       {
        "name": "LTE (15GB+/통화기본)",
        "fee": 20900,
-       "feeNote": "월 48,400원에서 월 20,900원, 혜택 적용 7개월 체감가 월 0원"
+       "feeNote": null
       }
      ],
      "benefits": [
       {
-       "name": "이벤트 코드 입력시 N페이 14만원",
+       "name": "N페이 2만원 X 7개월",
        "medium": "네이버페이",
        "perMonth": 20000,
        "months": 7,
        "total": 140000,
        "plans": [
-        "데이터플러스 (7GB+/통화기본)",
-        "데이터플러스 (15GB+/통화기본)",
-        "LTE (7GB+/통화기본)",
-        "LTE (15GB+/통화기본)"
+        "데이터플러스 (7GB+/통화기본)"
        ],
        "friend": false,
        "condition": "none",
-       "when": "M+2개월부터 매월 20일경 지급",
-       "note": "이벤트 코드(무제한) 입력 + 마케팅 수신 동의 필수"
+       "when": null,
+       "note": null
       },
       {
-       "name": "추가데이터 10GB X 24개월",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
+       "name": "N페이 2만원 X 7개월",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 7,
+       "total": 140000,
        "plans": [
-        "데이터플러스 (7GB+/통화기본)",
         "데이터플러스 (15GB+/통화기본)"
        ],
        "friend": false,
        "condition": "none",
        "when": null,
-       "note": "기본 제공량 외 추가 데이터 10GB 매달 제공"
+       "note": null
       },
       {
-       "name": "매월 이마트24 5천원 쿠폰 혜택",
+       "name": "N페이 2만원 X 7개월",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 7,
+       "total": 140000,
+       "plans": [
+        "LTE (7GB+/통화기본)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "이마트24 5천원 X 24개월",
        "medium": "쿠폰",
        "perMonth": 5000,
        "months": 24,
        "total": 120000,
        "plans": [
-        "LTE (7GB+/통화기본)",
+        "LTE (7GB+/통화기본)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "N페이 2만원 X 7개월",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 7,
+       "total": 140000,
+       "plans": [
         "LTE (15GB+/통화기본)"
        ],
        "friend": false,
        "condition": "none",
-       "when": "요금제 가입 익월 1일~말일까지 이마트24 앱에서 다운로드 가능",
-       "note": "이마트24 2천원 금액권 + 1만원 이상 2천원 할인권 + 5천원 이상 1천원 할인권"
-      },
-      {
-       "name": "추천인 입력 또는 랜덤결합 데이터 5GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": [
-        "데이터플러스 (7GB+/통화기본)",
-        "LTE (7GB+/통화기본)"
-       ],
-       "friend": true,
-       "condition": "friend",
        "when": null,
-       "note": "추천인 입력 또는 랜덤결합 시 5GB X 24개월"
+       "note": null
       },
       {
-       "name": "추천인 입력 또는 랜덤결합 데이터 10GB",
-       "medium": "현물",
-       "perMonth": null,
+       "name": "이마트24 5천원 X 24개월",
+       "medium": "쿠폰",
+       "perMonth": 5000,
        "months": 24,
-       "total": null,
+       "total": 120000,
        "plans": [
-        "데이터플러스 (15GB+/통화기본)",
         "LTE (15GB+/통화기본)"
        ],
-       "friend": true,
-       "condition": "friend",
-       "when": null,
-       "note": "추천인 입력 또는 랜덤결합 시 10GB X 24개월"
-      },
-      {
-       "name": "쓰던 폰 추가보상 N페이 최대 5만원",
-       "medium": "네이버페이",
-       "perMonth": null,
-       "months": null,
-       "total": 50000,
-       "plans": "all",
        "friend": false,
-       "condition": "phone",
+       "condition": "none",
        "when": null,
-       "note": "중고폰 판매 시 기종별 최대 5만원 추가보상"
+       "note": null
       }
      ],
-     "notes": [],
+     "notes": [
+      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)"
+     ],
      "warnings": []
     }
    },
@@ -4569,8 +4635,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12641",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12641",
-    "triedAt": "2026-12-11T23:27:58.415Z",
-    "readAt": "2026-12-11T23:27:58.415Z",
+    "triedAt": "2026-12-12T23:13:50.764Z",
+    "readAt": "2026-12-12T23:13:50.764Z",
     "editions": 1,
     "currentStart": "2026-12-09",
     "currentEnd": "2026-12-31",
@@ -4769,8 +4835,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12735",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12735",
-    "triedAt": "2026-12-11T23:27:38.108Z",
-    "readAt": "2026-12-11T23:27:38.108Z",
+    "triedAt": "2026-12-12T23:13:38.409Z",
+    "readAt": "2026-12-12T23:13:38.409Z",
     "editions": 1,
     "currentStart": "2026-12-09",
     "currentEnd": "2026-12-31",
@@ -4969,8 +5035,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8012",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-11T23:27:03.748Z",
-    "readAt": "2026-12-11T23:27:03.748Z",
+    "triedAt": "2026-12-12T23:13:30.816Z",
+    "readAt": "2026-12-12T23:13:30.816Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -5500,18 +5566,774 @@
     },
     "version": "official-read-1",
     "ai": {
-     "state": "ai",
+     "state": "free",
      "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-11T12:01:42.061Z",
+     "model": "free-rules-1",
+     "at": "2026-12-12T23:13:57.062Z",
      "input": {
       "lines": 109,
-      "images": 10,
-      "mode": "sliced",
-      "kb": 1657
+      "images": 0,
+      "mode": "free"
      },
-     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-     "tries": 1
+     "plans": [
+      {
+       "name": "[셀프] LTE 유심 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (8GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (4GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (6GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (10GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (15GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (20GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (6GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (8GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (15GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (20GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (30GB/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (9GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (10GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (15GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (2GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (5GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (20GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (30GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (20GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (25GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (25GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (25GB/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (30GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (6GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (8GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (8GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "7 PICK (100GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "7 PICK (11GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "7 PICK (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "7 PICK (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "7 PICK (10GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "7 PICK (7GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (100GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (11GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (15GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (100GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (11GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (110GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (15GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (200GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (24GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (37GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (54GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (74GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (99GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "FLO 유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (100GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "롯데시네마 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 15GB+",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (100GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (10GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (7GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (10GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (7GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "롯데시네마 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (10GB+/통화맘껏),",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (1GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (1GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (1GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (1GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (2GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (4GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (6GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (2GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (10GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (1GB/500분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (3GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (3GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (5GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (6GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (7GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (1GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (3GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (5GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (2GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (3GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (4GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (5GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (6GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (8GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (2GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (4GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (6GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      }
+     ],
+     "benefits": [
+      {
+       "name": "신세계 상품권 12만원 (1만원 X 12개월)",
+       "medium": "상품권",
+       "perMonth": 10000,
+       "months": 12,
+       "total": 120000,
+       "plans": [
+        "[셀프] LTE 유심 (10GB/2000분)",
+        "[셀프] LTE 유심 (15GB/2000분)",
+        "[셀프] LTE 유심 (8GB/2000분)",
+        "10% 포인트 (10GB/2000분)",
+        "10% 포인트 (4GB/200분)",
+        "10% 포인트 (6GB/200분)",
+        "5G 안심 (10GB+/2000분)",
+        "5G 안심 (15GB+/2000분)",
+        "5G 안심 (20GB+/2000분)",
+        "5G 안심 (6GB+/2000분)",
+        "5G 안심 (8GB+/2000분)",
+        "5G 유심 (15GB/1000분)",
+        "5G 유심 (20GB/1000분)",
+        "5G 유심 (30GB/통화맘껏)",
+        "5G 유심 (9GB/1000분)",
+        "LTE 안심 (10GB+/1000분)",
+        "LTE 안심 (15GB+/1000분)",
+        "LTE 안심 (2GB+/1000분)",
+        "LTE 안심 (5GB+/1000분)",
+        "LTE 안심차단 (20GB/1000분)",
+        "LTE 안심차단 (30GB/1000분)",
+        "LTE 유심 (10GB/100분)",
+        "LTE 유심 (10GB/2000분)",
+        "LTE 유심 (10GB+/1000분)",
+        "LTE 유심 (15GB/100분)",
+        "LTE 유심 (15GB/2000분)",
+        "LTE 유심 (15GB/200분)",
+        "LTE 유심 (15GB/300분)",
+        "LTE 유심 (15GB+/1000분)",
+        "LTE 유심 (20GB+/1000분)",
+        "LTE 유심 (25GB/100분)",
+        "LTE 유심 (25GB/200분)",
+        "LTE 유심 (25GB/300분)",
+        "LTE 유심 (30GB+/통화맘껏)",
+        "LTE 유심 (6GB+/1000분)",
+        "LTE 유심 (8GB/2000분)",
+        "LTE 유심 (8GB+/1000분)",
+        "번개 유심 (10GB/2000분)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "네이버페이 포인트 20만원 (2만원 X 10개월)",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 10,
+       "total": 200000,
+       "plans": [
+        "7 PICK (100GB+)",
+        "7 PICK (11GB+)",
+        "7 PICK (15GB+/300분)",
+        "7 PICK (15GB+/100분)",
+        "7 PICK (10GB+)",
+        "7 PICK (7GB+)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "신세계 상품권 20만원 (2만원 X 10개월)",
+       "medium": "상품권",
+       "perMonth": 20000,
+       "months": 10,
+       "total": 200000,
+       "plans": [
+        "[Online] CMLink (100GB+)",
+        "[Online] CMLink (11GB+)",
+        "[Online] CMLink (15GB+)",
+        "[셀프] LTE 유심 (100GB+)",
+        "[셀프] LTE 유심 (11GB+)",
+        "[셀프] LTE 유심 (15GB+/100분)",
+        "[셀프] LTE 유심 (15GB+/300분)",
+        "10% 포인트 (11GB+/통화맘껏)",
+        "10% 포인트 (15GB+/100분)",
+        "5G 유심 (110GB+/통화맘껏)",
+        "5G 유심 (15GB+/통화맘껏)",
+        "5G 유심 (200GB+/통화맘껏)",
+        "5G 유심 (24GB+/통화맘껏)",
+        "5G 유심 (37GB+/통화맘껏)",
+        "5G 유심 (54GB+/통화맘껏)",
+        "5G 유심 (74GB+/통화맘껏)",
+        "5G 유심 (99GB+/통화맘껏)",
+        "FLO 유심 (11GB+/통화맘껏)",
+        "LTE 유심 (100GB+/통화맘껏)",
+        "LTE 유심 (11GB+/통화맘껏)",
+        "LTE 유심 (15GB+/100분)",
+        "LTE 유심 (15GB+/300분)",
+        "롯데시네마 (11GB+/통화맘껏)",
+        "번개 유심 15GB+",
+        "번개유심 (11GB+/통화맘껏)",
+        "폰케어팩 (100GB+/통화맘껏)",
+        "폰케어팩 (11GB+/통화맘껏)",
+        "[Online] CMLink (10GB+)",
+        "[Online] CMLink (7GB+)",
+        "[셀프] LTE 유심 (10GB+)",
+        "[셀프] LTE 유심 (7GB+)",
+        "10% 포인트 (10GB+/통화맘껏)",
+        "10% 포인트 (7GB+/통화맘껏)",
+        "LTE 유심 (10GB+/통화맘껏)",
+        "LTE 유심 (7GB+/통화맘껏)",
+        "롯데시네마 (7GB+/통화맘껏)",
+        "번개 유심 (10GB+/통화맘껏)",
+        "번개 유심 (7GB+/통화맘껏)",
+        "폰케어팩 (10GB+/통화맘껏),",
+        "폰케어팩 (7GB+/통화맘껏)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "신세계 상품권 12만원 (1만원 X 12개월)",
+       "medium": "상품권",
+       "perMonth": 10000,
+       "months": 12,
+       "total": 120000,
+       "plans": [
+        "[Online] CMLink (1GB+)",
+        "[셀프] LTE 유심 (1GB+)",
+        "10% 포인트 (3GB+/200분)",
+        "LTE 유심 (1GB+/통화맘껏)",
+        "LTE 유심 (3GB+/200분)",
+        "번개 유심 (1GB+/통화맘껏)",
+        "번개 유심 (3GB+/200분)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "신세계 상품권 10만원 (1만원 X 10개월)",
+       "medium": "상품권",
+       "perMonth": 10000,
+       "months": 10,
+       "total": 100000,
+       "plans": [
+        "[셀프] LTE 유심 (2GB/2000분)",
+        "[셀프] LTE 유심 (4GB/2000분)",
+        "[셀프] LTE 유심 (6GB/2000분)",
+        "10% 포인트 (2GB/200분)",
+        "5G 유심 (10GB/200분)",
+        "5G 유심 (1GB/500분)",
+        "5G 유심 (3GB/1000분)",
+        "5G 유심 (3GB/200분)",
+        "5G 유심 (5GB/1000분)",
+        "5G 유심 (6GB/200분)",
+        "5G 유심 (7GB/1000분)",
+        "LTE 안심차단 (1GB/1000분)",
+        "LTE 안심차단 (3GB/1000분)",
+        "LTE 안심차단 (5GB/1000분)",
+        "LTE 유심 (2GB/2000분)",
+        "LTE 유심 (3GB/200분)",
+        "LTE 유심 (4GB/2000분)",
+        "LTE 유심 (5GB/100분)",
+        "LTE 유심 (6GB/2000분)",
+        "LTE 유심 (8GB/100분)",
+        "번개 유심 (2GB/2000분)",
+        "번개 유심 (4GB/2000분)",
+        "번개 유심 (6GB/2000분)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      }
+     ],
+     "notes": [
+      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)"
+     ],
+     "warnings": [
+      "'[12월 1차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
+     ]
     }
    },
    "readLines": [
@@ -5885,62 +6707,16 @@
     },
     "version": "official-read-1",
     "ai": {
-     "state": "ai",
+     "state": "free",
      "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-12T11:29:09.250Z",
+     "model": "free-rules-1",
+     "at": "2026-12-12T23:13:57.063Z",
      "input": {
       "lines": 49,
-      "images": 9,
-      "mode": "sliced",
-      "kb": 1228
+      "images": 0,
+      "mode": "free"
      },
      "plans": [
-      {
-       "name": "[셀프] LTE 유심 (7GB+)",
-       "fee": 16900,
-       "feeNote": "16,900원 / 월 체감 0원"
-      },
-      {
-       "name": "[셀프] LTE 유심 (10GB+)",
-       "fee": 18900,
-       "feeNote": "18,900원 / 월 체감 0원"
-      },
-      {
-       "name": "[셀프] LTE 유심 (1GB+)",
-       "fee": 9920,
-       "feeNote": "9,920원 / 월 체감 0원"
-      },
-      {
-       "name": "[셀프] LTE 유심 (11GB+)",
-       "fee": 33000,
-       "feeNote": "33,000원 / 월 체감 13,000원"
-      },
-      {
-       "name": "[셀프] LTE 유심 (100GB+)",
-       "fee": 40900,
-       "feeNote": "40,900원 / 월 체감 20,900원"
-      },
-      {
-       "name": "5G 유심 (110GB+/통화맘껏)",
-       "fee": 41500,
-       "feeNote": "45,100원 → 41,500원 / 월 체감 21,500원"
-      },
-      {
-       "name": "5G 유심 (200GB+/통화맘껏)",
-       "fee": 47700,
-       "feeNote": "49,500원 → 47,700원 / 월 체감 27,700원"
-      },
-      {
-       "name": "롯데시네마 (11GB+/통화맘껏)",
-       "fee": 37600,
-       "feeNote": "37,600원 / 월 체감 17,600원"
-      },
-      {
-       "name": "FLO 유심 (11GB+/통화맘껏)",
-       "fee": 39300,
-       "feeNote": "39,300원 / 월 체감 19,300원"
-      },
       {
        "name": "[Online] CMLink (100GB+)",
        "fee": null,
@@ -5955,6 +6731,16 @@
        "name": "[Online] CMLink (15GB+)",
        "fee": null,
        "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (100GB+)",
+       "fee": 40900,
+       "feeNote": "40,900원 / 월 체감 20,900원"
+      },
+      {
+       "name": "[셀프] LTE 유심 (11GB+)",
+       "fee": 33000,
+       "feeNote": "33,000원 / 월 체감 13,000원"
       },
       {
        "name": "[셀프] LTE 유심 (15GB+/100분)",
@@ -5977,9 +6763,19 @@
        "feeNote": null
       },
       {
+       "name": "5G 유심 (110GB+/통화맘껏)",
+       "fee": 41500,
+       "feeNote": "45,100원 → 41,500원 / 월 체감 21,500원"
+      },
+      {
        "name": "5G 유심 (15GB+/통화맘껏)",
        "fee": null,
        "feeNote": null
+      },
+      {
+       "name": "5G 유심 (200GB+/통화맘껏)",
+       "fee": 47700,
+       "feeNote": "49,500원 → 47,700원 / 월 체감 27,700원"
       },
       {
        "name": "5G 유심 (24GB+/통화맘껏)",
@@ -5993,6 +6789,166 @@
       },
       {
        "name": "5G 유심 (54GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (74GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (99GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "FLO 유심 (11GB+/통화맘껏)",
+       "fee": 39300,
+       "feeNote": "39,300원 / 월 체감 19,300원"
+      },
+      {
+       "name": "LTE 유심 (100GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "롯데시네마 (11GB+/통화맘껏)",
+       "fee": 37600,
+       "feeNote": "37,600원 / 월 체감 17,600원"
+      },
+      {
+       "name": "번개 유심 15GB+",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (100GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (10GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (7GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (10GB+)",
+       "fee": 18900,
+       "feeNote": "18,900원 / 월 체감 0원"
+      },
+      {
+       "name": "[셀프] LTE 유심 (7GB+)",
+       "fee": 16900,
+       "feeNote": "16,900원 / 월 체감 0원"
+      },
+      {
+       "name": "10% 포인트 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "롯데시네마 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (10GB+/통화맘껏),",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (1GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (1GB+)",
+       "fee": 9920,
+       "feeNote": "9,920원 / 월 체감 0원"
+      },
+      {
+       "name": "10% 포인트 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (1GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (1GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (3GB+/200분)",
        "fee": null,
        "feeNote": null
       }
@@ -6024,12 +6980,32 @@
         "5G 유심 (99GB+/통화맘껏)",
         "FLO 유심 (11GB+/통화맘껏)",
         "LTE 유심 (100GB+/통화맘껏)",
-        "LTE 유심 (11GB+/통화맘껏)"
+        "LTE 유심 (11GB+/통화맘껏)",
+        "LTE 유심 (15GB+/100분)",
+        "LTE 유심 (15GB+/300분)",
+        "롯데시네마 (11GB+/통화맘껏)",
+        "번개 유심 15GB+",
+        "번개유심 (11GB+/통화맘껏)",
+        "폰케어팩 (100GB+/통화맘껏)",
+        "폰케어팩 (11GB+/통화맘껏)",
+        "[Online] CMLink (10GB+)",
+        "[Online] CMLink (7GB+)",
+        "[셀프] LTE 유심 (10GB+)",
+        "[셀프] LTE 유심 (7GB+)",
+        "10% 포인트 (10GB+/통화맘껏)",
+        "10% 포인트 (7GB+/통화맘껏)",
+        "LTE 유심 (10GB+/통화맘껏)",
+        "LTE 유심 (7GB+/통화맘껏)",
+        "롯데시네마 (7GB+/통화맘껏)",
+        "번개 유심 (10GB+/통화맘껏)",
+        "번개 유심 (7GB+/통화맘껏)",
+        "폰케어팩 (10GB+/통화맘껏),",
+        "폰케어팩 (7GB+/통화맘껏)"
        ],
        "friend": false,
        "condition": "none",
-       "when": "2027년 1월부터 매월 셋째주 중 발송",
-       "note": "가입신청서 '코드이벤트'에 [무제한찬스] 입력 및 개통, 필수 동의 항목 동의, 개통일 기준 M+2회차부터 음성 15분 또는 데이터 100MB 이상 사용 조건 등"
+       "when": null,
+       "note": null
       },
       {
        "name": "신세계 상품권 12만원 (1만원 X 12개월)",
@@ -6048,12 +7024,13 @@
        ],
        "friend": false,
        "condition": "none",
-       "when": "2027년 1월부터 매월 셋째주 중 발송",
-       "note": "가입신청서 '코드이벤트'에 [무제한찬스] 입력 및 개통, 필수 동의 항목 동의, 개통일 기준 M+2회차부터 음성 15분 또는 데이터 100MB 이상 사용 조건 등"
+       "when": null,
+       "note": null
       }
      ],
      "notes": [
-      "이미지에 카드 형태로 노출된 요금제 외 본문 텍스트에 나열된 대상 요금제는 기본 월 요금 표기가 없어 fee를 null로 처리함."
+      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
+      "월 요금 9개는 같은 입력의 Gemini 판독(gemini-3.8-flash)에서 가져옴(이미지 카드)"
      ],
      "warnings": []
     }
@@ -6112,8 +7089,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b43b68ea363ee2132e6d00402b481c48",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b43b68ea363ee2132e6d00402b481c48",
-    "triedAt": "2026-12-11T23:22:58.799Z",
-    "readAt": "2026-12-11T23:22:58.799Z",
+    "triedAt": "2026-12-12T23:11:24.316Z",
+    "readAt": "2026-12-12T23:11:24.316Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -6253,88 +7230,70 @@
     },
     "version": "official-read-1",
     "ai": {
-     "state": "ai",
+     "state": "free",
      "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-06T23:01:22.261Z",
+     "model": "free-rules-1",
+     "at": "2026-12-12T23:13:57.076Z",
      "input": {
       "lines": 60,
-      "images": 10,
-      "mode": "sliced"
+      "images": 0,
+      "mode": "free"
      },
      "plans": [
       {
-       "name": "7 PICK (7GB+)",
-       "fee": 19100,
-       "feeNote": "19,100원 월 체감 0원"
-      },
-      {
-       "name": "7 PICK (10GB+)",
-       "fee": 21100,
-       "feeNote": "21,100원 월 체감 1,100원"
-      },
-      {
-       "name": "7 PICK (15GB+/100분)",
-       "fee": 26400,
-       "feeNote": "26,400원 월 체감 6,400원"
-      },
-      {
-       "name": "7 PICK (15GB+/300분)",
-       "fee": 29700,
-       "feeNote": "29,700원 월 체감 9,700원"
+       "name": "7 PICK (100GB+)",
+       "fee": null,
+       "feeNote": null
       },
       {
        "name": "7 PICK (11GB+)",
-       "fee": 35200,
-       "feeNote": "35,200원 월 체감 15,200원"
+       "fee": null,
+       "feeNote": null
       },
       {
-       "name": "7 PICK (100GB+)",
-       "fee": 43100,
-       "feeNote": "43,100원 월 체감 23,100원"
+       "name": "7 PICK (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "7 PICK (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "7 PICK (10GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "7 PICK (7GB+)",
+       "fee": null,
+       "feeNote": null
       }
      ],
      "benefits": [
       {
-       "name": "네이버페이 포인트 20만원",
+       "name": "네이버페이 포인트 20만원 (2만원 X 10개월)",
        "medium": "네이버페이",
        "perMonth": 20000,
        "months": 10,
        "total": 200000,
-       "plans": "all",
+       "plans": [
+        "7 PICK (100GB+)",
+        "7 PICK (11GB+)",
+        "7 PICK (15GB+/300분)",
+        "7 PICK (15GB+/100분)",
+        "7 PICK (10GB+)",
+        "7 PICK (7GB+)"
+       ],
        "friend": false,
        "condition": "none",
-       "when": "2027년 1월부터 매월 셋째주 중 발송",
-       "note": "가입신청서 '코드이벤트'에 [세븐픽플러스] 작성 및 마케팅 수신 동의 필수. 개통일 기준 M+2회차부터 음성 15분 또는 데이터 100MB 이상 사용 조건"
-      },
-      {
-       "name": "GS25 2천원",
-       "medium": "쿠폰",
-       "perMonth": null,
-       "months": null,
-       "total": 2000,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
        "when": null,
-       "note": "구매후기 작성 시 증정"
-      },
-      {
-       "name": "추가데이터 매월 최대 20GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "모두의결합 신청 시 제공"
+       "note": null
       }
      ],
      "notes": [
-      "공식 안내문의 요금제명(예: 7 PICK (7GB+))과 이미지 내 카드 요금제명(예: 7 PICK (7GB+/통화맘껏)) 표기가 일부 다름",
-      "이미지 5번째 7 PICK (100GB+/통화맘껏)의 월 체감 요금 글자 하단이 일부 잘려 있음"
+      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)"
      ],
      "warnings": []
     }
@@ -6397,8 +7356,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=f3a26d507e944caa5d8d21e3a8da3cbf",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=f3a26d507e944caa5d8d21e3a8da3cbf",
-    "triedAt": "2026-12-11T23:23:15.674Z",
-    "readAt": "2026-12-11T23:23:15.674Z",
+    "triedAt": "2026-12-12T23:11:41.174Z",
+    "readAt": "2026-12-12T23:11:41.174Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -6538,17 +7497,331 @@
     },
     "version": "official-read-1",
     "ai": {
-     "state": "ai",
+     "state": "free",
      "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-07T11:29:00.116Z",
+     "model": "free-rules-1",
+     "at": "2026-12-12T23:13:57.079Z",
      "input": {
       "lines": 66,
-      "images": 10,
-      "mode": "sliced"
+      "images": 0,
+      "mode": "free"
      },
-     "error": "시간 초과(180초) — 구글이 이미지를 받는 데 오래 걸림",
-     "tries": 1
+     "plans": [
+      {
+       "name": "[Online] CMLink (100GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (11GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (15GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (100GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (11GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (110GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (15GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (200GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (24GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (37GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (54GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (74GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (99GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "FLO 유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (100GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "롯데시네마 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 15GB+",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (100GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (10GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (7GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (10GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (7GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "롯데시네마 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (10GB+/통화맘껏),",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (1GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (1GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (1GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (1GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      }
+     ],
+     "benefits": [
+      {
+       "name": "신세계 상품권 20만원 (2만원 X 10개월)",
+       "medium": "상품권",
+       "perMonth": 20000,
+       "months": 10,
+       "total": 200000,
+       "plans": [
+        "[Online] CMLink (100GB+)",
+        "[Online] CMLink (11GB+)",
+        "[Online] CMLink (15GB+)",
+        "[셀프] LTE 유심 (100GB+)",
+        "[셀프] LTE 유심 (11GB+)",
+        "[셀프] LTE 유심 (15GB+/100분)",
+        "[셀프] LTE 유심 (15GB+/300분)",
+        "10% 포인트 (11GB+/통화맘껏)",
+        "10% 포인트 (15GB+/100분)",
+        "5G 유심 (110GB+/통화맘껏)",
+        "5G 유심 (15GB+/통화맘껏)",
+        "5G 유심 (200GB+/통화맘껏)",
+        "5G 유심 (24GB+/통화맘껏)",
+        "5G 유심 (37GB+/통화맘껏)",
+        "5G 유심 (54GB+/통화맘껏)",
+        "5G 유심 (74GB+/통화맘껏)",
+        "5G 유심 (99GB+/통화맘껏)",
+        "FLO 유심 (11GB+/통화맘껏)",
+        "LTE 유심 (100GB+/통화맘껏)",
+        "LTE 유심 (11GB+/통화맘껏)",
+        "LTE 유심 (15GB+/100분)",
+        "LTE 유심 (15GB+/300분)",
+        "롯데시네마 (11GB+/통화맘껏)",
+        "번개 유심 15GB+",
+        "번개유심 (11GB+/통화맘껏)",
+        "폰케어팩 (100GB+/통화맘껏)",
+        "폰케어팩 (11GB+/통화맘껏)",
+        "[Online] CMLink (10GB+)",
+        "[Online] CMLink (7GB+)",
+        "[셀프] LTE 유심 (10GB+)",
+        "[셀프] LTE 유심 (7GB+)",
+        "10% 포인트 (10GB+/통화맘껏)",
+        "10% 포인트 (7GB+/통화맘껏)",
+        "LTE 유심 (10GB+/통화맘껏)",
+        "LTE 유심 (7GB+/통화맘껏)",
+        "롯데시네마 (7GB+/통화맘껏)",
+        "번개 유심 (10GB+/통화맘껏)",
+        "번개 유심 (7GB+/통화맘껏)",
+        "폰케어팩 (10GB+/통화맘껏),",
+        "폰케어팩 (7GB+/통화맘껏)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "신세계 상품권 12만원 (1만원 X 12개월)",
+       "medium": "상품권",
+       "perMonth": 10000,
+       "months": 12,
+       "total": 120000,
+       "plans": [
+        "[Online] CMLink (1GB+)",
+        "[셀프] LTE 유심 (1GB+)",
+        "10% 포인트 (3GB+/200분)",
+        "LTE 유심 (1GB+/통화맘껏)",
+        "LTE 유심 (3GB+/200분)",
+        "번개 유심 (1GB+/통화맘껏)",
+        "번개 유심 (3GB+/200분)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      }
+     ],
+     "notes": [
+      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)"
+     ],
+     "warnings": []
     }
    },
    "readLines": [
@@ -6756,18 +8029,417 @@
     },
     "version": "official-read-1",
     "ai": {
-     "state": "ai",
+     "state": "free",
      "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-11T11:58:12.061Z",
+     "model": "free-rules-1",
+     "at": "2026-12-12T23:13:57.056Z",
      "input": {
       "lines": 60,
-      "images": 10,
-      "mode": "sliced",
-      "kb": 1177
+      "images": 0,
+      "mode": "free"
      },
-     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-     "tries": 1
+     "plans": [
+      {
+       "name": "[셀프] LTE 유심 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (8GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (4GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (6GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (10GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (15GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (20GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (6GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (8GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (15GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (20GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (30GB/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (9GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (10GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (15GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (2GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (5GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (20GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (30GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (20GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (25GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (25GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (25GB/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (30GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (6GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (8GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (8GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (2GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (4GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (6GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (2GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (10GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (1GB/500분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (3GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (3GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (5GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (6GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (7GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (1GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (3GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (5GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (2GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (3GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (4GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (5GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (6GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (8GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (2GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (4GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (6GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      }
+     ],
+     "benefits": [
+      {
+       "name": "신세계 상품권 12만원 (1만원 X 12개월)",
+       "medium": "상품권",
+       "perMonth": 10000,
+       "months": 12,
+       "total": 120000,
+       "plans": [
+        "[셀프] LTE 유심 (10GB/2000분)",
+        "[셀프] LTE 유심 (15GB/2000분)",
+        "[셀프] LTE 유심 (8GB/2000분)",
+        "10% 포인트 (10GB/2000분)",
+        "10% 포인트 (4GB/200분)",
+        "10% 포인트 (6GB/200분)",
+        "5G 안심 (10GB+/2000분)",
+        "5G 안심 (15GB+/2000분)",
+        "5G 안심 (20GB+/2000분)",
+        "5G 안심 (6GB+/2000분)",
+        "5G 안심 (8GB+/2000분)",
+        "5G 유심 (15GB/1000분)",
+        "5G 유심 (20GB/1000분)",
+        "5G 유심 (30GB/통화맘껏)",
+        "5G 유심 (9GB/1000분)",
+        "LTE 안심 (10GB+/1000분)",
+        "LTE 안심 (15GB+/1000분)",
+        "LTE 안심 (2GB+/1000분)",
+        "LTE 안심 (5GB+/1000분)",
+        "LTE 안심차단 (20GB/1000분)",
+        "LTE 안심차단 (30GB/1000분)",
+        "LTE 유심 (10GB/100분)",
+        "LTE 유심 (10GB/2000분)",
+        "LTE 유심 (10GB+/1000분)",
+        "LTE 유심 (15GB/100분)",
+        "LTE 유심 (15GB/2000분)",
+        "LTE 유심 (15GB/200분)",
+        "LTE 유심 (15GB/300분)",
+        "LTE 유심 (15GB+/1000분)",
+        "LTE 유심 (20GB+/1000분)",
+        "LTE 유심 (25GB/100분)",
+        "LTE 유심 (25GB/200분)",
+        "LTE 유심 (25GB/300분)",
+        "LTE 유심 (30GB+/통화맘껏)",
+        "LTE 유심 (6GB+/1000분)",
+        "LTE 유심 (8GB/2000분)",
+        "LTE 유심 (8GB+/1000분)",
+        "번개 유심 (10GB/2000분)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "신세계 상품권 10만원 (1만원 X 10개월)",
+       "medium": "상품권",
+       "perMonth": 10000,
+       "months": 10,
+       "total": 100000,
+       "plans": [
+        "[셀프] LTE 유심 (2GB/2000분)",
+        "[셀프] LTE 유심 (4GB/2000분)",
+        "[셀프] LTE 유심 (6GB/2000분)",
+        "10% 포인트 (2GB/200분)",
+        "5G 유심 (10GB/200분)",
+        "5G 유심 (1GB/500분)",
+        "5G 유심 (3GB/1000분)",
+        "5G 유심 (3GB/200분)",
+        "5G 유심 (5GB/1000분)",
+        "5G 유심 (6GB/200분)",
+        "5G 유심 (7GB/1000분)",
+        "LTE 안심차단 (1GB/1000분)",
+        "LTE 안심차단 (3GB/1000분)",
+        "LTE 안심차단 (5GB/1000분)",
+        "LTE 유심 (2GB/2000분)",
+        "LTE 유심 (3GB/200분)",
+        "LTE 유심 (4GB/2000분)",
+        "LTE 유심 (5GB/100분)",
+        "LTE 유심 (6GB/2000분)",
+        "LTE 유심 (8GB/100분)",
+        "번개 유심 (2GB/2000분)",
+        "번개 유심 (4GB/2000분)",
+        "번개 유심 (6GB/2000분)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      }
+     ],
+     "notes": [
+      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)"
+     ],
+     "warnings": [
+      "'[12월 1차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
+     ]
     }
    },
    "readLines": [
@@ -6978,18 +8650,417 @@
     },
     "version": "official-read-1",
     "ai": {
-     "state": "ai",
+     "state": "free",
      "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-12T11:29:53.846Z",
+     "model": "free-rules-1",
+     "at": "2026-12-12T23:13:57.064Z",
      "input": {
       "lines": 73,
-      "images": 7,
-      "mode": "sliced",
-      "kb": 823
+      "images": 0,
+      "mode": "free"
      },
-     "error": "판독 답 JSON이 깨짐(다시 읽어 주세요)",
-     "tries": 1
+     "plans": [
+      {
+       "name": "[셀프] LTE 유심 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (8GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (4GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (6GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (10GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (15GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (20GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (6GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (8GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (15GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (20GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (30GB/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (9GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (10GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (15GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (2GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (5GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (20GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (30GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (20GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (25GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (25GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (25GB/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (30GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (6GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (8GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (8GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (2GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (4GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (6GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (2GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (10GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (1GB/500분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (3GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (3GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (5GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (6GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (7GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (1GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (3GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (5GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (2GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (3GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (4GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (5GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (6GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (8GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (2GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (4GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (6GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      }
+     ],
+     "benefits": [
+      {
+       "name": "신세계 상품권 12만원 (1만원 X 12개월)",
+       "medium": "상품권",
+       "perMonth": 10000,
+       "months": 12,
+       "total": 120000,
+       "plans": [
+        "[셀프] LTE 유심 (10GB/2000분)",
+        "[셀프] LTE 유심 (15GB/2000분)",
+        "[셀프] LTE 유심 (8GB/2000분)",
+        "10% 포인트 (10GB/2000분)",
+        "10% 포인트 (4GB/200분)",
+        "10% 포인트 (6GB/200분)",
+        "5G 안심 (10GB+/2000분)",
+        "5G 안심 (15GB+/2000분)",
+        "5G 안심 (20GB+/2000분)",
+        "5G 안심 (6GB+/2000분)",
+        "5G 안심 (8GB+/2000분)",
+        "5G 유심 (15GB/1000분)",
+        "5G 유심 (20GB/1000분)",
+        "5G 유심 (30GB/통화맘껏)",
+        "5G 유심 (9GB/1000분)",
+        "LTE 안심 (10GB+/1000분)",
+        "LTE 안심 (15GB+/1000분)",
+        "LTE 안심 (2GB+/1000분)",
+        "LTE 안심 (5GB+/1000분)",
+        "LTE 안심차단 (20GB/1000분)",
+        "LTE 안심차단 (30GB/1000분)",
+        "LTE 유심 (10GB/100분)",
+        "LTE 유심 (10GB/2000분)",
+        "LTE 유심 (10GB+/1000분)",
+        "LTE 유심 (15GB/100분)",
+        "LTE 유심 (15GB/2000분)",
+        "LTE 유심 (15GB/200분)",
+        "LTE 유심 (15GB/300분)",
+        "LTE 유심 (15GB+/1000분)",
+        "LTE 유심 (20GB+/1000분)",
+        "LTE 유심 (25GB/100분)",
+        "LTE 유심 (25GB/200분)",
+        "LTE 유심 (25GB/300분)",
+        "LTE 유심 (30GB+/통화맘껏)",
+        "LTE 유심 (6GB+/1000분)",
+        "LTE 유심 (8GB/2000분)",
+        "LTE 유심 (8GB+/1000분)",
+        "번개 유심 (10GB/2000분)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "신세계 상품권 10만원 (1만원 X 10개월)",
+       "medium": "상품권",
+       "perMonth": 10000,
+       "months": 10,
+       "total": 100000,
+       "plans": [
+        "[셀프] LTE 유심 (2GB/2000분)",
+        "[셀프] LTE 유심 (4GB/2000분)",
+        "[셀프] LTE 유심 (6GB/2000분)",
+        "10% 포인트 (2GB/200분)",
+        "5G 유심 (10GB/200분)",
+        "5G 유심 (1GB/500분)",
+        "5G 유심 (3GB/1000분)",
+        "5G 유심 (3GB/200분)",
+        "5G 유심 (5GB/1000분)",
+        "5G 유심 (6GB/200분)",
+        "5G 유심 (7GB/1000분)",
+        "LTE 안심차단 (1GB/1000분)",
+        "LTE 안심차단 (3GB/1000분)",
+        "LTE 안심차단 (5GB/1000분)",
+        "LTE 유심 (2GB/2000분)",
+        "LTE 유심 (3GB/200분)",
+        "LTE 유심 (4GB/2000분)",
+        "LTE 유심 (5GB/100분)",
+        "LTE 유심 (6GB/2000분)",
+        "LTE 유심 (8GB/100분)",
+        "번개 유심 (2GB/2000분)",
+        "번개 유심 (4GB/2000분)",
+        "번개 유심 (6GB/2000분)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      }
+     ],
+     "notes": [
+      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)"
+     ],
+     "warnings": [
+      "'[12월 1차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
+     ]
     }
    },
    "readLines": [
@@ -7050,8 +9121,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=e0e499cc8b86355378cba3d9f2b2ddf5",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=e0e499cc8b86355378cba3d9f2b2ddf5",
-    "triedAt": "2026-12-11T23:23:08.912Z",
-    "readAt": "2026-12-11T23:23:08.912Z",
+    "triedAt": "2026-12-12T23:11:34.436Z",
+    "readAt": "2026-12-12T23:11:34.436Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -7177,14 +9248,38 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-07T11:28:14.997Z",
+     "at": "2026-12-12T23:15:13.294Z",
      "input": {
       "lines": 42,
-      "images": 9,
-      "mode": "sliced"
+      "images": 4,
+      "mode": "sliced",
+      "kb": 501
      },
-     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-     "tries": 1
+     "plans": [
+      {
+       "name": "[셀프] LTE 유심 (10GB+)",
+       "fee": 18900,
+       "feeNote": "월 예상 납부금액 18,900원(부가세포함)"
+      }
+     ],
+     "benefits": [
+      {
+       "name": "일반유심 무상 제공 및 무료 배송",
+       "medium": "현물",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "NFC 유심 제외, 셀프개통 접수만 가능"
+      }
+     ],
+     "notes": [
+      "이벤트 예시 화면에 [셀프] LTE 유심 (10GB+) 외 다른 요금제 목록은 구체적으로 노출되지 않음"
+     ],
+     "warnings": []
     }
    },
    "readLines": [
@@ -7591,14 +9686,56 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-07T11:32:37.977Z",
+     "at": "2026-12-12T23:15:45.527Z",
      "input": {
       "lines": 46,
-      "images": 9,
-      "mode": "sliced"
+      "images": 4,
+      "mode": "sliced",
+      "kb": 717
      },
-     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-     "tries": 1
+     "plans": [],
+     "benefits": [
+      {
+       "name": "네이버 페이 상품권 3천원",
+       "medium": "네이버페이",
+       "perMonth": 3000,
+       "months": 1,
+       "total": 3000,
+       "plans": "all",
+       "friend": false,
+       "condition": "other",
+       "when": "2027년 1월 셋째주 중 발송",
+       "note": "이마트24에서 구매한 간편유심으로 12/1~12/15 기간 내 개통 완료 및 필수 항목 동의 시"
+      },
+      {
+       "name": "간편당일배송 배송비 무료",
+       "medium": "기타",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "other",
+       "when": null,
+       "note": "12/1~12/15 기간 내 간편당일배송으로 일반유심 구매 시(4,000원 -> 0원 무료배송)"
+      },
+      {
+       "name": "간편퀵배송 배송비 2,000원",
+       "medium": "기타",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "other",
+       "when": null,
+       "note": "12/1~12/15 기간 내 간편퀵배송으로 일반유심 구매 시(6,600원 -> 2,000원)"
+      }
+     ],
+     "notes": [
+      "이미지 및 안내문에 구체적인 개별 요금제 명칭 및 요금 정보가 기재되어 있지 않음"
+     ],
+     "warnings": []
     }
    },
    "readLines": [
@@ -7652,8 +9789,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b0a5ffa8438f0fa0506a9994350063db",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b0a5ffa8438f0fa0506a9994350063db",
-    "triedAt": "2026-12-11T23:22:57.524Z",
-    "readAt": "2026-12-11T23:22:57.524Z",
+    "triedAt": "2026-12-12T23:11:23.038Z",
+    "readAt": "2026-12-12T23:11:23.038Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -8140,18 +10277,774 @@
     },
     "version": "official-read-1",
     "ai": {
-     "state": "ai",
+     "state": "free",
      "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-11T11:57:08.787Z",
+     "model": "free-rules-1",
+     "at": "2026-12-12T23:13:57.055Z",
      "input": {
       "lines": 75,
-      "images": 3,
-      "mode": "sliced",
-      "kb": 662
+      "images": 0,
+      "mode": "free"
      },
-     "error": "판독 답 JSON이 깨짐(다시 읽어 주세요)",
-     "tries": 1
+     "plans": [
+      {
+       "name": "[셀프] LTE 유심 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (8GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (4GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (6GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (10GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (15GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (20GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (6GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (8GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (15GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (20GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (30GB/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (9GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (10GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (15GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (2GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (5GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (20GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (30GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (20GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (25GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (25GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (25GB/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (30GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (6GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (8GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (8GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "7 PICK (100GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "7 PICK (11GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "7 PICK (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "7 PICK (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "7 PICK (10GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "7 PICK (7GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (100GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (11GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (15GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (100GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (11GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (110GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (15GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (200GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (24GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (37GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (54GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (74GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (99GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "FLO 유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (100GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "롯데시네마 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 15GB+",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (100GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (10GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (7GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (10GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (7GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "롯데시네마 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (10GB+/통화맘껏),",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (1GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (1GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (1GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (1GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (2GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (4GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (6GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (2GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (10GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (1GB/500분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (3GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (3GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (5GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (6GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (7GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (1GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (3GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (5GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (2GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (3GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (4GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (5GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (6GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (8GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (2GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (4GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (6GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      }
+     ],
+     "benefits": [
+      {
+       "name": "신세계 상품권 12만원 (1만원 X 12개월)",
+       "medium": "상품권",
+       "perMonth": 10000,
+       "months": 12,
+       "total": 120000,
+       "plans": [
+        "[셀프] LTE 유심 (10GB/2000분)",
+        "[셀프] LTE 유심 (15GB/2000분)",
+        "[셀프] LTE 유심 (8GB/2000분)",
+        "10% 포인트 (10GB/2000분)",
+        "10% 포인트 (4GB/200분)",
+        "10% 포인트 (6GB/200분)",
+        "5G 안심 (10GB+/2000분)",
+        "5G 안심 (15GB+/2000분)",
+        "5G 안심 (20GB+/2000분)",
+        "5G 안심 (6GB+/2000분)",
+        "5G 안심 (8GB+/2000분)",
+        "5G 유심 (15GB/1000분)",
+        "5G 유심 (20GB/1000분)",
+        "5G 유심 (30GB/통화맘껏)",
+        "5G 유심 (9GB/1000분)",
+        "LTE 안심 (10GB+/1000분)",
+        "LTE 안심 (15GB+/1000분)",
+        "LTE 안심 (2GB+/1000분)",
+        "LTE 안심 (5GB+/1000분)",
+        "LTE 안심차단 (20GB/1000분)",
+        "LTE 안심차단 (30GB/1000분)",
+        "LTE 유심 (10GB/100분)",
+        "LTE 유심 (10GB/2000분)",
+        "LTE 유심 (10GB+/1000분)",
+        "LTE 유심 (15GB/100분)",
+        "LTE 유심 (15GB/2000분)",
+        "LTE 유심 (15GB/200분)",
+        "LTE 유심 (15GB/300분)",
+        "LTE 유심 (15GB+/1000분)",
+        "LTE 유심 (20GB+/1000분)",
+        "LTE 유심 (25GB/100분)",
+        "LTE 유심 (25GB/200분)",
+        "LTE 유심 (25GB/300분)",
+        "LTE 유심 (30GB+/통화맘껏)",
+        "LTE 유심 (6GB+/1000분)",
+        "LTE 유심 (8GB/2000분)",
+        "LTE 유심 (8GB+/1000분)",
+        "번개 유심 (10GB/2000분)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "네이버페이 포인트 20만원 (2만원 X 10개월)",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 10,
+       "total": 200000,
+       "plans": [
+        "7 PICK (100GB+)",
+        "7 PICK (11GB+)",
+        "7 PICK (15GB+/300분)",
+        "7 PICK (15GB+/100분)",
+        "7 PICK (10GB+)",
+        "7 PICK (7GB+)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "신세계 상품권 20만원 (2만원 X 10개월)",
+       "medium": "상품권",
+       "perMonth": 20000,
+       "months": 10,
+       "total": 200000,
+       "plans": [
+        "[Online] CMLink (100GB+)",
+        "[Online] CMLink (11GB+)",
+        "[Online] CMLink (15GB+)",
+        "[셀프] LTE 유심 (100GB+)",
+        "[셀프] LTE 유심 (11GB+)",
+        "[셀프] LTE 유심 (15GB+/100분)",
+        "[셀프] LTE 유심 (15GB+/300분)",
+        "10% 포인트 (11GB+/통화맘껏)",
+        "10% 포인트 (15GB+/100분)",
+        "5G 유심 (110GB+/통화맘껏)",
+        "5G 유심 (15GB+/통화맘껏)",
+        "5G 유심 (200GB+/통화맘껏)",
+        "5G 유심 (24GB+/통화맘껏)",
+        "5G 유심 (37GB+/통화맘껏)",
+        "5G 유심 (54GB+/통화맘껏)",
+        "5G 유심 (74GB+/통화맘껏)",
+        "5G 유심 (99GB+/통화맘껏)",
+        "FLO 유심 (11GB+/통화맘껏)",
+        "LTE 유심 (100GB+/통화맘껏)",
+        "LTE 유심 (11GB+/통화맘껏)",
+        "LTE 유심 (15GB+/100분)",
+        "LTE 유심 (15GB+/300분)",
+        "롯데시네마 (11GB+/통화맘껏)",
+        "번개 유심 15GB+",
+        "번개유심 (11GB+/통화맘껏)",
+        "폰케어팩 (100GB+/통화맘껏)",
+        "폰케어팩 (11GB+/통화맘껏)",
+        "[Online] CMLink (10GB+)",
+        "[Online] CMLink (7GB+)",
+        "[셀프] LTE 유심 (10GB+)",
+        "[셀프] LTE 유심 (7GB+)",
+        "10% 포인트 (10GB+/통화맘껏)",
+        "10% 포인트 (7GB+/통화맘껏)",
+        "LTE 유심 (10GB+/통화맘껏)",
+        "LTE 유심 (7GB+/통화맘껏)",
+        "롯데시네마 (7GB+/통화맘껏)",
+        "번개 유심 (10GB+/통화맘껏)",
+        "번개 유심 (7GB+/통화맘껏)",
+        "폰케어팩 (10GB+/통화맘껏),",
+        "폰케어팩 (7GB+/통화맘껏)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "신세계 상품권 12만원 (1만원 X 12개월)",
+       "medium": "상품권",
+       "perMonth": 10000,
+       "months": 12,
+       "total": 120000,
+       "plans": [
+        "[Online] CMLink (1GB+)",
+        "[셀프] LTE 유심 (1GB+)",
+        "10% 포인트 (3GB+/200분)",
+        "LTE 유심 (1GB+/통화맘껏)",
+        "LTE 유심 (3GB+/200분)",
+        "번개 유심 (1GB+/통화맘껏)",
+        "번개 유심 (3GB+/200분)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "신세계 상품권 10만원 (1만원 X 10개월)",
+       "medium": "상품권",
+       "perMonth": 10000,
+       "months": 10,
+       "total": 100000,
+       "plans": [
+        "[셀프] LTE 유심 (2GB/2000분)",
+        "[셀프] LTE 유심 (4GB/2000분)",
+        "[셀프] LTE 유심 (6GB/2000분)",
+        "10% 포인트 (2GB/200분)",
+        "5G 유심 (10GB/200분)",
+        "5G 유심 (1GB/500분)",
+        "5G 유심 (3GB/1000분)",
+        "5G 유심 (3GB/200분)",
+        "5G 유심 (5GB/1000분)",
+        "5G 유심 (6GB/200분)",
+        "5G 유심 (7GB/1000분)",
+        "LTE 안심차단 (1GB/1000분)",
+        "LTE 안심차단 (3GB/1000분)",
+        "LTE 안심차단 (5GB/1000분)",
+        "LTE 유심 (2GB/2000분)",
+        "LTE 유심 (3GB/200분)",
+        "LTE 유심 (4GB/2000분)",
+        "LTE 유심 (5GB/100분)",
+        "LTE 유심 (6GB/2000분)",
+        "LTE 유심 (8GB/100분)",
+        "번개 유심 (2GB/2000분)",
+        "번개 유심 (4GB/2000분)",
+        "번개 유심 (6GB/2000분)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      }
+     ],
+     "notes": [
+      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)"
+     ],
+     "warnings": [
+      "'[12월 1차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
+     ]
     }
    },
    "readLines": [
@@ -8378,8 +11271,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=efd6a777ba2cbf33705fd1213b6e825c",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=efd6a777ba2cbf33705fd1213b6e825c",
-    "triedAt": "2026-12-11T23:23:12.297Z",
-    "readAt": "2026-12-11T23:23:12.297Z",
+    "triedAt": "2026-12-12T23:11:37.804Z",
+    "readAt": "2026-12-12T23:11:37.804Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -8533,7 +11426,333 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "free",
+     "version": "read-3",
+     "model": "free-rules-1",
+     "at": "2026-12-12T23:13:57.079Z",
+     "input": {
+      "lines": 113,
+      "images": 0,
+      "mode": "free"
+     },
+     "plans": [
+      {
+       "name": "[Online] CMLink (100GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (11GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (15GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (100GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (11GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (110GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (15GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (200GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (24GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (37GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (54GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (74GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (99GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "FLO 유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (100GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "롯데시네마 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 15GB+",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (100GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (10GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (7GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (10GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (7GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "롯데시네마 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (10GB+/통화맘껏),",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (1GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (1GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (1GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (1GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      }
+     ],
+     "benefits": [
+      {
+       "name": "신세계 상품권 20만원 (2만원 X 10개월)",
+       "medium": "상품권",
+       "perMonth": 20000,
+       "months": 10,
+       "total": 200000,
+       "plans": [
+        "[Online] CMLink (100GB+)",
+        "[Online] CMLink (11GB+)",
+        "[Online] CMLink (15GB+)",
+        "[셀프] LTE 유심 (100GB+)",
+        "[셀프] LTE 유심 (11GB+)",
+        "[셀프] LTE 유심 (15GB+/100분)",
+        "[셀프] LTE 유심 (15GB+/300분)",
+        "10% 포인트 (11GB+/통화맘껏)",
+        "10% 포인트 (15GB+/100분)",
+        "5G 유심 (110GB+/통화맘껏)",
+        "5G 유심 (15GB+/통화맘껏)",
+        "5G 유심 (200GB+/통화맘껏)",
+        "5G 유심 (24GB+/통화맘껏)",
+        "5G 유심 (37GB+/통화맘껏)",
+        "5G 유심 (54GB+/통화맘껏)",
+        "5G 유심 (74GB+/통화맘껏)",
+        "5G 유심 (99GB+/통화맘껏)",
+        "FLO 유심 (11GB+/통화맘껏)",
+        "LTE 유심 (100GB+/통화맘껏)",
+        "LTE 유심 (11GB+/통화맘껏)",
+        "LTE 유심 (15GB+/100분)",
+        "LTE 유심 (15GB+/300분)",
+        "롯데시네마 (11GB+/통화맘껏)",
+        "번개 유심 15GB+",
+        "번개유심 (11GB+/통화맘껏)",
+        "폰케어팩 (100GB+/통화맘껏)",
+        "폰케어팩 (11GB+/통화맘껏)",
+        "[Online] CMLink (10GB+)",
+        "[Online] CMLink (7GB+)",
+        "[셀프] LTE 유심 (10GB+)",
+        "[셀프] LTE 유심 (7GB+)",
+        "10% 포인트 (10GB+/통화맘껏)",
+        "10% 포인트 (7GB+/통화맘껏)",
+        "LTE 유심 (10GB+/통화맘껏)",
+        "LTE 유심 (7GB+/통화맘껏)",
+        "롯데시네마 (7GB+/통화맘껏)",
+        "번개 유심 (10GB+/통화맘껏)",
+        "번개 유심 (7GB+/통화맘껏)",
+        "폰케어팩 (10GB+/통화맘껏),",
+        "폰케어팩 (7GB+/통화맘껏)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "신세계 상품권 12만원 (1만원 X 12개월)",
+       "medium": "상품권",
+       "perMonth": 10000,
+       "months": 12,
+       "total": 120000,
+       "plans": [
+        "[Online] CMLink (1GB+)",
+        "[셀프] LTE 유심 (1GB+)",
+        "10% 포인트 (3GB+/200분)",
+        "LTE 유심 (1GB+/통화맘껏)",
+        "LTE 유심 (3GB+/200분)",
+        "번개 유심 (1GB+/통화맘껏)",
+        "번개 유심 (3GB+/200분)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      }
+     ],
+     "notes": [
+      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)"
+     ],
+     "warnings": []
+    }
    },
    "readLines": [
     "폰케어팩 요금제는 내국인 성인만 가입 가능합니다. (외국인, 미성년자, 법인 고객 가입 불가)",
@@ -8794,21 +12013,440 @@
     },
     "version": "official-read-1",
     "ai": {
-     "state": "ai",
+     "state": "free",
      "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-11T11:58:49.763Z",
+     "model": "free-rules-1",
+     "at": "2026-12-12T23:13:57.057Z",
      "input": {
       "lines": 115,
-      "images": 15,
-      "mode": "sliced",
-      "kb": 1609
+      "images": 0,
+      "mode": "free"
      },
      "plans": [
       {
-       "name": "번개유심 (10GB+/통화맘껏)",
-       "fee": 20000,
-       "feeNote": "20,000원 월 체감 0원"
+       "name": "[셀프] LTE 유심 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (8GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (4GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (6GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (10GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (15GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (20GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (6GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (8GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (15GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (20GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (30GB/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (9GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (10GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (15GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (2GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (5GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (20GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (30GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (20GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (25GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (25GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (25GB/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (30GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (6GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (8GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (8GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (2GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (4GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (6GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (2GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (10GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (1GB/500분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (3GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (3GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (5GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (6GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (7GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (1GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (3GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (5GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (2GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (3GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (4GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (5GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (6GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (8GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (2GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (4GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (6GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (100GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (11GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (15GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (100GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (11GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (110GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (15GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (200GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (24GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (37GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (54GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (74GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (99GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "FLO 유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (100GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "롯데시네마 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 15GB+",
+       "fee": null,
+       "feeNote": null
       },
       {
        "name": "번개유심 (11GB+/통화맘껏)",
@@ -8816,113 +12454,117 @@
        "feeNote": "34,100원 월 체감 14,100원"
       },
       {
-       "name": "번개유심 (15GB+)",
-       "fee": 25300,
-       "feeNote": "25,300원 월 체감 5,300원"
+       "name": "폰케어팩 (100GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
       },
       {
-       "name": "번개유심 (7GB+/통화맘껏)",
-       "fee": 18000,
-       "feeNote": "18,000원 월 체감 0원"
+       "name": "폰케어팩 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
       },
       {
-       "name": "번개유심 (3GB+/200분)",
-       "fee": 13860,
-       "feeNote": "13,860원 월 체감 3,860원"
+       "name": "[Online] CMLink (10GB+)",
+       "fee": null,
+       "feeNote": null
       },
       {
-       "name": "번개유심 (10GB/2000분)",
-       "fee": 13000,
-       "feeNote": "13,000원 월 체감 3,000원"
+       "name": "[Online] CMLink (7GB+)",
+       "fee": null,
+       "feeNote": null
       },
       {
-       "name": "번개유심 (1GB+/통화맘껏)",
-       "fee": 11000,
-       "feeNote": "11,000원 월 체감 1,000원"
+       "name": "[셀프] LTE 유심 (10GB+)",
+       "fee": null,
+       "feeNote": null
       },
       {
-       "name": "번개유심 (6GB/2000분)",
-       "fee": 9900,
-       "feeNote": "9,900원 월 체감 0원"
+       "name": "[셀프] LTE 유심 (7GB+)",
+       "fee": null,
+       "feeNote": null
       },
       {
-       "name": "번개유심 (4GB/2000분)",
-       "fee": 7700,
-       "feeNote": "7,700원 월 체감 0원"
+       "name": "10% 포인트 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
       },
       {
-       "name": "번개유심 (2GB/2000분)",
-       "fee": 6600,
-       "feeNote": "6,600원 월 체감 0원"
+       "name": "10% 포인트 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "롯데시네마 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (10GB+/통화맘껏),",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (1GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (1GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (1GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (1GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
       }
      ],
      "benefits": [
-      {
-       "name": "번개장터 번개포인트 5,000P",
-       "medium": "포인트",
-       "perMonth": 5000,
-       "months": 1,
-       "total": 5000,
-       "plans": [
-        "번개유심 (10GB+/통화맘껏)",
-        "번개유심 (11GB+/통화맘껏)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": "개통 익월 28일 전후",
-       "note": "번개유심 요금제 가입 및 번개장터 회원가입 시 1회 제공"
-      },
-      {
-       "name": "번개장터 번개포인트 4,000P",
-       "medium": "포인트",
-       "perMonth": 4000,
-       "months": 1,
-       "total": 4000,
-       "plans": [
-        "번개유심 (15GB+)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": "개통 익월 28일 전후",
-       "note": "번개유심 요금제 가입 및 번개장터 회원가입 시 1회 제공"
-      },
-      {
-       "name": "번개장터 번개포인트 3,000P",
-       "medium": "포인트",
-       "perMonth": 3000,
-       "months": 1,
-       "total": 3000,
-       "plans": [
-        "번개유심 (7GB+/통화맘껏)",
-        "번개유심 (3GB+/200분)",
-        "번개유심 (10GB/2000분)",
-        "번개유심 (1GB+/통화맘껏)",
-        "번개유심 (6GB/2000분)",
-        "번개유심 (4GB/2000분)",
-        "번개유심 (2GB/2000분)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": "개통 익월 28일 전후",
-       "note": "번개유심 요금제 가입 및 번개장터 회원가입 시 1회 제공"
-      },
-      {
-       "name": "신세계 상품권 20만원 (2만원 X 10개월)",
-       "medium": "상품권",
-       "perMonth": 20000,
-       "months": 10,
-       "total": 200000,
-       "plans": [
-        "번개유심 (10GB+/통화맘껏)",
-        "번개유심 (11GB+/통화맘껏)",
-        "번개유심 (15GB+)",
-        "번개유심 (7GB+/통화맘껏)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "가입신청서 코드이벤트에 [무제한찬스] 입력"
-      },
       {
        "name": "신세계 상품권 12만원 (1만원 X 12개월)",
        "medium": "상품권",
@@ -8930,14 +12572,49 @@
        "months": 12,
        "total": 120000,
        "plans": [
-        "번개유심 (3GB+/200분)",
-        "번개유심 (10GB/2000분)",
-        "번개유심 (1GB+/통화맘껏)"
+        "[셀프] LTE 유심 (10GB/2000분)",
+        "[셀프] LTE 유심 (15GB/2000분)",
+        "[셀프] LTE 유심 (8GB/2000분)",
+        "10% 포인트 (10GB/2000분)",
+        "10% 포인트 (4GB/200분)",
+        "10% 포인트 (6GB/200분)",
+        "5G 안심 (10GB+/2000분)",
+        "5G 안심 (15GB+/2000분)",
+        "5G 안심 (20GB+/2000분)",
+        "5G 안심 (6GB+/2000분)",
+        "5G 안심 (8GB+/2000분)",
+        "5G 유심 (15GB/1000분)",
+        "5G 유심 (20GB/1000분)",
+        "5G 유심 (30GB/통화맘껏)",
+        "5G 유심 (9GB/1000분)",
+        "LTE 안심 (10GB+/1000분)",
+        "LTE 안심 (15GB+/1000분)",
+        "LTE 안심 (2GB+/1000분)",
+        "LTE 안심 (5GB+/1000분)",
+        "LTE 안심차단 (20GB/1000분)",
+        "LTE 안심차단 (30GB/1000분)",
+        "LTE 유심 (10GB/100분)",
+        "LTE 유심 (10GB/2000분)",
+        "LTE 유심 (10GB+/1000분)",
+        "LTE 유심 (15GB/100분)",
+        "LTE 유심 (15GB/2000분)",
+        "LTE 유심 (15GB/200분)",
+        "LTE 유심 (15GB/300분)",
+        "LTE 유심 (15GB+/1000분)",
+        "LTE 유심 (20GB+/1000분)",
+        "LTE 유심 (25GB/100분)",
+        "LTE 유심 (25GB/200분)",
+        "LTE 유심 (25GB/300분)",
+        "LTE 유심 (30GB+/통화맘껏)",
+        "LTE 유심 (6GB+/1000분)",
+        "LTE 유심 (8GB/2000분)",
+        "LTE 유심 (8GB+/1000분)",
+        "번개 유심 (10GB/2000분)"
        ],
        "friend": false,
        "condition": "none",
-       "when": "2027년 1월부터 매월 셋째주 중 발송",
-       "note": "가입신청서 코드이벤트에 [무제한찬스] 또는 [10개월프리] 입력"
+       "when": null,
+       "note": null
       },
       {
        "name": "신세계 상품권 10만원 (1만원 X 10개월)",
@@ -8946,32 +12623,116 @@
        "months": 10,
        "total": 100000,
        "plans": [
-        "번개유심 (6GB/2000분)",
-        "번개유심 (4GB/2000분)",
-        "번개유심 (2GB/2000분)"
+        "[셀프] LTE 유심 (2GB/2000분)",
+        "[셀프] LTE 유심 (4GB/2000분)",
+        "[셀프] LTE 유심 (6GB/2000분)",
+        "10% 포인트 (2GB/200분)",
+        "5G 유심 (10GB/200분)",
+        "5G 유심 (1GB/500분)",
+        "5G 유심 (3GB/1000분)",
+        "5G 유심 (3GB/200분)",
+        "5G 유심 (5GB/1000분)",
+        "5G 유심 (6GB/200분)",
+        "5G 유심 (7GB/1000분)",
+        "LTE 안심차단 (1GB/1000분)",
+        "LTE 안심차단 (3GB/1000분)",
+        "LTE 안심차단 (5GB/1000분)",
+        "LTE 유심 (2GB/2000분)",
+        "LTE 유심 (3GB/200분)",
+        "LTE 유심 (4GB/2000분)",
+        "LTE 유심 (5GB/100분)",
+        "LTE 유심 (6GB/2000분)",
+        "LTE 유심 (8GB/100분)",
+        "번개 유심 (2GB/2000분)",
+        "번개 유심 (4GB/2000분)",
+        "번개 유심 (6GB/2000분)"
        ],
        "friend": false,
        "condition": "none",
        "when": null,
-       "note": "가입신청서 코드이벤트에 [10개월프리] 입력"
+       "note": null
       },
       {
-       "name": "신세계 모바일 상품권 12만원",
+       "name": "신세계 상품권 20만원 (2만원 X 10개월)",
        "medium": "상품권",
-       "perMonth": 120000,
-       "months": 1,
-       "total": 120000,
-       "plans": "all",
+       "perMonth": 20000,
+       "months": 10,
+       "total": 200000,
+       "plans": [
+        "[Online] CMLink (100GB+)",
+        "[Online] CMLink (11GB+)",
+        "[Online] CMLink (15GB+)",
+        "[셀프] LTE 유심 (100GB+)",
+        "[셀프] LTE 유심 (11GB+)",
+        "[셀프] LTE 유심 (15GB+/100분)",
+        "[셀프] LTE 유심 (15GB+/300분)",
+        "10% 포인트 (11GB+/통화맘껏)",
+        "10% 포인트 (15GB+/100분)",
+        "5G 유심 (110GB+/통화맘껏)",
+        "5G 유심 (15GB+/통화맘껏)",
+        "5G 유심 (200GB+/통화맘껏)",
+        "5G 유심 (24GB+/통화맘껏)",
+        "5G 유심 (37GB+/통화맘껏)",
+        "5G 유심 (54GB+/통화맘껏)",
+        "5G 유심 (74GB+/통화맘껏)",
+        "5G 유심 (99GB+/통화맘껏)",
+        "FLO 유심 (11GB+/통화맘껏)",
+        "LTE 유심 (100GB+/통화맘껏)",
+        "LTE 유심 (11GB+/통화맘껏)",
+        "LTE 유심 (15GB+/100분)",
+        "LTE 유심 (15GB+/300분)",
+        "롯데시네마 (11GB+/통화맘껏)",
+        "번개 유심 15GB+",
+        "번개유심 (11GB+/통화맘껏)",
+        "폰케어팩 (100GB+/통화맘껏)",
+        "폰케어팩 (11GB+/통화맘껏)",
+        "[Online] CMLink (10GB+)",
+        "[Online] CMLink (7GB+)",
+        "[셀프] LTE 유심 (10GB+)",
+        "[셀프] LTE 유심 (7GB+)",
+        "10% 포인트 (10GB+/통화맘껏)",
+        "10% 포인트 (7GB+/통화맘껏)",
+        "LTE 유심 (10GB+/통화맘껏)",
+        "LTE 유심 (7GB+/통화맘껏)",
+        "롯데시네마 (7GB+/통화맘껏)",
+        "번개 유심 (10GB+/통화맘껏)",
+        "번개 유심 (7GB+/통화맘껏)",
+        "폰케어팩 (10GB+/통화맘껏),",
+        "폰케어팩 (7GB+/통화맘껏)"
+       ],
        "friend": false,
-       "condition": "bundle",
-       "when": "개통 후 익월 내 SK브로드밴드 통해 지급",
-       "note": "SK 7mobile 전용 페이지를 통한 SK브로드밴드 인터넷(IPTV) 3년 약정 신규가입 및 알뜰한 결합 완료 시"
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "신세계 상품권 12만원 (1만원 X 12개월)",
+       "medium": "상품권",
+       "perMonth": 10000,
+       "months": 12,
+       "total": 120000,
+       "plans": [
+        "[Online] CMLink (1GB+)",
+        "[셀프] LTE 유심 (1GB+)",
+        "10% 포인트 (3GB+/200분)",
+        "LTE 유심 (1GB+/통화맘껏)",
+        "LTE 유심 (3GB+/200분)",
+        "번개 유심 (1GB+/통화맘껏)",
+        "번개 유심 (3GB+/200분)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
       }
      ],
      "notes": [
-      "번개유심 (1GB+/통화맘껏) 요금제 카드의 일부 텍스트가 잘려 있으나 요금제명 및 혜택 내역은 공식 글자 및 맥락을 통해 식별 가능함."
+      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
+      "월 요금 1개는 같은 입력의 Gemini 판독(gemini-3.8-flash)에서 가져옴(이미지 카드)"
      ],
-     "warnings": []
+     "warnings": [
+      "'[12월 1차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
+     ]
     }
    },
    "readLines": [
@@ -9185,18 +12946,774 @@
     },
     "version": "official-read-1",
     "ai": {
-     "state": "ai",
+     "state": "free",
      "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-11T11:56:30.211Z",
+     "model": "free-rules-1",
+     "at": "2026-12-12T23:13:57.053Z",
      "input": {
       "lines": 79,
-      "images": 7,
-      "mode": "sliced",
-      "kb": 1138
+      "images": 0,
+      "mode": "free"
      },
-     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-     "tries": 1
+     "plans": [
+      {
+       "name": "[셀프] LTE 유심 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (8GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (4GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (6GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (10GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (15GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (20GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (6GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 안심 (8GB+/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (15GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (20GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (30GB/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (9GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (10GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (15GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (2GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심 (5GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (20GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (30GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (20GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (25GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (25GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (25GB/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (30GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (6GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (8GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (8GB+/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (10GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "7 PICK (100GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "7 PICK (11GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "7 PICK (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "7 PICK (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "7 PICK (10GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "7 PICK (7GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (100GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (11GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (15GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (100GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (11GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (110GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (15GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (200GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (24GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (37GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (54GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (74GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (99GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "FLO 유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (100GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "롯데시네마 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 15GB+",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (100GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (10GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (7GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (10GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (7GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "롯데시네마 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (10GB+/통화맘껏),",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (1GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (1GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (1GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (1GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (2GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (4GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (6GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (2GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (10GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (1GB/500분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (3GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (3GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (5GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (6GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (7GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (1GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (3GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 안심차단 (5GB/1000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (2GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (3GB/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (4GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (5GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (6GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (8GB/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (2GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (4GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (6GB/2000분)",
+       "fee": null,
+       "feeNote": null
+      }
+     ],
+     "benefits": [
+      {
+       "name": "신세계 상품권 12만원 (1만원 X 12개월)",
+       "medium": "상품권",
+       "perMonth": 10000,
+       "months": 12,
+       "total": 120000,
+       "plans": [
+        "[셀프] LTE 유심 (10GB/2000분)",
+        "[셀프] LTE 유심 (15GB/2000분)",
+        "[셀프] LTE 유심 (8GB/2000분)",
+        "10% 포인트 (10GB/2000분)",
+        "10% 포인트 (4GB/200분)",
+        "10% 포인트 (6GB/200분)",
+        "5G 안심 (10GB+/2000분)",
+        "5G 안심 (15GB+/2000분)",
+        "5G 안심 (20GB+/2000분)",
+        "5G 안심 (6GB+/2000분)",
+        "5G 안심 (8GB+/2000분)",
+        "5G 유심 (15GB/1000분)",
+        "5G 유심 (20GB/1000분)",
+        "5G 유심 (30GB/통화맘껏)",
+        "5G 유심 (9GB/1000분)",
+        "LTE 안심 (10GB+/1000분)",
+        "LTE 안심 (15GB+/1000분)",
+        "LTE 안심 (2GB+/1000분)",
+        "LTE 안심 (5GB+/1000분)",
+        "LTE 안심차단 (20GB/1000분)",
+        "LTE 안심차단 (30GB/1000분)",
+        "LTE 유심 (10GB/100분)",
+        "LTE 유심 (10GB/2000분)",
+        "LTE 유심 (10GB+/1000분)",
+        "LTE 유심 (15GB/100분)",
+        "LTE 유심 (15GB/2000분)",
+        "LTE 유심 (15GB/200분)",
+        "LTE 유심 (15GB/300분)",
+        "LTE 유심 (15GB+/1000분)",
+        "LTE 유심 (20GB+/1000분)",
+        "LTE 유심 (25GB/100분)",
+        "LTE 유심 (25GB/200분)",
+        "LTE 유심 (25GB/300분)",
+        "LTE 유심 (30GB+/통화맘껏)",
+        "LTE 유심 (6GB+/1000분)",
+        "LTE 유심 (8GB/2000분)",
+        "LTE 유심 (8GB+/1000분)",
+        "번개 유심 (10GB/2000분)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "네이버페이 포인트 20만원 (2만원 X 10개월)",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 10,
+       "total": 200000,
+       "plans": [
+        "7 PICK (100GB+)",
+        "7 PICK (11GB+)",
+        "7 PICK (15GB+/300분)",
+        "7 PICK (15GB+/100분)",
+        "7 PICK (10GB+)",
+        "7 PICK (7GB+)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "신세계 상품권 20만원 (2만원 X 10개월)",
+       "medium": "상품권",
+       "perMonth": 20000,
+       "months": 10,
+       "total": 200000,
+       "plans": [
+        "[Online] CMLink (100GB+)",
+        "[Online] CMLink (11GB+)",
+        "[Online] CMLink (15GB+)",
+        "[셀프] LTE 유심 (100GB+)",
+        "[셀프] LTE 유심 (11GB+)",
+        "[셀프] LTE 유심 (15GB+/100분)",
+        "[셀프] LTE 유심 (15GB+/300분)",
+        "10% 포인트 (11GB+/통화맘껏)",
+        "10% 포인트 (15GB+/100분)",
+        "5G 유심 (110GB+/통화맘껏)",
+        "5G 유심 (15GB+/통화맘껏)",
+        "5G 유심 (200GB+/통화맘껏)",
+        "5G 유심 (24GB+/통화맘껏)",
+        "5G 유심 (37GB+/통화맘껏)",
+        "5G 유심 (54GB+/통화맘껏)",
+        "5G 유심 (74GB+/통화맘껏)",
+        "5G 유심 (99GB+/통화맘껏)",
+        "FLO 유심 (11GB+/통화맘껏)",
+        "LTE 유심 (100GB+/통화맘껏)",
+        "LTE 유심 (11GB+/통화맘껏)",
+        "LTE 유심 (15GB+/100분)",
+        "LTE 유심 (15GB+/300분)",
+        "롯데시네마 (11GB+/통화맘껏)",
+        "번개 유심 15GB+",
+        "번개유심 (11GB+/통화맘껏)",
+        "폰케어팩 (100GB+/통화맘껏)",
+        "폰케어팩 (11GB+/통화맘껏)",
+        "[Online] CMLink (10GB+)",
+        "[Online] CMLink (7GB+)",
+        "[셀프] LTE 유심 (10GB+)",
+        "[셀프] LTE 유심 (7GB+)",
+        "10% 포인트 (10GB+/통화맘껏)",
+        "10% 포인트 (7GB+/통화맘껏)",
+        "LTE 유심 (10GB+/통화맘껏)",
+        "LTE 유심 (7GB+/통화맘껏)",
+        "롯데시네마 (7GB+/통화맘껏)",
+        "번개 유심 (10GB+/통화맘껏)",
+        "번개 유심 (7GB+/통화맘껏)",
+        "폰케어팩 (10GB+/통화맘껏),",
+        "폰케어팩 (7GB+/통화맘껏)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "신세계 상품권 12만원 (1만원 X 12개월)",
+       "medium": "상품권",
+       "perMonth": 10000,
+       "months": 12,
+       "total": 120000,
+       "plans": [
+        "[Online] CMLink (1GB+)",
+        "[셀프] LTE 유심 (1GB+)",
+        "10% 포인트 (3GB+/200분)",
+        "LTE 유심 (1GB+/통화맘껏)",
+        "LTE 유심 (3GB+/200분)",
+        "번개 유심 (1GB+/통화맘껏)",
+        "번개 유심 (3GB+/200분)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "신세계 상품권 10만원 (1만원 X 10개월)",
+       "medium": "상품권",
+       "perMonth": 10000,
+       "months": 10,
+       "total": 100000,
+       "plans": [
+        "[셀프] LTE 유심 (2GB/2000분)",
+        "[셀프] LTE 유심 (4GB/2000분)",
+        "[셀프] LTE 유심 (6GB/2000분)",
+        "10% 포인트 (2GB/200분)",
+        "5G 유심 (10GB/200분)",
+        "5G 유심 (1GB/500분)",
+        "5G 유심 (3GB/1000분)",
+        "5G 유심 (3GB/200분)",
+        "5G 유심 (5GB/1000분)",
+        "5G 유심 (6GB/200분)",
+        "5G 유심 (7GB/1000분)",
+        "LTE 안심차단 (1GB/1000분)",
+        "LTE 안심차단 (3GB/1000분)",
+        "LTE 안심차단 (5GB/1000분)",
+        "LTE 유심 (2GB/2000분)",
+        "LTE 유심 (3GB/200분)",
+        "LTE 유심 (4GB/2000분)",
+        "LTE 유심 (5GB/100분)",
+        "LTE 유심 (6GB/2000분)",
+        "LTE 유심 (8GB/100분)",
+        "번개 유심 (2GB/2000분)",
+        "번개 유심 (4GB/2000분)",
+        "번개 유심 (6GB/2000분)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      }
+     ],
+     "notes": [
+      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)"
+     ],
+     "warnings": [
+      "'[12월 1차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
+     ]
     }
    },
    "readLines": [
@@ -9401,80 +13918,330 @@
     },
     "version": "official-read-1",
     "ai": {
-     "state": "ai",
+     "state": "free",
      "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-11T12:00:00.912Z",
+     "model": "free-rules-1",
+     "at": "2026-12-12T23:13:57.059Z",
      "input": {
       "lines": 81,
-      "images": 6,
-      "mode": "sliced",
-      "kb": 873
+      "images": 0,
+      "mode": "free"
      },
      "plans": [
+      {
+       "name": "[Online] CMLink (100GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (11GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (15GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (100GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (11GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (110GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (15GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (200GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (24GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (37GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (54GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (74GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (99GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "FLO 유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (100GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "롯데시네마 (11GB+/통화맘껏)",
+       "fee": 37600,
+       "feeNote": "37,600원 (월 체감 17,600원)"
+      },
+      {
+       "name": "번개 유심 15GB+",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (100GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (10GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (7GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (10GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (7GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
       {
        "name": "롯데시네마 (7GB+/통화맘껏)",
        "fee": 21600,
        "feeNote": "21,600원 (월 체감 1,600원)"
       },
       {
-       "name": "롯데시네마 (11GB+/통화맘껏)",
-       "fee": 37600,
-       "feeNote": "37,600원 (월 체감 17,600원)"
+       "name": "번개 유심 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (10GB+/통화맘껏),",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (1GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (1GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (1GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (1GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
       }
      ],
      "benefits": [
       {
-       "name": "롯데시네마 2D 무료 관람권 매월 1매",
-       "medium": "쿠폰",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": "가입 다음 달부터 매월 15일 발송",
-       "note": "가입 후 최대 24개월까지 제공, 현장 발권 불가"
-      },
-      {
-       "name": "롯데시네마 스위트콤보 3천원 할인권 매월 1매",
-       "medium": "쿠폰",
-       "perMonth": 3000,
-       "months": 24,
-       "total": 72000,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": "가입 다음 달부터 매월 15일 발송",
-       "note": "가입 후 최대 24개월까지 제공"
-      },
-      {
-       "name": "롯데시네마 9천원 관람권 매월 1매",
-       "medium": "쿠폰",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": "가입 다음 달부터 매월 15일 발송",
-       "note": "요금제 출시 기념 최대 24개월 제공, 15,000원 이하 2D 영화 기준"
-      },
-      {
-       "name": "신세계 상품권 20만원",
+       "name": "신세계 상품권 20만원 (2만원 X 10개월)",
        "medium": "상품권",
        "perMonth": 20000,
        "months": 10,
        "total": 200000,
-       "plans": "all",
+       "plans": [
+        "[Online] CMLink (100GB+)",
+        "[Online] CMLink (11GB+)",
+        "[Online] CMLink (15GB+)",
+        "[셀프] LTE 유심 (100GB+)",
+        "[셀프] LTE 유심 (11GB+)",
+        "[셀프] LTE 유심 (15GB+/100분)",
+        "[셀프] LTE 유심 (15GB+/300분)",
+        "10% 포인트 (11GB+/통화맘껏)",
+        "10% 포인트 (15GB+/100분)",
+        "5G 유심 (110GB+/통화맘껏)",
+        "5G 유심 (15GB+/통화맘껏)",
+        "5G 유심 (200GB+/통화맘껏)",
+        "5G 유심 (24GB+/통화맘껏)",
+        "5G 유심 (37GB+/통화맘껏)",
+        "5G 유심 (54GB+/통화맘껏)",
+        "5G 유심 (74GB+/통화맘껏)",
+        "5G 유심 (99GB+/통화맘껏)",
+        "FLO 유심 (11GB+/통화맘껏)",
+        "LTE 유심 (100GB+/통화맘껏)",
+        "LTE 유심 (11GB+/통화맘껏)",
+        "LTE 유심 (15GB+/100분)",
+        "LTE 유심 (15GB+/300분)",
+        "롯데시네마 (11GB+/통화맘껏)",
+        "번개 유심 15GB+",
+        "번개유심 (11GB+/통화맘껏)",
+        "폰케어팩 (100GB+/통화맘껏)",
+        "폰케어팩 (11GB+/통화맘껏)",
+        "[Online] CMLink (10GB+)",
+        "[Online] CMLink (7GB+)",
+        "[셀프] LTE 유심 (10GB+)",
+        "[셀프] LTE 유심 (7GB+)",
+        "10% 포인트 (10GB+/통화맘껏)",
+        "10% 포인트 (7GB+/통화맘껏)",
+        "LTE 유심 (10GB+/통화맘껏)",
+        "LTE 유심 (7GB+/통화맘껏)",
+        "롯데시네마 (7GB+/통화맘껏)",
+        "번개 유심 (10GB+/통화맘껏)",
+        "번개 유심 (7GB+/통화맘껏)",
+        "폰케어팩 (10GB+/통화맘껏),",
+        "폰케어팩 (7GB+/통화맘껏)"
+       ],
        "friend": false,
        "condition": "none",
-       "when": "2027년 1월부터 매월 셋째주 중 발송",
-       "note": "가입신청서 코드이벤트에 [무제한찬스] 작성 개통 고객 대상, M+2회차부터 음성 15분 또는 데이터 100MB 이상 사용 조건"
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "신세계 상품권 12만원 (1만원 X 12개월)",
+       "medium": "상품권",
+       "perMonth": 10000,
+       "months": 12,
+       "total": 120000,
+       "plans": [
+        "[Online] CMLink (1GB+)",
+        "[셀프] LTE 유심 (1GB+)",
+        "10% 포인트 (3GB+/200분)",
+        "LTE 유심 (1GB+/통화맘껏)",
+        "LTE 유심 (3GB+/200분)",
+        "번개 유심 (1GB+/통화맘껏)",
+        "번개 유심 (3GB+/200분)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
       }
      ],
      "notes": [
-      "상세 페이지 본문에 노출된 대표 요금제 2종(롯데시네마 요금제)을 기준으로 작성하였습니다."
+      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
+      "월 요금 2개는 같은 입력의 Gemini 판독(gemini-3.8-flash)에서 가져옴(이미지 카드)"
      ],
      "warnings": []
     }
@@ -9699,27 +14466,16 @@
     },
     "version": "official-read-1",
     "ai": {
-     "state": "ai",
+     "state": "free",
      "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-11T12:01:11.074Z",
+     "model": "free-rules-1",
+     "at": "2026-12-12T23:13:57.061Z",
      "input": {
       "lines": 106,
-      "images": 8,
-      "mode": "sliced",
-      "kb": 1466
+      "images": 0,
+      "mode": "free"
      },
      "plans": [
-      {
-       "name": "[Online] 5G CMLink (110GB+)",
-       "fee": 50600,
-       "feeNote": "50,600원"
-      },
-      {
-       "name": "[Online] 5G CMLink (24GB+)",
-       "fee": 44550,
-       "feeNote": "44,550원"
-      },
       {
        "name": "[Online] CMLink (100GB+)",
        "fee": 47850,
@@ -9736,6 +14492,126 @@
        "feeNote": "30,800원"
       },
       {
+       "name": "[셀프] LTE 유심 (100GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (11GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (110GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (15GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (200GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (24GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (37GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (54GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (74GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (99GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "FLO 유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (100GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "롯데시네마 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 15GB+",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (100GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
        "name": "[Online] CMLink (10GB+)",
        "fee": 24700,
        "feeNote": "24,700원"
@@ -9746,9 +14622,94 @@
        "feeNote": "24,200원"
       },
       {
+       "name": "[셀프] LTE 유심 (10GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (7GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "롯데시네마 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (10GB+/통화맘껏),",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
        "name": "[Online] CMLink (1GB+)",
        "fee": 18400,
        "feeNote": "18,400원"
+      },
+      {
+       "name": "[셀프] LTE 유심 (1GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (1GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (1GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
       }
      ],
      "benefits": [
@@ -9759,18 +14720,51 @@
        "months": 10,
        "total": 200000,
        "plans": [
-        "[Online] 5G CMLink (110GB+)",
-        "[Online] 5G CMLink (24GB+)",
         "[Online] CMLink (100GB+)",
         "[Online] CMLink (11GB+)",
         "[Online] CMLink (15GB+)",
+        "[셀프] LTE 유심 (100GB+)",
+        "[셀프] LTE 유심 (11GB+)",
+        "[셀프] LTE 유심 (15GB+/100분)",
+        "[셀프] LTE 유심 (15GB+/300분)",
+        "10% 포인트 (11GB+/통화맘껏)",
+        "10% 포인트 (15GB+/100분)",
+        "5G 유심 (110GB+/통화맘껏)",
+        "5G 유심 (15GB+/통화맘껏)",
+        "5G 유심 (200GB+/통화맘껏)",
+        "5G 유심 (24GB+/통화맘껏)",
+        "5G 유심 (37GB+/통화맘껏)",
+        "5G 유심 (54GB+/통화맘껏)",
+        "5G 유심 (74GB+/통화맘껏)",
+        "5G 유심 (99GB+/통화맘껏)",
+        "FLO 유심 (11GB+/통화맘껏)",
+        "LTE 유심 (100GB+/통화맘껏)",
+        "LTE 유심 (11GB+/통화맘껏)",
+        "LTE 유심 (15GB+/100분)",
+        "LTE 유심 (15GB+/300분)",
+        "롯데시네마 (11GB+/통화맘껏)",
+        "번개 유심 15GB+",
+        "번개유심 (11GB+/통화맘껏)",
+        "폰케어팩 (100GB+/통화맘껏)",
+        "폰케어팩 (11GB+/통화맘껏)",
         "[Online] CMLink (10GB+)",
-        "[Online] CMLink (7GB+)"
+        "[Online] CMLink (7GB+)",
+        "[셀프] LTE 유심 (10GB+)",
+        "[셀프] LTE 유심 (7GB+)",
+        "10% 포인트 (10GB+/통화맘껏)",
+        "10% 포인트 (7GB+/통화맘껏)",
+        "LTE 유심 (10GB+/통화맘껏)",
+        "LTE 유심 (7GB+/통화맘껏)",
+        "롯데시네마 (7GB+/통화맘껏)",
+        "번개 유심 (10GB+/통화맘껏)",
+        "번개 유심 (7GB+/통화맘껏)",
+        "폰케어팩 (10GB+/통화맘껏),",
+        "폰케어팩 (7GB+/통화맘껏)"
        ],
        "friend": false,
        "condition": "none",
        "when": null,
-       "note": "가입신청서 '코드이벤트'에 [무제한찬스] 입력, M+2회차부터 음성 15분 또는 데이터 100MB 이상 사용 시 지급"
+       "note": null
       },
       {
        "name": "신세계 상품권 12만원 (1만원 X 12개월)",
@@ -9779,61 +14773,23 @@
        "months": 12,
        "total": 120000,
        "plans": [
-        "[Online] CMLink (1GB+)"
+        "[Online] CMLink (1GB+)",
+        "[셀프] LTE 유심 (1GB+)",
+        "10% 포인트 (3GB+/200분)",
+        "LTE 유심 (1GB+/통화맘껏)",
+        "LTE 유심 (3GB+/200분)",
+        "번개 유심 (1GB+/통화맘껏)",
+        "번개 유심 (3GB+/200분)"
        ],
        "friend": false,
        "condition": "none",
        "when": null,
-       "note": "가입신청서 '코드이벤트'에 [무제한찬스] 입력, M+2회차부터 음성 15분 또는 데이터 100MB 이상 사용 시 지급"
-      },
-      {
-       "name": "모두의 결합 추가 데이터 +20GB (24개월)",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": [
-        "[Online] CMLink (100GB+)",
-        "[Online] CMLink (11GB+)"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": "결합 시 첫 데이터는 익일 제공, 이후 매월 1일 지급",
-       "note": "웹회원 로그인 후 'MY > 나의 혜택 > 모두의 결합'에서 번호 등록 필요"
-      },
-      {
-       "name": "모두의 결합 추가 데이터 +10GB (24개월)",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": [
-        "[Online] CMLink (15GB+)",
-        "[Online] CMLink (10GB+)"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": "결합 시 첫 데이터는 익일 제공, 이후 매월 1일 지급",
-       "note": "웹회원 로그인 후 'MY > 나의 혜택 > 모두의 결합'에서 번호 등록 필요"
-      },
-      {
-       "name": "모두의 결합 추가 데이터 +5GB (24개월)",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": [
-        "[Online] CMLink (7GB+)"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": "결합 시 첫 데이터는 익일 제공, 이후 매월 1일 지급",
-       "note": "웹회원 로그인 후 'MY > 나의 혜택 > 모두의 결합'에서 번호 등록 필요"
+       "note": null
       }
      ],
      "notes": [
-      "CMLink 요금제는 외국인등록증 및 본인명의 신용카드가 있는 외국인에 한하여 가입 가능합니다.",
-      "요금제 기본 제공으로 중국 음성/문자 착신 전환(음성 10분, 문자 250건), 무료 00780 국제전화 30분, 중국 현지 데이터 3GB(소진 후 차단)가 포함되어 있습니다."
+      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
+      "월 요금 6개는 같은 입력의 Gemini 판독(gemini-3.8-flash)에서 가져옴(이미지 카드)"
      ],
      "warnings": []
     }
@@ -9896,8 +14852,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=c7b48737f0b188987778bb555dfa5ca3",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=c7b48737f0b188987778bb555dfa5ca3",
-    "triedAt": "2026-12-11T23:23:02.175Z",
-    "readAt": "2026-12-11T23:23:02.175Z",
+    "triedAt": "2026-12-12T23:11:27.693Z",
+    "readAt": "2026-12-12T23:11:27.693Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -10026,14 +14982,51 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-07T11:33:38.095Z",
+     "at": "2026-12-12T23:16:17.541Z",
      "input": {
       "lines": 45,
-      "images": 16,
-      "mode": "sliced"
+      "images": 14,
+      "mode": "sliced",
+      "kb": 1342
      },
-     "error": "시간 초과(180초) — 구글이 이미지를 받는 데 오래 걸림",
-     "tries": 1
+     "plans": [
+      {
+       "name": "[셀프]LTE 유심 (100GB+/통화맘껏)",
+       "fee": 40900,
+       "feeNote": "40,900원/월"
+      }
+     ],
+     "benefits": [
+      {
+       "name": "간편당일배송 배송비 무료",
+       "medium": "기타",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "12/1~12/15 간편당일배송으로 일반유심 구매 시"
+      },
+      {
+       "name": "간편퀵배송 배송비 2,000원",
+       "medium": "기타",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "12/1~12/15 간편퀵배송으로 일반유심 구매 시 배송비 2,000원 적용"
+      }
+     ],
+     "notes": [
+      "유심 배송 안내 중심의 이벤트로, 모바일 상품권 등의 구체적인 사은품 권종 및 금액은 본문에 표기되어 있지 않습니다.",
+      "이마트24 간편유심 구매하기 안내 영역 하단이 일부 잘려 있습니다."
+     ],
+     "warnings": []
     }
    },
    "readLines": [
@@ -10085,8 +15078,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=d7b5d1770bab211ef30d73974df3a9b4",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=d7b5d1770bab211ef30d73974df3a9b4",
-    "triedAt": "2026-12-11T23:23:05.543Z",
-    "readAt": "2026-12-11T23:23:05.543Z",
+    "triedAt": "2026-12-12T23:11:31.070Z",
+    "readAt": "2026-12-12T23:11:31.070Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-15",
@@ -10230,17 +15223,331 @@
     },
     "version": "official-read-1",
     "ai": {
-     "state": "ai",
+     "state": "free",
      "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-07T11:23:28.116Z",
+     "model": "free-rules-1",
+     "at": "2026-12-12T23:13:57.077Z",
      "input": {
       "lines": 77,
-      "images": 9,
-      "mode": "sliced"
+      "images": 0,
+      "mode": "free"
      },
-     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-     "tries": 1
+     "plans": [
+      {
+       "name": "[Online] CMLink (100GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (11GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (15GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (100GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (11GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (110GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (15GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (200GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (24GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (37GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (54GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (74GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "5G 유심 (99GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "FLO 유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (100GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/100분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (15GB+/300분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "롯데시네마 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 15GB+",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개유심 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (100GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (11GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (10GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (7GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (10GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (7GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "롯데시네마 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (10GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (10GB+/통화맘껏),",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "폰케어팩 (7GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[Online] CMLink (1GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "[셀프] LTE 유심 (1GB+)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "10% 포인트 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (1GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 유심 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (1GB+/통화맘껏)",
+       "fee": null,
+       "feeNote": null
+      },
+      {
+       "name": "번개 유심 (3GB+/200분)",
+       "fee": null,
+       "feeNote": null
+      }
+     ],
+     "benefits": [
+      {
+       "name": "신세계 상품권 20만원 (2만원 X 10개월)",
+       "medium": "상품권",
+       "perMonth": 20000,
+       "months": 10,
+       "total": 200000,
+       "plans": [
+        "[Online] CMLink (100GB+)",
+        "[Online] CMLink (11GB+)",
+        "[Online] CMLink (15GB+)",
+        "[셀프] LTE 유심 (100GB+)",
+        "[셀프] LTE 유심 (11GB+)",
+        "[셀프] LTE 유심 (15GB+/100분)",
+        "[셀프] LTE 유심 (15GB+/300분)",
+        "10% 포인트 (11GB+/통화맘껏)",
+        "10% 포인트 (15GB+/100분)",
+        "5G 유심 (110GB+/통화맘껏)",
+        "5G 유심 (15GB+/통화맘껏)",
+        "5G 유심 (200GB+/통화맘껏)",
+        "5G 유심 (24GB+/통화맘껏)",
+        "5G 유심 (37GB+/통화맘껏)",
+        "5G 유심 (54GB+/통화맘껏)",
+        "5G 유심 (74GB+/통화맘껏)",
+        "5G 유심 (99GB+/통화맘껏)",
+        "FLO 유심 (11GB+/통화맘껏)",
+        "LTE 유심 (100GB+/통화맘껏)",
+        "LTE 유심 (11GB+/통화맘껏)",
+        "LTE 유심 (15GB+/100분)",
+        "LTE 유심 (15GB+/300분)",
+        "롯데시네마 (11GB+/통화맘껏)",
+        "번개 유심 15GB+",
+        "번개유심 (11GB+/통화맘껏)",
+        "폰케어팩 (100GB+/통화맘껏)",
+        "폰케어팩 (11GB+/통화맘껏)",
+        "[Online] CMLink (10GB+)",
+        "[Online] CMLink (7GB+)",
+        "[셀프] LTE 유심 (10GB+)",
+        "[셀프] LTE 유심 (7GB+)",
+        "10% 포인트 (10GB+/통화맘껏)",
+        "10% 포인트 (7GB+/통화맘껏)",
+        "LTE 유심 (10GB+/통화맘껏)",
+        "LTE 유심 (7GB+/통화맘껏)",
+        "롯데시네마 (7GB+/통화맘껏)",
+        "번개 유심 (10GB+/통화맘껏)",
+        "번개 유심 (7GB+/통화맘껏)",
+        "폰케어팩 (10GB+/통화맘껏),",
+        "폰케어팩 (7GB+/통화맘껏)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "신세계 상품권 12만원 (1만원 X 12개월)",
+       "medium": "상품권",
+       "perMonth": 10000,
+       "months": 12,
+       "total": 120000,
+       "plans": [
+        "[Online] CMLink (1GB+)",
+        "[셀프] LTE 유심 (1GB+)",
+        "10% 포인트 (3GB+/200분)",
+        "LTE 유심 (1GB+/통화맘껏)",
+        "LTE 유심 (3GB+/200분)",
+        "번개 유심 (1GB+/통화맘껏)",
+        "번개 유심 (3GB+/200분)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      }
+     ],
+     "notes": [
+      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)"
+     ],
+     "warnings": []
     }
    },
    "readLines": [
@@ -10486,8 +15793,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/11406",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/11406",
-    "triedAt": "2026-12-11T23:27:46.176Z",
-    "readAt": "2026-12-11T23:27:46.176Z",
+    "triedAt": "2026-12-12T23:13:46.385Z",
+    "readAt": "2026-12-12T23:13:46.385Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": null,
@@ -10574,7 +15881,50 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-12T23:16:53.494Z",
+     "input": {
+      "lines": 53,
+      "images": 5,
+      "mode": "sliced",
+      "kb": 564
+     },
+     "plans": [],
+     "benefits": [
+      {
+       "name": "N페이 3만원",
+       "medium": "네이버페이",
+       "perMonth": 30000,
+       "months": 1,
+       "total": 30000,
+       "plans": "all",
+       "friend": false,
+       "condition": "phone",
+       "when": "보상 판매한 다음달 20일 경",
+       "note": "유모바일 휴대폰 개통 및 셀로에 최종 판매가 10만원 이상 중고폰 판매 시 (키오스크 판매 제외, 5만원 혜택과 중복 불가)"
+      },
+      {
+       "name": "N페이 5만원",
+       "medium": "네이버페이",
+       "perMonth": 50000,
+       "months": 1,
+       "total": 50000,
+       "plans": "all",
+       "friend": false,
+       "condition": "phone",
+       "when": "보상 판매한 다음달 20일 경",
+       "note": "유모바일 휴대폰 개통 및 최종 판매가 10만원 이상의 갤럭시 S22~25 / Z4~7 / 아이폰 14~17 시리즈 판매 시 (키오스크 판매 제외, 3만원 혜택과 중복 불가)"
+      }
+     ],
+     "notes": [
+      "구체적인 요금제 명칭 및 월 요금은 안내되어 있지 않으며 휴대폰 개통 고객 대상 중고폰 보상 이벤트임",
+      "신청방법 안내 캡처 화면에 '삼성 갤럭시 A35 부가세포함 월 납부 금액 19,900원'이 예시로 표기되어 있음"
+     ],
+     "warnings": []
+    }
    },
    "readLines": [
     "기기별 공시지원금(휴대폰 가격 할인)은 요금제에 따라 상이할 수 있습니다.",

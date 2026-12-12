@@ -215,40 +215,44 @@
   },
   "version": "official-read-1",
   "ai": {
-   "state": "ai",
+   "state": "free",
    "version": "read-3",
-   "model": "gemini-3.8-flash",
-   "at": "2026-12-05T10:04:06.781Z",
+   "model": "free-rules-1",
+   "at": "2026-12-12T23:13:57.051Z",
    "input": {
     "lines": 16,
-    "images": 6,
-    "mode": "sliced"
+    "images": 0,
+    "mode": "free"
    },
    "plans": [
     {
-     "name": "22GB+ 맘껏 요금제",
+     "name": "22GB+ 맘껏",
      "fee": 18500,
-     "feeNote": "월 18,500원 (실 체감가 월 13,500원)"
+     "feeNote": null
     }
    ],
    "benefits": [
     {
      "name": "매달 5천원 쿠폰",
-     "medium": "네이버페이",
+     "medium": "쿠폰",
      "perMonth": 5000,
      "months": null,
      "total": null,
      "plans": [
-      "22GB+ 맘껏 요금제"
+      "22GB+ 맘껏"
      ],
      "friend": false,
      "condition": "none",
      "when": null,
-     "note": "생활(다이소)·로켓(쿠팡)·쇼핑(네이버페이)·뷰티(올리브영) 혜택 중 택1"
+     "note": null
     }
    ],
-   "notes": [],
-   "warnings": []
+   "notes": [
+    "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)"
+   ],
+   "warnings": [
+    "혜택 종류를 고르는 행사(생활·로켓·쇼핑·뷰티) — 종류는 사람 확인"
+   ]
   }
  }
 }

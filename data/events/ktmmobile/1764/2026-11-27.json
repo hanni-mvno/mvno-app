@@ -285,8 +285,8 @@
   "lastError": null,
   "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1764",
   "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1764",
-  "triedAt": "2026-12-11T23:23:19.066Z",
-  "readAt": "2026-12-11T23:23:19.066Z",
+  "triedAt": "2026-12-12T23:11:44.546Z",
+  "readAt": "2026-12-12T23:11:44.546Z",
   "editions": 3,
   "currentStart": "2026-12-09",
   "currentEnd": "2026-12-15",
@@ -367,66 +367,106 @@
   },
   "version": "official-read-1",
   "ai": {
-   "state": "ai",
+   "state": "free",
    "version": "read-3",
-   "model": "gemini-3.8-flash",
-   "at": "2026-12-11T23:28:05.180Z",
+   "model": "free-rules-1",
+   "at": "2026-12-12T23:13:57.050Z",
    "input": {
     "lines": 123,
-    "images": 9,
-    "mode": "sliced",
-    "kb": 394
+    "images": 0,
+    "mode": "free"
    },
    "plans": [
     {
      "name": "5G 데이터 충분 3GB/200분",
      "fee": 5400,
-     "feeNote": "5,400원 월 체감가 0원"
+     "feeNote": null
     },
     {
      "name": "모두다 맘껏 안심 2.5GB+",
      "fee": 6400,
-     "feeNote": "월 6,400원 월 체감가 0원*"
+     "feeNote": null
     },
     {
      "name": "통화 맘껏 10GB",
      "fee": 10400,
-     "feeNote": "월 10,400원 월 체감가 0원*"
+     "feeNote": null
     },
     {
      "name": "5G 데이터 충분 20GB/200분",
      "fee": 14400,
-     "feeNote": "14,400원 월 체감가 0원"
-    },
-    {
-     "name": "5G 통화 맘껏 30GB",
-     "fee": 17400,
-     "feeNote": "월 17,400원 월 체감가 0원*"
+     "feeNote": null
     },
     {
      "name": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
      "fee": 18500,
-     "feeNote": "18,500원 월 체감가 0원"
+     "feeNote": null
+    },
+    {
+     "name": "5G 통화 맘껏 30GB",
+     "fee": 17400,
+     "feeNote": null
     }
    ],
    "benefits": [
     {
-     "name": "M마켓 포인트쿠폰",
+     "name": "이벤트코드 M마켓 포인트",
      "medium": "포인트",
      "perMonth": 30000,
      "months": 6,
      "total": 180000,
      "plans": [
-      "5G 데이터 충분 3GB/200분",
+      "5G 데이터 충분 3GB/200분"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
+    },
+    {
+     "name": "바로배송/바로유심",
+     "medium": "상품권",
+     "perMonth": 20000,
+     "months": 1,
+     "total": 20000,
+     "plans": [
+      "5G 데이터 충분 3GB/200분"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
+    },
+    {
+     "name": "이벤트코드 M마켓 포인트",
+     "medium": "포인트",
+     "perMonth": 30000,
+     "months": 6,
+     "total": 180000,
+     "plans": [
       "모두다 맘껏 안심 2.5GB+"
      ],
      "friend": false,
      "condition": "none",
-     "when": "27년 2월부터 6개월간 매월 지급",
-     "note": "이벤트코드 '파티' 입력 및 셀프개통 시"
+     "when": null,
+     "note": null
     },
     {
-     "name": "M마켓 포인트쿠폰",
+     "name": "바로배송/바로유심",
+     "medium": "상품권",
+     "perMonth": 20000,
+     "months": 1,
+     "total": 20000,
+     "plans": [
+      "모두다 맘껏 안심 2.5GB+"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
+    },
+    {
+     "name": "이벤트코드 M마켓 포인트",
      "medium": "포인트",
      "perMonth": 35000,
      "months": 6,
@@ -436,49 +476,78 @@
      ],
      "friend": false,
      "condition": "none",
-     "when": "27년 2월부터 6개월간 매월 지급",
-     "note": "이벤트코드 '파티' 입력 및 셀프개통 시"
+     "when": null,
+     "note": null
     },
     {
-     "name": "M마켓 포인트쿠폰",
+     "name": "바로배송/바로유심",
+     "medium": "상품권",
+     "perMonth": 20000,
+     "months": 1,
+     "total": 20000,
+     "plans": [
+      "통화 맘껏 10GB"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
+    },
+    {
+     "name": "이벤트코드 M마켓 포인트",
      "medium": "포인트",
      "perMonth": 40000,
      "months": 6,
      "total": 240000,
      "plans": [
-      "5G 데이터 충분 20GB/200분",
+      "5G 데이터 충분 20GB/200분"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
+    },
+    {
+     "name": "바로배송/바로유심",
+     "medium": "상품권",
+     "perMonth": 20000,
+     "months": 1,
+     "total": 20000,
+     "plans": [
+      "5G 데이터 충분 20GB/200분"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
+    },
+    {
+     "name": "이벤트코드 M마켓 포인트",
+     "medium": "포인트",
+     "perMonth": 40000,
+     "months": 6,
+     "total": 240000,
+     "plans": [
       "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
      ],
      "friend": false,
      "condition": "none",
-     "when": "27년 2월부터 6개월간 매월 지급",
-     "note": "이벤트코드 '파티' 입력 및 셀프개통 시"
+     "when": null,
+     "note": null
     },
     {
-     "name": "M마켓 포인트쿠폰",
-     "medium": "포인트",
-     "perMonth": 45000,
-     "months": 6,
-     "total": 270000,
+     "name": "바로배송/바로유심",
+     "medium": "상품권",
+     "perMonth": 20000,
+     "months": 1,
+     "total": 20000,
      "plans": [
-      "5G 통화 맘껏 30GB"
+      "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
      ],
      "friend": false,
      "condition": "none",
-     "when": "27년 2월부터 6개월간 매월 지급",
-     "note": "이벤트코드 '파티' 입력 및 셀프개통 시"
-    },
-    {
-     "name": "바로배송유심/편의점 바로유심 혜택 (3대마트 + 네이버페이)",
-     "medium": "네이버페이",
-     "perMonth": 10000,
-     "months": 2,
-     "total": 20000,
-     "plans": "all",
-     "friend": false,
-     "condition": "none",
-     "when": "27년 4월 10,000원, 27년 7월 10,000원",
-     "note": "바로배송유심(퀵)/편의점 바로유심으로 가입 시"
+     "when": null,
+     "note": null
     },
     {
      "name": "네이버페이 매월 5천원 쿠폰",
@@ -495,21 +564,37 @@
      "note": null
     },
     {
-     "name": "데이터 추가제공 10GB",
-     "medium": "현물",
-     "perMonth": null,
-     "months": 24,
-     "total": null,
+     "name": "이벤트코드 M마켓 포인트",
+     "medium": "포인트",
+     "perMonth": 45000,
+     "months": 6,
+     "total": 270000,
      "plans": [
-      "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
+      "5G 통화 맘껏 30GB"
      ],
      "friend": false,
      "condition": "none",
      "when": null,
-     "note": "24개월간 제공"
+     "note": null
+    },
+    {
+     "name": "바로배송/바로유심",
+     "medium": "상품권",
+     "perMonth": 20000,
+     "months": 1,
+     "total": 20000,
+     "plans": [
+      "5G 통화 맘껏 30GB"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
     }
    ],
-   "notes": [],
+   "notes": [
+    "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)"
+   ],
    "warnings": []
   }
  }
