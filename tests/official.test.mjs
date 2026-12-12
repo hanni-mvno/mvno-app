@@ -586,3 +586,13 @@ test('요금제 카드 연결 정보: 헬로 image map(코드·라벨·좌표) �
   // 다시 하면 같은 파일(새로 만들지 않음)
   assert.equal(cropCards(arc, 'hellomobile', ex.cards, [{ url: ex.cards[0].image, sha: 'aa', file: 'src.png' }]).crops[0].file, r.crops[0].file);
 });
+
+test('U+: alt가 있어도 alt에 없는 금액이 화면 글자에 있으면 본문(글자)도, alt만으로 충분하면 안 붙임(12-12 12422 K-패스)', () => {
+  const page = (body) => `<h2 class="tit evnt_title_">K-패스 요금제</h2><p class="period">2026-11-17 ~ 응모 마감까지</p></section>${body}<ul class="accordian-list"><li class="accordian"><button>유의</button><div class="acc-conts"><p>유지 필요</p></div></li></ul>`;
+  const alt = '<img src="/upload/event/images/kv.jpg" alt="티머니 모두의카드 요금제 — 통신비 절약은 시작일 뿐, 이제 교통비까지 아껴 보세요">';
+  const withFee = extractOfficial('umobile', page(`${alt}<div><p>티머니 K-패스 (1GB+)</p><p>월 10,900원</p><p>2만원 혜택 적용 시 월 체감가 0원</p></div>`), 'https://www.uplusumobile.com/event-benefit/event/ongoing/1');
+  assert.deepEqual(withFee.sections.map((s) => s.heading).slice(0, 2), ['본문(이미지 설명)', '본문(글자)']);
+  assert.equal(withFee.end, null);
+  const altOnly = extractOfficial('umobile', page(`<img src="/upload/event/images/c.png" alt="5G 요금제 월 16,900원 N페이 14만원 지급 — 24개월간 매달 나눠 드려요"><div><p>지금 바로 가입하기</p><p>자세히 보기</p><p>유모바일</p></div>`), 'https://www.uplusumobile.com/event-benefit/event/ongoing/2');
+  assert.ok(!altOnly.sections.some((s) => s.heading === '본문(글자)'));
+});
