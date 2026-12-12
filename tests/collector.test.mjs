@@ -110,3 +110,29 @@ test('수집 흐름: sitemap 실패·상세 실패는 기록만 하고 앱 데�
   // 3) 수동 주소가 쌀먹 행사 주소가 아니면 거부
   await assert.rejects(runCollect({ appDir: app, archiveDir: arc, url: 'https://example.com/x', fetchImpl: fakeFetch({}), gapMs: 0, log }));
 });
+
+test('요금제 목록 화면 원문 보관: robots.txt 제외 경로는 안 받음, 같은 원문은 다시 저장 안 함, 20시간 안엔 건너뜀', async () => {
+  const { runPlanPages, robotsDisallows } = await import('../collector/plan-pages.mjs');
+  assert.equal(robotsDisallows('User-agent: *\nDisallow: /prod/', '/prod/data/x.do'), true);
+  assert.equal(robotsDisallows('User-agent: Googlebot\nDisallow: /\n\nUser-agent: *\nDisallow: /admin', '/prod/data/x.do'), false);
+  assert.equal(robotsDisallows('', '/prod'), false);
+  const { mkdtempSync, existsSync: ex, readdirSync: rd } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join: j } = await import('node:path');
+  const arc = mkdtempSync(j(tmpdir(), 'pp-'));
+  const pages = [{ key: 'a/list', url: 'https://a.example/prod/list.do' }, { key: 'b/list', url: 'https://b.example/secret/list.do' }];
+  const fetchImpl = async (u) => {
+    if (u.endsWith('/robots.txt')) return new Response(u.includes('b.example') ? 'User-agent: *\nDisallow: /secret' : '', { headers: { 'content-type': 'text/plain' } });
+    return new Response('<html>요금제 목록</html>', { headers: { 'content-type': 'text/html' } });
+  };
+  const t0 = new Date('2026-12-12T12:00:00Z');
+  const r1 = await runPlanPages({ archiveDir: arc, fetchImpl, now: () => t0, wait: async () => {}, pages });
+  assert.equal(r1.saved.length, 1);
+  assert.deepEqual(r1.skipped, ['b/list(robots.txt 제외)']);
+  assert.equal(rd(j(arc, 'snapshots', 'plan-pages', 'a', 'list')).length, 1);
+  const r2 = await runPlanPages({ archiveDir: arc, fetchImpl, now: () => new Date('2026-12-12T13:00:00Z'), wait: async () => {}, pages });
+  assert.ok(r2.skipped.includes('a/list(20시간 안)'));
+  const r3 = await runPlanPages({ archiveDir: arc, fetchImpl, now: () => new Date('2026-12-13T12:00:00Z'), wait: async () => {}, pages });
+  assert.deepEqual(r3.same, ['a/list']);
+  assert.ok(ex(j(arc, 'state', 'plan-pages.json')));
+});
