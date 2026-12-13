@@ -384,33 +384,33 @@
    "plans": [
     {
      "name": "LTE 유심 (1GB/100분)",
-     "fee": null,
-     "feeNote": null
+     "fee": 3900,
+     "feeNote": "SK세븐 요금제 목록(2026-12-13)"
     },
     {
      "name": "LTE 유심 (1GB/200분)",
-     "fee": null,
-     "feeNote": null
+     "fee": 4510,
+     "feeNote": "SK세븐 요금제 목록(2026-12-13)"
     },
     {
      "name": "LTE 유심 (1GB/50분)",
-     "fee": null,
-     "feeNote": null
+     "fee": 3300,
+     "feeNote": "SK세븐 요금제 목록(2026-12-13)"
     },
     {
      "name": "LTE 유심 (3GB/100분)",
-     "fee": null,
-     "feeNote": null
+     "fee": 4900,
+     "feeNote": "SK세븐 요금제 목록(2026-12-13)"
     },
     {
      "name": "LTE 유심 (500MB/100분)",
-     "fee": null,
-     "feeNote": null
+     "fee": 2900,
+     "feeNote": "SK세븐 요금제 목록(2026-12-13)"
     },
     {
      "name": "LTE 유심 (500MB/60분)",
-     "fee": null,
-     "feeNote": null
+     "fee": 1900,
+     "feeNote": "SK세븐 요금제 목록(2026-12-13)"
     }
    ],
    "benefits": [
@@ -435,7 +435,8 @@
     }
    ],
    "notes": [
-    "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)"
+    "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
+    "월 요금 6개는 SK세븐 요금제 목록 화면(2026-12-13)에서 — 행사 글자·이미지에는 없음"
    ],
    "warnings": []
   }
