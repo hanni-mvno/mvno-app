@@ -203,3 +203,19 @@ test('판독 답 요금제·대상 요금제 목록을 20개에서 자르지 않
   assert.equal(r.plans.length, 50);
   assert.equal(r.benefits[0].plans.length, 50);
 });
+
+test('무료 판독: 입력이 바뀌어도 같은 회차 Gemini 판독의 요금은 geminiFees로 남겨 이어받음, 바깥 페이지 안내뿐인 회차는 Gemini 대상 아님', async () => {
+  const { nothingToRead } = await import('../collector/ai-read.mjs');
+  assert.equal(nothingToRead(['바깥 페이지로 안내하는 행사: https://x/mgm'], []), true);
+  assert.equal(nothingToRead(['바깥 페이지로 안내하는 행사: https://x/mgm'], ['a.png']), false);
+  const dir = fixture();
+  mkdirSync(join(dir, 'official/sk7mobile'), { recursive: true });
+  const sk7 = { slug: 'sk7mobile', extId: 'b', status: 'ok', latest: '2026-12-01', editions: { '2026-12-01': { extracted: { title: 'x', start: '2026-12-01', end: '2026-12-31', sections: SK7_SECTIONS, images: [] }, images: [],
+    ai: { version: READ_VERSION, inputHash: 'old-input', model: 'gemini-3.8-flash', at: 'x', read: { version: READ_VERSION, plans: [{ name: 'LTE 유심 (1GB/100분)', fee: 3300, feeNote: null }], benefits: [], notes: [], warnings: [] } } } } };
+  writeFileSync(join(dir, 'official/sk7mobile/b.json'), JSON.stringify(sk7));
+  const r = runFreeRead(dir, { today: '2026-12-05' });
+  assert.equal(r.filled, 1);
+  const ed = JSON.parse(readFileSync(join(dir, 'official/sk7mobile/b.json'), 'utf8')).editions['2026-12-01'];
+  assert.equal(ed.ai.read.plans.find((p) => p.name === 'LTE 유심 (1GB/100분)').fee, 3300);
+  assert.equal(ed.geminiFees['LTE 유심 (1GB/100분)'].fee, 3300);
+});

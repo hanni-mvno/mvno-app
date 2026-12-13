@@ -38,6 +38,9 @@ export function inputHash(lines, imgs) {
   return createHash('sha256').update(JSON.stringify({ lines, imgs: imgs.map((i) => i.sha) })).digest('hex').slice(0, 16);
 }
 
+/** 읽을 게 없는 회차: 이미지 0장 + 글자가 '바깥 페이지로 안내' 몇 줄뿐 — Gemini 한도만 씀 */
+export const nothingToRead = (lines, imgs) => !imgs.length && lines.length <= 3 && lines.some((l) => /바깥 페이지로 안내/.test(l));
+
 /**
  * 판독할 회차 고르기: 각 공식 기록의 최신 회차 중 끝나지 않았고, 같은 판·모델·입력으로 아직 못 읽은 것.
  * 순서: 사은품 무관해 보이는 제목은 맨 뒤 → 통신사(KT M·헬로·유모바일·SK7…) → 새로 발견된 행사 → 빨리 끝나는 행사.
@@ -62,6 +65,7 @@ export function pickAiTargets(archiveDir, { today, model = AI_MODEL, priorityKey
       const lines = allLines(ex);
       const imgs = usableImages(archiveDir, ed);
       if (!lines.length && !imgs.length) continue;
+      if (nothingToRead(lines, imgs)) continue; // 바깥 페이지 안내뿐(예: 헬로 926 친구추천 — 12-13 Gemini가 2번 '요금제·사은품 없음')
       const hash = inputHash(lines, imgs);
       const ai = ed.ai;
       const same = ai && ai.version === READ_VERSION && (ai.model === model || ai.model === FREE_MODEL) && ai.inputHash === hash;
@@ -135,13 +139,14 @@ export function runFreeRead(archiveDir, { today, now = () => new Date(), log = (
         continue;
       }
       const read = { version: READ_VERSION, plans: r.read.plans.map((p) => ({ name: p.name, fee: p.fee ?? null, feeNote: null })), benefits: r.read.benefits.map((b) => ({ ...b, when: b.when ?? null, note: b.note ?? null })), notes: ['무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)'], warnings: [...r.warnings] };
-      const gem = ed.ai?.read && ed.ai.model !== FREE_MODEL && ed.ai.inputHash === hash ? ed.ai : null;
-      if (gem) {
-        const fee = new Map(gem.read.plans.filter((p) => p.fee != null).map((p) => [p.name, p]));
-        let n = 0;
-        for (const p of read.plans) if (p.fee == null && fee.has(p.name)) { p.fee = fee.get(p.name).fee; p.feeNote = fee.get(p.name).feeNote ?? null; n++; }
-        if (n) { read.notes.push(`월 요금 ${n}개는 같은 입력의 Gemini 판독(${gem.model})에서 가져옴(이미지 카드)`); report.filled += n; }
-      }
+      const gem = ed.ai?.read && ed.ai.model !== FREE_MODEL ? ed.ai : null;
+      // 같은 회차의 Gemini 판독 요금(이미지 카드)을 회차에 남겨 두고(geminiFees), 이름이 똑같은 요금제의 빈 요금만 채움.
+      // 입력이 조금 바뀌어도(배너 빼기 등) 같은 회차의 요금제 이름·요금은 그대로라 이어받음(12-13: SK세븐 b43b 요금 6개가 빠졌던 것)
+      if (gem) for (const p of gem.read.plans) if (p.fee != null) (ed.geminiFees ??= {})[p.name] = { fee: p.fee, feeNote: p.feeNote ?? null, model: gem.model, at: gem.at };
+      const keep = ed.geminiFees ?? {};
+      let n = 0;
+      for (const p of read.plans) if (p.fee == null && keep[p.name]) { p.fee = keep[p.name].fee; p.feeNote = keep[p.name].feeNote; n++; }
+      if (n) { read.notes.push(`월 요금 ${n}개는 같은 회차의 Gemini 판독에서 가져옴(이미지 카드 — 글자에는 없음)`); report.filled += n; }
       ed.ai = { version: READ_VERSION, inputHash: hash, at: now().toISOString(), model: FREE_MODEL, state: 'free', input: { lines: allLines(ex).length, images: 0, mode: 'free' }, read, sec: 0, ...(gem ? { gemini: { model: gem.model, at: gem.at } } : {}) };
       delete ed.freeCheck;
       writeFileSync(path, JSON.stringify(d, null, 1) + '\n');
