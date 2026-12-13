@@ -13,11 +13,12 @@ import { getOnce, FetchError } from './http.mjs';
 // 내부 주소를 직접 부르지 않고 헤드리스 브라우저로 화면을 그린 뒤 그려진 HTML을 보관(KT M 요금제 목록과 같은 방식).
 export const PLAN_PAGES = [
   { key: 'sk7mobile/usim', url: 'https://www.sk7mobile.com/prod/data/callingPlanList.do?refCode=USIM', render: true },
-  { key: 'hellomobile/usim', url: 'https://direct.lghellovision.net/rate/rateViewUsim.do', render: true },
+  // 헬로: 처음엔 12개만, '요금제 더보기'(#moreBtn)를 눌러야 나머지가 나옴(12-13 확인 — 진행 행사 카드 코드 56개 중 12개만 보임)
+  { key: 'hellomobile/usim', url: 'https://direct.lghellovision.net/rate/rateViewUsim.do', render: true, more: '#moreBtn' },
 ];
 
 /** 헤드리스 브라우저로 화면을 그려 HTML을 돌려줌. playwright 모듈 경로는 PLAYWRIGHT_MODULE(수집 서버에서 설치) */
-export async function renderPage(url, { modulePath = process.env.PLAYWRIGHT_MODULE } = {}) {
+export async function renderPage(url, { modulePath = process.env.PLAYWRIGHT_MODULE, more = null } = {}) {
   if (!modulePath) throw new Error('헤드리스 브라우저(playwright)가 설치되지 않음');
   const pw = await import(pathToFileURL(modulePath).href);
   const chromium = pw.chromium ?? pw.default?.chromium;
@@ -28,6 +29,15 @@ export async function renderPage(url, { modulePath = process.env.PLAYWRIGHT_MODU
     await p.waitForTimeout(3000);
     // 아래로 내려 늦게 불러오는 목록까지(최대 6번)
     for (let i = 0; i < 6; i++) { await p.mouse.wheel(0, 4000); await p.waitForTimeout(800); }
+    // '더보기' 단추가 있으면 사람이 누르듯 눌러 나머지 목록까지(최대 30번, 단추가 안 보이면 멈춤)
+    if (more) {
+      for (let i = 0; i < 30; i++) {
+        const btn = p.locator(more).first();
+        if (!(await btn.isVisible().catch(() => false))) break;
+        await btn.click({ timeout: 10000 }).catch(() => {});
+        await p.waitForTimeout(1500);
+      }
+    }
     return Buffer.from(await p.content(), 'utf8');
   } finally { await b.close(); }
 }
@@ -71,7 +81,7 @@ export async function runPlanPages({ archiveDir, fetchImpl = globalThis.fetch, n
       let body;
       let how = 'raw';
       if (p.render) {
-        try { body = await renderImpl(p.url); how = 'rendered'; } catch (e) { report.failed.push(`${p.key} 그리기 실패 → 원문만 — ${String(e?.message ?? e).slice(0, 100)}`); }
+        try { body = await renderImpl(p.url, { more: p.more ?? null }); how = 'rendered'; } catch (e) { report.failed.push(`${p.key} 그리기 실패 → 원문만 — ${String(e?.message ?? e).slice(0, 100)}`); }
       }
       if (!body) body = (await getOnce(p.url, { fetchImpl })).body;
       const r = { body };
@@ -137,4 +147,23 @@ export function parseSk7PlanList(html) {
 /** 요금제 이름 비교용 정규화: 공백만 지우고 소문자. [셀프]는 지우지 않음 — '[셀프] LTE 유심 (15GB+/100분)' 24,200원과 'LTE 유심 (15GB+/100분)' 25,300원은 다른 요금제(12-13 확인, 8쌍) */
 export const planNameKey = (s) => String(s ?? '').replace(/\s+/g, '').replace(/[,，]+$/, '').toLowerCase();
 
-const PARSERS = { 'sk7mobile/usim': parseSk7PlanList };
+/**
+ * 헬로 유심 요금제 목록(그린 화면) 해석(12-13). <div class="info-wrap" data-detail="이름&통화&PDLB…&망" data-ga4-item-price="정가" data-ga4-item-discount="할인가">.
+ * 돌려줌: [{ code, name, voice, net, price, fee }] — fee = 할인가(화면의 월 요금), price = 정가. 같은 코드는 한 번만.
+ */
+export function parseHelloPlanList(html) {
+  const dec = (s) => String(s ?? '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  const out = new Map();
+  for (const m of String(html).matchAll(/<[a-z]+\b[^>]*\sdata-ga4-item-id="PDLB\d+"[^>]*>/g)) {
+    const tag = m[0];
+    const attr = (n) => dec((tag.match(new RegExp(`\\s${n}="([^"]*)"`)) ?? [])[1] ?? '');
+    const code = attr('data-ga4-item-id');
+    if (!/^PDLB\d+$/.test(code) || out.has(code)) continue;
+    const [name, voice, , net] = attr('data-detail').split('&');
+    const num = (v) => (v && /^\d+$/.test(v) ? Number(v) : null);
+    out.set(code, { code, name: (name || attr('data-ga4-item-name')).trim(), voice: voice?.trim() || null, net: net?.trim() || null, price: num(attr('data-ga4-item-price')), fee: num(attr('data-ga4-item-discount')) ?? num(attr('data-ga4-item-price')) });
+  }
+  return [...out.values()];
+}
+
+const PARSERS = { 'sk7mobile/usim': parseSk7PlanList, 'hellomobile/usim': parseHelloPlanList };

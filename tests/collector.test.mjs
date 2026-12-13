@@ -154,3 +154,14 @@ test('SK세븐 요금제 목록(그린 화면) 해석: 코드·이름·월 요�
   assert.equal(planNameKey('LTE 유심 (7GB+/통화맘껏),'), planNameKey('LTE유심(7GB+/통화맘껏)'));
   assert.notEqual(planNameKey('[셀프] LTE 유심 (15GB+/100분)'), planNameKey('LTE 유심 (15GB+/100분)'));
 });
+
+test('헬로 유심 요금제 목록(그린 화면) 해석: 코드·이름·통화·정가·할인가, 속성 순서가 달라도', async () => {
+  const { parseHelloPlanList } = await import('../collector/plan-pages.mjs');
+  const html = `<ul id="rateList"><li><div class="info-wrap ga4-select-item" onclick="openPop(this)" data-detail="The 착한 데이터 유심 11GB&amp;300분&amp;PDLB000041&amp;L" data-ga4-item-name="The 착한 데이터 유심 11GB" data-ga4-item-id="PDLB000041" data-ga4-item-price="49390" data-ga4-item-discount="32990"></div></li>
+<li><div data-ga4-item-discount="1900" data-ga4-item-price="6490" data-ga4-item-id="PDLB000042" class="ga4-select-item info-wrap" data-detail="슬림 유심 500MB 50분&amp;50분&amp;PDLB000042&amp;L"></div></li>
+<li><div class="info-wrap" data-ga4-item-id="PDLB000041" data-ga4-item-price="49390" data-ga4-item-discount="32990" data-detail="중복&amp;&amp;PDLB000041&amp;L"></div></li></ul>`;
+  assert.deepEqual(parseHelloPlanList(html), [
+    { code: 'PDLB000041', name: 'The 착한 데이터 유심 11GB', voice: '300분', net: 'L', price: 49390, fee: 32990 },
+    { code: 'PDLB000042', name: '슬림 유심 500MB 50분', voice: '50분', net: 'L', price: 6490, fee: 1900 },
+  ]);
+});
