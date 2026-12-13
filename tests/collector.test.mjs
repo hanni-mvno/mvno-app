@@ -120,19 +120,25 @@ test('요금제 목록 화면 원문 보관: robots.txt 제외 경로는 안 받
   const { tmpdir } = await import('node:os');
   const { join: j } = await import('node:path');
   const arc = mkdtempSync(j(tmpdir(), 'pp-'));
-  const pages = [{ key: 'a/list', url: 'https://a.example/prod/list.do' }, { key: 'b/list', url: 'https://b.example/secret/list.do' }];
+  const pages = [{ key: 'a/list', url: 'https://a.example/prod/list.do' }, { key: 'b/list', url: 'https://b.example/secret/list.do' }, { key: 'c/list', url: 'https://c.example/plans.do', render: true }];
   const fetchImpl = async (u) => {
     if (u.endsWith('/robots.txt')) return new Response(u.includes('b.example') ? 'User-agent: *\nDisallow: /secret' : '', { headers: { 'content-type': 'text/plain' } });
     return new Response('<html>요금제 목록</html>', { headers: { 'content-type': 'text/html' } });
   };
   const t0 = new Date('2026-12-12T12:00:00Z');
-  const r1 = await runPlanPages({ archiveDir: arc, fetchImpl, now: () => t0, wait: async () => {}, pages });
-  assert.equal(r1.saved.length, 1);
+  const r1 = await runPlanPages({ archiveDir: arc, fetchImpl, now: () => t0, wait: async () => {}, pages, renderImpl: async () => Buffer.from('<html>그린 화면</html>') });
+  assert.equal(r1.saved.length, 2);
+  assert.ok(r1.saved.some((x) => /c\/list \(그린 화면/.test(x)));
   assert.deepEqual(r1.skipped, ['b/list(robots.txt 제외)']);
+  // 그리기 실패 → 원문으로 대신
+  const arcB = mkdtempSync(j(tmpdir(), 'pp-'));
+  const rb = await runPlanPages({ archiveDir: arcB, fetchImpl, now: () => t0, wait: async () => {}, pages: [pages[2]], renderImpl: async () => { throw new Error('브라우저 없음'); } });
+  assert.equal(rb.saved.length, 1);
+  assert.match(rb.failed[0], /그리기 실패 → 원문만/);
   assert.equal(rd(j(arc, 'snapshots', 'plan-pages', 'a', 'list')).length, 1);
   const r2 = await runPlanPages({ archiveDir: arc, fetchImpl, now: () => new Date('2026-12-12T13:00:00Z'), wait: async () => {}, pages });
   assert.ok(r2.skipped.includes('a/list(20시간 안)'));
   const r3 = await runPlanPages({ archiveDir: arc, fetchImpl, now: () => new Date('2026-12-13T12:00:00Z'), wait: async () => {}, pages });
-  assert.deepEqual(r3.same, ['a/list']);
+  assert.deepEqual(r3.same.sort(), ['a/list']);
   assert.ok(ex(j(arc, 'state', 'plan-pages.json')));
 });
