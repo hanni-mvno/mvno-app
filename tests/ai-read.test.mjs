@@ -219,3 +219,29 @@ test('무료 판독: 입력이 바뀌어도 같은 회차 Gemini 판독의 요�
   assert.equal(ed.ai.read.plans.find((p) => p.name === 'LTE 유심 (1GB/100분)').fee, 3300);
   assert.equal(ed.geminiFees['LTE 유심 (1GB/100분)'].fee, 3300);
 });
+
+test('SK세븐 요금제 목록(그린 화면)으로 무료 판독 빈 요금 채움 — 할인가는 마지막 가격, 같은 이름 요금이 둘이면 안 씀', async () => {
+  const { parseSk7PlanList } = await import('../lib/interpret/free-read.mjs');
+  const html = `<ul><li><p>월 체감 0원</p><p>[셀프] LTE 유심 (7GB+)</p><span>48,400</span><span>원</span><span>16,900</span><span>원</span><p>지금 가입 시 최대</p></li>
+    <li><p>LTE 유심 (1GB/100분)</p><p>1GB</p><p>100분</p><span>월</span><span>3,300</span><span>원</span><p>혜택 제공</p></li>
+    <li><p>LTE 유심 (7GB+/통화맘껏)</p><span>월</span><span>18,000</span><span>원</span></li><li><p>LTE 유심 (7GB+/통화맘껏)</p><span>월</span><span>43,100</span><span>원</span></li></ul>`;
+  const m = parseSk7PlanList(html);
+  assert.deepEqual(m.get('[셀프] LTE 유심 (7GB+)'), { fee: 16900, list: 48400 });
+  assert.equal(m.get('LTE 유심 (1GB/100분)').fee, 3300);
+  assert.equal(m.has('LTE 유심 (7GB+/통화맘껏)'), false);
+  const dir = fixture();
+  mkdirSync(join(dir, 'official/sk7mobile'), { recursive: true });
+  mkdirSync(join(dir, 'snapshots/plan-pages/sk7mobile/usim'), { recursive: true });
+  const { gzipSync } = await import('node:zlib');
+  writeFileSync(join(dir, 'snapshots/plan-pages/sk7mobile/usim/2026-12-13-rendered-abc.html.gz'), gzipSync(html));
+  mkdirSync(join(dir, 'state'), { recursive: true });
+  writeFileSync(join(dir, 'state/plan-pages.json'), JSON.stringify({ pages: { 'sk7mobile/usim': { sha: 'abc', file: 'snapshots/plan-pages/sk7mobile/usim/2026-12-13-rendered-abc.html.gz' } } }));
+  const sk7 = { slug: 'sk7mobile', extId: 'c', status: 'ok', latest: '2026-12-01', editions: { '2026-12-01': { extracted: { title: 'x', start: '2026-12-01', end: '2026-12-31', sections: SK7_SECTIONS, images: [] }, images: [] } } };
+  writeFileSync(join(dir, 'official/sk7mobile/c.json'), JSON.stringify(sk7));
+  const r = runFreeRead(dir, { today: '2026-12-05' });
+  assert.equal(r.listFilled, 1);
+  const ed = JSON.parse(readFileSync(join(dir, 'official/sk7mobile/c.json'), 'utf8')).editions['2026-12-01'];
+  assert.equal(ed.ai.read.plans.find((p) => p.name === 'LTE 유심 (1GB/100분)').fee, 3300);
+  assert.match(ed.ai.read.notes.join(), /SK세븐 요금제 목록 화면\(2026-12-13\)/);
+  assert.equal(ed.ai.planList, 'abc');
+});

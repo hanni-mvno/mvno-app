@@ -12,7 +12,8 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { generate } from '../js/ai.mjs';
 import { buildReadPrompt, parseReadResponse, readIncomplete, READ_VERSION } from '../lib/interpret/reading.mjs';
-import { freeRead, FREE_MODEL } from '../lib/interpret/free-read.mjs';
+import { freeRead, FREE_MODEL, parseSk7PlanList } from '../lib/interpret/free-read.mjs';
+import { gunzipSync } from 'node:zlib';
 
 export const AI_MODEL = 'gemini-3.8-flash';
 export const AI_MAX_PER_RUN = 15; // 무료 하루 약 20건: 저녁 수집(17시 초기화 뒤)이 15건, 아침 수집이 남은 몫
@@ -95,6 +96,27 @@ export function prepareImages(archiveDir, imgs, { python = process.env.PYTHON ??
   return { mode: 'raw', parts: files.slice(0, RAW_FALLBACK).map((p) => ({ mime: /\.png$/i.test(p) ? 'image/png' : 'image/jpeg', data: readFileSync(p) })), cleanup: () => {} };
 }
 
+/** 수집기가 보관한 SK세븐 요금제 목록(state/plan-pages.json의 가장 최근 그린 화면) → { sha, date, map } 또는 null */
+export function loadSk7PlanList(archiveDir) {
+  try {
+    const st = JSON.parse(readFileSync(join(archiveDir, 'state', 'plan-pages.json'), 'utf8'));
+    const pg = st.pages?.['sk7mobile/usim'];
+    if (!pg?.file || !/rendered/.test(pg.file)) return null; // 원문(스크립트로 채우는 빈 목록)은 못 씀
+    const map = parseSk7PlanList(gunzipSync(readFileSync(join(archiveDir, pg.file))).toString('utf8'));
+    return map.size ? { sha: pg.sha, date: pg.file.match(/(\d{4}-\d{2}-\d{2})/)?.[1] ?? null, map } : null;
+  } catch { return null; }
+}
+
+/** 무료 판독의 빈 요금을 SK세븐 요금제 목록 요금으로(이름이 똑같을 때만). 채운 개수 */
+function fillFromPlanList(read, planList) {
+  let n = 0;
+  for (const p of read.plans) if (p.fee == null && planList.map.has(p.name)) { p.fee = planList.map.get(p.name).fee; p.feeNote = `SK세븐 요금제 목록(${planList.date})`; n++; }
+  read.notes = read.notes.filter((x) => !/^월 요금 \d+개는 SK세븐 요금제 목록/.test(x));
+  const tot = read.plans.filter((p) => /^SK세븐 요금제 목록/.test(p.feeNote ?? '')).length;
+  if (tot) read.notes.push(`월 요금 ${tot}개는 SK세븐 요금제 목록 화면(${planList.date})에서 — 행사 글자·이미지에는 없음`);
+  return n;
+}
+
 /** 무료 판독기가 '형식을 못 찾음' 말고 '페이지 안에서 숫자가 서로 다름'으로 넘긴 사유만 (경고로 붙일 것) */
 export const isInconsistency = (reason) => /(≠|다름|서로 다른|카드에 없음|묶음에 카드|카드는 \d+종)/.test(reason);
 
@@ -106,9 +128,10 @@ export const isInconsistency = (reason) => /(≠|다름|서로 다른|카드에 
  * 키·네트워크 불필요. 정답지 16건: Gemini만 75.8 → 무료 우선 91.7(scripts/hybrid-score.mjs, 12-11).
  */
 export function runFreeRead(archiveDir, { today, now = () => new Date(), log = () => {} } = {}) {
-  const report = { read: [], deferred: 0, filled: 0, flagged: [] };
+  const report = { read: [], deferred: 0, filled: 0, flagged: [], listFilled: 0 };
   const dir = join(archiveDir, 'official');
   if (!existsSync(dir)) return report;
+  const planList = loadSk7PlanList(archiveDir);
   for (const slug of readdirSync(dir)) {
     if (slug.startsWith('.') || !['ktmmobile', 'umobile', 'sk7mobile'].includes(slug)) continue;
     let files = [];
@@ -121,7 +144,15 @@ export function runFreeRead(archiveDir, { today, now = () => new Date(), log = (
       const ex = ed?.extracted;
       if (!ex?.sections || (ex.end && ex.end < today)) continue;
       const hash = inputHash(allLines(ex), usableImages(archiveDir, ed));
-      if (ed.ai?.model === FREE_MODEL && ed.ai.version === READ_VERSION && ed.ai.inputHash === hash) continue;
+      if (ed.ai?.model === FREE_MODEL && ed.ai.version === READ_VERSION && ed.ai.inputHash === hash) {
+        // 같은 입력이라도 SK세븐 요금제 목록이 새로 들어왔으면 빈 요금만 채움
+        if (slug === 'sk7mobile' && planList && ed.ai.planList !== planList.sha) {
+          report.listFilled += fillFromPlanList(ed.ai.read, planList);
+          ed.ai.planList = planList.sha;
+          writeFileSync(path, JSON.stringify(d, null, 1) + '\n');
+        }
+        continue;
+      }
       if (ed.freeCheck?.inputHash === hash && ed.freeCheck.version === READ_VERSION) continue; // 같은 입력으로 이미 넘김
       const key = `${slug}/${f.replace(/\.json$/, '')}`;
       let r;
@@ -147,7 +178,8 @@ export function runFreeRead(archiveDir, { today, now = () => new Date(), log = (
       let n = 0;
       for (const p of read.plans) if (p.fee == null && keep[p.name]) { p.fee = keep[p.name].fee; p.feeNote = keep[p.name].feeNote; n++; }
       if (n) { read.notes.push(`월 요금 ${n}개는 같은 회차의 Gemini 판독에서 가져옴(이미지 카드 — 글자에는 없음)`); report.filled += n; }
-      ed.ai = { version: READ_VERSION, inputHash: hash, at: now().toISOString(), model: FREE_MODEL, state: 'free', input: { lines: allLines(ex).length, images: 0, mode: 'free' }, read, sec: 0, ...(gem ? { gemini: { model: gem.model, at: gem.at } } : {}) };
+      if (slug === 'sk7mobile' && planList) report.listFilled += fillFromPlanList(read, planList);
+      ed.ai = { version: READ_VERSION, inputHash: hash, at: now().toISOString(), model: FREE_MODEL, state: 'free', input: { lines: allLines(ex).length, images: 0, mode: 'free' }, read, sec: 0, ...(gem ? { gemini: { model: gem.model, at: gem.at } } : {}), ...(slug === 'sk7mobile' && planList ? { planList: planList.sha } : {}) };
       delete ed.freeCheck;
       writeFileSync(path, JSON.stringify(d, null, 1) + '\n');
       report.read.push(key);
@@ -159,7 +191,7 @@ export function runFreeRead(archiveDir, { today, now = () => new Date(), log = (
 
 export function freeSummaryText(r) {
   if (!r) return '';
-  return `- 무료 판독(${FREE_MODEL}, Gemini 안 씀): ${r.read.length}건${r.filled ? `(요금 ${r.filled}개는 Gemini 판독에서)` : ''}, 넘김 ${r.deferred}${r.flagged.length ? `, 페이지 안 불일치 ${r.flagged.length}건(${r.flagged.join(', ')})` : ''}`;
+  return `- 무료 판독(${FREE_MODEL}, Gemini 안 씀): ${r.read.length}건${r.filled ? `(요금 ${r.filled}개는 Gemini 판독에서)` : ''}${r.listFilled ? `, SK세븐 요금제 목록으로 요금 ${r.listFilled}개 채움` : ''}, 넘김 ${r.deferred}${r.flagged.length ? `, 페이지 안 불일치 ${r.flagged.length}건(${r.flagged.join(', ')})` : ''}`;
 }
 
 /**
