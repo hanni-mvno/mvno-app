@@ -52,12 +52,12 @@ export function robotsDisallows(robotsTxt, path) {
 export async function runPlanPages({ archiveDir, fetchImpl = globalThis.fetch, now = () => new Date(), wait = (ms) => new Promise((r) => setTimeout(r, ms)), gapMs = 1500, pages = PLAN_PAGES, renderImpl = renderPage }) {
   const statePath = join(archiveDir, 'state', 'plan-pages.json');
   const state = existsSync(statePath) ? JSON.parse(readFileSync(statePath, 'utf8')) : { pages: {} };
-  const report = { saved: [], same: [], skipped: [], failed: [] };
+  const report = { saved: [], same: [], skipped: [], failed: [], parsed: [] };
   const robots = new Map();
   for (const p of pages) {
     const prev = state.pages[p.key];
     // 그린 화면을 아직 못 받은 render 화면은 20시간을 안 기다림(12-13: 원문만 받아 둔 상태에서 그리기를 추가)
-    const needRender = p.render && !/-rendered-/.test(prev?.file ?? '');
+    const needRender = (p.render && !/-rendered-/.test(prev?.file ?? '')) || (PARSERS[p.key] && !existsSync(join(archiveDir, 'state', 'plans', `${p.key.split('/')[0]}.json`)));
     if (!needRender && prev?.triedAt && now().getTime() - Date.parse(prev.triedAt) < RECHECK_MS) { report.skipped.push(`${p.key}(20시간 안)`); continue; }
     const u = new URL(p.url);
     if (!robots.has(u.host)) {
@@ -84,6 +84,17 @@ export async function runPlanPages({ archiveDir, fetchImpl = globalThis.fetch, n
         report.saved.push(`${p.key} (${how === 'rendered' ? '그린 화면 ' : ''}${Math.round(r.body.length / 1024)}KB)`);
         state.pages[p.key] = { ...prev, sha, file };
       }
+      // 해석해 둘 수 있는 화면은 표로도(판독 재료: 요금제 코드·이름·월 요금·혜택) — state/plans/<통신사>.json
+      const parser = PARSERS[p.key];
+      if (parser && how === 'rendered') {
+        const plans = parser(r.body.toString('utf8'));
+        if (plans.length) {
+          const out = join(archiveDir, 'state', 'plans', `${p.key.split('/')[0]}.json`);
+          mkdirSync(dirname(out), { recursive: true });
+          writeFileSync(out, JSON.stringify({ checkedAt: now().toISOString(), source: p.url, file: state.pages[p.key]?.file ?? null, count: plans.length, plans }, null, 1) + '\n');
+          report.parsed.push(`${p.key} ${plans.length}개`);
+        } else report.failed.push(`${p.key} 해석 0개 — 화면이 바뀌었을 수 있음`);
+      }
       state.pages[p.key] = { ...state.pages[p.key], url: p.url, triedAt: now().toISOString(), lastStatus: 'ok', lastError: null };
     } catch (e) {
       if (!(e instanceof FetchError)) throw e;
@@ -97,4 +108,33 @@ export async function runPlanPages({ archiveDir, fetchImpl = globalThis.fetch, n
   return report;
 }
 
-export const planPagesSummaryText = (r) => `- 요금제 목록 화면 원문(판독 재료): 새로 보관 ${r.saved.length}${r.saved.length ? `(${r.saved.join(', ')})` : ''} · 그대로 ${r.same.length} · 건너뜀 ${r.skipped.length}${r.failed.length ? ` · 실패 ${r.failed.length}(${r.failed.join(' / ')})` : ''}`;
+export const planPagesSummaryText = (r) => `- 요금제 목록 화면 원문(판독 재료): 새로 보관 ${r.saved.length}${r.saved.length ? `(${r.saved.join(', ')})` : ''}${r.parsed?.length ? ` · 표로 정리 ${r.parsed.join(', ')}` : ''} · 그대로 ${r.same.length} · 건너뜀 ${r.skipped.length}${r.failed.length ? ` · 실패 ${r.failed.length}(${r.failed.join(' / ')})` : ''}`;
+
+/**
+ * SK세븐 요금제 목록(그린 화면) 해석(12-13). <li class="planTab-item"> 하나 = 요금제 하나.
+ * 돌려줌: [{ code, name, fee, data, voice, sms, benefits:[{ kind:'가입 혜택'|'추가 혜택', title, text }] }] (같은 코드는 한 번만)
+ */
+export function parseSk7PlanList(html) {
+  const dec = (s) => String(s ?? '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+  const text = (s) => dec(String(s ?? '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+  const out = new Map();
+  for (const it of String(html).split(/<li class="planTab-item">/).slice(1)) {
+    const code = (it.match(/fnSearchView\('([A-Z0-9]+)'\)/) ?? [])[1];
+    const name = text((it.match(/<strong class="planTab-item-title">([\s\S]*?)<\/strong>/) ?? [])[1]);
+    const fee = Number(((it.match(/class="planTab-item-price">[\s\S]*?<b>([\d,]+)<\/b>/) ?? [])[1] ?? '').replace(/,/g, '')) || null;
+    if (!code || !name) continue;
+    const spec = [...((it.match(/class="planTab-item-data">([\s\S]*?)<\/span>\s*<\/span>|class="planTab-item-data">([\s\S]*?)<span class="planTab-item-price"/) ?? [])[0] ?? '').matchAll(/<span>([^<]*)<\/span>/g)].map((m) => text(m[1]));
+    const benefits = [];
+    for (const row of it.split(/class="planTab-benefit-row"/).slice(1)) {
+      const kind = text((row.match(/class="planTab-benefit-tag">([\s\S]*?)<\/span>/) ?? [])[1]);
+      for (const p of row.matchAll(/<p>\s*<b>([\s\S]*?)<\/b>([\s\S]*?)<\/p>/g)) benefits.push({ kind, title: text(p[1]), text: text(p[2]) });
+    }
+    if (!out.has(code)) out.set(code, { code, name, fee, data: spec[0] ?? null, voice: spec[1] ?? null, sms: spec[2] ?? null, benefits });
+  }
+  return [...out.values()];
+}
+
+/** 요금제 이름 비교용 정규화: 공백만 지우고 소문자. [셀프]는 지우지 않음 — '[셀프] LTE 유심 (15GB+/100분)' 24,200원과 'LTE 유심 (15GB+/100분)' 25,300원은 다른 요금제(12-13 확인, 8쌍) */
+export const planNameKey = (s) => String(s ?? '').replace(/\s+/g, '').replace(/[,，]+$/, '').toLowerCase();
+
+const PARSERS = { 'sk7mobile/usim': parseSk7PlanList };

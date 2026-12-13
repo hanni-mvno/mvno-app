@@ -142,3 +142,15 @@ test('요금제 목록 화면 원문 보관: robots.txt 제외 경로는 안 받
   assert.deepEqual(r3.same.sort(), ['a/list']);
   assert.ok(ex(j(arc, 'state', 'plan-pages.json')));
 });
+
+test('SK세븐 요금제 목록(그린 화면) 해석: 코드·이름·월 요금·데이터·혜택, 같은 코드는 한 번만, 이름 비교 키', async () => {
+  const { parseSk7PlanList, planNameKey } = await import('../collector/plan-pages.mjs');
+  const li = (code, name, fee) => `<li class="planTab-item"> <a href="javascript:void(0);" class="planTab-item-link" onclick="fnSearchView('${code}');"> <span class="planTab-item-badge"><span class="badge-keyin"><span>3Mbps</span><button type="button" class="planTab-badge-tooltip-ico" data-tooltip="속도"> </button></span></span> <strong class="planTab-item-title">${name}</strong> <span class="planTab-item-row"> <span class="planTab-item-data"> <span>15GB</span> <span>100분</span> <span>100건</span> </span> <span class="planTab-item-price">월 <b>${fee}</b>원<i class="ico-next"></i></span> </span> </a> <div class="planTab-benefit"> <div class="planTab-benefit-row"> <button type="button" class="planTab-benefit-toggle"> <span class="planTab-benefit-tag">가입 혜택</span> <em>최대20만원</em> </button> <div class="planTab-benefit-cont"> <p><b>무제한 요금제 코드이벤트</b>신세계 상품권 2만원 X 10개월</p> </div> </div> </div> </li>`;
+  const html = `<ul>${li('PC0RB00494', '[셀프] LTE 유심 (15GB+/100분)', '24,200')}${li('PC0RB00494', '[셀프] LTE 유심 (15GB+/100분)', '24,200')}${li('PD00000378', 'LTE 유심 (7GB+/통화맘껏)', '18,000')}</ul>`;
+  const p = parseSk7PlanList(html);
+  assert.equal(p.length, 2);
+  assert.deepEqual({ ...p[0], benefits: p[0].benefits.length }, { code: 'PC0RB00494', name: '[셀프] LTE 유심 (15GB+/100분)', fee: 24200, data: '15GB', voice: '100분', sms: '100건', benefits: 1 });
+  assert.equal(p[0].benefits[0].text, '신세계 상품권 2만원 X 10개월');
+  assert.equal(planNameKey('LTE 유심 (7GB+/통화맘껏),'), planNameKey('LTE유심(7GB+/통화맘껏)'));
+  assert.notEqual(planNameKey('[셀프] LTE 유심 (15GB+/100분)'), planNameKey('LTE 유심 (15GB+/100분)'));
+});
