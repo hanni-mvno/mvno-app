@@ -5,16 +5,16 @@
  "extId": "350966c9bb136dcb6fa41af3bedec11a",
  "carrier": "SK 7모바일",
  "title": "[혜택 증가] 월 2천원 요금제 가입하고 월 2.5만원 혜택받자!",
- "statusRaw": "",
+ "statusRaw": "만료",
  "startDate": "2026-12-10",
  "endDate": "2026-12-14",
  "source": {
   "kind": "ssalmuk",
   "url": "https://ssalmuk.life/events/sk7mobile/350966c9bb136dcb6fa41af3bedec11a/2026-12-10",
-  "fetchedAt": "2026-12-11T11:47:42.403Z",
-  "lastmod": "2026-12-10",
+  "fetchedAt": "2026-12-14T12:03:19.605Z",
+  "lastmod": "2026-12-14",
   "parserVersion": "ssalmuk-2",
-  "contentSha": "42876f393154a17d78ecac8c409ddb7b185b52a5b1471865eaf6b834e273b764"
+  "contentSha": "b4c8ec8e735791974d83a4f6ee645b2ef2f89a3034cb4b228de4fc41ccb12362"
  },
  "official": [
   {
@@ -110,9 +110,9 @@
     "name": "LTE 유심 (500MB/60분)",
     "feeRaw": "1,900",
     "holdRaw": "5개월",
-    "feeTotalRaw": "8,887",
+    "feeTotalRaw": "9,500",
     "giftTotalRaw": "100,000",
-    "profitRaw": "+91,113",
+    "profitRaw": "+90,500",
     "best": true,
     "giftLines": [
      "요금제 신세계 상품권 25,000원 x 4개월"
@@ -122,9 +122,9 @@
     "name": "LTE 유심 (500MB/100분)",
     "feeRaw": "2,900",
     "holdRaw": "5개월",
-    "feeTotalRaw": "13,565",
+    "feeTotalRaw": "14,500",
     "giftTotalRaw": "100,000",
-    "profitRaw": "+86,435",
+    "profitRaw": "+85,500",
     "best": false,
     "giftLines": [
      "요금제 신세계 상품권 25,000원 x 4개월"
@@ -134,9 +134,9 @@
     "name": "LTE 유심 (1GB/50분)",
     "feeRaw": "3,300",
     "holdRaw": "5개월",
-    "feeTotalRaw": "15,435",
+    "feeTotalRaw": "16,500",
     "giftTotalRaw": "100,000",
-    "profitRaw": "+84,565",
+    "profitRaw": "+83,500",
     "best": false,
     "giftLines": [
      "요금제 신세계 상품권 25,000원 x 4개월"
@@ -146,9 +146,9 @@
     "name": "LTE 유심 (1GB/100분)",
     "feeRaw": "3,900",
     "holdRaw": "5개월",
-    "feeTotalRaw": "18,242",
+    "feeTotalRaw": "19,500",
     "giftTotalRaw": "100,000",
-    "profitRaw": "+81,758",
+    "profitRaw": "+80,500",
     "best": false,
     "giftLines": [
      "요금제 신세계 상품권 25,000원 x 4개월"
@@ -158,9 +158,9 @@
     "name": "LTE 유심 (1GB/200분)",
     "feeRaw": "4,510",
     "holdRaw": "5개월",
-    "feeTotalRaw": "21,095",
+    "feeTotalRaw": "22,550",
     "giftTotalRaw": "100,000",
-    "profitRaw": "+78,905",
+    "profitRaw": "+77,450",
     "best": false,
     "giftLines": [
      "요금제 신세계 상품권 25,000원 x 4개월"
@@ -170,9 +170,9 @@
     "name": "LTE 유심 (3GB/100분)",
     "feeRaw": "4,900",
     "holdRaw": "5개월",
-    "feeTotalRaw": "22,919",
+    "feeTotalRaw": "24,500",
     "giftTotalRaw": "100,000",
-    "profitRaw": "+77,081",
+    "profitRaw": "+75,500",
     "best": false,
     "giftLines": [
      "요금제 신세계 상품권 25,000원 x 4개월"
@@ -180,13 +180,13 @@
    }
   ],
   "holdRaw": "5",
-  "feeTotalRaw": "8,887원",
+  "feeTotalRaw": "9,500원",
   "giftTotalRaw": "100,000원",
   "giftLines": [
    "요금제 신세계 상품권 25,000원 x 4개월"
   ],
-  "profitRaw": "+91,113원 · 쌀먹",
-  "monthlyRaw": "+18,223원"
+  "profitRaw": "+90,500원 · 쌀먹",
+  "monthlyRaw": "+18,100원"
  },
  "conditions": [
   {
@@ -237,8 +237,8 @@
   "lastError": null,
   "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=350966c9bb136dcb6fa41af3bedec11a",
   "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=350966c9bb136dcb6fa41af3bedec11a",
-  "triedAt": "2026-12-13T11:34:51.890Z",
-  "readAt": "2026-12-13T11:34:51.890Z",
+  "triedAt": "2026-12-14T12:03:31.117Z",
+  "readAt": "2026-12-14T12:03:31.117Z",
   "editions": 1,
   "currentStart": "2026-12-10",
   "currentEnd": "2026-12-14",
