@@ -128,14 +128,23 @@ export function loadHelloPlanList(archiveDir) {
   } catch { return null; }
 }
 
+/** 헬로 목록 대조 판(바뀌면 같은 목록·같은 판독도 다시 봄). 2 = 프로모션 코드 혜택 대조 추가(12-14) */
+const HELLO_CHECK = 2;
+const won = (n) => `${Number(n).toLocaleString('ko-KR')}원`;
+/** 판독 혜택 중 '프로모션 코드(셀프개통) 입력' 사은품: 친구추천·조건부 아님, 이름·안내·지급 글에 프로모션 코드/셀프개통 */
+const isPromoBenefit = (b) => !b.friend && (b.condition ?? 'none') === 'none' && /프로모션 ?코드|셀프개통/.test(`${b.name ?? ''} ${b.note ?? ''} ${b.when ?? ''}`);
+
 /**
  * 헬로 Gemini 판독을 헬로 요금제 목록과 대조(12-14~, 한도 안 씀): 이름이 똑같은 요금제만
  *  - 판독 요금이 비어 있으면 목록 요금으로 채움(feeNote '헬로 요금제 목록(날짜)')
  *  - 판독 요금과 목록 요금이 다르면 덮어쓰지 않고 경고(이미지 오독일 수도, 행사가·기간 차이일 수도 — 12-13 6691 35,720 vs 목록 35,730)
- * 목록이 바뀌었거나 판독이 새로 됐을 때만 다시 봄(ai.helloList = 목록 sha + 판독 시각).
+ *  - 판독에 프로모션 코드 혜택이 있는 행사면, 요금제마다 목록의 '프로모션 코드 … 입력 혜택 N원'과 판독이 이 요금제에 준 프로모션 코드 금액을 대조해
+ *    다르면 경고(덮어쓰지 않음). 12-14 확인: 586 현대홈쇼핑 유심 1GB(11,700)·6691 쿠폰팩 유심 1GB(9,900)에 판독이 '15,900원 이상' 12만원을 줌(대상 'all'),
+ *    2193 5G 스탠다드 150GB·중간요금제 95GB는 목록 18만원 vs 판독 12만원.
+ * 목록이 바뀌었거나 판독이 새로 됐을 때만 다시 봄(ai.helloList = 목록 sha + 판독 시각 + 대조 판).
  */
 export function runPlanListCheck(archiveDir, { today } = {}) {
-  const report = { checked: 0, filled: 0, warned: [] };
+  const report = { checked: 0, filled: 0, warned: [], promoWarned: [] };
   const list = loadHelloPlanList(archiveDir);
   const dir = join(archiveDir, 'official', 'hellomobile');
   if (!list || !existsSync(dir)) return report;
@@ -146,16 +155,23 @@ export function runPlanListCheck(archiveDir, { today } = {}) {
     const ed = d.editions?.[d.latest];
     const ai = ed?.ai;
     if (!ai?.read || ai.model === FREE_MODEL || (ed.extracted?.end && ed.extracted.end < today)) continue;
-    const stamp = `${list.sha}:${ai.at}`;
+    const stamp = `${list.sha}:${ai.at}:${HELLO_CHECK}`;
     if (ai.helloList === stamp) continue;
     report.checked++;
     const note = `헬로 요금제 목록(${list.date})`;
     ai.read.warnings = (ai.read.warnings ?? []).filter((w) => !w.startsWith('헬로 요금제 목록('));
+    const id = `hellomobile/${f.replace(/\.json$/, '')}`;
+    const promos = (ai.read.benefits ?? []).filter(isPromoBenefit);
     for (const p of ai.read.plans) {
       const m = list.map.get(p.name.replace(/\s+/g, ''));
       if (!m) continue;
-      if (p.fee == null) { p.fee = m.fee; p.feeNote = note; report.filled++; }
-      else if (p.fee !== m.fee && p.feeNote !== note) { ai.read.warnings.push(`${note}에는 '${p.name}' 월 ${m.fee.toLocaleString('ko-KR')}원 — 판독 ${p.fee.toLocaleString('ko-KR')}원(이미지 확인 필요)`); report.warned.push(`hellomobile/${f.replace(/\.json$/, '')}`); }
+      // 전에 목록에서 채운 요금은 새 목록 값으로(목록 해석이 바뀌었을 수 있음)
+      if (p.fee == null || String(p.feeNote ?? '').startsWith('헬로 요금제 목록(')) { if (p.fee == null) report.filled++; p.fee = m.fee; p.feeNote = note; }
+      else if (p.fee !== m.fee) { ai.read.warnings.push(`${note}에는 '${p.name}' 월 ${won(m.fee)} — 판독 ${won(p.fee)}(이미지 확인 필요)`); report.warned.push(id); }
+      if (!promos.length || !m.gifts) continue;
+      const lp = m.gifts.filter((g) => /^프로모션 코드/.test(g.text) && g.price).reduce((s, g) => s + g.price, 0);
+      const rp = promos.filter((b) => b.plans === 'all' || (Array.isArray(b.plans) && b.plans.includes(p.name))).reduce((s, b) => s + (b.total ?? 0), 0);
+      if (lp !== rp) { ai.read.warnings.push(`${note}에는 '${p.name}' 프로모션 코드 혜택 ${lp ? won(lp) : '없음'} — 판독 ${rp ? won(rp) : '없음'}(대상 요금제·금액 확인 필요)`); report.promoWarned.push(id); }
     }
     ai.helloList = stamp;
     writeFileSync(path, JSON.stringify(d, null, 1) + '\n');
@@ -165,7 +181,9 @@ export function runPlanListCheck(archiveDir, { today } = {}) {
 
 export function planListSummaryText(r) {
   if (!r || !r.checked) return '';
-  return `- 헬로 요금제 목록 대조: 판독 ${r.checked}건 확인, 빈 요금 ${r.filled}개 채움${r.warned.length ? `, 요금 다름 경고 ${r.warned.length}건(${[...new Set(r.warned)].join(', ')})` : ''}`;
+  const w = [...new Set(r.warned)];
+  const pw = [...new Set(r.promoWarned ?? [])];
+  return `- 헬로 요금제 목록 대조: 판독 ${r.checked}건 확인, 빈 요금 ${r.filled}개 채움${w.length ? `, 요금 다름 경고 ${w.length}건(${w.join(', ')})` : ''}${pw.length ? `, 프로모션 코드 혜택 다름 경고 ${pw.length}건(${pw.join(', ')})` : ''}`;
 }
 
 /** 무료 판독기가 '형식을 못 찾음' 말고 '페이지 안에서 숫자가 서로 다름'으로 넘긴 사유만 (경고로 붙일 것) */
