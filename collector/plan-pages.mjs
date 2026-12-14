@@ -15,6 +15,8 @@ export const PLAN_PAGES = [
   { key: 'sk7mobile/usim', url: 'https://www.sk7mobile.com/prod/data/callingPlanList.do?refCode=USIM', render: true },
   // 헬로: 처음엔 12개만, '요금제 더보기'(#moreBtn)를 눌러야 나머지가 나옴(12-13 확인 — 진행 행사 카드 코드 56개 중 12개만 보임)
   { key: 'hellomobile/usim', url: 'https://direct.lghellovision.net/rate/rateViewUsim.do', render: true, more: '#moreBtn' },
+  // 유모바일: 행사 가입 링크의 urlHist2에서 찾은 유심 요금제 목록(12-14). 해석기는 그린 화면을 본 뒤
+  { key: 'umobile/usim', url: 'https://www.uplusumobile.com/product/pric/usim/pricList', render: true },
 ];
 
 /** 헤드리스 브라우저로 화면을 그려 HTML을 돌려줌. playwright 모듈 경로는 PLAYWRIGHT_MODULE(수집 서버에서 설치) */
