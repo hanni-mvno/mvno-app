@@ -245,3 +245,30 @@ test('SK세븐 요금제 목록(그린 화면)으로 무료 판독 빈 요금 �
   assert.match(ed.ai.read.notes.join(), /SK세븐 요금제 목록 화면\(2026-12-13\)/);
   assert.equal(ed.ai.planList, 'abc');
 });
+
+test('헬로 요금제 목록 대조: 이름이 같은 요금제의 빈 요금만 채우고, 다르면 덮어쓰지 않고 경고', async () => {
+  const { runPlanListCheck, planListSummaryText } = await import('../collector/ai-read.mjs');
+  const { parseHelloPlanList } = await import('../lib/interpret/free-read.mjs');
+  const html = `<div><p>쿠폰팩 유심 11GB</p><p>U+결합할인</p><p>쿠폰팩</p><p>11GB</p><p>LG U+ 망</p><p>평생요금</p><p>월</p><p>35,730</p><p>원</p><button>열기</button><p>+2</p><p>지금 가입 시 최대 350,000원 혜택</p>
+    <p>쿠폰팩 유심 15GB</p><p>15GB</p><p>7개월 후 31,900원</p><p>월</p><p>24,800</p><p>원</p><button>열기</button><p>친구추천 혜택 90,000원</p></div>`;
+  const m = parseHelloPlanList(html);
+  assert.deepEqual([...m.values()].map((p) => [p.name, p.fee, p.step]), [['쿠폰팩 유심 11GB', 35730, null], ['쿠폰팩 유심 15GB', 24800, '7개월 후 31,900원']]);
+  const dir = fixture();
+  mkdirSync(join(dir, 'official/hellomobile'), { recursive: true });
+  mkdirSync(join(dir, 'snapshots/plan-pages/hellomobile/usim'), { recursive: true });
+  mkdirSync(join(dir, 'state'), { recursive: true });
+  const { gzipSync } = await import('node:zlib');
+  writeFileSync(join(dir, 'snapshots/plan-pages/hellomobile/usim/2026-12-13-rendered-h1.html.gz'), gzipSync(html));
+  writeFileSync(join(dir, 'state/plan-pages.json'), JSON.stringify({ pages: { 'hellomobile/usim': { sha: 'h1', file: 'snapshots/plan-pages/hellomobile/usim/2026-12-13-rendered-h1.html.gz' } } }));
+  const read = { version: READ_VERSION, plans: [{ name: '쿠폰팩 유심 11GB', fee: 35720, feeNote: null }, { name: '쿠폰팩 유심 15GB', fee: null, feeNote: null }, { name: '없는 요금제', fee: 9900, feeNote: null }], benefits: [], notes: [], warnings: [] };
+  writeFileSync(join(dir, 'official/hellomobile/6691.json'), JSON.stringify({ slug: 'hellomobile', extId: '6691', latest: 'e', editions: { e: { extracted: { start: '2026-12-11', end: '2026-12-31', sections: [] }, ai: { version: READ_VERSION, model: 'gemini-3.8-flash', at: 't1', inputHash: 'x', read } } } }));
+  const r = runPlanListCheck(dir, { today: '2026-12-14' });
+  assert.equal(r.filled, 1);
+  assert.deepEqual(r.warned, ['hellomobile/6691']);
+  const ai = JSON.parse(readFileSync(join(dir, 'official/hellomobile/6691.json'), 'utf8')).editions.e.ai;
+  assert.equal(ai.read.plans[0].fee, 35720); // 덮어쓰지 않음
+  assert.equal(ai.read.plans[1].fee, 24800);
+  assert.match(ai.read.warnings.join(), /헬로 요금제 목록\(2026-12-13\)에는 '쿠폰팩 유심 11GB' 월 35,730원 — 판독 35,720원/);
+  assert.equal(runPlanListCheck(dir, { today: '2026-12-14' }).checked, 0); // 같은 목록·같은 판독이면 다시 안 봄
+  assert.match(planListSummaryText(r), /빈 요금 1개 채움, 요금 다름 경고 1건/);
+});

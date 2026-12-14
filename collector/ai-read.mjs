@@ -12,7 +12,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { generate } from '../js/ai.mjs';
 import { buildReadPrompt, parseReadResponse, readIncomplete, READ_VERSION } from '../lib/interpret/reading.mjs';
-import { freeRead, FREE_MODEL, parseSk7PlanList } from '../lib/interpret/free-read.mjs';
+import { freeRead, FREE_MODEL, parseSk7PlanList, parseHelloPlanList } from '../lib/interpret/free-read.mjs';
 import { gunzipSync } from 'node:zlib';
 
 export const AI_MODEL = 'gemini-3.8-flash';
@@ -115,6 +115,57 @@ function fillFromPlanList(read, planList) {
   const tot = read.plans.filter((p) => /^SK세븐 요금제 목록/.test(p.feeNote ?? '')).length;
   if (tot) read.notes.push(`월 요금 ${tot}개는 SK세븐 요금제 목록 화면(${planList.date})에서 — 행사 글자·이미지에는 없음`);
   return n;
+}
+
+/** 수집기가 보관한 헬로 요금제 목록(그린 화면) → { sha, date, map } 또는 null */
+export function loadHelloPlanList(archiveDir) {
+  try {
+    const st = JSON.parse(readFileSync(join(archiveDir, 'state', 'plan-pages.json'), 'utf8'));
+    const pg = st.pages?.['hellomobile/usim'];
+    if (!pg?.file || !/rendered/.test(pg.file)) return null;
+    const map = parseHelloPlanList(gunzipSync(readFileSync(join(archiveDir, pg.file))).toString('utf8'));
+    return map.size ? { sha: pg.sha, date: pg.file.match(/(\d{4}-\d{2}-\d{2})/)?.[1] ?? null, map } : null;
+  } catch { return null; }
+}
+
+/**
+ * 헬로 Gemini 판독을 헬로 요금제 목록과 대조(12-14~, 한도 안 씀): 이름이 똑같은 요금제만
+ *  - 판독 요금이 비어 있으면 목록 요금으로 채움(feeNote '헬로 요금제 목록(날짜)')
+ *  - 판독 요금과 목록 요금이 다르면 덮어쓰지 않고 경고(이미지 오독일 수도, 행사가·기간 차이일 수도 — 12-13 6691 35,720 vs 목록 35,730)
+ * 목록이 바뀌었거나 판독이 새로 됐을 때만 다시 봄(ai.helloList = 목록 sha + 판독 시각).
+ */
+export function runPlanListCheck(archiveDir, { today } = {}) {
+  const report = { checked: 0, filled: 0, warned: [] };
+  const list = loadHelloPlanList(archiveDir);
+  const dir = join(archiveDir, 'official', 'hellomobile');
+  if (!list || !existsSync(dir)) return report;
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+    const path = join(dir, f);
+    let d;
+    try { d = JSON.parse(readFileSync(path, 'utf8')); } catch { continue; }
+    const ed = d.editions?.[d.latest];
+    const ai = ed?.ai;
+    if (!ai?.read || ai.model === FREE_MODEL || (ed.extracted?.end && ed.extracted.end < today)) continue;
+    const stamp = `${list.sha}:${ai.at}`;
+    if (ai.helloList === stamp) continue;
+    report.checked++;
+    const note = `헬로 요금제 목록(${list.date})`;
+    ai.read.warnings = (ai.read.warnings ?? []).filter((w) => !w.startsWith('헬로 요금제 목록('));
+    for (const p of ai.read.plans) {
+      const m = list.map.get(p.name.replace(/\s+/g, ''));
+      if (!m) continue;
+      if (p.fee == null) { p.fee = m.fee; p.feeNote = note; report.filled++; }
+      else if (p.fee !== m.fee && p.feeNote !== note) { ai.read.warnings.push(`${note}에는 '${p.name}' 월 ${m.fee.toLocaleString('ko-KR')}원 — 판독 ${p.fee.toLocaleString('ko-KR')}원(이미지 확인 필요)`); report.warned.push(`hellomobile/${f.replace(/\.json$/, '')}`); }
+    }
+    ai.helloList = stamp;
+    writeFileSync(path, JSON.stringify(d, null, 1) + '\n');
+  }
+  return report;
+}
+
+export function planListSummaryText(r) {
+  if (!r || !r.checked) return '';
+  return `- 헬로 요금제 목록 대조: 판독 ${r.checked}건 확인, 빈 요금 ${r.filled}개 채움${r.warned.length ? `, 요금 다름 경고 ${r.warned.length}건(${[...new Set(r.warned)].join(', ')})` : ''}`;
 }
 
 /** 무료 판독기가 '형식을 못 찾음' 말고 '페이지 안에서 숫자가 서로 다름'으로 넘긴 사유만 (경고로 붙일 것) */
