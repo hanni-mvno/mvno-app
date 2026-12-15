@@ -286,3 +286,32 @@ test('헬로 요금제 목록 대조: 이름이 같은 요금제의 빈 요금�
   assert.equal(runPlanListCheck(dir, { today: '2026-12-14' }).checked, 0); // 같은 목록·같은 판독이면 다시 안 봄
   assert.match(planListSummaryText(r), /빈 요금 1개 채움, 요금 다름 경고 1건\(hellomobile\/6691\), 프로모션 코드 혜택 다름 경고 1건/);
 });
+
+test('판독 요금 조건 맞추기: 대상 전체(all)인 사은품의 안내에 N원 이상/미만이 하나면 조건 밖 요금제를 경고(값은 그대로), 조건이 둘이면 안 봄', async () => {
+  const { runFeeConditionCheck, feeCheckSummaryText } = await import('../collector/ai-read.mjs');
+  const { feeConditionIssues } = await import('../lib/interpret/free-read.mjs');
+  const read = {
+    version: READ_VERSION,
+    plans: [{ name: '현대홈쇼핑 유심 1GB', fee: 11700 }, { name: '보편 안심 유심 15GB 100분', fee: 18700 }, { name: '요금 모름', fee: null }],
+    benefits: [
+      { name: '네이버페이 12만원(프로모션 코드)', total: 120000, plans: 'all', note: "15,900원 이상 요금제 개통, 프로모션 코드 '셀프개통' 입력" },
+      { name: '프레딧 할인쿠폰 2만원', total: 20000, plans: 'all', note: '15,900원 미만 또는 28,820원 이상 요금제' },
+      { name: '대상 지정', total: 50000, plans: ['현대홈쇼핑 유심 1GB'], note: '15,900원 이상' },
+    ],
+    notes: [], warnings: ['다른 경고'],
+  };
+  assert.deepEqual(feeConditionIssues(read), [{ benefit: '네이버페이 12만원(프로모션 코드)', cond: '15,900원 이상', bad: [{ name: '현대홈쇼핑 유심 1GB', fee: 11700 }], of: 3 }]);
+  const dir = fixture();
+  mkdirSync(join(dir, 'official/hellomobile'), { recursive: true });
+  const file = join(dir, 'official/hellomobile/586.json');
+  writeFileSync(file, JSON.stringify({ slug: 'hellomobile', extId: '586', latest: 'e', editions: { e: { extracted: { start: '2026-12-11', end: '2026-12-31', sections: [] }, ai: { version: READ_VERSION, model: 'gemini-3.8-flash', at: 't1', inputHash: 'x', read } } } }));
+  const r = runFeeConditionCheck(dir, { today: '2026-12-15' });
+  assert.deepEqual(r, { checked: 1, warned: ['hellomobile/586'] });
+  const ai = JSON.parse(readFileSync(file, 'utf8')).editions.e.ai;
+  assert.equal(ai.read.benefits[0].plans, 'all'); // 값은 그대로
+  assert.equal(ai.read.warnings[0], '다른 경고');
+  assert.match(ai.read.warnings[1], /^요금 조건 확인: '네이버페이 12만원\(프로모션 코드\)' 안내엔 '15,900원 이상'인데 대상이 전체 — 판독 요금제 3개 중 1개가 조건 밖\(현대홈쇼핑 유심 1GB 11,700원\)/);
+  assert.equal(ai.read.warnings.length, 2);
+  assert.equal(runFeeConditionCheck(dir, { today: '2026-12-15' }).checked, 0); // 같은 판독이면 다시 안 봄
+  assert.match(feeCheckSummaryText(r), /판독 1건 확인, 조건 밖 요금제 경고 1건\(hellomobile\/586\)/);
+});

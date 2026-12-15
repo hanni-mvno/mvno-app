@@ -14,7 +14,7 @@ import { parseSitemap } from './sitemap.mjs';
 import { buildRecord, buildIndex, officialSummary } from './record.mjs';
 import { runDiscover, discoverSummaryText, enrichDiscovered } from './discover.mjs';
 import { runOfficial, officialResultPath, officialKey, officialSummaryText, kstDate, monthsBefore, OFFICIAL_MAX_PER_RUN } from './official.mjs';
-import { runAiRead, aiSummaryText, aiOverview, AI_MAX_PER_RUN, runFreeRead, freeSummaryText, runPlanListCheck, planListSummaryText } from './ai-read.mjs';
+import { runAiRead, aiSummaryText, aiOverview, AI_MAX_PER_RUN, runFreeRead, freeSummaryText, runPlanListCheck, planListSummaryText, runFeeConditionCheck, feeCheckSummaryText } from './ai-read.mjs';
 import { runWaitPlans, waitSummaryText } from './waitplans.mjs';
 import { runKtmPlans, ktmSummaryText } from './ktm-plans.mjs';
 import { runPlanPages, planPagesSummaryText } from './plan-pages.mjs';
@@ -190,6 +190,8 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
   // 헬로 판독 요금을 헬로 요금제 목록과 대조(빈 요금 채우기·다르면 경고, 12-14~). 키 불필요
   if (official) {
     try { report.planCheck = runPlanListCheck(archiveDir, { today: kstDate(now()) }); } catch (e) { report.planCheckError = String(e?.message ?? e).slice(0, 160); }
+    // 판독 안 '대상 전체'인 사은품의 'N원 이상/미만' 조건을 요금과 맞춰 봄(경고만, 12-15~)
+    try { report.feeCheck = runFeeConditionCheck(archiveDir, { today: kstDate(now()) }); } catch (e) { report.feeCheckError = String(e?.message ?? e).slice(0, 160); }
   }
 
   // 판독 상태(대기·포기·불완전) — 키가 없어도 보관된 결과로 셈
@@ -300,6 +302,8 @@ export function summaryText(r) {
   if (r.ai) lines.push(aiSummaryText(r.ai));
   if (r.planCheck && planListSummaryText(r.planCheck)) lines.push(planListSummaryText(r.planCheck));
   if (r.planCheckError) lines.push(`- 헬로 요금제 목록 대조 오류: ${r.planCheckError}`);
+  if (r.feeCheck && feeCheckSummaryText(r.feeCheck)) lines.push(feeCheckSummaryText(r.feeCheck));
+  if (r.feeCheckError) lines.push(`- 판독 요금 조건 맞추기 오류: ${r.feeCheckError}`);
   if (r.aiError) lines.push(`- 서버 판독 오류: ${r.aiError}`);
   if (r.wait) lines.push(waitSummaryText(r.wait));
   if (r.ktm) lines.push(ktmSummaryText(r.ktm));

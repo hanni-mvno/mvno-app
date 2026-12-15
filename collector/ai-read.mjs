@@ -12,7 +12,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { generate } from '../js/ai.mjs';
 import { buildReadPrompt, parseReadResponse, readIncomplete, READ_VERSION } from '../lib/interpret/reading.mjs';
-import { freeRead, FREE_MODEL, parseSk7PlanList, parseHelloPlanList } from '../lib/interpret/free-read.mjs';
+import { freeRead, FREE_MODEL, parseSk7PlanList, parseHelloPlanList, feeConditionIssues } from '../lib/interpret/free-read.mjs';
 import { gunzipSync } from 'node:zlib';
 
 export const AI_MODEL = 'gemini-3.8-flash';
@@ -184,6 +184,50 @@ export function planListSummaryText(r) {
   const w = [...new Set(r.warned)];
   const pw = [...new Set(r.promoWarned ?? [])];
   return `- 헬로 요금제 목록 대조: 판독 ${r.checked}건 확인, 빈 요금 ${r.filled}개 채움${w.length ? `, 요금 다름 경고 ${w.length}건(${w.join(', ')})` : ''}${pw.length ? `, 프로모션 코드 혜택 다름 경고 ${pw.length}건(${pw.join(', ')})` : ''}`;
+}
+
+/** 요금 조건 맞추기 판(바뀌면 같은 판독도 다시 봄) */
+const FEE_CHECK = 1;
+const FEE_PREFIX = '요금 조건 확인:';
+/**
+ * Gemini 판독마다(모든 통신사) 대상이 전체인 사은품의 'N원 이상/미만' 조건을 판독 요금제 요금과 맞춰 봄 → 벗어난 요금제가 있으면 경고(값은 안 바꿈).
+ * 판독이 새로 됐을 때만 다시 봄(ai.feeCheck = 판독 시각 + 판).
+ */
+export function runFeeConditionCheck(archiveDir, { today } = {}) {
+  const report = { checked: 0, warned: [] };
+  const base = join(archiveDir, 'official');
+  if (!existsSync(base)) return report;
+  for (const slug of readdirSync(base)) {
+    const dir = join(base, slug);
+    let files;
+    try { files = readdirSync(dir).filter((x) => x.endsWith('.json')); } catch { continue; }
+    for (const f of files) {
+      const path = join(dir, f);
+      let d;
+      try { d = JSON.parse(readFileSync(path, 'utf8')); } catch { continue; }
+      const ed = d.editions?.[d.latest];
+      const ai = ed?.ai;
+      if (!ai?.read || ai.model === FREE_MODEL || (ed.extracted?.end && ed.extracted.end < today)) continue;
+      const stamp = `${ai.at}:${FEE_CHECK}`;
+      if (ai.feeCheck === stamp) continue;
+      report.checked++;
+      ai.read.warnings = (ai.read.warnings ?? []).filter((w) => !String(w).startsWith(FEE_PREFIX));
+      for (const x of feeConditionIssues(ai.read)) {
+        const eg = x.bad.slice(0, 2).map((p) => `${p.name} ${won(p.fee)}`).join(', ');
+        ai.read.warnings.push(`${FEE_PREFIX} '${x.benefit}' 안내엔 '${x.cond}'인데 대상이 전체 — 판독 요금제 ${x.of}개 중 ${x.bad.length}개가 조건 밖(${eg}${x.bad.length > 2 ? ' 등' : ''}), 이 요금제들의 현금성 합계 확인 필요`);
+        report.warned.push(`${slug}/${f.replace(/\.json$/, '')}`);
+      }
+      ai.feeCheck = stamp;
+      writeFileSync(path, JSON.stringify(d, null, 1) + '\n');
+    }
+  }
+  return report;
+}
+
+export function feeCheckSummaryText(r) {
+  if (!r || !r.checked) return '';
+  const w = [...new Set(r.warned)];
+  return `- 판독 요금 조건 맞추기: 판독 ${r.checked}건 확인${w.length ? `, 조건 밖 요금제 경고 ${w.length}건(${w.join(', ')})` : ', 경고 없음'}`;
 }
 
 /** 무료 판독기가 '형식을 못 찾음' 말고 '페이지 안에서 숫자가 서로 다름'으로 넘긴 사유만 (경고로 붙일 것) */
