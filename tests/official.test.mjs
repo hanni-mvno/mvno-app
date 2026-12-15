@@ -596,3 +596,21 @@ test('U+: alt가 있어도 alt에 없는 금액이 화면 글자에 있으면 �
   const altOnly = extractOfficial('umobile', page(`<img src="/upload/event/images/c.png" alt="5G 요금제 월 16,900원 N페이 14만원 지급 — 24개월간 매달 나눠 드려요"><div><p>지금 바로 가입하기</p><p>자세히 보기</p><p>유모바일</p></div>`), 'https://www.uplusumobile.com/event-benefit/event/ongoing/2');
   assert.ok(!altOnly.sections.some((s) => s.heading === '본문(글자)'));
 });
+
+test('기간: 끝 날짜에 연도가 없으면 시작 연도(해가 넘어가면 다음 해) — 그날 하루로 읽던 문제(12-15)', () => {
+  assert.deepEqual(parsePeriod('2026.12.15 ~ 12.31'), { start: '2026-12-15', end: '2026-12-31' });
+  assert.deepEqual(parsePeriod('2026.12.20 ~ 1.10'), { start: '2026-12-20', end: '2027-01-10' });
+  assert.deepEqual(parsePeriod('2026.12.01(월) ~ 12.31(수)'), { start: '2026-12-01', end: '2026-12-31' });
+});
+
+test('U+: 새 틀 유의사항(<section class="np-notice"> + <details><summary>) 읽기(12-15 12723)', () => {
+  const html = `<h2 class="tit evnt_title_">N페이 최대 48만원 받고 휴대폰 구매하세요!</h2><p class="period">2026-12-15 ~ 응모 마감까지</p></section>
+<section class="np-steps"><h3>[혜택형] 요금제 선택</h3><p>월 33,000원 요금제부터 N페이 2만원 X 24개월</p><p>신규 · 번호이동만</p><p>교환권은 60일 이내 등록</p></section>
+<section class="np-notice"><h2>꼭 확인하세요</h2><details class="np-acc"><summary>대상 고객 · 기간</summary><ul><li>기획전 기간: 2026.12.15 ~ 12.31</li><li>신규·번호이동만</li></ul></details><details class="np-acc"><summary>N페이 지급</summary><ul><li>가입 다음 달 20일부터 24개월</li></ul></details></section>
+<section><h2 class="tit">다른 이벤트도 살펴보세요.</h2></section>`;
+  const r = extractOfficial('umobile', html, 'https://www.uplusumobile.com/event-benefit/event/ongoing/12723');
+  assert.deepEqual(r.sections.map((s) => s.heading), ['본문(글자)', '대상 고객 · 기간', 'N페이 지급']);
+  assert.ok(r.sections[0].lines.some((l) => /33,000원/.test(l)));
+  assert.ok(!r.sections[0].lines.some((l) => /24개월$/.test(l) && /다음 달/.test(l)), '유의사항이 본문에 섞이지 않음');
+  assert.equal(r.end, null);
+});
