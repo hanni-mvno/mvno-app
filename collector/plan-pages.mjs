@@ -13,6 +13,8 @@ import { getOnce, FetchError } from './http.mjs';
 // 내부 주소를 직접 부르지 않고 헤드리스 브라우저로 화면을 그린 뒤 그려진 HTML을 보관(KT M 요금제 목록과 같은 방식).
 export const PLAN_PAGES = [
   { key: 'sk7mobile/usim', url: 'https://www.sk7mobile.com/prod/data/callingPlanList.do?refCode=USIM', render: true },
+  // 12-16: 판독 정답 요금제 중 3개(LTE 안심 2GB+, 안심차단 20GB·30GB)가 유심 목록 '전체' 탭에 없음 → 같은 화면에 링크된 휴대폰 요금제 목록도(같은 /prod/data/ 경로, robots 허용)
+  { key: 'sk7mobile/phone', url: 'https://www.sk7mobile.com/prod/data/callingPlanList.do?refCode=PHONE', render: true },
   // 헬로: 처음엔 12개만, '요금제 더보기'(#moreBtn)를 눌러야 나머지가 나옴(12-13 확인 — 진행 행사 카드 코드 56개 중 12개만 보임)
   { key: 'hellomobile/usim', url: 'https://direct.lghellovision.net/rate/rateViewUsim.do', render: true, more: '#moreBtn' },
   // 유모바일: 행사 가입 링크의 urlHist2에서 찾은 유심 요금제 목록(12-14). 해석기는 그린 화면을 본 뒤
@@ -45,6 +47,12 @@ export async function renderPage(url, { modulePath = process.env.PLAYWRIGHT_MODU
 }
 const RECHECK_MS = 20 * 60 * 60 * 1000;
 
+/** 요금제 표 파일: 유심 목록은 state/plans/<통신사>.json(판독 쪽이 이미 씀), 그 밖의 목록은 <통신사>-<종류>.json으로 따로(덮어쓰지 않게) */
+export function planTablePath(key) {
+  const [carrier, kind] = key.split('/');
+  return join('state', 'plans', `${carrier}${kind && kind !== 'usim' ? `-${kind}` : ''}.json`);
+}
+
 /** robots.txt 'User-agent: *' 묶음의 Disallow 접두어에 걸리면 true. robots.txt를 못 받으면 막지 않음(보통 규칙) */
 export function robotsDisallows(robotsTxt, path) {
   let star = false;
@@ -69,7 +77,7 @@ export async function runPlanPages({ archiveDir, fetchImpl = globalThis.fetch, n
   for (const p of pages) {
     const prev = state.pages[p.key];
     // 그린 화면을 아직 못 받은 render 화면은 20시간을 안 기다림(12-13: 원문만 받아 둔 상태에서 그리기를 추가)
-    const needRender = (p.render && !/-rendered-/.test(prev?.file ?? '')) || (PARSERS[p.key] && !existsSync(join(archiveDir, 'state', 'plans', `${p.key.split('/')[0]}.json`)));
+    const needRender = (p.render && !/-rendered-/.test(prev?.file ?? '')) || (PARSERS[p.key] && !existsSync(join(archiveDir, planTablePath(p.key))));
     if (!needRender && prev?.triedAt && now().getTime() - Date.parse(prev.triedAt) < RECHECK_MS) { report.skipped.push(`${p.key}(20시간 안)`); continue; }
     const u = new URL(p.url);
     if (!robots.has(u.host)) {
@@ -101,7 +109,7 @@ export async function runPlanPages({ archiveDir, fetchImpl = globalThis.fetch, n
       if (parser && how === 'rendered') {
         const plans = parser(r.body.toString('utf8'));
         if (plans.length) {
-          const out = join(archiveDir, 'state', 'plans', `${p.key.split('/')[0]}.json`);
+          const out = join(archiveDir, planTablePath(p.key));
           mkdirSync(dirname(out), { recursive: true });
           writeFileSync(out, JSON.stringify({ checkedAt: now().toISOString(), source: p.url, file: state.pages[p.key]?.file ?? null, count: plans.length, plans }, null, 1) + '\n');
           report.parsed.push(`${p.key} ${plans.length}개`);
@@ -168,4 +176,4 @@ export function parseHelloPlanList(html) {
   return [...out.values()];
 }
 
-const PARSERS = { 'sk7mobile/usim': parseSk7PlanList, 'hellomobile/usim': parseHelloPlanList };
+const PARSERS = { 'sk7mobile/usim': parseSk7PlanList, 'sk7mobile/phone': parseSk7PlanList, 'hellomobile/usim': parseHelloPlanList };

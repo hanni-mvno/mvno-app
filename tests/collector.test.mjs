@@ -165,3 +165,11 @@ test('헬로 유심 요금제 목록(그린 화면) 해석: 코드·이름·통�
     { code: 'PDLB000042', name: '슬림 유심 500MB 50분', voice: '50분', net: 'L', price: 6490, fee: 1900 },
   ]);
 });
+
+test('요금제 표 파일: 유심 목록은 통신사 이름 그대로, 다른 목록은 따로(덮어쓰지 않게)', async () => {
+  const { planTablePath, PLAN_PAGES } = await import('../collector/plan-pages.mjs');
+  assert.equal(planTablePath('sk7mobile/usim').replace(/\\/g, '/'), 'state/plans/sk7mobile.json');
+  assert.equal(planTablePath('sk7mobile/phone').replace(/\\/g, '/'), 'state/plans/sk7mobile-phone.json');
+  const paths = PLAN_PAGES.map((p) => planTablePath(p.key));
+  assert.equal(new Set(paths).size, paths.length);
+});
