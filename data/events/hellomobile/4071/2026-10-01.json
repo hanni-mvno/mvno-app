@@ -547,15 +547,15 @@
    "state": "ai",
    "version": "read-3",
    "model": "gemini-3.8-flash",
-   "at": "2026-12-16T09:54:48.401Z",
+   "at": "2026-12-16T19:59:33.058Z",
    "input": {
     "lines": 267,
     "images": 5,
     "mode": "sliced",
     "kb": 685
    },
-   "error": "시간 초과(180초) — 구글이 이미지를 받는 데 오래 걸림",
-   "tries": 1
+   "error": "판독 답 JSON이 깨짐(다시 읽어 주세요)",
+   "tries": 2
   }
  }
 }
