@@ -120,7 +120,7 @@
    "inSitemap": true,
    "fetchedAt": "2026-12-08T23:16:04.775Z",
    "official": "ok",
-   "officialActive": true,
+   "officialActive": false,
    "officialMatch": "same",
    "officialCurrent": "2026-12-09~2026-12-15",
    "rev": "9bb2611e453b",
@@ -180,7 +180,7 @@
    "inSitemap": true,
    "fetchedAt": "2026-12-04T11:12:20.890Z",
    "official": "ok",
-   "officialActive": true,
+   "officialActive": false,
    "officialMatch": "same",
    "officialCurrent": "2026-12-09~2026-12-15",
    "rev": "508aad01dd9f",
@@ -304,7 +304,7 @@
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:08.184Z",
    "official": "ok",
-   "officialActive": true,
+   "officialActive": false,
    "officialMatch": "different",
    "officialCurrent": "2026-12-09~2026-12-15",
    "rev": "76a3e32d93aa",
@@ -366,7 +366,7 @@
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:11.968Z",
    "official": "ok",
-   "officialActive": true,
+   "officialActive": false,
    "officialMatch": "same",
    "officialCurrent": "2026-12-09~2026-12-15",
    "rev": "d295b50e3700",
@@ -612,7 +612,7 @@
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:46.003Z",
    "official": "ok",
-   "officialActive": true,
+   "officialActive": false,
    "officialMatch": "different",
    "officialCurrent": "2026-12-01~2026-12-15",
    "rev": "948e2a56ac60",
@@ -768,7 +768,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2026-12-17",
-   "rev": "51a102dd7928",
+   "rev": "c0c2e3505595",
    "path": "events/hellomobile/4071/2026-10-16.json"
   },
   {
@@ -830,7 +830,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2026-12-17",
-   "rev": "35a743d23ec6",
+   "rev": "93c2d8f4577e",
    "path": "events/hellomobile/6691/2026-10-16.json"
   },
   {
@@ -1045,7 +1045,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2026-12-17",
-   "rev": "776e97703d48",
+   "rev": "c427aad2ce7a",
    "path": "events/hellomobile/4071/2026-10-01.json"
   },
   {
