@@ -173,3 +173,14 @@ test('요금제 표 파일: 유심 목록은 통신사 이름 그대로, 다른 
   const paths = PLAN_PAGES.map((p) => planTablePath(p.key));
   assert.equal(new Set(paths).size, paths.length);
 });
+
+test('SK세븐 휴대폰 요금제 목록(그린 화면) 해석: 묶음·코드·이름·요금(~는 부터)·데이터', async () => {
+  const { parseSk7PlanList } = await import('../collector/plan-pages.mjs');
+  const item = (code, name, price) => `<a href="javascript:void(0);" class="planItem " onclick="fnSearchView('${code}');"><div class="info"><strong class="name-area"><span class="name">${name}</span></strong><div class="detail"><ul class="service"><li>10GB</li>\n<li>200분</li>\n<li>100건</li></ul><div class="price"><div class="data-price recommend-data"><div>\n<strong>${price}</strong></div></div></div></div></div></a>`;
+  const html = `<dl class="acc-item active"><dt><strong class="title">바른폰S 프리(약정없음)</strong></dt><dd>${item('PC0RB00599', '5G 온라인 (10GB/200분)', '월 9,900원')}${item('PC0RB00590', 'LTE 온라인 (1GB+/통화맘껏)', '월 11,000원~')}</dd></dl><dl class="acc-item"><dt><strong class="title">다른 묶음</strong></dt><dd>${item('PC0RB00599', '5G 온라인 (10GB/200분)', '월 9,900원')}</dd></dl>`;
+  const r = parseSk7PlanList(html);
+  assert.equal(r.length, 2);
+  assert.deepEqual(r[0], { code: 'PC0RB00599', name: '5G 온라인 (10GB/200분)', fee: 9900, feeFrom: false, data: '10GB', voice: '200분', sms: '100건', group: '바른폰S 프리(약정없음)', benefits: [] });
+  assert.equal(r[1].fee, 11000);
+  assert.equal(r[1].feeFrom, true);
+});

@@ -151,6 +151,19 @@ export function parseSk7PlanList(html) {
     }
     if (!out.has(code)) out.set(code, { code, name, fee, data: spec[0] ?? null, voice: spec[1] ?? null, sms: spec[2] ?? null, benefits });
   }
+  // 휴대폰 요금제 목록(refCode=PHONE, 12-16 확인): 묶음(<dl class="acc-item">, 제목 strong.title) 안에 <a class="planItem" onclick="fnSearchView('코드')">,
+  // 이름 span.name, 데이터·통화·문자 ul.service li 3개, 요금 '월 9,900원' 또는 '월 9,900원~'(~ = 부터, feeFrom: true)
+  for (const grp of String(html).split(/<dl class="acc-item[^"]*">/).slice(1)) {
+    const group = text((grp.match(/<strong class="title">([\s\S]*?)<\/strong>/) ?? [])[1]) || null;
+    for (const it of grp.split(/<a [^>]*class="planItem\b/).slice(1)) {
+      const code = (it.match(/fnSearchView\('([A-Z0-9]+)'\)/) ?? [])[1];
+      const name = text((it.match(/<span class="name">([\s\S]*?)<\/span>/) ?? [])[1]);
+      if (!code || !name || out.has(code)) continue;
+      const spec = [...((it.match(/<ul class="service">([\s\S]*?)<\/ul>/) ?? [])[1] ?? '').matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => text(m[1]));
+      const pm = it.match(/class="data-price[^"]*">[\s\S]*?<strong>\s*월\s*([\d,]+)\s*원\s*(~?)/);
+      out.set(code, { code, name, fee: pm ? Number(pm[1].replace(/,/g, '')) : null, feeFrom: pm ? pm[2] === '~' : false, data: spec[0] ?? null, voice: spec[1] ?? null, sms: spec[2] ?? null, group, benefits: [] });
+    }
+  }
   return [...out.values()];
 }
 
