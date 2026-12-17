@@ -8,7 +8,7 @@
    "carrier": "헬로모바일",
    "title": "[알뜰폰, 알뜰요금제] 매월 4만원 네이버페이 혜택 12월 최대 혜택!",
    "startDate": "2026-12-11",
-   "endDate": "2026-12-17",
+   "endDate": "2027-01-04",
    "codes": [
     "셀프개통"
    ],
@@ -17,20 +17,20 @@
    "ss": {
     "plan": "쿠폰팩 데이터 더주는 유심 7GB",
     "hold": 8,
-    "profit": 98097,
-    "monthlyFull": 12262,
-    "monthly": 1012,
+    "profit": 102568,
+    "monthlyFull": 12821,
+    "monthly": 1571,
     "friend": 90000,
     "naverPay": 120000,
     "warn": 0
    },
    "inSitemap": true,
-   "fetchedAt": "2026-12-11T11:47:32.479Z",
+   "fetchedAt": "2026-12-17T16:37:05.906Z",
    "official": "ok",
    "officialActive": true,
    "officialMatch": "same",
-   "officialCurrent": "2026-12-11~2026-12-17",
-   "rev": "8ead9000c361",
+   "officialCurrent": "2026-12-11~2027-01-04",
+   "rev": "e4bcf4f2fd21",
    "path": "events/hellomobile/586/2026-12-11.json"
   },
   {
@@ -39,7 +39,7 @@
    "carrier": "헬로모바일",
    "title": "[알뜰폰요금제] 지금 현대홈쇼핑 요금제 가입 시 추가 5만원 일시증정!",
    "startDate": "2026-12-11",
-   "endDate": "2026-12-17",
+   "endDate": "2027-01-04",
    "codes": [
     "셀프개통"
    ],
@@ -48,20 +48,20 @@
    "ss": {
     "plan": "현대홈쇼핑 유심 7GB",
     "hold": 8,
-    "profit": 146519,
-    "monthlyFull": 18315,
-    "monthly": 7065,
+    "profit": 150410,
+    "monthlyFull": 18801,
+    "monthly": 7551,
     "friend": 90000,
     "naverPay": 170000,
     "warn": 0
    },
    "inSitemap": true,
-   "fetchedAt": "2026-12-11T11:47:28.801Z",
+   "fetchedAt": "2026-12-17T16:37:01.987Z",
    "official": "ok",
    "officialActive": true,
    "officialMatch": "same",
-   "officialCurrent": "2026-12-11~2026-12-17",
-   "rev": "d02690f74416",
+   "officialCurrent": "2026-12-11~2027-01-04",
+   "rev": "b041b2943edf",
    "path": "events/hellomobile/8231/2026-12-11.json"
   },
   {
@@ -244,8 +244,8 @@
    "official": "ok",
    "officialActive": true,
    "officialMatch": "same",
-   "officialCurrent": "2026-12-11~2026-12-17",
-   "rev": "830796592f3a",
+   "officialCurrent": "2026-12-11~2027-01-04",
+   "rev": "b5e97d8b4f26",
    "path": "events/hellomobile/586/2026-12-02.json"
   },
   {
@@ -275,8 +275,8 @@
    "official": "ok",
    "officialActive": true,
    "officialMatch": "same",
-   "officialCurrent": "2026-12-11~2026-12-17",
-   "rev": "c5ad5841cb49",
+   "officialCurrent": "2026-12-11~2027-01-04",
+   "rev": "3bb4f27d2b37",
    "path": "events/hellomobile/8231/2026-12-02.json"
   },
   {
@@ -459,8 +459,8 @@
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
-   "officialCurrent": "2026-12-11~2026-12-17",
-   "rev": "faedee62c1f4",
+   "officialCurrent": "2026-12-11~2027-01-04",
+   "rev": "272e9ea66a94",
    "path": "events/hellomobile/586/2026-11-09.json"
   },
   {
@@ -490,8 +490,8 @@
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
-   "officialCurrent": "2026-12-11~2026-12-17",
-   "rev": "261cf9d5f15b",
+   "officialCurrent": "2026-12-11~2027-01-04",
+   "rev": "67a1246ece50",
    "path": "events/hellomobile/8231/2026-11-09.json"
   },
   {
@@ -552,8 +552,8 @@
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
-   "officialCurrent": "2026-12-11~2026-12-17",
-   "rev": "a6bc5e61cc0e",
+   "officialCurrent": "2026-12-11~2027-01-04",
+   "rev": "f1225b798f4a",
    "path": "events/hellomobile/586/2026-11-02.json"
   },
   {
@@ -583,8 +583,8 @@
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
-   "officialCurrent": "2026-12-11~2026-12-17",
-   "rev": "04c5f56acb85",
+   "officialCurrent": "2026-12-11~2027-01-04",
+   "rev": "a102259df546",
    "path": "events/hellomobile/8231/2026-11-02.json"
   },
   {
@@ -767,8 +767,8 @@
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
-   "officialCurrent": "2026-12-11~2026-12-17",
-   "rev": "522acd3795b3",
+   "officialCurrent": "2026-12-11~2027-01-04",
+   "rev": "302534776178",
    "path": "events/hellomobile/4071/2026-10-16.json"
   },
   {
@@ -798,8 +798,8 @@
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
-   "officialCurrent": "2026-12-11~2026-12-17",
-   "rev": "0e7099b9ec8f",
+   "officialCurrent": "2026-12-11~2027-01-04",
+   "rev": "59e1eb9573df",
    "path": "events/hellomobile/586/2026-10-16.json"
   },
   {
@@ -829,8 +829,8 @@
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
-   "officialCurrent": "2026-12-11~2026-12-17",
-   "rev": "d7ef08c3ecd8",
+   "officialCurrent": "2026-12-11~2027-01-04",
+   "rev": "e6b9aec8da1b",
    "path": "events/hellomobile/6691/2026-10-16.json"
   },
   {
@@ -1044,8 +1044,8 @@
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
-   "officialCurrent": "2026-12-11~2026-12-17",
-   "rev": "c8abb26da0fb",
+   "officialCurrent": "2026-12-11~2027-01-04",
+   "rev": "2463b981fa96",
    "path": "events/hellomobile/4071/2026-10-01.json"
   },
   {
@@ -1075,8 +1075,8 @@
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
-   "officialCurrent": "2026-12-11~2026-12-17",
-   "rev": "79d2f07c5ef5",
+   "officialCurrent": "2026-12-11~2027-01-04",
+   "rev": "029c58e60ead",
    "path": "events/hellomobile/586/2026-10-01.json"
   },
   {

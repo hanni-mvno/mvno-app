@@ -329,15 +329,15 @@
   "lastError": null,
   "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4071",
   "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-  "triedAt": "2026-12-16T09:52:57.692Z",
-  "readAt": "2026-12-16T09:52:57.692Z",
+  "triedAt": "2026-12-17T16:39:07.573Z",
+  "readAt": "2026-12-17T16:39:07.573Z",
   "editions": 2,
   "currentStart": "2026-12-11",
-  "currentEnd": "2026-12-17",
+  "currentEnd": "2027-01-04",
   "title": "[체감가 0원] 최대 3만원 100% 페이백으로 2026년 한 달 통신비 0원!",
-  "periodRaw": "2026.12.11 ~ 2026.12.17",
+  "periodRaw": "2026.12.11 ~ 2027.01.04",
   "start": "2026-12-11",
-  "end": "2026-12-17",
+  "end": "2027-01-04",
   "periodMatch": "different",
   "conditions": [
    {
@@ -467,7 +467,7 @@
     "heading": "프로모션 코드 [셀프개통] 입력 사은품 안내"
    },
    {
-    "raw": "① 12/11 ~ 12/17 기간 내 15,900원 이상 요금제로 개통",
+    "raw": "① 12/11 ~ 27년 1/4 기간 내 15,900원 이상 요금제로 개통",
     "heading": "프로모션 코드 [셀프개통] 입력 사은품 안내"
    },
    {
@@ -573,15 +573,226 @@
    "state": "ai",
    "version": "read-3",
    "model": "gemini-3.8-flash",
-   "at": "2026-12-16T19:59:33.058Z",
+   "at": "2026-12-17T16:42:45.275Z",
    "input": {
     "lines": 267,
     "images": 5,
     "mode": "sliced",
     "kb": 685
    },
-   "error": "판독 답 JSON이 깨짐(다시 읽어 주세요)",
-   "tries": 2
+   "plans": [
+    {
+     "name": "1GB + 1Mbps (DATA 걱정없는 유심 1GB)",
+     "fee": 7500,
+     "feeNote": "월 기본 요금 61% 7,500원 (*7개월 이후 11,550원, 기존 24,000원)"
+    },
+    {
+     "name": "7GB + 1Mbps",
+     "fee": 15900,
+     "feeNote": "월 기본 요금 65% 15,900원 (기존 45,100원)"
+    },
+    {
+     "name": "15GB + 1Mbps",
+     "fee": 20950,
+     "feeNote": "월 기본 요금 58% 20,950원 (기존 49,500원)"
+    },
+    {
+     "name": "일 5GB + 매월 20GB (5Mbps 무제한)",
+     "fee": 18900,
+     "feeNote": "기본요금 월 18,900원"
+    },
+    {
+     "name": "15GB + 매월 10GB (3Mbps 무제한)",
+     "fee": 28820,
+     "feeNote": "기본요금 월 28,820원"
+    },
+    {
+     "name": "15GB + 매월 10GB (1Mbps 무제한)",
+     "fee": 29050,
+     "feeNote": "기본요금 월 29,050원"
+    },
+    {
+     "name": "11GB + 매월 20GB (3Mbps 무제한)",
+     "fee": 32990,
+     "feeNote": "기본요금 월 32,990원"
+    },
+    {
+     "name": "10GB + 매월 10GB (1Mbps 무제한)",
+     "fee": 38990,
+     "feeNote": "기본요금 월 38,990원"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "네이버페이 12만원(2만원*6개월 증정)",
+     "medium": "네이버페이",
+     "perMonth": 20000,
+     "months": 6,
+     "total": 120000,
+     "plans": [
+      "7GB + 1Mbps",
+      "15GB + 1Mbps",
+      "일 5GB + 매월 20GB (5Mbps 무제한)",
+      "15GB + 매월 10GB (3Mbps 무제한)",
+      "15GB + 매월 10GB (1Mbps 무제한)",
+      "11GB + 매월 20GB (3Mbps 무제한)",
+      "10GB + 매월 10GB (1Mbps 무제한)"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": "27년 2월 23일 이후 매월 23일 발송",
+     "note": "15,900원 이상 요금제 개통 및 가입신청서 내 프로모션 코드 '셀프개통' 입력 후 셀프개통 필수, [혜택형] 6종 제외"
+    },
+    {
+     "name": "피추천인 사은품 (네이버페이 9만원 또는 CU 상품권 9만원 택1)",
+     "medium": "네이버페이",
+     "perMonth": 15000,
+     "months": 6,
+     "total": 90000,
+     "plans": "all",
+     "friend": true,
+     "condition": "friend",
+     "when": "27년 2월 부터 매월 23일",
+     "note": "5,000원 이상 요금제로 친구추천 가입 시 ([혜택형] 6종 제외)"
+    },
+    {
+     "name": "피추천인 사은품 (네이버페이 1.2만원 또는 CU 상품권 1.2만원 택1)",
+     "medium": "네이버페이",
+     "perMonth": 2000,
+     "months": 6,
+     "total": 12000,
+     "plans": "all",
+     "friend": true,
+     "condition": "friend",
+     "when": "27년 2월 부터 매월 23일",
+     "note": "5,000원 미만 요금제로 친구추천 가입 시"
+    },
+    {
+     "name": "프레딧 할인쿠폰 2만원",
+     "medium": "쿠폰",
+     "perMonth": 5000,
+     "months": 4,
+     "total": 20000,
+     "plans": [
+      "1GB + 1Mbps (DATA 걱정없는 유심 1GB)",
+      "15GB + 매월 10GB (3Mbps 무제한)",
+      "15GB + 매월 10GB (1Mbps 무제한)",
+      "11GB + 매월 20GB (3Mbps 무제한)",
+      "10GB + 매월 10GB (1Mbps 무제한)"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": "1개월차 27년 1월 3주차, 2~4개월차 매월 3주차 발송",
+     "note": "15,900원 미만 또는 28,820원 이상 요금제 가입 시 (15,900원 이상 28,820원 미만 제외), 2만원 이상 구매 시 사용 가능"
+    },
+    {
+     "name": "야쿠르트 X.0 2개 무료교환쿠폰",
+     "medium": "쿠폰",
+     "perMonth": null,
+     "months": 1,
+     "total": null,
+     "plans": [
+      "1GB + 1Mbps (DATA 걱정없는 유심 1GB)",
+      "15GB + 매월 10GB (3Mbps 무제한)",
+      "15GB + 매월 10GB (1Mbps 무제한)",
+      "11GB + 매월 20GB (3Mbps 무제한)",
+      "10GB + 매월 10GB (1Mbps 무제한)"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": "1개월차 (27년 1월 3주차) 지급",
+     "note": "15,900원 미만 또는 28,820원 이상 요금제 가입 시 제공, 마이페이지 등록 후 주소지 입력 시 무료배송"
+    },
+    {
+     "name": "토스미, 오픽미 AI 모의고사 응시권 - 총 4회증정",
+     "medium": "쿠폰",
+     "perMonth": null,
+     "months": 1,
+     "total": null,
+     "plans": "all",
+     "friend": false,
+     "condition": "none",
+     "when": "27년 1월 3주차",
+     "note": "토스미 AI 모의고사 2회 + 템플릿/실전문제 무제한, 오픽미 AI 모의고사 2회"
+    },
+    {
+     "name": "토스미, 오픽미 최대 15만원 할인쿠폰팩",
+     "medium": "쿠폰팩",
+     "perMonth": null,
+     "months": 1,
+     "total": 150000,
+     "plans": "all",
+     "friend": false,
+     "condition": "none",
+     "when": "AI 모의고사 쿠폰코드 입력 후 3영업일 이내 계정 발급",
+     "note": "토스미 및 오픽미 멤버십/모의고사 할인쿠폰팩 전체 증정"
+    },
+    {
+     "name": "휴대폰 지원금 쿠폰 10만원 (네이버페이)",
+     "medium": "네이버페이",
+     "perMonth": 100000,
+     "months": 1,
+     "total": 100000,
+     "plans": "all",
+     "friend": false,
+     "condition": "phone",
+     "when": "휴대폰 개통 완료 익월 일시 지급",
+     "note": "직영몰 유심/eSIM 가입 후 발급된 쿠폰 코드로 3개월 내 휴대폰 기기변경 온라인 개통 완료 시 지급"
+    },
+    {
+     "name": "친구추천 매월 10GB 데이터 추가제공 (24개월간)",
+     "medium": "현물",
+     "perMonth": null,
+     "months": 24,
+     "total": null,
+     "plans": [
+      "15GB + 1Mbps",
+      "15GB + 매월 10GB (3Mbps 무제한)",
+      "15GB + 매월 10GB (1Mbps 무제한)",
+      "10GB + 매월 10GB (1Mbps 무제한)"
+     ],
+     "friend": true,
+     "condition": "friend",
+     "when": "1회차 개통일 익일, 2~24개월차 매월 1일 지급",
+     "note": "친구추천 대상 요금제 가입 시 24개월간 매월 10GB 추가 제공"
+    },
+    {
+     "name": "친구추천 매월 5GB 데이터 추가제공 (24개월간)",
+     "medium": "현물",
+     "perMonth": null,
+     "months": 24,
+     "total": null,
+     "plans": [
+      "7GB + 1Mbps"
+     ],
+     "friend": true,
+     "condition": "friend",
+     "when": "1회차 개통일 익일, 2~24개월차 매월 1일 지급",
+     "note": "친구추천 대상 요금제 가입 시 24개월간 매월 5GB 추가 제공"
+    },
+    {
+     "name": "친구추천 매월 20GB 데이터 추가제공 (24개월간)",
+     "medium": "현물",
+     "perMonth": null,
+     "months": 24,
+     "total": null,
+     "plans": [
+      "일 5GB + 매월 20GB (5Mbps 무제한)",
+      "11GB + 매월 20GB (3Mbps 무제한)"
+     ],
+     "friend": true,
+     "condition": "friend",
+     "when": "1회차 개통일 익일, 2~24개월차 매월 1일 지급",
+     "note": "친구추천 대상 요금제 가입 시 24개월간 매월 20GB 추가 제공"
+    }
+   ],
+   "notes": [
+    "이미지 1 상단 안내의 '상품권 3만원 페이백' 및 'Npay 페이백 3만원~5만원'은 세부 상세 텍스트의 프로모션(셀프개통 네이버페이 지급 및 친구추천 혜택 등)과 연계되어 체감가 0원을 산출하는 표기로 보입니다.",
+    "이미지 하단의 추천 요금제 목록 중 일부 요금제는 공식 텍스트의 전체 요금제명 목록과 대조하여 기재하였습니다."
+   ],
+   "warnings": [
+    "요금 조건 확인: '피추천인 사은품 (네이버페이 1.2만원 또는 CU 상품권 1.2만원 택1)' 안내엔 '5,000원 미만'인데 대상이 전체 — 판독 요금제 8개 중 8개가 조건 밖(1GB + 1Mbps (DATA 걱정없는 유심 1GB) 7,500원, 7GB + 1Mbps 15,900원 등), 이 요금제들의 현금성 합계 확인 필요"
+   ]
   }
  }
 }

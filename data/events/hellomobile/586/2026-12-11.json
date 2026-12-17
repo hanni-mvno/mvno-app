@@ -7,14 +7,14 @@
  "title": "[알뜰폰, 알뜰요금제] 매월 4만원 네이버페이 혜택 12월 최대 혜택!",
  "statusRaw": "",
  "startDate": "2026-12-11",
- "endDate": "2026-12-17",
+ "endDate": "2027-01-04",
  "source": {
   "kind": "ssalmuk",
   "url": "https://ssalmuk.life/events/hellomobile/586/2026-12-11",
-  "fetchedAt": "2026-12-11T11:47:32.479Z",
-  "lastmod": "2026-12-11",
+  "fetchedAt": "2026-12-17T16:37:05.906Z",
+  "lastmod": "2026-12-17",
   "parserVersion": "ssalmuk-2",
-  "contentSha": "ef3e447ae0504c8466168ceeb468ee02bb4fcf024497803059388a06065a1c48"
+  "contentSha": "c67277d9b5c9858209e57dc3723b2b0f7f4f0c675124cc42773c40bd95b47725"
  },
  "official": [
   {
@@ -258,9 +258,9 @@
     "name": "쿠폰팩 유심 15GB 100분",
     "feeRaw": "31,220",
     "holdRaw": "8개월",
-    "feeTotalRaw": "231,632",
+    "feeTotalRaw": "224,582",
     "giftTotalRaw": "245,000",
-    "profitRaw": "+13,368",
+    "profitRaw": "+20,418",
     "best": false,
     "giftLines": [
      "요금제 프로모션코드 셀프개통 사은품 20,000원 x 6개월",
@@ -272,9 +272,9 @@
     "name": "쿠폰팩 유심 11GB",
     "feeRaw": "35,730",
     "holdRaw": "8개월",
-    "feeTotalRaw": "265,093",
+    "feeTotalRaw": "257,025",
     "giftTotalRaw": "245,000",
-    "profitRaw": "-20,093",
+    "profitRaw": "-12,025",
     "best": false,
     "giftLines": [
      "요금제 프로모션코드 셀프개통 사은품 20,000원 x 6개월",
@@ -286,9 +286,9 @@
     "name": "쿠폰팩 유심 일5GB",
     "feeRaw": "41,390",
     "holdRaw": "1개월",
-    "feeTotalRaw": "28,038",
+    "feeTotalRaw": "18,692",
     "giftTotalRaw": "0",
-    "profitRaw": "-28,038",
+    "profitRaw": "-18,692",
     "best": false,
     "giftLines": []
    },
@@ -296,9 +296,9 @@
     "name": "쿠폰팩 데이터 더주는 유심 7GB",
     "feeRaw": "19,800",
     "holdRaw": "8개월",
-    "feeTotalRaw": "146,903",
+    "feeTotalRaw": "142,432",
     "giftTotalRaw": "245,000",
-    "profitRaw": "+98,097",
+    "profitRaw": "+102,568",
     "best": true,
     "giftLines": [
      "요금제 프로모션코드 셀프개통 사은품 20,000원 x 6개월",
@@ -310,9 +310,9 @@
     "name": "쿠폰팩 유심 10GB",
     "feeRaw": "21,300",
     "holdRaw": "8개월",
-    "feeTotalRaw": "158,032",
+    "feeTotalRaw": "153,222",
     "giftTotalRaw": "245,000",
-    "profitRaw": "+86,968",
+    "profitRaw": "+91,778",
     "best": false,
     "giftLines": [
      "요금제 프로모션코드 셀프개통 사은품 20,000원 x 6개월",
@@ -324,9 +324,9 @@
     "name": "쿠폰팩 데이터 더주는 유심 10GB",
     "feeRaw": "22,900",
     "holdRaw": "8개월",
-    "feeTotalRaw": "169,903",
+    "feeTotalRaw": "164,732",
     "giftTotalRaw": "245,000",
-    "profitRaw": "+75,097",
+    "profitRaw": "+80,268",
     "best": false,
     "giftLines": [
      "요금제 프로모션코드 셀프개통 사은품 20,000원 x 6개월",
@@ -338,9 +338,9 @@
     "name": "쿠폰팩 유심 1GB",
     "feeRaw": "9,900",
     "holdRaw": "8개월",
-    "feeTotalRaw": "76,456",
+    "feeTotalRaw": "74,221",
     "giftTotalRaw": "125,000",
-    "profitRaw": "+48,544",
+    "profitRaw": "+50,779",
     "best": false,
     "giftLines": [
      "요금제 친구추천 사은품 #2 15,000원 x 6개월",
@@ -351,9 +351,9 @@
     "name": "보편 안심 유심 15GB 100분",
     "feeRaw": "28,820",
     "holdRaw": "8개월",
-    "feeTotalRaw": "213,826",
+    "feeTotalRaw": "207,318",
     "giftTotalRaw": "210,000",
-    "profitRaw": "-3,826",
+    "profitRaw": "+2,682",
     "best": false,
     "giftLines": [
      "요금제 프로모션코드 셀프개통 사은품 20,000원 x 6개월",
@@ -364,9 +364,9 @@
     "name": "DATA 걱정없는 유심 7GB",
     "feeRaw": "15,900",
     "holdRaw": "8개월",
-    "feeTotalRaw": "117,968",
+    "feeTotalRaw": "114,378",
     "giftTotalRaw": "210,000",
-    "profitRaw": "+92,032",
+    "profitRaw": "+95,622",
     "best": false,
     "giftLines": [
      "요금제 프로모션코드 셀프개통 사은품 20,000원 x 6개월",
@@ -377,9 +377,9 @@
     "name": "5G 유심 6GB 200분",
     "feeRaw": "7,900",
     "holdRaw": "8개월",
-    "feeTotalRaw": "58,613",
+    "feeTotalRaw": "56,829",
     "giftTotalRaw": "90,000",
-    "profitRaw": "+31,387",
+    "profitRaw": "+33,171",
     "best": false,
     "giftLines": [
      "요금제 친구추천 사은품 #2 15,000원 x 6개월"
@@ -389,9 +389,9 @@
     "name": "5G 유심 10GB 200분",
     "feeRaw": "9,900",
     "holdRaw": "8개월",
-    "feeTotalRaw": "73,451",
+    "feeTotalRaw": "71,216",
     "giftTotalRaw": "90,000",
-    "profitRaw": "+16,549",
+    "profitRaw": "+18,784",
     "best": false,
     "giftLines": [
      "요금제 친구추천 사은품 #2 15,000원 x 6개월"
@@ -401,9 +401,9 @@
     "name": "5G 유심 중간요금제 50GB",
     "feeRaw": "38,500",
     "holdRaw": "1개월",
-    "feeTotalRaw": "26,081",
+    "feeTotalRaw": "17,387",
     "giftTotalRaw": "0",
-    "profitRaw": "-26,081",
+    "profitRaw": "-17,387",
     "best": false,
     "giftLines": []
    },
@@ -411,23 +411,23 @@
     "name": "The 착한 데이터 유심 11GB",
     "feeRaw": "32,990",
     "holdRaw": "1개월",
-    "feeTotalRaw": "22,348",
+    "feeTotalRaw": "14,899",
     "giftTotalRaw": "0",
-    "profitRaw": "-22,348",
+    "profitRaw": "-14,899",
     "best": false,
     "giftLines": []
    }
   ],
   "holdRaw": "8",
-  "feeTotalRaw": "146,903원",
+  "feeTotalRaw": "142,432원",
   "giftTotalRaw": "245,000원",
   "giftLines": [
    "요금제 프로모션코드 셀프개통 사은품 20,000원 x 6개월",
    "요금제 친구추천 사은품 #2 15,000원 x 6개월",
    "요금제 쿠폰팩 5,000원 x 7개월"
   ],
-  "profitRaw": "+98,097원 · 쌀먹",
-  "monthlyRaw": "+12,262원"
+  "profitRaw": "+102,568원 · 쌀먹",
+  "monthlyRaw": "+12,821원"
  },
  "conditions": [
   {
@@ -454,15 +454,15 @@
   "lastError": null,
   "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=586",
   "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-  "triedAt": "2026-12-16T19:57:12.111Z",
-  "readAt": "2026-12-16T19:57:12.111Z",
+  "triedAt": "2026-12-17T16:37:18.692Z",
+  "readAt": "2026-12-17T16:37:18.692Z",
   "editions": 2,
   "currentStart": "2026-12-11",
-  "currentEnd": "2026-12-17",
+  "currentEnd": "2027-01-04",
   "title": "[알뜰폰, 알뜰요금제] 매월 4만원 네이버페이 혜택 12월 최대 혜택!",
-  "periodRaw": "2026.12.11 ~ 2026.12.17",
+  "periodRaw": "2026.12.11 ~ 2027.01.04",
   "start": "2026-12-11",
-  "end": "2026-12-17",
+  "end": "2027-01-04",
   "periodMatch": "same",
   "conditions": [
    {
@@ -592,7 +592,7 @@
     "heading": "프로모션 코드 [셀프개통] 입력 사은품 안내"
    },
    {
-    "raw": "① 12/11 ~ 12/17 기간 내 15,900원 이상 요금제로 개통",
+    "raw": "① 12/11 ~ 27년 1/4 기간 내 15,900원 이상 요금제로 개통",
     "heading": "프로모션 코드 [셀프개통] 입력 사은품 안내"
    },
    {
@@ -701,7 +701,7 @@
    "found": 8,
    "saved": 8,
    "urls": [
-    "https://directcdn.lghellovision.net/upload/atcfile/board/20261211092109894.png",
+    "https://directcdn.lghellovision.net/upload/atcfile/board/20261217153139984.png",
     "https://directcdn.lghellovision.net/upload/atcfile/board/20261211100055165.png",
     "https://directcdn.lghellovision.net/upload/atcfile/board/20261211095107766.png",
     "https://directcdn.lghellovision.net/upload/atcfile/board/20261211094815138.png",
@@ -716,12 +716,12 @@
    "state": "ai",
    "version": "read-3",
    "model": "gemini-3.8-flash",
-   "at": "2026-12-14T12:07:02.087Z",
+   "at": "2026-12-17T16:55:46.023Z",
    "input": {
     "lines": 309,
     "images": 10,
     "mode": "sliced",
-    "kb": 1055
+    "kb": 1054
    },
    "plans": [
     {
@@ -765,114 +765,114 @@
      "feeNote": "월 15,900원"
     },
     {
-     "name": "5G 6GB",
+     "name": "5G 유심 6GB",
      "fee": 7900,
      "feeNote": "월 7,900원"
     },
     {
-     "name": "5G 10GB",
+     "name": "5G 유심 10GB",
      "fee": 9900,
      "feeNote": "월 9,900원"
     },
     {
-     "name": "5G 50GB",
+     "name": "5G 유심 50GB",
      "fee": 38500,
      "feeNote": "월 38,500원"
     },
     {
-     "name": "15GB (3Mbps 무제한, 100분)",
+     "name": "유심 15GB",
      "fee": 28820,
      "feeNote": "월 28,820원"
     },
     {
-     "name": "11GB + 일 2GB (기본 제공)",
+     "name": "유심 11GB + 일 2GB",
      "fee": 32990,
      "feeNote": "월 32,990원"
     },
     {
-     "name": "11GB + 일 2GB 쿠폰팩",
+     "name": "쿠폰팩 유심 11GB + 일 2GB",
      "fee": 35730,
      "feeNote": "월 35,730원"
     },
     {
-     "name": "일 5GB (기본 제공)",
+     "name": "유심 일 5GB",
      "fee": 38990,
      "feeNote": "월 38,990원"
     },
     {
-     "name": "일 5GB 쿠폰팩",
+     "name": "쿠폰팩 유심 일 5GB",
      "fee": 41390,
      "feeNote": "월 41,390원"
     },
     {
-     "name": "7GB (1Mbps 무제한, 기본 제공)",
+     "name": "유심 7GB",
      "fee": 15900,
      "feeNote": "월 15,900원"
     },
     {
-     "name": "10GB (1Mbps 무제한, 기본 제공)",
+     "name": "유심 10GB",
      "fee": 18900,
      "feeNote": "월 18,900원"
     },
     {
-     "name": "7GB + 매월 10GB 추가 쿠폰팩",
+     "name": "쿠폰팩 유심 7GB + 매월 10GB 추가",
      "fee": 19800,
      "feeNote": "월 19,800원"
     },
     {
-     "name": "10GB 쿠폰팩",
+     "name": "쿠폰팩 유심 10GB",
      "fee": 21300,
      "feeNote": "월 21,300원"
     },
     {
-     "name": "10GB + 매월 10GB 추가 쿠폰팩",
+     "name": "쿠폰팩 유심 10GB + 매월 10GB 추가",
      "fee": 22900,
      "feeNote": "월 22,900원"
     },
     {
-     "name": "1.3GB",
+     "name": "유심 1.3GB",
      "fee": 6300,
      "feeNote": "월 6,300원"
     },
     {
-     "name": "1GB (기본 제공)",
+     "name": "유심 1GB (통화 기본제공)",
      "fee": 7500,
      "feeNote": "월 7,500원"
     },
     {
-     "name": "1GB (100분)",
+     "name": "유심 1GB (통화 100분)",
      "fee": 7900,
      "feeNote": "월 7,900원"
     },
     {
-     "name": "1GB 쿠폰팩",
+     "name": "쿠폰팩 유심 1GB",
      "fee": 9900,
      "feeNote": "월 9,900원"
     },
     {
-     "name": "500MB",
+     "name": "유심 500MB",
      "fee": 1900,
      "feeNote": "월 1,900원"
     },
     {
-     "name": "1GB (50분/100분)",
+     "name": "유심 1GB (통화 100분 / 2,700원)",
      "fee": 2700,
      "feeNote": "월 2,700원"
     },
     {
-     "name": "2GB",
+     "name": "유심 2GB",
      "fee": 3700,
      "feeNote": "월 3,700원"
     },
     {
-     "name": "0GB",
+     "name": "유심 0GB",
      "fee": 4900,
      "feeNote": "월 4,900원"
     }
    ],
    "benefits": [
     {
-     "name": "네이버페이 12만원(프로모션 코드)",
+     "name": "네이버페이 12만원(2만원*6개월 증정)",
      "medium": "네이버페이",
      "perMonth": 20000,
      "months": 6,
@@ -881,13 +881,13 @@
      "friend": false,
      "condition": "none",
      "when": "27년 2월 23일 이후 매월 23일 발송",
-     "note": "15,900원 이상 요금제 개통, 신청서 내 프로모션 코드 '셀프개통' 입력 후 셀프개통 완료 (혜택형 6종 제외)"
+     "note": "15,900원 이상 요금제 가입 및 프로모션 코드 '셀프개통' 입력 후 셀프개통 진행 시 (혜택형 6종 제외)"
     },
     {
-     "name": "네이버페이 5만원 (현대홈쇼핑 추가혜택)",
+     "name": "네이버페이 5만원 (일시 증정)",
      "medium": "네이버페이",
-     "perMonth": 50000,
-     "months": 1,
+     "perMonth": null,
+     "months": null,
      "total": 50000,
      "plans": [
       "현대홈쇼핑 유심 7GB",
@@ -899,10 +899,10 @@
      "friend": false,
      "condition": "none",
      "when": "´27년 3월 23일경 (일시증정)",
-     "note": "기간 내 대상 현대홈쇼핑 요금제로 개통"
+     "note": "기간 내 대상 현대홈쇼핑 요금제 개통 시"
     },
     {
-     "name": "Hmall 적립금 및 할인쿠폰 (매월 2만원)",
+     "name": "Hmall 적립금 5,000원 + hmall 할인쿠폰 5,000원 + hamll 할인쿠폰 10,000원",
      "medium": "쿠폰",
      "perMonth": 20000,
      "months": 24,
@@ -915,24 +915,24 @@
       "현대홈쇼핑 데이터 더주는 유심 7GB"
      ],
      "friend": false,
-     "condition": "none",
+     "condition": "other",
      "when": "요금제 개통 익월 부터 매월 22일",
-     "note": "Hmall 적립금 5,000원 + 5,000원 할인쿠폰 + 10,000원 할인쿠폰 매월 제공 (Hmall 회원가입 필요)"
+     "note": "현대홈쇼핑(Hmall) 회원계정 보유 시 총 24개월간 제공"
     },
     {
-     "name": "휴대폰 지원금 쿠폰 (네이버페이)",
+     "name": "휴대폰 지원금 쿠폰 10만원 (네이버페이)",
      "medium": "네이버페이",
-     "perMonth": 100000,
-     "months": 1,
+     "perMonth": null,
+     "months": null,
      "total": 100000,
      "plans": "all",
      "friend": false,
      "condition": "phone",
-     "when": "휴대폰 개통 완료 익월",
-     "note": "유심/eSIM 개통 익월 쿠폰 발급 후 3개월 내 직영몰 기기변경 개통 완료 시 지급"
+     "when": "휴대폰 개통 완료 익월 네이버페이 10만원 일시 지급",
+     "note": "유심/eSIM 가입 익월 쿠폰 발행 후 3개월 내 직영몰 기기변경 시"
     },
     {
-     "name": "토스미, 오픽미 AI 모의고사 응시권",
+     "name": "토스미, 오픽미 AI 모의고사 응시권 - 총 4회증정",
      "medium": "쿠폰",
      "perMonth": null,
      "months": null,
@@ -941,10 +941,10 @@
      "friend": false,
      "condition": "none",
      "when": "27년 1월 3주차",
-     "note": "토스미 AI 모의고사 2회+템플릿 무제한, 오픽미 AI 모의고사 2회"
+     "note": "토스미 모의고사 2회 + 오픽미 모의고사 2회"
     },
     {
-     "name": "토스미, 오픽미 최대 15만원 할인쿠폰팩",
+     "name": "토스미, 오픽미 최대 15만원 할인쿠폰팩 증정",
      "medium": "쿠폰팩",
      "perMonth": null,
      "months": null,
@@ -952,11 +952,11 @@
      "plans": "all",
      "friend": false,
      "condition": "none",
-     "when": "AI 모의고사 쿠폰코드 입력 후 3영업일 이내",
-     "note": "모의고사 및 멤버십 할인쿠폰팩 제공"
+     "when": "AI 모의고사 쿠폰코드 입력 후 3영업일 이내 계정 발급",
+     "note": "토스미/오픽미 모의고사 및 멤버십 할인쿠폰팩"
     },
     {
-     "name": "프레딧 할인쿠폰 2만원 & 야쿠르트 X.0 2개 무료교환쿠폰",
+     "name": "프레딧 할인쿠폰 2만원(5천원이 4개월간 매월 지급) & 야쿠르트 X.0 2개 무료교환쿠폰",
      "medium": "쿠폰",
      "perMonth": 5000,
      "months": 4,
@@ -964,11 +964,11 @@
      "plans": "all",
      "friend": false,
      "condition": "none",
-     "when": "1개월차 27년 1월 3주차, 2~4개월차 매월 3주차",
-     "note": "15,900원 미만 또는 28,820원 이상 요금제 가입 시 증정 (15,900원 이상~28,820원 미만 제외)"
+     "when": "1개월차: 27년 1월 3주차, 2~4개월차: 매월 3주차",
+     "note": "15,900원 미만 또는 28,820원 이상 요금제 대상 (15,900원 이상 28,820원 미만 가입 시 미제공)"
     },
     {
-     "name": "친구추천 피추천인 네이버페이 (5,000원 이상 요금제)",
+     "name": "피추천인 네이버페이 9만원 또는 CU 상품권 9만원 (택1)",
      "medium": "네이버페이",
      "perMonth": 15000,
      "months": 6,
@@ -977,46 +977,63 @@
      "friend": true,
      "condition": "friend",
      "when": "27년 2월 부터 매월 23일",
-     "note": "친구추천 링크를 통해 5,000원 이상 요금제 가입 시 (네이버페이 9만원 또는 CU 상품권 9만원 택1, 혜택형 6종 제외)"
+     "note": "친구추천 링크 통해 5,000원 이상 요금제 개통 시 (혜택형 6종 제외)"
     },
     {
-     "name": "친구추천 피추천인 네이버페이 (5,000원 미만 요금제)",
+     "name": "피추천인 네이버페이 1.2만원 또는 CU 상품권 1.2만원 (택1)",
      "medium": "네이버페이",
      "perMonth": 2000,
      "months": 6,
      "total": 12000,
-     "plans": [
-      "500MB",
-      "1GB (50분/100분)",
-      "2GB",
-      "0GB"
-     ],
+     "plans": "all",
      "friend": true,
      "condition": "friend",
      "when": "27년 2월 부터 매월 23일",
-     "note": "친구추천 링크를 통해 5,000원 미만 요금제 가입 시 (네이버페이 1.2만원 또는 CU 상품권 1.2만원 택1)"
+     "note": "친구추천 링크 통해 5,000원 미만 요금제 개통 시 (혜택형 6종 제외)"
     },
     {
      "name": "eSIM 비용면제",
      "medium": "요금할인",
-     "perMonth": 2750,
+     "perMonth": null,
      "months": 1,
      "total": 2750,
      "plans": "all",
      "friend": false,
      "condition": "none",
      "when": null,
-     "note": "이미지 표기: eSIM 비용면제 1회 2,750원"
+     "note": "1회 2,750원 면제"
+    },
+    {
+     "name": "쿠폰팩 요금제 혜택",
+     "medium": "쿠폰팩",
+     "perMonth": 5000,
+     "months": 24,
+     "total": 120000,
+     "plans": [
+      "쿠폰팩유심 15GB 100분",
+      "쿠폰팩 유심 11GB + 일 2GB",
+      "쿠폰팩 유심 일 5GB",
+      "쿠폰팩 유심 7GB + 매월 10GB 추가",
+      "쿠폰팩 유심 10GB",
+      "쿠폰팩 유심 10GB + 매월 10GB 추가",
+      "쿠폰팩 유심 1GB"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": "27년 1월부터 매월 발송",
+     "note": "5천원 X 24개월 (쿠폰팩 요금제 가입 시)"
     }
    ],
    "notes": [
-    "이미지 속 '최대 33만원 받는 요금제' 등 요금제 표의 세부 공식 이름은 상세 본문에 생략되어 있어 이미지에 적힌 데이터/통화 및 부가정보 기준으로 기재함.",
-    "일부 요금제명은 공식 텍스트 및 상세 이미지 상단 표기를 병행하여 반영함."
+    "이미지 표에 나오는 일부 요금제의 정확한 공식 플랜 명칭은 텍스트 및 상세페이지에 생략되어 있어 데이터/통화 표기 기준으로 정리함",
+    "7번째 이미지는 비어 있는 배경 이미지임"
    ],
    "warnings": [
-    "요금 조건 확인: '네이버페이 12만원(프로모션 코드)' 안내엔 '15,900원 이상'인데 대상이 전체 — 판독 요금제 29개 중 11개가 조건 밖(현대홈쇼핑 유심 1GB 11,700원, 5G 6GB 7,900원 등), 이 요금제들의 현금성 합계 확인 필요",
-    "요금 조건 확인: '친구추천 피추천인 네이버페이 (5,000원 이상 요금제)' 안내엔 '5,000원 이상'인데 대상이 전체 — 판독 요금제 29개 중 4개가 조건 밖(500MB 1,900원, 1GB (50분/100분) 2,700원 등), 이 요금제들의 현금성 합계 확인 필요",
-    "헬로 요금제 목록(2026-12-16)에는 '현대홈쇼핑 유심 1GB' 프로모션 코드 혜택 없음 — 판독 120,000원(대상 요금제·금액 확인 필요)"
+    "헬로 요금제 목록(2026-12-16)에는 '현대홈쇼핑 유심 1GB' 프로모션 코드 혜택 없음 — 판독 120,000원(대상 요금제·금액 확인 필요)",
+    "헬로 요금제 목록(2026-12-16)에는 '쿠폰팩 유심 1GB' 프로모션 코드 혜택 없음 — 판독 120,000원(대상 요금제·금액 확인 필요)",
+    "요금 조건 확인: '네이버페이 12만원(2만원*6개월 증정)' 안내엔 '15,900원 이상'인데 대상이 전체 — 판독 요금제 29개 중 11개가 조건 밖(현대홈쇼핑 유심 1GB 11,700원, 5G 유심 6GB 7,900원 등), 이 요금제들의 현금성 합계 확인 필요",
+    "요금 조건 확인: '피추천인 네이버페이 9만원 또는 CU 상품권 9만원 (택1)' 안내엔 '5,000원 이상'인데 대상이 전체 — 판독 요금제 29개 중 4개가 조건 밖(유심 500MB 1,900원, 유심 1GB (통화 100분 / 2,700원) 2,700원 등), 이 요금제들의 현금성 합계 확인 필요",
+    "요금 조건 확인: '피추천인 네이버페이 1.2만원 또는 CU 상품권 1.2만원 (택1)' 안내엔 '5,000원 미만'인데 대상이 전체 — 판독 요금제 29개 중 25개가 조건 밖(현대홈쇼핑 유심 1GB 11,700원, 현대홈쇼핑 유심 7GB 20,100원 등), 이 요금제들의 현금성 합계 확인 필요"
    ]
   }
  }
