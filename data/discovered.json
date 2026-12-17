@@ -1,6 +1,6 @@
 {
  "version": 1,
- "checkedAt": "2026-12-16T19:56:39.916Z",
+ "checkedAt": "2026-12-17T02:25:56.891Z",
  "sources": [
   {
    "slug": "hellomobile",
@@ -9,7 +9,7 @@
    "listed": 13,
    "notInSsalmuk": 10,
    "windowDays": 30,
-   "at": "2026-12-16T19:56:30.197Z"
+   "at": "2026-12-17T02:25:46.624Z"
   },
   {
    "slug": "sk7mobile",
@@ -18,7 +18,7 @@
    "listed": 25,
    "notInSsalmuk": 23,
    "windowDays": 30,
-   "at": "2026-12-16T19:56:35.591Z"
+   "at": "2026-12-17T02:25:52.106Z"
   },
   {
    "slug": "umobile",
@@ -27,7 +27,7 @@
    "listed": 36,
    "notInSsalmuk": 12,
    "windowDays": 30,
-   "at": "2026-12-16T19:56:39.911Z"
+   "at": "2026-12-17T02:25:56.885Z"
   }
  ],
  "items": [
@@ -14192,7 +14192,7 @@
    "extId": "12738",
    "title": "🍽️유모바일 첫 추천하고, 아웃백 외식해요!",
    "startDate": "2026-12-11",
-   "endDate": "2026-12-31",
+   "endDate": "2026-12-17",
    "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12738",
    "firstSeen": "2026-12-11T11:47:55.933Z",
    "official": {
