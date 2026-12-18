@@ -37,7 +37,7 @@
         <input id="q" type="search" placeholder="행사 이름·통신사·코드 검색" autocomplete="off" aria-label="검색">
         <div id="carrierChips" class="chips" role="group" aria-label="통신사"></div>
         <label class="check"><input id="onlyMine" type="checkbox"> 내가 검토·확정한 행사만</label>
-        <label class="check"><input id="activeOnly" type="checkbox"> 진행 중인 행사만(종료일 지난 행사 숨김)</label>
+        <label class="check"><input id="activeOnly" type="checkbox"> 끝난 행사는 맨 아래 "종료" 칸에 모으기</label>
         <label class="check"><input id="minOnly" type="checkbox"> <span id="minOnlyText">월 평균 15,000원 이상만</span></label>
         <label class="check"><input id="npayOnly" type="checkbox"> 네이버페이 주는 행사만</label>
         <label class="f" for="sortSel">정렬</label>
@@ -47,11 +47,6 @@
         </select>
       </div>
       <div id="healthBox" class="card healthbox" hidden role="status"></div>
-      <details id="discBox" class="card discbox" hidden>
-        <summary id="discSum">쌀먹에 없는 새 행사</summary>
-        <p id="discNote" class="hint"></p>
-        <ul id="discList" class="elist"></ul>
-      </details>
       <details id="ktmBox" class="card discbox" hidden>
         <summary id="ktmSum">KT M 요금제 혜택</summary>
         <p id="ktmNote" class="hint"></p>
@@ -60,6 +55,11 @@
       </details>
       <p id="listInfo" class="hint pad"></p>
       <ul id="eventList" class="elist"></ul>
+      <details id="endedBox" class="card discbox" hidden>
+        <summary id="endedSum">종료된 행사</summary>
+        <p class="hint">기간이 끝난 행사입니다(목록 종료일, 같은 회차 공식 페이지가 더 일찍 끝나면 그날). 쌀먹에 없는 공식 행사는 종료 뒤 7일까지만 보입니다.</p>
+        <ul id="endedList" class="elist"></ul>
+      </details>
 
       <details class="card">
         <summary>목록에 없는 행사: 쌀먹 페이지 붙여넣기</summary>
@@ -84,6 +84,7 @@
       <div id="newDetail" hidden>
         <div class="card">
           <div id="ndBadges" class="row wrap"></div>
+          <p id="ndEnded" class="endband" hidden></p>
           <h2 id="ndTitle" class="evtitle"></h2>
           <p id="ndMeta" class="hint"></p>
           <div id="ndLinks" class="links"></div>
@@ -113,6 +114,7 @@
             <span id="evStatus" class="badge gray"></span>
             <span id="evChanged" class="badge warnb" hidden>쌀먹 내용 바뀜</span>
           </div>
+          <p id="evEnded" class="endband" hidden></p>
           <h2 id="evTitle" class="evtitle"></h2>
           <p id="evMeta" class="hint"></p>
           <div id="evSources" class="srcs"></div>

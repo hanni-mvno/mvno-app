@@ -2,7 +2,7 @@
 // 화면에 넣는 값은 모두 textContent(el 도우미)로 넣는다.
 import { Store } from './store.mjs';
 import { $, el, toast, modal, banner, registerSW, checkUpdate, APP_VERSION } from './shell.mjs';
-import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions, usageDaysDefault, benefitKind, officialBadge, applyListView, ssBadges, ssOf, planNumbers, planSS, bestPlanIndex, discoveredView, signed, DEFAULT_THRESHOLD } from './view.mjs';
+import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions, usageDaysDefault, benefitKind, officialBadge, applyListView, ssBadges, ssOf, planNumbers, planSS, bestPlanIndex, discoveredView, signed, DEFAULT_THRESHOLD, mergeRows, statusLabel, ssEventStatus, newEventStatus, eventStatus } from './view.mjs';
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { loadWait, renderWait } from './wait-ui.mjs';
 import { loadKtm, renderKtm, initKtm } from './ktm-ui.mjs';
@@ -120,39 +120,48 @@ async function loadDiscovered() {
     S.discovered = res.ok ? await res.json() : null;
   } catch { S.discovered = null; }
 }
-let discOpened = false;
-function renderDiscovered() {
-  const box = $('discBox');
-  const v = discoveredView(S.discovered, { today: todayStr(), slug: S.slug, q: S.q });
-  const failed = v.sources.filter((s) => !s.ok);
-  if (!S.discovered || (!v.items.length && !failed.length)) { box.hidden = true; return; }
-  box.hidden = false;
-  if (!discOpened) { box.open = v.items.length > 0; discOpened = true; }
-  $('discSum').textContent = `공식 목록의 새 행사 ${v.items.length}건 (쌀먹에 없음)`;
-  const notes = ['쌀먹에 아직 없는 행사입니다. 제목·기간은 공식 목록 그대로, 금액은 AI 판독(확인 전)입니다. 최근 30일 안에 시작한 행사만, 헬로·유모바일·SK세븐 공식 목록에서 봅니다(KT M 목록은 이미지라 못 읽음). 수집 때 서버에서 AI가 판독합니다.'];
-  if (v.checkedAt) notes.push(`확인 ${fmtTime(v.checkedAt)}`);
-  for (const s of failed) notes.push(`⚠ ${s.carrier} 목록 확인 실패(${s.error}) — 지난번 목록을 보여 줍니다`);
-  $('discNote').textContent = notes.join(' · ');
-  $('discList').replaceChildren(...v.items.map((e) => {
-    const left = e.daysLeft === null ? '' : e.daysLeft <= 0 ? '오늘 마감' : `D-${e.daysLeft}`;
-    const rd = readOf(e);
-    const tot = rd ? planTotals(rd.result) : null;
-    const best = tot ? Math.max(...tot.map((t) => t.total)) : 0;
-    const st = readState(e, rd);
-    let calc = null;
-    try { calc = rd && st.kind !== 'incomplete' ? holdAll(rd.result, { joinDate: rd.joinDate || todayStr(), threshold: S.prefs.threshold }).best : null; } catch { calc = null; }
-    return el('li', { 'aria-current': String(newKeyOf(e) === S.newKey) }, el('button', { type: 'button', onclick: () => openNew(e, true) },
-      el('div', { class: 't', text: e.title || `행사 ${e.extId}` }),
-      el('div', { class: 's' },
-        el('span', { class: `badge ${st.cls}`, text: st.kind === 'confirmed' ? `${st.label}${best ? ` · 사은품 ${won(best)}원` : ''}` : st.kind === 'ai' ? `${st.label}${best ? ` · 사은품 ${won(best)}원?` : ''}` : st.label }),
-        calc ? el('span', { class: `badge ${calc.recommend.avg >= S.prefs.threshold ? 'okb' : 'gray'}`, text: `월 ${signed(calc.recommend.avg)}원 · ${calc.recommend.months}개월${rd.confirmedAt ? '' : '?'}`, title: `판독 값으로 계산(친구초대 제외, 가입월 일할). ${calc.name}, ${calc.recommend.untilYm}까지 유지 → ${calc.recommend.moveYm} 번호이동` }) : null,
-        el('span', { class: 'badge', text: e.carrier }),
-        el('span', { class: 'badge gray', text: '쌀먹에 없음' }),
-        left ? el('span', { class: `badge ${e.daysLeft <= 2 ? 'warnb' : 'gray'}`, text: left }) : null,
-        e.npayTitle ? el('span', { class: 'badge okb', text: '제목에 네이버페이', title: '제목 글자 기준 — 금액·조건은 공식 페이지에서 확인' }) : null,
-        el('span', { text: `${e.startDate ?? '?'} ~ ${e.endDate ?? '?'}` }),
-        el('span', { text: '자세히 ›' }))));
-  }));
+/** 공식 새 행사(쌀먹에 없음)의 판독·계산 — 목록 배지·월 평균 정렬·기준 거르기에 같이 씀 */
+function newCalc(e) {
+  const rd = readOf(e);
+  const tot = rd ? planTotals(rd.result) : null;
+  const best = tot ? Math.max(...tot.map((t) => t.total)) : 0;
+  const st = readState(e, rd);
+  let calc = null;
+  try { calc = rd && st.kind !== 'incomplete' ? holdAll(rd.result, { joinDate: rd.joinDate || todayStr(), threshold: S.prefs.threshold }).best : null; } catch { calc = null; }
+  return { rd, best, st, calc };
+}
+/** 진행 상태 배지(종료·오늘 마감·D-n). 진행 중이고 3일 넘게 남으면 쌀먹 행사엔 안 붙임(칸 높이) */
+function statusBadge(st, always = false) {
+  if (st.state === 'ended') return null; // 종료는 도장이 말해 줌(배지가 도장 밑에 가려짐)
+  const t = statusLabel(st);
+  if (!t || (!always && st.state === 'active')) return null;
+  return el('span', { class: `badge ${st.state === 'ended' ? 'gray' : st.daysLeft <= 2 ? 'warnb' : 'gray'}`, text: t });
+}
+/** 목록 한 칸 껍데기: 종료면 회색 + '행사종료' 도장(칸 위에 겹쳐 그려 높이 그대로) */
+function rowLi(st, current, onclick, title, badges) {
+  const ended = st.state === 'ended';
+  return el('li', { class: ended ? 'ended' : '' },
+    el('button', { type: 'button', 'aria-current': String(current), onclick }, el('div', { class: 't', text: title }), el('div', { class: 's' }, ...badges)),
+    ended ? el('span', { class: 'stamp', title: statusLabel(st), text: st.early ? '조기종료' : '행사종료' }) : null);
+}
+/** 상세 맨 위 '행사 종료' 띠 */
+function endBand(box, st) {
+  if (!box) return;
+  box.hidden = st.state !== 'ended';
+  box.textContent = st.state === 'ended' ? `행사 종료 — ${st.end ?? '?'}${st.early ? '(공식 페이지 기준 조기 종료)' : ''}. 새로 가입할 수 없습니다. 이미 가입한 회선 등록·기록용으로만 보세요.` : '';
+}
+function newRow(r) {
+  const e = r.item;
+  const { rd, best, st, calc } = r.calc;
+  return rowLi(r.st, newKeyOf(e) === S.newKey, () => openNew(e, true), e.title || `행사 ${e.extId}`, [
+    el('span', { class: 'badge src-new', text: '쌀먹에 없음', title: '쌀먹에 아직 없는 공식 목록 행사 — 금액은 판독(확인 전)' }),
+    el('span', { class: 'badge', text: e.carrier }),
+    el('span', { class: `badge ${st.cls}`, text: st.kind === 'confirmed' ? `${st.label}${best ? ` · 사은품 ${won(best)}원` : ''}` : st.kind === 'ai' ? `${st.label}${best ? ` · 사은품 ${won(best)}원?` : ''}` : st.label }),
+    calc ? el('span', { class: `badge ${calc.recommend.avg >= S.prefs.threshold ? 'okb' : 'gray'}`, text: `월 ${signed(calc.recommend.avg)}원 · ${calc.recommend.months}개월${rd.confirmedAt ? '' : '?'}`, title: `판독 값으로 계산(친구초대 제외, 가입월 일할). ${calc.name}, ${calc.recommend.untilYm}까지 유지 → ${calc.recommend.moveYm} 번호이동` }) : null,
+    statusBadge(r.st, true),
+    e.npayTitle ? el('span', { class: 'badge okb', text: '제목에 네이버페이', title: '제목 글자 기준 — 금액·조건은 공식 페이지에서 확인' }) : null,
+    el('span', { text: `${e.startDate ?? '?'} ~ ${e.endDate ?? '?'}` }),
+  ]);
 }
 
 // ── 새 행사 자세히 + 판독(F-3) ──
@@ -195,7 +204,6 @@ function openNew(e, fromList = false) {
   $('emptyDetail').hidden = true;
   $('newDetail').hidden = false;
   renderNew();
-  renderDiscovered();
   renderList();
   if (fromList && !WIDE.matches) { history.pushState({ detail: S.newKey }, ''); window.scrollTo(0, 0); }
   showDetail(true);
@@ -206,9 +214,10 @@ async function renderNew() {
   const e = findNew(S.newKey);
   if (!e) { $('newDetail').hidden = true; $('emptyDetail').hidden = false; return; }
   const today = todayStr();
-  const left = e.endDate ? Math.round((Date.parse(`${e.endDate}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 864e5) : null;
-  $('ndBadges').replaceChildren(el('span', { class: 'badge', text: e.carrier }), el('span', { class: 'badge gray', text: '쌀먹에 없음' }),
-    left !== null ? el('span', { class: `badge ${left <= 2 ? 'warnb' : 'gray'}`, text: left <= 0 ? '오늘 마감' : `D-${left}` }) : null);
+  const nst = newEventStatus(e, today);
+  $('ndBadges').replaceChildren(el('span', { class: 'badge', text: e.carrier }), el('span', { class: 'badge src-new', text: '쌀먹에 없음' }), statusBadge(nst, true));
+  endBand($('ndEnded'), nst);
+  $('subFromNewBtn').textContent = nst.state === 'ended' ? '지난 가입 등록(회선 탭) — 이미 가입한 회선만' : '이 행사로 가입 기록 만들기(회선 탭)';
   $('ndTitle').textContent = e.title || `행사 ${e.extId}`;
   $('ndMeta').textContent = `기간 ${e.startDate ?? '?'} ~ ${e.endDate ?? '?'} · 공식 행사 번호 ${e.extId} · 처음 발견 ${fmtTime(e.firstSeen)}`;
   $('ndLinks').replaceChildren(el('a', { href: e.url, target: '_blank', rel: 'noopener noreferrer', text: '공식 페이지 열기 ↗' }));
@@ -231,9 +240,9 @@ async function renderNew() {
     : '아직 판독 전입니다 — 다음 수집(하루 두 번) 때 서버에서 자동으로 읽습니다.';
   const btns = [];
   if (rd) btns.push(el('button', { type: 'button', class: 'btn ghost', text: '값 수정', onclick: () => editReadForm(rd) }));
-  if (rd && st.kind === 'ai') btns.push(el('button', { type: 'button', class: 'btn', text: '맞음(확인)', onclick: () => { rd.confirmedAt = new Date().toISOString(); keepRead(rd); renderNew(); renderDiscovered(); toast('판독을 확인으로 표시했습니다'); } }));
-  if (rd?.confirmedAt) btns.push(el('button', { type: 'button', class: 'btn ghost', text: '확인 취소', onclick: () => { rd.confirmedAt = null; saveReads(); renderNew(); renderDiscovered(); } }));
-  if (S.reads[S.newKey]) btns.push(el('button', { type: 'button', class: 'btn danger', text: rd?.source === 'server' ? (rd.editedAt ? '수정한 값·확인 지우기' : '확인·개통일 지우기') : '판독 지우기', onclick: () => modal('폰 기록 지우기', rd?.source === 'server' ? '이 행사의 수정한 값·확인 표시·개통 예정일을 폰에서 지웁니다(서버 판독 원래 값으로 돌아갑니다).' : '이 폰에서 읽은 판독 결과를 지웁니다(서버 판독이 있으면 그것이 보입니다).', [{ label: '취소' }, { label: '지우기', cls: 'danger', fn: () => { delete S.reads[S.newKey]; saveReads(); renderNew(); renderDiscovered(); } }]) }));
+  if (rd && st.kind === 'ai') btns.push(el('button', { type: 'button', class: 'btn', text: '맞음(확인)', onclick: () => { rd.confirmedAt = new Date().toISOString(); keepRead(rd); renderNew(); renderList(); toast('판독을 확인으로 표시했습니다'); } }));
+  if (rd?.confirmedAt) btns.push(el('button', { type: 'button', class: 'btn ghost', text: '확인 취소', onclick: () => { rd.confirmedAt = null; saveReads(); renderNew(); renderList(); } }));
+  if (S.reads[S.newKey]) btns.push(el('button', { type: 'button', class: 'btn danger', text: rd?.source === 'server' ? (rd.editedAt ? '수정한 값·확인 지우기' : '확인·개통일 지우기') : '판독 지우기', onclick: () => modal('폰 기록 지우기', rd?.source === 'server' ? '이 행사의 수정한 값·확인 표시·개통 예정일을 폰에서 지웁니다(서버 판독 원래 값으로 돌아갑니다).' : '이 폰에서 읽은 판독 결과를 지웁니다(서버 판독이 있으면 그것이 보입니다).', [{ label: '취소' }, { label: '지우기', cls: 'danger', fn: () => { delete S.reads[S.newKey]; saveReads(); renderNew(); renderList(); } }]) }));
   $('ndReadBtns').replaceChildren(...btns);
   renderReadResult(rd);
 }
@@ -273,7 +282,7 @@ function editReadForm(rd) {
       rd.result = { ...r, plans, benefits };
       rd.editedAt = new Date().toISOString();
       if (S.reads[rd.key] === rd) saveReads(); else keepRead(rd);
-      renderNew(); renderDiscovered(); toast('수정한 값을 저장했습니다');
+      renderNew(); renderList(); toast('수정한 값을 저장했습니다');
     } },
   ]);
 }
@@ -283,7 +292,7 @@ function holdSection(rd) {
   const thr = S.prefs.threshold;
   let calc;
   try { calc = holdAll(rd.result, { joinDate: join, threshold: thr }); } catch (err) { return el('p', { class: 'warn', text: `계산 실패: ${err.message}` }); }
-  const dateIn = el('input', { type: 'date', value: join, 'aria-label': '가입(개통) 예정일', onchange: (ev) => { const v = ev.target.value; if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return; rd.joinDate = v === todayStr() ? null : v; keepRead(rd); renderReadResult(rd); renderDiscovered(); } });
+  const dateIn = el('input', { type: 'date', value: join, 'aria-label': '가입(개통) 예정일', onchange: (ev) => { const v = ev.target.value; if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return; rd.joinDate = v === todayStr() ? null : v; keepRead(rd); renderReadResult(rd); renderList(); } });
   const th = (t) => el('th', { text: t });
   const td = (t, cls = '') => el('td', { text: t ?? '', class: cls });
   const ymK = (s) => `${Number(s.slice(2, 4))}년 ${Number(s.slice(5))}월`;
@@ -378,12 +387,11 @@ function allEvents() {
 
 // ── 왼쪽: 목록 ──
 function renderChips() {
-  const slugs = [...new Map(allEvents().map((e) => [e.slug, e.carrier])).entries()];
+  const slugs = [...new Map([...allEvents(), ...(S.discovered?.items ?? [])].map((e) => [e.slug, e.carrier])).entries()];
   const chip = (slug, label) => el('button', { type: 'button', class: `chip${S.slug === slug ? ' on' : ''}`, text: label, onclick: () => { S.slug = S.slug === slug ? '' : slug; renderChips(); renderList(); } });
   $('carrierChips').replaceChildren(chip('', '전체'), ...slugs.map(([s, c]) => chip(s, c)));
 }
 function renderList() {
-  renderDiscovered();
   const found = filterIndex(allEvents(), { q: S.q, slug: S.slug, onlyKeys: S.onlyMine ? new Set(Object.keys(S.reviews)) : null });
   // 목록 어디에도 쌀먹 숫자가 없으면(수집기가 아직 채우기 전) 거르지 않고 모두 보여 준다
   const anyNumbers = S.index.events.some((e) => e.ss);
@@ -394,34 +402,55 @@ function renderList() {
   const picking = Boolean(S.pickFor);
   $('pickBar').hidden = !picking;
   if (picking) $('pickText').textContent = `📱 ${S.pickFor.label} 회선에 넣을 행사를 고르세요`;
-  const view = applyListView(found, { minOnly: minOnly && !picking, npayOnly: npayOnly && !picking, activeOnly: S.prefs.activeOnly && !picking, today: todayStr(), sort, threshold, keep: new Set(Object.keys(S.reviews)) });
-  const events = view.events;
+  // 종료는 숨기지 않고 아래 '종료' 칸으로(12-19) — applyListView는 기준·네이버페이 거르기만
+  const view = applyListView(found, { minOnly: minOnly && !picking, npayOnly: npayOnly && !picking, activeOnly: false, today: todayStr(), sort, threshold, keep: new Set(Object.keys(S.reviews)) });
+  // 공식 새 행사(쌀먹에 없음)도 같은 목록에: 판독 계산이 있으면 같은 기준으로 거름, 없으면 거르지 않음(쌀먹 숫자 없는 행사와 같게)
+  const dv = discoveredView(S.discovered, { today: todayStr(), slug: S.slug, q: S.q });
+  let hiddenLowNew = 0;
+  let hiddenNpayNew = 0;
+  let hiddenNoReadNew = 0;
+  const fresh = S.onlyMine ? [] : dv.items.map((item) => ({ item, calc: newCalc(item) })).filter((x) => {
+    if (picking) return true;
+    if (minOnly && x.calc.calc && x.calc.calc.recommend.avg < threshold) { hiddenLowNew++; return false; }
+    // 판독 계산이 없으면 쌀먹인지 알 수 없음 — 제목에 네이버페이가 있는 것만 남김(유심·중고폰 보상 같은 행사가 쌀먹 목록에 섞이지 않게, 12-19)
+    if (minOnly && !x.calc.calc && !x.item.npayTitle) { hiddenNoReadNew++; return false; }
+    const npay = x.item.npayTitle || (x.calc.rd?.result?.benefits ?? []).some((b) => b.medium === '네이버페이');
+    if (npayOnly && !npay) { hiddenNpayNew++; return false; }
+    return true;
+  }).map((x) => ({ ...x, avg: x.calc.calc?.recommend?.avg ?? null }));
+  const { live, ended } = mergeRows({ ss: view.events, fresh, today: todayStr(), sort, splitEnded: S.prefs.activeOnly && !picking });
+  const calcOf = new Map(fresh.map((x) => [x.item, x.calc]));
   const hidden = [
-    minOnly && view.hiddenLow ? `기준 미만 ${view.hiddenLow}` : null,
-    S.prefs.activeOnly && view.hiddenEnded ? `종료 ${view.hiddenEnded}` : null,
-    npayOnly && view.hiddenNpay ? `네이버페이 없음 ${view.hiddenNpay}` : null,
+    minOnly && view.hiddenLow + hiddenLowNew ? `기준 미만 ${view.hiddenLow + hiddenLowNew}` : null,
+    npayOnly && view.hiddenNpay + hiddenNpayNew ? `네이버페이 없음 ${view.hiddenNpay + hiddenNpayNew}` : null,
+    hiddenNoReadNew ? `쌀먹에 없음·판독 숫자 없음 ${hiddenNoReadNew}` : null,
   ].filter(Boolean);
   const noNum = minOnly && view.noNumber ? ` · 쌀먹 숫자 없는 ${view.noNumber}건은 거르지 않고 표시` : '';
-  $('listInfo').textContent = `행사 ${events.length}건${hidden.length ? ` (숨김: ${hidden.join(' · ')})` : ''}${noNum}${anyNumbers ? '' : ' · 쌀먹 숫자는 다음 수집 때 채워집니다'} · 목록 ${S.indexFrom}${S.indexAt ? ` (${fmtTime(S.indexAt)} 확인)` : ''}`;
+  const failed = dv.sources.filter((x) => !x.ok).map((x) => ` · ⚠ ${x.carrier} 공식 목록 확인 실패(${x.error}) — 지난번 목록`).join('');
+  $('listInfo').textContent = `진행 ${live.length}건${ended.length ? ` · 종료 ${ended.length}건(아래)` : ''}${hidden.length ? ` (숨김: ${hidden.join(' · ')})` : ''}${noNum}${anyNumbers ? '' : ' · 쌀먹 숫자는 다음 수집 때 채워집니다'} · 목록 ${S.indexFrom}${S.indexAt ? ` (${fmtTime(S.indexAt)} 확인)` : ''}${failed}`;
   const now = Date.now();
-  $('eventList').replaceChildren(...events.map((e) => {
+  const ssRow = (r) => {
+    const e = r.item;
     const rv = S.reviews[e.key];
-    const badges = [el('span', { class: 'badge', text: e.carrier })];
+    const badges = [el('span', { class: 'badge src-ss', text: e.pasted ? '붙여넣기' : '쌀먹' }), el('span', { class: 'badge', text: e.carrier })];
     if (rv?.status === 'confirmed') badges.push(el('span', { class: 'badge okb', text: '✔ 확정' }));
     else if (rv) badges.push(el('span', { class: 'badge gray', text: '검토 중' }));
-    else if (e.fetchedAt && now - Date.parse(e.fetchedAt) < 2 * 864e5) badges.push(el('span', { class: 'badge new', text: '새로' }));
+    else if (e.fetchedAt && now - Date.parse(e.fetchedAt) < 2 * 864e5 && r.st.state !== 'ended') badges.push(el('span', { class: 'badge new', text: '새로' }));
     if (!e.ss && anyNumbers) badges.push(el('span', { class: 'badge gray', text: '쌀먹 숫자 없음', title: '이 행사는 쌀먹 숫자를 읽지 못했습니다 — 행사 상세·쌀먹 원문에서 확인' }));
     for (const b of ssBadges(e.ss, threshold)) badges.push(el('span', { class: `badge ${b.cls}`, text: b.text, title: b.title }));
-    if (e.officialActive) badges.push(el('span', { class: 'badge okb', text: e.officialMatch === 'different' && e.officialCurrent ? `공식에 새 회차 진행 중(${e.officialCurrent.replace(/\d{4}-/g, '')})` : '공식 진행 중' }));
+    badges.push(statusBadge(r.st));
+    if (e.officialActive && r.st.state !== 'ended') badges.push(el('span', { class: 'badge okb', text: e.officialMatch === 'different' && e.officialCurrent ? `공식에 새 회차 진행 중(${e.officialCurrent.replace(/\d{4}-/g, '')})` : '공식 진행 중' }));
     if (e.archived) badges.push(el('span', { class: 'badge gray', text: '목록 보관 기간 지남 — 확정본' }));
-    if (e.pasted) badges.push(el('span', { class: 'badge gray', text: '붙여넣기' }));
-    else if (!e.inSitemap) badges.push(el('span', { class: 'badge gray', text: '목록에서 빠짐' }));
-    return el('li', {}, el('button', { type: 'button', 'aria-current': String(e.key === S.key), onclick: () => openEvent(e.key, true) },
-      el('div', { class: 't', text: e.title || e.key }),
-      el('div', { class: 's' }, badges, el('span', { text: `${e.startDate} ~ ${e.endDate ?? '?'}` }), e.codes?.length ? el('span', { text: `코드 ${e.codes.join(', ')}` }) : null),
-    ));
-  }));
-  if (!events.length) $('eventList').replaceChildren(el('li', { class: 'empty', text: '조건에 맞는 행사가 없습니다.' }));
+    if (!e.pasted && !e.inSitemap) badges.push(el('span', { class: 'badge gray', text: '목록에서 빠짐' }));
+    badges.push(el('span', { text: `${e.startDate} ~ ${e.endDate ?? '?'}` }), e.codes?.length ? el('span', { text: `코드 ${e.codes.join(', ')}` }) : null);
+    return rowLi(r.st, e.key === S.key, () => openEvent(e.key, true), e.title || e.key, badges);
+  };
+  const row = (r) => (r.kind === 'new' ? newRow({ ...r, calc: calcOf.get(r.item) }) : ssRow(r));
+  $('eventList').replaceChildren(...live.map(row));
+  if (!live.length) $('eventList').replaceChildren(el('li', { class: 'empty', text: ended.length ? '진행 중인 행사가 없습니다. 끝난 행사는 아래 칸에 있습니다.' : '조건에 맞는 행사가 없습니다.' }));
+  $('endedBox').hidden = !ended.length;
+  $('endedSum').textContent = `종료된 행사 ${ended.length}건`;
+  $('endedList').replaceChildren(...ended.map(row));
 }
 
 // ── 탭(행사·회선) ──
@@ -545,6 +574,9 @@ function renderEvent() {
   $('evCarrier').textContent = r.carrier;
   renderStatus();
   $('evTitle').textContent = r.title || r.key;
+  const o = r.officialRead;
+  const est = eventStatus({ startDate: r.startDate, endDate: r.endDate, officialStart: o?.status === 'ok' ? o.start : null, officialEnd: o?.status === 'ok' ? o.end : null }, todayStr());
+  endBand($('evEnded'), est);
   $('evMeta').textContent = [`기간 ${r.startDate} ~ ${r.endDate ?? '?'}`, r.codes.length ? `코드 ${r.codes.join(', ')}` : null, `요금제 ${r.plans.length} · 혜택 ${r.benefits.length}`, `쌀먹 ${fmtTime(r.source?.fetchedAt)} 받음`].filter(Boolean).join(' · ');
   const ob = officialBadge(r, fmtTime);
   $('evSources').replaceChildren(
@@ -564,7 +596,11 @@ function renderEvent() {
   $('act').disabled = confirmed;
   $('confirmBtn').hidden = confirmed;
   $('unconfirmBtn').hidden = !confirmed;
-  $('subFromEventBtn').textContent = confirmed ? '이 행사로 가입 기록 만들기(회선 탭)' : '확정하고 가입 기록 만들기(회선 탭)';
+  {
+    const o2 = S.record.officialRead;
+    const ended = eventStatus({ startDate: S.record.startDate, endDate: S.record.endDate, officialStart: o2?.status === 'ok' ? o2.start : null, officialEnd: o2?.status === 'ok' ? o2.end : null }, todayStr()).state === 'ended';
+    $('subFromEventBtn').textContent = ended ? `${confirmed ? '' : '확정하고 '}지난 가입 등록(회선 탭) — 이미 가입한 회선만` : confirmed ? '이 행사로 가입 기록 만들기(회선 탭)' : '확정하고 가입 기록 만들기(회선 탭)';
+  }
   renderNumbers();
   renderConditions();
   renderOfficial();

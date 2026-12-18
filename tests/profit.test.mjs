@@ -243,7 +243,7 @@ test('bestPlanIndex: 쌀먹 1위 요금제가 plans 중 몇 번째인지, 숫자
   assert.equal(bestPlanIndex(null), null);
 });
 
-test('discoveredView: 끝난 행사 제외, 마감 임박 순, 제목 네이버페이 표시, 통신사·검색 거르기', async () => {
+test('discoveredView: 끝난 행사도 넘김(종료 칸은 mergeRows가 거름, 12-19), 마감 임박 순, 제목 네이버페이 표시, 통신사·검색 거르기', async () => {
   const { discoveredView } = await import('../js/view.mjs');
   const data = { checkedAt: 'T', sources: [{ slug: 'hellomobile', ok: false, carrier: '헬로모바일', error: 'x' }], items: [
     { slug: 'hellomobile', carrier: '헬로모바일', extId: '1', title: '12월 프로모션', startDate: '2026-12-02', endDate: '2026-12-10' },
@@ -252,10 +252,10 @@ test('discoveredView: 끝난 행사 제외, 마감 임박 순, 제목 네이버�
     { slug: 'umobile', carrier: '유모바일', extId: '4', title: 'N페이 받는 요금제', startDate: '2026-12-01', endDate: null },
   ] };
   const v = discoveredView(data, { today: '2026-12-03' });
-  assert.deepEqual(v.items.map((e) => e.extId), ['2', '1', '4']);
-  assert.deepEqual(v.items.map((e) => e.daysLeft), [1, 7, null]);
-  assert.deepEqual(v.items.map((e) => e.npayTitle), [true, false, true]);
-  assert.deepEqual(discoveredView(data, { today: '2026-12-03', slug: 'umobile' }).items.map((e) => e.extId), ['4']);
+  assert.deepEqual(v.items.map((e) => e.extId), ['3', '2', '1', '4']);
+  assert.deepEqual(v.items.map((e) => e.daysLeft), [-1, 1, 7, null]);
+  assert.deepEqual(v.items.map((e) => e.npayTitle), [false, true, false, true]);
+  assert.deepEqual(discoveredView(data, { today: '2026-12-03', slug: 'umobile' }).items.map((e) => e.extId), ['3', '4']);
   assert.deepEqual(discoveredView(data, { today: '2026-12-03', q: '타임딜' }).items.map((e) => e.extId), ['2']);
   assert.equal(discoveredView(null, { today: '2026-12-03' }).items.length, 0);
 });
@@ -299,4 +299,45 @@ test('KT 블프: 종류 기타 금액은 단위 미상으로 합계에 표시, �
   m = computeMatch(r, pi, { activationDate: '2026-11-15', today: '2026-12-05', kinds });
   months = buildMonths(m.rows);
   assert.deepEqual(months.find((x) => x.key === '2027-01').totals, { P: 40000, 원: 5000, GB: 10 });
+});
+
+test('종료 판정(12-19): 목록 종료일, 같은 회차 공식 종료일이 더 이르면 조기 종료, 다른 회차 공식 기간은 무시', async () => {
+  const { eventStatus, ssEventStatus, newEventStatus, statusLabel } = await import('../js/view.mjs');
+  const T = '2026-12-19';
+  assert.equal(eventStatus({ startDate: '2026-12-01', endDate: '2026-12-18' }, T).state, 'ended');
+  assert.equal(eventStatus({ startDate: '2026-12-01', endDate: '2026-12-19' }, T).state, 'ending');
+  assert.equal(statusLabel(eventStatus({ startDate: '2026-12-01', endDate: '2026-12-19' }, T)), '오늘 마감');
+  assert.equal(eventStatus({ startDate: '2026-12-01', endDate: '2026-12-31' }, T).state, 'active');
+  assert.equal(eventStatus({ startDate: '2026-12-01', endDate: null }, T).state, 'active');
+  const early = eventStatus({ startDate: '2026-12-09', endDate: '2026-12-22', officialStart: '2026-12-09', officialEnd: '2026-12-16' }, T);
+  assert.deepEqual([early.state, early.end, early.early], ['ended', '2026-12-16', true]);
+  assert.equal(statusLabel(early), '종료 12/16(조기)');
+  // 공식 기간이 다른 회차(지난 판)면 쓰지 않음 — 유모바일 10314: 목록 12-17~12-31, 공식(옛 판) 12-09~12-17
+  assert.equal(newEventStatus({ startDate: '2026-12-17', endDate: '2026-12-31', official: { start: '2026-12-09', end: '2026-12-17' } }, T).state, 'active');
+  assert.equal(ssEventStatus({ startDate: '2026-12-09', endDate: '2026-12-22', officialCurrent: '2026-12-09~2026-12-16' }, T).state, 'ended');
+  assert.equal(ssEventStatus({ startDate: '2026-12-09', endDate: '2026-12-22', officialCurrent: '2026-12-17~2026-12-31' }, T).state, 'active');
+});
+
+test('한 목록(12-19): 쌀먹·쌀먹에 없음 섞어 최신 시작일 순, 종료는 아래 칸(종료일 최근 순), 공식 새 행사는 종료 7일 뒤 빠짐', async () => {
+  const { mergeRows } = await import('../js/view.mjs');
+  const T = '2026-12-19';
+  const ss = [
+    { key: 'a', startDate: '2026-12-18', endDate: '2026-12-31', ss: { monthly: 20000 } },
+    { key: 'b', startDate: '2026-12-09', endDate: '2026-12-15', ss: { monthly: 30000 } },
+    { key: 'c', startDate: '2026-12-02', endDate: '2026-12-11', ss: { monthly: 5000 } },
+  ];
+  const fresh = [
+    { item: { extId: 'n1', startDate: '2026-12-14', endDate: '2026-12-22' }, avg: -19000 },
+    { item: { extId: 'n2', startDate: '2026-12-01', endDate: '2026-12-13' } },
+    { item: { extId: 'n3', startDate: '2026-11-20', endDate: '2026-12-05' } },
+  ];
+  const id = (r) => r.item.key ?? r.item.extId;
+  const v = mergeRows({ ss, fresh, today: T });
+  assert.deepEqual(v.live.map(id), ['a', 'n1']);
+  assert.deepEqual(v.ended.map(id), ['b', 'n2', 'c']);
+  assert.deepEqual(mergeRows({ ss, fresh, today: T, sort: 'avg' }).live.map(id), ['a', 'n1']);
+  const all = mergeRows({ ss, fresh, today: T, splitEnded: false });
+  assert.deepEqual(all.live.map(id), ['a', 'n1', 'b', 'c', 'n2']);
+  assert.equal(all.ended.length, 0);
+  assert.equal(all.live.find((r) => id(r) === 'b').st.state, 'ended');
 });
