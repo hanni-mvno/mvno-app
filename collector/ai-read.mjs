@@ -283,6 +283,8 @@ export const isInconsistency = (reason) => /(≠|다름|서로 다른|카드에 
  * - 넘기면(defer) 그대로 Gemini 차례. 사유가 '페이지 안 불일치'면 freeCheck에 남겨 Gemini 판독 경고로 붙임.
  * 키·네트워크 불필요. 정답지 16건: Gemini만 75.8 → 무료 우선 91.7(scripts/hybrid-score.mjs, 12-11).
  */
+/** 무료 규칙 판(바뀌면 넘겼던 회차도 한 번 다시 봄). 2 = 유모바일 글자 카드형(12-18) */
+const FREE_RULES = 2;
 export function runFreeRead(archiveDir, { today, now = () => new Date(), log = () => {} } = {}) {
   const report = { read: [], deferred: 0, filled: 0, flagged: [], listFilled: 0 };
   const dir = join(archiveDir, 'official');
@@ -309,14 +311,14 @@ export function runFreeRead(archiveDir, { today, now = () => new Date(), log = (
         }
         continue;
       }
-      if (ed.freeCheck?.inputHash === hash && ed.freeCheck.version === READ_VERSION) continue; // 같은 입력으로 이미 넘김
+      if (ed.freeCheck?.inputHash === hash && ed.freeCheck.version === READ_VERSION && (ed.freeCheck.rules ?? 1) === FREE_RULES) continue; // 같은 입력·같은 규칙 판으로 이미 넘김
       const key = `${slug}/${f.replace(/\.json$/, '')}`;
       let r;
       try { r = freeRead(slug, ex); } catch (e) { r = { status: 'defer', reasons: [`무료 판독 오류: ${String(e?.message ?? e).slice(0, 80)}`], warnings: [], read: null }; }
       if (r.status !== 'accept') {
         report.deferred++;
         const reasons = r.reasons.filter(isInconsistency);
-        ed.freeCheck = { version: READ_VERSION, inputHash: hash, at: now().toISOString(), reasons };
+        ed.freeCheck = { version: READ_VERSION, rules: FREE_RULES, inputHash: hash, at: now().toISOString(), reasons };
         // 같은 입력의 Gemini 판독이 이미 있으면 그 경고에 바로 붙임
         if (reasons.length && ed.ai?.read && ed.ai.inputHash === hash) {
           for (const w of reasons) { const t = `페이지 안 불일치(무료 판독 확인): ${w}`; if (!ed.ai.read.warnings.includes(t)) ed.ai.read.warnings.push(t); }

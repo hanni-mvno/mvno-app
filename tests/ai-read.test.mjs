@@ -347,3 +347,23 @@ test('SK세븐 요금제 목록 보강(12-18): 수집기 표·휴대폰 표(~부
   writeFileSync(join(dir, 'state/plans/sk7mobile.json'), JSON.stringify({ file: 'other', plans: [{ name: '번개 유심 15GB+', fee: 25300 }] }));
   assert.equal(loadSk7PlanList(dir).map.has('번개 유심 15GB+'), false);
 });
+
+test('무료 판독기 유모바일 글자 카드형(12-18, 12740 연말결산): 본문 글자 카드의 이름·할인 요금·N페이, 체감가가 안 맞으면 넘김', async () => {
+  const { freeReadUmobile, parseTextCards } = await import('../lib/interpret/free-read.mjs');
+  const card = (name, call, before, fee, np, felt) => [name, call, '매달 4GB', `월 ${before}원월 ${fee}원혜택 적용 12개월 체감가 월 ${felt}원`, `NN페이 ${np} × 12개월`, '연말결산 코드 받고 개통하기 ›'];
+  const lines = ['올해 가장 사랑받은 요금제 TOP 5!', '가입 신청서에 코드를 붙여 넣으면N페이 최대 24만원 받아요', '월 16,900원 요금제도 매달 N페이 2만원을 받으면 요금이 0원인 셈이에요.', 'BEST 01', '출퇴근길 추천',
+    ...card('5G 15GB+', '통화 300분 · 문자 300건', '44,000', '16,900', '2만원', '0'), 'BEST 05', ...card('LTE 1.5GB', '통화 · 문자 기본제공', '23,000', '5,900', '5천원', '900')];
+  const ex = { sections: [{ heading: '본문(이미지 설명)', lines: ['연말결산 트로피'] }, { heading: '본문(글자)', lines }, { heading: '이벤트코드 혜택 유의사항', lines: ['이벤트코드 : 연말결산'] }] };
+  const r = freeReadUmobile(ex);
+  assert.equal(r.status, 'accept', r.reasons.join());
+  assert.deepEqual(r.read.plans, [{ name: '5G 15GB+', fee: 16900 }, { name: 'LTE 1.5GB', fee: 5900 }]);
+  assert.deepEqual(r.read.benefits.map((b) => [b.plans[0], b.perMonth, b.months, b.total]), [['5G 15GB+', 20000, 12, 240000], ['LTE 1.5GB', 5000, 12, 60000]]);
+  // 체감가가 요금 − N페이와 다르면 넘김
+  const bad = structuredClone(ex); bad.sections[1].lines = bad.sections[1].lines.map((l) => l.replace('체감가 월 900원', '체감가 월 0원'));
+  assert.equal(freeReadUmobile(bad).status, 'defer');
+  // 머리글 최대 금액이 카드 합계와 다르면 넘김
+  const bad2 = structuredClone(ex); bad2.sections[1].lines[1] = 'N페이 최대 36만원 받아요';
+  assert.equal(freeReadUmobile(bad2).status, 'defer');
+  // alt 카드가 있으면 글자 카드는 보지 않음(기존 HTML형 그대로), 글자 카드 없는 기획전은 넘김
+  assert.equal(parseTextCards(['혜택형 요금제 N페이 기획전', 'LTE 스페셜 [혜택형](월 49,000원) 기준']).cards.length, 0);
+});
