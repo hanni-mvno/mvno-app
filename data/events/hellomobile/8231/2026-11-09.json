@@ -385,8 +385,8 @@
   "lastError": null,
   "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8231",
   "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-  "triedAt": "2026-12-17T16:37:51.241Z",
-  "readAt": "2026-12-17T16:37:51.241Z",
+  "triedAt": "2026-12-18T16:16:48.966Z",
+  "readAt": "2026-12-18T16:16:48.966Z",
   "editions": 2,
   "currentStart": "2026-12-11",
   "currentEnd": "2027-01-04",
@@ -622,7 +622,7 @@
    "state": "ai",
    "version": "read-3",
    "model": "gemini-3.8-flash",
-   "at": "2026-12-17T16:57:54.760Z",
+   "at": "2026-12-18T16:22:29.947Z",
    "input": {
     "lines": 255,
     "images": 5,
@@ -630,7 +630,7 @@
     "kb": 742
    },
    "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-   "tries": 1
+   "tries": 2
   }
  }
 }
