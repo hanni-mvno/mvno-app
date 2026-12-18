@@ -315,3 +315,35 @@ test('판독 요금 조건 맞추기: 대상 전체(all)인 사은품의 안내�
   assert.equal(runFeeConditionCheck(dir, { today: '2026-12-15' }).checked, 0); // 같은 판독이면 다시 안 봄
   assert.match(feeCheckSummaryText(r), /판독 1건 확인, 조건 밖 요금제 경고 1건\(hellomobile\/586\)/);
 });
+
+test('SK세븐 요금제 목록 보강(12-18): 수집기 표·휴대폰 표(~부터 제외)로 괄호 없는 이름 더함, 끝 쉼표·줄인 이름 짝', async () => {
+  const { loadSk7PlanList, findSk7Plan, fillFromPlanList } = await import('../collector/ai-read.mjs');
+  const { gzipSync } = await import('node:zlib');
+  const dir = mkdtempSync(join(tmpdir(), 'sk7list-'));
+  mkdirSync(join(dir, 'snapshots/plan-pages/sk7mobile/usim'), { recursive: true });
+  mkdirSync(join(dir, 'state/plans'), { recursive: true });
+  const usimFile = 'snapshots/plan-pages/sk7mobile/usim/2026-12-17-rendered-u.html.gz';
+  const phoneFile = 'snapshots/plan-pages/sk7mobile/phone/2026-12-17-rendered-p.html.gz';
+  writeFileSync(join(dir, usimFile), gzipSync(`<li><p>폰케어팩 (10GB+/통화맘껏)</p><span>20,000</span><span>원</span></li><li><p>7 PICK (100GB+/통화맘껏)</p><span>43,100</span><span>원</span></li>
+    <li><p>7 PICK (15GB+/300분)</p><span>29,700</span><span>원</span></li><li><p>7 PICK (15GB+/100분)</p><span>26,400</span><span>원</span></li><li><p>번개 유심 15GB+</p><span>25,300</span><span>원</span></li>`));
+  writeFileSync(join(dir, 'state/plan-pages.json'), JSON.stringify({ pages: { 'sk7mobile/usim': { sha: 'u', file: usimFile }, 'sk7mobile/phone': { sha: 'p', file: phoneFile } } }));
+  writeFileSync(join(dir, 'state/plans/sk7mobile.json'), JSON.stringify({ file: usimFile, plans: [{ name: '번개 유심 15GB+', fee: 25300 }, { name: '폰케어팩 (10GB+/통화맘껏)', fee: 99999 }] }));
+  writeFileSync(join(dir, 'state/plans/sk7mobile-phone.json'), JSON.stringify({ file: phoneFile, plans: [{ name: '5G 온라인 (10GB/200분)', fee: 9900, feeFrom: false }, { name: 'LTE 온라인 음성 S1', fee: 9900, feeFrom: true }] }));
+  const pl = loadSk7PlanList(dir);
+  assert.equal(pl.map.get('번개 유심 15GB+').fee, 25300); // 그린 화면 해석이 놓친 이름 → 표에서
+  assert.equal(pl.map.get('폰케어팩 (10GB+/통화맘껏)').fee, 20000); // 겹치면 그린 화면이 먼저
+  assert.equal(pl.map.get('5G 온라인 (10GB/200분)').fee, 9900);
+  assert.equal(pl.map.has('LTE 온라인 음성 S1'), false); // '~부터' 요금은 안 씀
+  assert.notEqual(pl.sha, 'u');
+  assert.equal(findSk7Plan(pl.map, '폰케어팩 (10GB+/통화맘껏),').how, 'trim');
+  assert.equal(findSk7Plan(pl.map, '7 PICK (100GB+)').listName, '7 PICK (100GB+/통화맘껏)');
+  assert.equal(findSk7Plan(pl.map, '7 PICK (15GB+)'), null); // 둘 이상이면 안 씀
+  assert.equal(findSk7Plan(pl.map, '7 PICK (10GB+)'), null); // 100GB+와 섞지 않음
+  const read = { plans: [{ name: '7 PICK (100GB+)', fee: null }, { name: '폰케어팩 (10GB+/통화맘껏),', fee: null }, { name: 'LTE 안심 (2GB+/1000분)', fee: null }], notes: [] };
+  assert.equal(fillFromPlanList(read, pl), 2);
+  assert.match(read.plans[0].feeNote, /줄여 씀/);
+  assert.equal(read.plans[2].fee, null);
+  // 표가 다른 날 화면이면 안 씀
+  writeFileSync(join(dir, 'state/plans/sk7mobile.json'), JSON.stringify({ file: 'other', plans: [{ name: '번개 유심 15GB+', fee: 25300 }] }));
+  assert.equal(loadSk7PlanList(dir).map.has('번개 유심 15GB+'), false);
+});

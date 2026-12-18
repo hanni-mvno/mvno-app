@@ -96,21 +96,64 @@ export function prepareImages(archiveDir, imgs, { python = process.env.PYTHON ??
   return { mode: 'raw', parts: files.slice(0, RAW_FALLBACK).map((p) => ({ mime: /\.png$/i.test(p) ? 'image/png' : 'image/jpeg', data: readFileSync(p) })), cleanup: () => {} };
 }
 
-/** 수집기가 보관한 SK세븐 요금제 목록(state/plan-pages.json의 가장 최근 그린 화면) → { sha, date, map } 또는 null */
+/**
+ * 수집기가 보관한 SK세븐 요금제 목록(state/plan-pages.json의 가장 최근 그린 화면) → { sha, date, map } 또는 null
+ * 12-18 보강: 그린 화면 해석(괄호 있는 이름만)이 놓치는 이름('번개 유심 15GB+'·'5G 태블릿 10GB' 등 6개)은
+ *  수집기 요금제 표(state/plans/sk7mobile.json, 같은 화면 파일일 때만)에서, 휴대폰 요금제 표(sk7mobile-phone.json)는
+ *  '~부터' 요금(feeFrom)이 아닌 것만 더함. 겹치는 이름은 그린 화면 해석이 먼저(12-17 화면 117개 요금 차이 0).
+ */
 export function loadSk7PlanList(archiveDir) {
   try {
     const st = JSON.parse(readFileSync(join(archiveDir, 'state', 'plan-pages.json'), 'utf8'));
     const pg = st.pages?.['sk7mobile/usim'];
     if (!pg?.file || !/rendered/.test(pg.file)) return null; // 원문(스크립트로 채우는 빈 목록)은 못 씀
     const map = parseSk7PlanList(gunzipSync(readFileSync(join(archiveDir, pg.file))).toString('utf8'));
-    return map.size ? { sha: pg.sha, date: pg.file.match(/(\d{4}-\d{2}-\d{2})/)?.[1] ?? null, map } : null;
+    const shas = [pg.sha];
+    const addTable = (name, page, keep) => {
+      try {
+        const t = JSON.parse(readFileSync(join(archiveDir, 'state', 'plans', `${name}.json`), 'utf8'));
+        if (!page?.file || t.file !== page.file) return; // 표가 지금 화면과 다르면 안 씀
+        let k = 0;
+        for (const p of t.plans ?? []) if (p?.name && Number.isFinite(p.fee) && keep(p) && !map.has(p.name)) { map.set(p.name, { fee: p.fee, list: null, table: name }); k++; }
+        shas.push(`${name}:${page.sha}:${k}`);
+      } catch { /* 표 없으면 그린 화면만 */ }
+    };
+    addTable('sk7mobile', pg, () => true);
+    addTable('sk7mobile-phone', st.pages?.['sk7mobile/phone'], (p) => p.feeFrom === false);
+    return map.size ? { sha: shas.length > 1 ? shas.join('|') : pg.sha, date: pg.file.match(/(\d{4}-\d{2}-\d{2})/)?.[1] ?? null, map } : null;
   } catch { return null; }
 }
 
-/** 무료 판독의 빈 요금을 SK세븐 요금제 목록 요금으로(이름이 똑같을 때만). 채운 개수 */
-function fillFromPlanList(read, planList) {
+/**
+ * 판독 요금제 이름 → SK세븐 요금제 목록 항목(12-18). 이름이 똑같을 때가 기본.
+ *  - 페이지 글의 끝 쉼표·마침표만 뗀 이름이 똑같을 때('폰케어팩 (10GB+/통화맘껏),' — 원문이 ',,')
+ *  - 줄인 이름 '7 PICK (100GB+)'은 목록에 '7 PICK (100GB+/…)'가 딱 하나일 때만(둘 이상이면 안 씀)
+ * 돌려줌: { plan, how: 'exact'|'trim'|'short', listName } 또는 null
+ */
+export function findSk7Plan(map, name) {
+  if (!map || !name) return null;
+  if (map.has(name)) return { plan: map.get(name), how: 'exact', listName: name };
+  const t = name.replace(/[,.\s]+$/, '');
+  if (t !== name && map.has(t)) return { plan: map.get(t), how: 'trim', listName: t };
+  const m = t.match(/^(.+\(\d+(?:\.\d+)?GB\+?)\)$/);
+  if (m) {
+    const hits = [...map.keys()].filter((k) => k.startsWith(`${m[1]}/`));
+    if (hits.length === 1) return { plan: map.get(hits[0]), how: 'short', listName: hits[0] };
+  }
+  return null;
+}
+
+/** 무료 판독의 빈 요금을 SK세븐 요금제 목록 요금으로(이름이 똑같을 때 + findSk7Plan의 두 경우). 채운 개수 */
+export function fillFromPlanList(read, planList) {
   let n = 0;
-  for (const p of read.plans) if (p.fee == null && planList.map.has(p.name)) { p.fee = planList.map.get(p.name).fee; p.feeNote = `SK세븐 요금제 목록(${planList.date})`; n++; }
+  for (const p of read.plans) {
+    if (p.fee != null) continue;
+    const h = findSk7Plan(planList.map, p.name);
+    if (!h) continue;
+    p.fee = h.plan.fee;
+    p.feeNote = h.how === 'exact' ? `SK세븐 요금제 목록(${planList.date})` : `SK세븐 요금제 목록(${planList.date}) '${h.listName}'${h.how === 'short' ? ' — 행사 글이 이름을 줄여 씀' : ''}`;
+    n++;
+  }
   read.notes = read.notes.filter((x) => !/^월 요금 \d+개는 SK세븐 요금제 목록/.test(x));
   const tot = read.plans.filter((p) => /^SK세븐 요금제 목록/.test(p.feeNote ?? '')).length;
   if (tot) read.notes.push(`월 요금 ${tot}개는 SK세븐 요금제 목록 화면(${planList.date})에서 — 행사 글자·이미지에는 없음`);
