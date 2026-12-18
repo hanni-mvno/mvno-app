@@ -285,25 +285,85 @@
   "lastError": null,
   "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1764",
   "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1764",
-  "triedAt": "2026-12-14T23:35:47.063Z",
-  "readAt": "2026-12-14T23:35:47.063Z",
-  "editions": 3,
-  "currentStart": "2026-12-09",
-  "currentEnd": "2026-12-15",
-  "title": "[파티] 1만원대 요금제 6개월간 매월 4.5만원 혜택!",
-  "periodRaw": "2026.12.09~2026.12.15",
-  "start": "2026-12-09",
-  "end": "2026-12-15",
+  "triedAt": "2026-12-18T01:30:16.076Z",
+  "readAt": "2026-12-18T01:30:16.076Z",
+  "editions": 4,
+  "currentStart": "2026-12-18",
+  "currentEnd": "2026-12-31",
+  "title": "[피날레] 1만원대 요금제 6개월간 매월 4.5만원 혜택!",
+  "periodRaw": "2026.12.18~2026.12.31",
+  "start": "2026-12-18",
+  "end": "2026-12-31",
   "periodMatch": "different",
   "conditions": [
    {
     "type": "code",
     "spec": {
-     "code": "파티"
+     "code": "피날레"
     },
-    "raw": "이벤트코드 ‘파티’ 입력 시",
+    "raw": "이벤트코드 ‘피날레’ 입력 시",
     "heading": "본문",
     "related": []
+   },
+   {
+    "type": "other",
+    "spec": {
+     "kind": "choose_gift"
+    },
+    "raw": "기본 사은품은 가입 과정 마지막 단계에서 반드시 선택해야 하며, 미선택 시 지급되지 않습니다.",
+    "heading": "공통",
+    "related": []
+   },
+   {
+    "type": "code",
+    "spec": {
+     "code": "피날레"
+    },
+    "raw": "다이렉트몰에서 가입신청 시 ‘이벤트 코드’ 입력란에 ‘피날레’를 정확히 입력 후 기간 내 셀프개통이 완료되면 혜택이 증정됩니다.",
+    "heading": "‘피날레’ 이벤트 코드 프로모션",
+    "related": []
+   },
+   {
+    "type": "code",
+    "spec": {
+     "code": "피날레"
+    },
+    "raw": "‘피날레’ 코드 이벤트 대상 요금제 가입 시 이벤트코드 입력 란에 [피날레]를 입력할 경우, 홈페이지에서 진행 중인 기타 이벤트코드(M 등) 혜택, 친구초대 혜택과 중복 적용되지 않습니다.",
+    "heading": "‘피날레’ 이벤트 코드 프로모션",
+    "related": []
+   },
+   {
+    "type": "other",
+    "spec": {
+     "kind": "channel"
+    },
+    "raw": "셀프개통은 신규 가입은 명의당 30일 내 이내 1회선만 가능합니다. (단, 번호이동 가입은 제한에서 제외됩니다.)",
+    "heading": "‘피날레’ 이벤트 코드 프로모션",
+    "related": []
+   },
+   {
+    "type": "retention",
+    "spec": {
+     "kind": "no_change_until_paid",
+     "events": [
+      "요금제 변경",
+      "해지",
+      "일시정지",
+      "명의변경"
+     ]
+    },
+    "raw": "개통 후 사은품 지급 전, 요금제 변경·해지·정지·명의 변경 시 혜택 제공 대상에서 제외됩니다.",
+    "heading": "공통",
+    "related": [
+     {
+      "raw": "요금제 변경·해지·일시정지 시 제공되던 평생할인 혜택은 종료되며, 할인금액은 일할 계산으로 적용됩니다.",
+      "heading": "공통"
+     },
+     {
+      "raw": "사은품 지급 조건: 사은품 지급 시점까지 요금제 변경, 정지, 해지, 명의변경 시 혜택 지급이 중단됩니다.",
+      "heading": "‘피날레’ 이벤트 코드 프로모션"
+     }
+    ]
    }
   ],
   "payouts": [
@@ -330,10 +390,38 @@
    {
     "raw": "지급 월: 27년 7월, 총 혜택: 55,000, 이벤트코드: 45,000, 유심 혜택: 10,000",
     "heading": "본문"
+   },
+   {
+    "raw": "바로배송유심/바로유심 사은품을 제외한 모든 사은품(상품권 등)은 월 말경에 지급됩니다.",
+    "heading": "공통"
+   },
+   {
+    "raw": "가입 월 시점+2개월부터 매월 말 지급",
+    "heading": "‘피날레’ 이벤트 코드 프로모션"
+   },
+   {
+    "raw": "지급 시기 : 1만원 (27.4월 중순), 1만원 (27.7월 중순)",
+    "heading": "바로배송유심/바로유심 가입 이벤트"
    }
   ],
-  "targets": [],
-  "expiries": [],
+  "targets": [
+   {
+    "raw": "제외 요금제 : 데이터 년 9GB, LTE 스마트워치, 데이터쉐어링, 데이터 전용 요금제",
+    "heading": "바로배송유심/바로유심 가입 이벤트"
+   }
+  ],
+  "expiries": [
+   {
+    "days": 30,
+    "raw": "모바일 상품권은 유효기간이 30일이며, 기간 내 미사용 시 재발송이 불가합니다.",
+    "heading": "공통"
+   },
+   {
+    "days": 60,
+    "raw": "포인트 수령 후 2개월 이내에 회원가입을 완료해야 하며, 가입 익일부터 1년간 사용 가능합니다.",
+    "heading": "공통"
+   }
+  ],
   "sectionBrands": [
    {
     "heading": "본문",
@@ -345,24 +433,46 @@
      "배달의민족",
      "추가 데이터"
     ]
+   },
+   {
+    "heading": "공통",
+    "brands": [
+     "네이버페이",
+     "M마켓 포인트",
+     "요금 면제"
+    ]
+   },
+   {
+    "heading": "‘피날레’ 이벤트 코드 프로모션",
+    "brands": [
+     "M마켓 포인트"
+    ]
+   },
+   {
+    "heading": "바로배송유심/바로유심 가입 이벤트",
+    "brands": [
+     "네이버페이",
+     "이마트24",
+     "GS25"
+    ]
    }
   ],
   "images": {
    "found": 30,
    "saved": 12,
    "urls": [
-    "https://img.ktmmobile.com/resources/upload/editor/202612101020060269/20261210102006a3d8d254202641439e9e8398ea99c85f.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612101020060360/202612101020068090e65533fd43a2b5f159ab020669cd.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612101020050618/2026121010200590431f9d44ab4db4baa3c0fd55861f56.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612101020050625/20261210102005dbacf563420c4a2cb199cdb62d20f78f.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612101020050631/20261210102005ca5aa401729f4c26af0c5f0a1af694bd.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612101020050599/20261210102005764a8c77a72b4a58bab589a1253491b6.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612101020050631/20261210102005a3dd05e1f8444da088c0f3b910ffdc36.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612101020050704/202612101020057836d0bbe7864c31829f380c661927e2.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612101020050637/20261210102005f532349438d34da48fd53cc2b2f544d7.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612101020050749/202612101020059fb1a1b8a6ba43ce87b62f1dcccc89d6.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612101020050760/202612101020052a7f9c9366814ec086501f1a40083176.png",
-    "https://img.ktmmobile.com/resources/upload/editor/202612101020050751/2026121010200572db0791681945d893abf02286588056.png"
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758430239/20261217175843243c165a2e58468bae43467a9bade99d.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758420631/20261217175842809245689eb2435987020cf9fb2bee1a.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758420664/20261217175842e983d02bc92247baaec8e230fcab8cb4.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758420691/20261217175842661e935714de4228beb260984bdfcb5f.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758420856/20261217175842e1aea2af92f24ac9acd7624923a3b708.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758420696/20261217175842bcec2d3b021548e1af258b5ac11ba454.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758420699/202612171758421e28dda9bcf4413fbbc685d0f5485bdf.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758430001/20261217175843a69305252f604ad48d1733e4268b1569.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758420832/202612171758425f2a30322f48441fa25291f4d0773320.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758420832/20261217175842d7dee8a9e22e4d988dc943ffe66c90b2.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758420832/2026121717584248222bc917fe4659a9c9c8819f533855.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758420887/202612171758427b4e971530354775a3678685e28eabf8.png"
    ]
   },
   "version": "official-read-1",
@@ -370,9 +480,9 @@
    "state": "free",
    "version": "read-3",
    "model": "free-rules-1",
-   "at": "2026-12-12T23:13:57.050Z",
+   "at": "2026-12-18T01:33:27.796Z",
    "input": {
-    "lines": 123,
+    "lines": 189,
     "images": 0,
     "mode": "free"
    },

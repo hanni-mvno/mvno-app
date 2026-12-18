@@ -1,0 +1,699 @@
+{
+ "schema": 1,
+ "key": "ktmmobile/1764/2026-12-18",
+ "slug": "ktmmobile",
+ "extId": "1764",
+ "carrier": "KT M모바일",
+ "title": "[피날레] 1만원대 요금제 6개월간 매월 4.5만원 혜택!",
+ "statusRaw": "",
+ "startDate": "2026-12-18",
+ "endDate": "2026-12-31",
+ "source": {
+  "kind": "ssalmuk",
+  "url": "https://ssalmuk.life/events/ktmmobile/1764/2026-12-18",
+  "fetchedAt": "2026-12-18T01:30:03.058Z",
+  "lastmod": "2026-12-18",
+  "parserVersion": "ssalmuk-2",
+  "contentSha": "90be3980694501e02dd1c27ed1429e14f193736f01a38735d1686953d258726e"
+ },
+ "official": [
+  {
+   "label": "KT M모바일 공식",
+   "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1764"
+  }
+ ],
+ "codes": [
+  "피날레"
+ ],
+ "plans": [
+  {
+   "name": "5G 데이터 충분 3GB/200분",
+   "priceRaw": "5,400",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "모두다 맘껏 안심 2.5GB+",
+   "priceRaw": "6,400",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "통화 맘껏 10GB",
+   "priceRaw": "10,400",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "5G 데이터 충분 20GB/200분",
+   "priceRaw": "14,400",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+   "priceRaw": "18,500",
+   "holdingRaw": "8개월"
+  },
+  {
+   "name": "5G 통화 맘껏 30GB",
+   "priceRaw": "17,400",
+   "holdingRaw": "8개월"
+  }
+ ],
+ "benefits": [
+  {
+   "name": "피날레 이벤트코드 사은품 #1",
+   "kind": "라이프케어",
+   "amount": "30,000",
+   "count": "6",
+   "total": "180,000",
+   "payout": "M+2 매월 말",
+   "targets": [
+    "5G 데이터 충분 3GB/200분",
+    "모두다 맘껏 안심 2.5GB+"
+   ]
+  },
+  {
+   "name": "피날레 이벤트코드 사은품 #2",
+   "kind": "라이프케어",
+   "amount": "35,000",
+   "count": "6",
+   "total": "210,000",
+   "payout": "M+2 매월 말",
+   "targets": [
+    "통화 맘껏 10GB"
+   ]
+  },
+  {
+   "name": "피날레 이벤트코드 사은품 #3",
+   "kind": "라이프케어",
+   "amount": "40,000",
+   "count": "6",
+   "total": "240,000",
+   "payout": "M+2 매월 말",
+   "targets": [
+    "5G 데이터 충분 20GB/200분",
+    "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
+   ]
+  },
+  {
+   "name": "피날레 이벤트코드 사은품 #4",
+   "kind": "라이프케어",
+   "amount": "45,000",
+   "count": "6",
+   "total": "270,000",
+   "payout": "M+2 매월 말",
+   "targets": [
+    "5G 통화 맘껏 30GB"
+   ]
+  },
+  {
+   "name": "바로배송/바로유심 가입 사은품",
+   "kind": "상품권",
+   "amount": "10,000",
+   "count": "2",
+   "total": "20,000",
+   "payout": "10,000원 (27년 4월) 10,000원 (27년 7월)",
+   "targets": [
+    "공통"
+   ]
+  },
+  {
+   "name": "PAY쿠폰",
+   "kind": "네이버페이",
+   "amount": "5,000",
+   "count": "매월",
+   "total": "—",
+   "payout": "M+1",
+   "targets": [
+    "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
+   ]
+  },
+  {
+   "name": "추가 데이터",
+   "kind": "기타 · 현물보너스",
+   "amount": "10GB",
+   "count": "24",
+   "total": "—",
+   "payout": "M+2 말경",
+   "targets": [
+    "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
+   ]
+  }
+ ],
+ "notices": [
+  {
+   "heading": "사은품 받으려면",
+   "text": "이벤트코드 '피날레' 입력"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "셀프개통으로 가입"
+  },
+  {
+   "heading": "사은품 받으려면",
+   "text": "바로배송유심(퀵) 또는 편의점 바로유심 구매 및 가입"
+  },
+  {
+   "heading": "지급일",
+   "text": "가입 월 시점+2개월부터 매월 말 지급"
+  },
+  {
+   "heading": "지급일",
+   "text": "유심 혜택 2만원은 27년 4월 1만원, 27년 7월 1만원 분할 지급"
+  },
+  {
+   "heading": "지급일",
+   "text": "(최대혜택) 단위 (원) 지급 월: 27년 2월, 총 혜택: 45,000, 이벤트코드: 45,000 지급 월: 27년 3월, 총 혜택: 45,000, 이벤트코드: 45,000 지급 월: 27년 4월, 총 혜택: 55,000, 이벤트코드: 45,000,"
+  }
+ ],
+ "summary": {
+  "rows": [
+   {
+    "name": "5G 데이터 충분 3GB/200분",
+    "feeRaw": "5,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "40,239",
+    "giftTotalRaw": "200,000",
+    "profitRaw": "+159,761",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 가입 사은품 10,000원 x 2개월",
+     "요금제 피날레 이벤트코드 사은품 #1 30,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "모두다 맘껏 안심 2.5GB+",
+    "feeRaw": "6,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "47,690",
+    "giftTotalRaw": "200,000",
+    "profitRaw": "+152,310",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 가입 사은품 10,000원 x 2개월",
+     "요금제 피날레 이벤트코드 사은품 #1 30,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "통화 맘껏 10GB",
+    "feeRaw": "10,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "77,497",
+    "giftTotalRaw": "230,000",
+    "profitRaw": "+152,503",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 가입 사은품 10,000원 x 2개월",
+     "요금제 피날레 이벤트코드 사은품 #2 35,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "5G 데이터 충분 20GB/200분",
+    "feeRaw": "14,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "107,303",
+    "giftTotalRaw": "260,000",
+    "profitRaw": "+152,697",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 가입 사은품 10,000원 x 2개월",
+     "요금제 피날레 이벤트코드 사은품 #3 40,000원 x 6개월"
+    ]
+   },
+   {
+    "name": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+    "feeRaw": "18,500",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "137,855",
+    "giftTotalRaw": "295,000",
+    "profitRaw": "+157,145",
+    "best": false,
+    "giftLines": [
+     "공통 바로배송/바로유심 가입 사은품 10,000원 x 2개월",
+     "요금제 피날레 이벤트코드 사은품 #3 40,000원 x 6개월",
+     "요금제 PAY쿠폰 5,000원 x 7개월"
+    ]
+   },
+   {
+    "name": "5G 통화 맘껏 30GB",
+    "feeRaw": "17,400",
+    "holdRaw": "8개월",
+    "feeTotalRaw": "129,658",
+    "giftTotalRaw": "290,000",
+    "profitRaw": "+160,342",
+    "best": true,
+    "giftLines": [
+     "공통 바로배송/바로유심 가입 사은품 10,000원 x 2개월",
+     "요금제 피날레 이벤트코드 사은품 #4 45,000원 x 6개월"
+    ]
+   }
+  ],
+  "holdRaw": "8",
+  "feeTotalRaw": "129,658원",
+  "giftTotalRaw": "290,000원",
+  "giftLines": [
+   "공통 바로배송/바로유심 가입 사은품 10,000원 x 2개월",
+   "요금제 피날레 이벤트코드 사은품 #4 45,000원 x 6개월"
+  ],
+  "profitRaw": "+160,342원 · 쌀먹",
+  "monthlyRaw": "+20,043원"
+ },
+ "conditions": [
+  {
+   "type": "code",
+   "spec": {
+    "code": "피날레"
+   },
+   "raw": "이벤트코드 '피날레' 입력",
+   "heading": "사은품 받으려면"
+  }
+ ],
+ "warnings": [],
+ "officialRead": {
+  "status": "ok",
+  "lastStatus": "ok",
+  "lastError": null,
+  "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1764",
+  "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1764",
+  "triedAt": "2026-12-18T01:30:16.076Z",
+  "readAt": "2026-12-18T01:30:16.076Z",
+  "editions": 4,
+  "currentStart": "2026-12-18",
+  "currentEnd": "2026-12-31",
+  "title": "[피날레] 1만원대 요금제 6개월간 매월 4.5만원 혜택!",
+  "periodRaw": "2026.12.18~2026.12.31",
+  "start": "2026-12-18",
+  "end": "2026-12-31",
+  "periodMatch": "same",
+  "conditions": [
+   {
+    "type": "code",
+    "spec": {
+     "code": "피날레"
+    },
+    "raw": "이벤트코드 ‘피날레’ 입력 시",
+    "heading": "본문",
+    "related": []
+   },
+   {
+    "type": "other",
+    "spec": {
+     "kind": "choose_gift"
+    },
+    "raw": "기본 사은품은 가입 과정 마지막 단계에서 반드시 선택해야 하며, 미선택 시 지급되지 않습니다.",
+    "heading": "공통",
+    "related": []
+   },
+   {
+    "type": "code",
+    "spec": {
+     "code": "피날레"
+    },
+    "raw": "다이렉트몰에서 가입신청 시 ‘이벤트 코드’ 입력란에 ‘피날레’를 정확히 입력 후 기간 내 셀프개통이 완료되면 혜택이 증정됩니다.",
+    "heading": "‘피날레’ 이벤트 코드 프로모션",
+    "related": []
+   },
+   {
+    "type": "code",
+    "spec": {
+     "code": "피날레"
+    },
+    "raw": "‘피날레’ 코드 이벤트 대상 요금제 가입 시 이벤트코드 입력 란에 [피날레]를 입력할 경우, 홈페이지에서 진행 중인 기타 이벤트코드(M 등) 혜택, 친구초대 혜택과 중복 적용되지 않습니다.",
+    "heading": "‘피날레’ 이벤트 코드 프로모션",
+    "related": []
+   },
+   {
+    "type": "other",
+    "spec": {
+     "kind": "channel"
+    },
+    "raw": "셀프개통은 신규 가입은 명의당 30일 내 이내 1회선만 가능합니다. (단, 번호이동 가입은 제한에서 제외됩니다.)",
+    "heading": "‘피날레’ 이벤트 코드 프로모션",
+    "related": []
+   },
+   {
+    "type": "retention",
+    "spec": {
+     "kind": "no_change_until_paid",
+     "events": [
+      "요금제 변경",
+      "해지",
+      "일시정지",
+      "명의변경"
+     ]
+    },
+    "raw": "개통 후 사은품 지급 전, 요금제 변경·해지·정지·명의 변경 시 혜택 제공 대상에서 제외됩니다.",
+    "heading": "공통",
+    "related": [
+     {
+      "raw": "요금제 변경·해지·일시정지 시 제공되던 평생할인 혜택은 종료되며, 할인금액은 일할 계산으로 적용됩니다.",
+      "heading": "공통"
+     },
+     {
+      "raw": "사은품 지급 조건: 사은품 지급 시점까지 요금제 변경, 정지, 해지, 명의변경 시 혜택 지급이 중단됩니다.",
+      "heading": "‘피날레’ 이벤트 코드 프로모션"
+     }
+    ]
+   }
+  ],
+  "payouts": [
+   {
+    "raw": "지급 월: 27년 2월, 총 혜택: 45,000, 이벤트코드: 45,000",
+    "heading": "본문"
+   },
+   {
+    "raw": "지급 월: 27년 3월, 총 혜택: 45,000, 이벤트코드: 45,000",
+    "heading": "본문"
+   },
+   {
+    "raw": "지급 월: 27년 4월, 총 혜택: 55,000, 이벤트코드: 45,000, 유심 혜택: 10,000",
+    "heading": "본문"
+   },
+   {
+    "raw": "지급 월: 27년 5월, 총 혜택: 45,000, 이벤트코드: 45,000",
+    "heading": "본문"
+   },
+   {
+    "raw": "지급 월: 27년 6월, 총 혜택: 45,000, 이벤트코드: 45,000",
+    "heading": "본문"
+   },
+   {
+    "raw": "지급 월: 27년 7월, 총 혜택: 55,000, 이벤트코드: 45,000, 유심 혜택: 10,000",
+    "heading": "본문"
+   },
+   {
+    "raw": "바로배송유심/바로유심 사은품을 제외한 모든 사은품(상품권 등)은 월 말경에 지급됩니다.",
+    "heading": "공통"
+   },
+   {
+    "raw": "가입 월 시점+2개월부터 매월 말 지급",
+    "heading": "‘피날레’ 이벤트 코드 프로모션"
+   },
+   {
+    "raw": "지급 시기 : 1만원 (27.4월 중순), 1만원 (27.7월 중순)",
+    "heading": "바로배송유심/바로유심 가입 이벤트"
+   }
+  ],
+  "targets": [
+   {
+    "raw": "제외 요금제 : 데이터 년 9GB, LTE 스마트워치, 데이터쉐어링, 데이터 전용 요금제",
+    "heading": "바로배송유심/바로유심 가입 이벤트"
+   }
+  ],
+  "expiries": [
+   {
+    "days": 30,
+    "raw": "모바일 상품권은 유효기간이 30일이며, 기간 내 미사용 시 재발송이 불가합니다.",
+    "heading": "공통"
+   },
+   {
+    "days": 60,
+    "raw": "포인트 수령 후 2개월 이내에 회원가입을 완료해야 하며, 가입 익일부터 1년간 사용 가능합니다.",
+    "heading": "공통"
+   }
+  ],
+  "sectionBrands": [
+   {
+    "heading": "본문",
+    "brands": [
+     "네이버페이",
+     "M마켓 포인트",
+     "쿠팡캐시",
+     "GS25",
+     "배달의민족",
+     "추가 데이터"
+    ]
+   },
+   {
+    "heading": "공통",
+    "brands": [
+     "네이버페이",
+     "M마켓 포인트",
+     "요금 면제"
+    ]
+   },
+   {
+    "heading": "‘피날레’ 이벤트 코드 프로모션",
+    "brands": [
+     "M마켓 포인트"
+    ]
+   },
+   {
+    "heading": "바로배송유심/바로유심 가입 이벤트",
+    "brands": [
+     "네이버페이",
+     "이마트24",
+     "GS25"
+    ]
+   }
+  ],
+  "images": {
+   "found": 30,
+   "saved": 12,
+   "urls": [
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758430239/20261217175843243c165a2e58468bae43467a9bade99d.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758420631/20261217175842809245689eb2435987020cf9fb2bee1a.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758420664/20261217175842e983d02bc92247baaec8e230fcab8cb4.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758420691/20261217175842661e935714de4228beb260984bdfcb5f.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758420856/20261217175842e1aea2af92f24ac9acd7624923a3b708.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758420696/20261217175842bcec2d3b021548e1af258b5ac11ba454.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758420699/202612171758421e28dda9bcf4413fbbc685d0f5485bdf.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758430001/20261217175843a69305252f604ad48d1733e4268b1569.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758420832/202612171758425f2a30322f48441fa25291f4d0773320.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758420832/20261217175842d7dee8a9e22e4d988dc943ffe66c90b2.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758420832/2026121717584248222bc917fe4659a9c9c8819f533855.png",
+    "https://img.ktmmobile.com/resources/upload/editor/202612171758420887/202612171758427b4e971530354775a3678685e28eabf8.png"
+   ]
+  },
+  "version": "official-read-1",
+  "ai": {
+   "state": "free",
+   "version": "read-3",
+   "model": "free-rules-1",
+   "at": "2026-12-18T01:33:27.796Z",
+   "input": {
+    "lines": 189,
+    "images": 0,
+    "mode": "free"
+   },
+   "plans": [
+    {
+     "name": "5G 데이터 충분 3GB/200분",
+     "fee": 5400,
+     "feeNote": null
+    },
+    {
+     "name": "모두다 맘껏 안심 2.5GB+",
+     "fee": 6400,
+     "feeNote": null
+    },
+    {
+     "name": "통화 맘껏 10GB",
+     "fee": 10400,
+     "feeNote": null
+    },
+    {
+     "name": "5G 데이터 충분 20GB/200분",
+     "fee": 14400,
+     "feeNote": null
+    },
+    {
+     "name": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+     "fee": 18500,
+     "feeNote": null
+    },
+    {
+     "name": "5G 통화 맘껏 30GB",
+     "fee": 17400,
+     "feeNote": null
+    }
+   ],
+   "benefits": [
+    {
+     "name": "이벤트코드 M마켓 포인트",
+     "medium": "포인트",
+     "perMonth": 30000,
+     "months": 6,
+     "total": 180000,
+     "plans": [
+      "5G 데이터 충분 3GB/200분"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
+    },
+    {
+     "name": "바로배송/바로유심",
+     "medium": "상품권",
+     "perMonth": 20000,
+     "months": 1,
+     "total": 20000,
+     "plans": [
+      "5G 데이터 충분 3GB/200분"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
+    },
+    {
+     "name": "이벤트코드 M마켓 포인트",
+     "medium": "포인트",
+     "perMonth": 30000,
+     "months": 6,
+     "total": 180000,
+     "plans": [
+      "모두다 맘껏 안심 2.5GB+"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
+    },
+    {
+     "name": "바로배송/바로유심",
+     "medium": "상품권",
+     "perMonth": 20000,
+     "months": 1,
+     "total": 20000,
+     "plans": [
+      "모두다 맘껏 안심 2.5GB+"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
+    },
+    {
+     "name": "이벤트코드 M마켓 포인트",
+     "medium": "포인트",
+     "perMonth": 35000,
+     "months": 6,
+     "total": 210000,
+     "plans": [
+      "통화 맘껏 10GB"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
+    },
+    {
+     "name": "바로배송/바로유심",
+     "medium": "상품권",
+     "perMonth": 20000,
+     "months": 1,
+     "total": 20000,
+     "plans": [
+      "통화 맘껏 10GB"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
+    },
+    {
+     "name": "이벤트코드 M마켓 포인트",
+     "medium": "포인트",
+     "perMonth": 40000,
+     "months": 6,
+     "total": 240000,
+     "plans": [
+      "5G 데이터 충분 20GB/200분"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
+    },
+    {
+     "name": "바로배송/바로유심",
+     "medium": "상품권",
+     "perMonth": 20000,
+     "months": 1,
+     "total": 20000,
+     "plans": [
+      "5G 데이터 충분 20GB/200분"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
+    },
+    {
+     "name": "이벤트코드 M마켓 포인트",
+     "medium": "포인트",
+     "perMonth": 40000,
+     "months": 6,
+     "total": 240000,
+     "plans": [
+      "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
+    },
+    {
+     "name": "바로배송/바로유심",
+     "medium": "상품권",
+     "perMonth": 20000,
+     "months": 1,
+     "total": 20000,
+     "plans": [
+      "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
+    },
+    {
+     "name": "네이버페이 매월 5천원 쿠폰",
+     "medium": "네이버페이",
+     "perMonth": 5000,
+     "months": null,
+     "total": null,
+     "plans": [
+      "모두다 맘껏 7GB+(PAY쿠폰 5000P)"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
+    },
+    {
+     "name": "이벤트코드 M마켓 포인트",
+     "medium": "포인트",
+     "perMonth": 45000,
+     "months": 6,
+     "total": 270000,
+     "plans": [
+      "5G 통화 맘껏 30GB"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
+    },
+    {
+     "name": "바로배송/바로유심",
+     "medium": "상품권",
+     "perMonth": 20000,
+     "months": 1,
+     "total": 20000,
+     "plans": [
+      "5G 통화 맘껏 30GB"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
+    }
+   ],
+   "notes": [
+    "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)"
+   ],
+   "warnings": []
+  }
+ }
+}
