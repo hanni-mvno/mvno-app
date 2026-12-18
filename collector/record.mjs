@@ -3,7 +3,7 @@
 import { mediumOf } from '../lib/interpret/reading.mjs';
 import { conditionsFromNotices, detectGroupThreshold } from '../lib/interpret/conditions.mjs';
 import { officialLinks } from './official-link.mjs';
-import { periodMatch } from '../lib/official/read.mjs';
+import { periodMatch, pickEdition } from '../lib/official/read.mjs';
 import { hasOfficialModule } from '../lib/official/carriers.mjs';
 import { indexSummary } from '../lib/interpret/profit.mjs';
 
@@ -93,10 +93,10 @@ export function officialSummary(record, rawResult) {
   // schema 1(번호당 1개) → 회차별 모양으로 맞춘다
   const result = rawResult.editions ? rawResult : { ...rawResult, editions: rawResult.extracted && rawResult.read ? { [rawResult.extracted.start || 'nodate']: { extracted: rawResult.extracted, read: rawResult.read, readAt: rawResult.readAt, images: rawResult.images } } : {}, latest: rawResult.extracted?.start || (rawResult.extracted ? 'nodate' : null) };
   const eds = Object.values(result.editions || {}).filter((e) => e.extracted && e.read);
-  const latestEd = result.editions?.[result.latest] ?? eds.at(-1) ?? null;
-  // 쌀먹 기간과 겹치는 회차가 있으면 그것, 없으면 지금(최신) 회차를 '다른 회차'로
-  const matched = eds.find((e) => periodMatch(e.extracted, record) === 'same') ?? null;
-  const ed = matched ?? latestEd;
+  // 시작일 같은 최근 버전 → 겹치는 최근 버전 → 최신(겹치지 않으면 '다른 회차'로 표시됨). enrichDiscovered와 같은 함수(12-18)
+  const picked = pickEdition(result, record, (e) => !!(e?.extracted && e.read));
+  const latestEd = picked?.latestEd ?? null;
+  const ed = picked?.ed ?? null;
   const out = {
     status: ed ? 'ok' : result.status,
     lastStatus: result.lastStatus,

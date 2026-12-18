@@ -6,6 +6,7 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { getOnce, FetchError } from './http.mjs';
 import { decodeEntities } from '../lib/official/html.mjs';
+import { pickEdition } from '../lib/official/read.mjs';
 
 export const DISCOVER_SOURCES = {
   hellomobile: {
@@ -175,8 +176,7 @@ export function enrichDiscovered(discovered, summarize, readResult) {
     items: discovered.items.map((e) => {
       const res = readResult(e.slug, e.extId);
       const official = summarize({ slug: e.slug, extId: e.extId, startDate: e.startDate ?? '', endDate: e.endDate ?? null }, res);
-      const eds = res?.editions ? Object.values(res.editions) : [];
-      const ed = eds.find((x) => x.extracted?.start && x.extracted.start === e.startDate) ?? res?.editions?.[res?.latest] ?? null;
+      const ed = pickEdition(res, { startDate: e.startDate ?? '', endDate: e.endDate ?? null })?.ed ?? null;
       return { ...e, official, readLines: ed ? pickReadLines(ed.extracted) : [] };
     }),
   };

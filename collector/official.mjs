@@ -6,13 +6,13 @@
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { gzipSync } from 'node:zlib';
+import { gzipSync, gunzipSync } from 'node:zlib';
 import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 const HERE = dirname(fileURLToPath(import.meta.url));
 import { getOnce, FetchError } from './http.mjs';
 import { officialRequests, extractOfficial, hasOfficialModule, OfficialReadError, MAX_IMAGES, OFFICIAL_MODULE_VERSION } from '../lib/official/carriers.mjs';
-import { readOfficial } from '../lib/official/read.mjs';
+import { readOfficial, editionSince } from '../lib/official/read.mjs';
 
 export const RECHECK_AFTER_MS = 20 * 60 * 60 * 1000;
 /** 끝난 행사 번호도 이 기간 동안은 RECHECK_IDLE_MS마다 다시 봐서 같은 번호의 새 회차를 놓치지 않는다(헬로·KT는 같은 주소를 덮어씀) */
@@ -319,6 +319,22 @@ export function retentionReport(archiveDir, records, today) {
 
 export const editionKey = (ex) => ex?.start || 'nodate';
 
+/** 행사 내용 지문: 판독에 쓰는 글자 줄 + 이미지 주소(페이지 HTML의 배너·추적 코드 변화는 무시) */
+export function contentKey(ex) {
+  const lines = (ex?.sections ?? []).flatMap((s) => s.lines ?? []).map((l) => String(l).replace(/\s+/g, ' ').trim()).filter((l) => l.length > 1);
+  return sha256(Buffer.from(JSON.stringify({ lines, imgs: (ex?.images ?? []).map((i) => i?.url ?? i) }))).slice(0, 16);
+}
+
+/** 보관 원문(snapshots/official/…/<시각>_<해시8>.*.gz)을 지금 규칙으로 다시 읽기. 없거나 실패하면 null */
+export function reextractSnapshot(archiveDir, slug, extId, contentSha, url = '') {
+  if (!contentSha) return null;
+  const dir = join(archiveDir, 'snapshots', 'official', slug, extId);
+  let f;
+  try { f = readdirSync(dir).filter((x) => x.includes(`_${contentSha.slice(0, 8)}.`)).sort().at(-1); } catch { return null; }
+  if (!f) return null;
+  try { return extractOfficial(slug, gunzipSync(readFileSync(join(dir, f))).toString('utf8'), url); } catch { return null; }
+}
+
 /** 옛 모양(schema 1: 번호당 읽기 1개) → 회차별(schema 2) */
 export function migrateResult(old) {
   if (!old) return null;
@@ -339,17 +355,39 @@ function writeResult(archiveDir, t, plan, entry, fresh, { images = null } = {}) 
   const editions = { ...(old?.editions || {}) };
   let latest = old?.latest ?? null;
   if (fresh) {
-    latest = editionKey(fresh.extracted);
-    const prevEd = editions[latest];
-    editions[latest] = {
+    // 같은 시작일 회차의 가장 최근 버전과 비교: 행사 내용(판독 글자·이미지 주소)이 바뀌었으면 덮어쓰지 않고 새 버전으로(12-18 하니 님).
+    // 우리 읽기 규칙(모듈 판)만 바뀐 경우는 지난 버전 원문을 지금 규칙으로 다시 읽어 비교 → 같으면 그 버전을 새 규칙으로 갱신.
+    const start = editionKey(fresh.extracted);
+    const sameStart = Object.entries(editions).filter(([, e]) => e?.extracted && editionKey(e.extracted) === start)
+      .sort(([ka, a], [kb, b]) => editionSince(a).localeCompare(editionSince(b)) || ka.localeCompare(kb));
+    const [prevKey, prevEdRaw] = sameStart.at(-1) ?? [start, editions[start]];
+    let prevEd = prevEdRaw;
+    let key = prevKey;
+    if (prevEd?.extracted && prevEd.contentSha !== entry.contentSha) {
+      let prevContent = contentKey(prevEd.extracted);
+      if ((prevEd.extracted.moduleVersion ?? null) !== (fresh.extracted.moduleVersion ?? null)) {
+        const re = reextractSnapshot(archiveDir, t.slug, t.extId, prevEd.contentSha, entry.url ?? old?.url ?? '');
+        if (re) { prevEd = { ...prevEd, extracted: re, read: readOfficial(re) }; editions[prevKey] = prevEd; prevContent = contentKey(re); }
+        else prevContent = null; // 지난 원문을 못 찾으면 판단 불가 → 지우지 않는 쪽(새 버전)
+      }
+      if (prevContent !== contentKey(fresh.extracted)) {
+        key = `${start}@${String(entry.fetchedAt).replace(/[-:]/g, '').slice(0, 13)}`;
+        prevEd = null; // 새 버전: 지난 버전의 시각·판독을 물려받지 않음(새 내용은 새로 판독)
+      }
+    }
+    latest = key;
+    editions[key] = {
       extracted: fresh.extracted, read: fresh.read,
       readAt: prevEd?.contentSha === entry.contentSha ? prevEd.readAt : entry.fetchedAt,
       firstSeenAt: prevEd?.firstSeenAt ?? prevEd?.readAt ?? entry.fetchedAt,
+      since: prevEd ? (prevEd.since ?? prevEd.firstSeenAt ?? prevEd.readAt ?? entry.fetchedAt) : entry.fetchedAt,
       lastSeenAt: entry.fetchedAt, contentSha: entry.contentSha,
       images: (entry.images || []).map((i) => ({ url: i.url, sha: i.sha ?? null, bytes: i.bytes ?? null, file: i.file ?? null, error: i.error ?? null })),
       ...(entry.cardCrops?.length ? { cardCrops: entry.cardCrops } : {}),
       // 서버 판독 결과는 유지한다. 페이지 HTML은 매번 조금씩 달라지므로, 다시 읽을지는 판독 입력(글자·이미지) 해시로만 판단한다
       ...(prevEd?.ai ? { ai: prevEd.ai } : {}),
+      ...(prevEd?.geminiFees ? { geminiFees: prevEd.geminiFees } : {}),
+      ...(prevEd?.freeCheck ? { freeCheck: prevEd.freeCheck } : {}),
     };
   } else if (images && latest && editions[latest]) {
     // 페이지는 실패했지만 이미지만 다시 받은 경우: 그 회차의 이미지 칸만 바꾼다(글자·판독 결과는 그대로)

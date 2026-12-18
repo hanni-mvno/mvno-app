@@ -5,7 +5,7 @@ import { mkdtempSync, existsSync, readFileSync, readdirSync, writeFileSync } fro
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { officialRequests, extractOfficial, OfficialReadError, parsePeriod, hasOfficialModule } from '../lib/official/carriers.mjs';
-import { readOfficial, suggestKind, periodMatch, brandsIn } from '../lib/official/read.mjs';
+import { readOfficial, suggestKind, periodMatch, brandsIn, pickEdition } from '../lib/official/read.mjs';
 import { htmlToLines, decodeEntities, sliceBetween } from '../lib/official/html.mjs';
 import { officialSummary, buildRecord, buildIndex } from '../collector/record.mjs';
 import { pickOfficialTargets, runOfficial, kstDate, migrateResult, monthsBefore, retentionReport } from '../collector/official.mjs';
@@ -613,4 +613,68 @@ test('U+: 새 틀 유의사항(<section class="np-notice"> + <details><summary>)
   assert.ok(r.sections[0].lines.some((l) => /33,000원/.test(l)));
   assert.ok(!r.sections[0].lines.some((l) => /24개월$/.test(l) && /다음 달/.test(l)), '유의사항이 본문에 섞이지 않음');
   assert.equal(r.end, null);
+});
+
+test('버전 보관(12-18): 같은 시작일이라도 행사 내용이 바뀌면 덮어쓰지 않고 새 버전, HTML 잡음·같은 내용은 그대로', async () => {
+  const arc = mkdtempSync(join(tmpdir(), 'arc-'));
+  const recs = [{ slug: 'sk7mobile', extId: 'abc', startDate: '2026-12-01', endDate: '2026-12-31' }];
+  const page = (gift) => SK7_HTML.replace('2026-11-06 ~ 2026-11-10', '2026-12-01 ~ 2026-12-31').replace('신세계 상품권 18만원 (3만원 X 6개월)', gift);
+  const run = (html, at) => runOfficial({ archiveDir: arc, records: recs, gapMs: 0, imageBudget: 0, forced: new Set(['sk7mobile/abc']), fetchImpl: fakeFetch({ [SK_ING]: { body: html, type: 'text/html' } }, []), now: () => new Date(at) });
+  const p = join(arc, 'official', 'sk7mobile', 'abc.json');
+  await run(page('신세계 상품권 18만원 (3만원 X 6개월)'), '2026-12-03T10:00:00Z');
+  const d1 = JSON.parse(readFileSync(p, 'utf8'));
+  const ai = { version: 'read-3', inputHash: 'h1', model: 'm', read: { plans: [] } };
+  d1.editions[d1.latest].ai = ai;
+  writeFileSync(p, JSON.stringify(d1));
+  await run(page('신세계 상품권 18만원 (3만원 X 6개월)') + '<!-- 배너 -->', '2026-12-04T10:00:00Z'); // HTML만 조금 바뀜
+  let d = JSON.parse(readFileSync(p, 'utf8'));
+  assert.deepEqual(Object.keys(d.editions), ['2026-12-01']);
+  assert.deepEqual(d.editions['2026-12-01'].ai, ai);
+  await run(page('신세계 상품권 12만원 (2만원 X 6개월)'), '2026-12-05T10:00:00Z'); // 사은품이 바뀜
+  d = JSON.parse(readFileSync(p, 'utf8'));
+  assert.deepEqual(Object.keys(d.editions).sort(), ['2026-12-01', '2026-12-01@20261205T1000']);
+  assert.equal(d.latest, '2026-12-01@20261205T1000');
+  assert.deepEqual(d.editions['2026-12-01'].ai, ai, '지난 버전의 판독은 남음');
+  assert.ok(JSON.stringify(d.editions['2026-12-01'].extracted).includes('18만원'));
+  assert.equal(d.editions[d.latest].ai, undefined, '새 버전은 새로 판독');
+  assert.equal(d.editions[d.latest].since, '2026-12-05T10:00:00.000Z');
+  // 화면 요지: 시작일 같은 버전 중 가장 최근 것
+  const s = officialSummary({ slug: 'sk7mobile', startDate: '2026-12-01', endDate: '2026-12-31' }, d);
+  assert.equal(s.editions, 2);
+  assert.ok(JSON.stringify(s.payouts).includes('12만원') || JSON.stringify(d.editions[d.latest].extracted).includes('12만원'));
+  await run(page('신세계 상품권 12만원 (2만원 X 6개월)'), '2026-12-06T10:00:00Z'); // 같은 내용 다시
+  d = JSON.parse(readFileSync(p, 'utf8'));
+  assert.equal(Object.keys(d.editions).length, 2);
+});
+
+test('버전 보관(12-18): 우리 읽기 규칙(모듈 판)만 바뀐 경우는 새 버전을 만들지 않음 — 지난 원문을 지금 규칙으로 다시 읽어 비교', async () => {
+  const arc = mkdtempSync(join(tmpdir(), 'arc-'));
+  const recs = [{ slug: 'sk7mobile', extId: 'abc', startDate: '2026-12-01', endDate: '2026-12-31' }];
+  const html = SK7_HTML.replace('2026-11-06 ~ 2026-11-10', '2026-12-01 ~ 2026-12-31');
+  const run = (body, at) => runOfficial({ archiveDir: arc, records: recs, gapMs: 0, imageBudget: 0, forced: new Set(['sk7mobile/abc']), fetchImpl: fakeFetch({ [SK_ING]: { body, type: 'text/html' } }, []), now: () => new Date(at) });
+  const p = join(arc, 'official', 'sk7mobile', 'abc.json');
+  await run(html, '2026-12-03T10:00:00Z');
+  const d1 = JSON.parse(readFileSync(p, 'utf8'));
+  // 옛 규칙으로 읽었던 것처럼: 모듈 판이 다르고 글자 한 줄이 달랐다고 꾸밈
+  const ed = d1.editions[d1.latest];
+  ed.extracted.moduleVersion = 'official-0';
+  ed.extracted.sections[0].lines.push('옛 규칙이 잘못 넣은 줄');
+  writeFileSync(p, JSON.stringify(d1));
+  await run(html + '<!-- 2 -->', '2026-12-04T10:00:00Z');
+  const d = JSON.parse(readFileSync(p, 'utf8'));
+  assert.deepEqual(Object.keys(d.editions), ['2026-12-01']);
+  assert.ok(!JSON.stringify(d.editions['2026-12-01'].extracted).includes('옛 규칙이 잘못 넣은 줄'));
+});
+
+test('판 고르기(12-18 유모바일 12711): 목록·요지 모두 시작일 같은 최근 버전 → 겹치는 최근 버전 → 최신', () => {
+  const ed = (start, end, since) => ({ extracted: { start, end, sections: [], images: [] }, read: { conditions: [], payouts: [], expiries: [], sectionBrands: [], version: 'official-read-1' }, since });
+  const res = { latest: '2026-12-14', editions: { '2026-12-01': ed('2026-12-01', '2026-12-08', '2026-12-01T00:00:00Z'), '2026-12-09': ed('2026-12-09', '2026-12-22', '2026-12-08T23:00:00Z'), '2026-12-14': ed('2026-12-14', '2026-12-22', '2026-12-14T23:00:00Z') } };
+  assert.equal(pickEdition(res, { startDate: '2026-12-14', endDate: '2026-12-22' }).key, '2026-12-14');
+  assert.equal(pickEdition(res, { startDate: '2026-12-10', endDate: '2026-12-31' }).key, '2026-12-14', '겹치는 것 중 최근');
+  assert.equal(pickEdition(res, { startDate: '2027-01-01', endDate: '2027-01-31' }).key, '2026-12-14', '겹치는 것 없으면 최신');
+  const s = officialSummary({ slug: 'umobile', startDate: '2026-12-14', endDate: '2026-12-22' }, res);
+  assert.equal(s.start, '2026-12-14');
+  res.editions['2026-12-14@20261217T1638'] = ed('2026-12-14', '2026-12-22', '2026-12-17T16:38:00Z');
+  res.latest = '2026-12-14@20261217T1638';
+  assert.equal(pickEdition(res, { startDate: '2026-12-14', endDate: '2026-12-22' }).key, '2026-12-14@20261217T1638');
 });
