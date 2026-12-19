@@ -380,6 +380,10 @@ test('다시 읽기 목록(REREAD, 12-20): 지정한 날짜 전 Gemini 판독만
   await runAiRead({ archiveDir: dir, key: 'k', today: '2026-12-05', generateImpl: ok, prepare: fakePrepare, gapMs: 0, now: () => new Date('2026-12-18T00:00:00Z') });
   // 12-18 판독은 목록 날짜(12-20) 전 → 다시 읽기 대상, 다른 행사는 아님
   assert.deepEqual(pickAiTargets(dir, { today: '2026-12-05' }).map((x) => [x.key, x.reread]), [['umobile/12738', true]]);
+  // 새로 발견된 다른 행사보다 앞
+  const d0 = JSON.parse(readFileSync(join(dir, 'official/hellomobile/9151.json'), 'utf8')); delete d0.editions['2026-12-03'].ai; writeFileSync(join(dir, 'official/hellomobile/9151.json'), JSON.stringify(d0));
+  assert.deepEqual(pickAiTargets(dir, { today: '2026-12-05', priorityKeys: new Set(['hellomobile/9151']) }).map((x) => x.key), ['umobile/12738', 'hellomobile/9151']);
+  writeFileSync(join(dir, 'official/hellomobile/9151.json'), JSON.stringify({ ...d0, editions: { '2026-12-03': { ...d0.editions['2026-12-03'], extracted: { ...d0.editions['2026-12-03'].extracted, end: '2026-12-04' } } } }));
   // 실패(503 두 번): 기존 판독은 그대로, 시도 횟수만
   const busy = Object.assign(new Error('Google 서버 바쁨(503)'), { status: 503, kind: 'http' });
   for (let i = 0; i < 3; i++) {

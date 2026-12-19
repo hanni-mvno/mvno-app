@@ -86,7 +86,8 @@ export function pickAiTargets(archiveDir, { today, model = AI_MODEL, priorityKey
     }
   }
   // 무료 하루 한도(약 20건)가 빠듯해 순서가 중요: 사은품과 무관해 보이는 행사는 맨 뒤 → 통신사 순(KT M·헬로·유모바일 먼저) → 새로 발견된 행사 먼저
-  const pri = (t) => (t.low ? 1000 : 0) + (PRIORITY.indexOf(t.slug) >= 0 ? PRIORITY.indexOf(t.slug) : 50) * 10 + (priorityKeys.has(t.key) ? 0 : 1);
+  // 다시 읽기 목록(REREAD)은 화면 숫자를 바로잡는 몇 건이라 맨 앞(12-20: KT M 새 행사가 한도를 먼저 쓰지 않게)
+  const pri = (t) => (t.reread ? -1000 : 0) + (t.low ? 1000 : 0) + (PRIORITY.indexOf(t.slug) >= 0 ? PRIORITY.indexOf(t.slug) : 50) * 10 + (priorityKeys.has(t.key) ? 0 : 1);
   // 같은 무리 안에서는 빨리 끝나는 행사부터(마감 전에 읽도록)
   return out.sort((a, b) => pri(a) - pri(b) || (a.retry - b.retry) || a.end.localeCompare(b.end) || b.start.localeCompare(a.start));
 }
