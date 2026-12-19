@@ -319,10 +319,19 @@ export function retentionReport(archiveDir, records, today) {
 
 export const editionKey = (ex) => ex?.start || 'nodate';
 
-/** 행사 내용 지문: 판독에 쓰는 글자 줄 + 이미지 주소(페이지 HTML의 배너·추적 코드 변화는 무시) */
+/** 지난 달 목록 메뉴('2026년 11월2026년 10월…'처럼 연·월만 이어진 줄) — 달이 바뀔 때마다 늘어날 뿐 행사 내용이 아님(12-19 SK세븐 b0a5) */
+const MONTH_MENU = /^(?:\s*\d{4}년\s*\d{1,2}월\s*){3,}$/;
+
+/**
+ * 행사 내용 지문 — 이것이 바뀌면 같은 시작일이라도 새 버전(12-18·12-19 하니 님: 제목·코드·혜택이 바뀌면 새 것).
+ * 게시글 제목 + 판독에 쓰는 글자 줄(혜택·기간·조건) + 이미지 주소 + 요금제 카드 코드(헬로 요금제 코드, 유모바일 요금제·행사 코드).
+ * 페이지 HTML의 배너·추적 코드 변화, 지난 달 목록 메뉴는 무시.
+ */
 export function contentKey(ex) {
-  const lines = (ex?.sections ?? []).flatMap((s) => s.lines ?? []).map((l) => String(l).replace(/\s+/g, ' ').trim()).filter((l) => l.length > 1);
-  return sha256(Buffer.from(JSON.stringify({ lines, imgs: (ex?.images ?? []).map((i) => i?.url ?? i) }))).slice(0, 16);
+  const lines = (ex?.sections ?? []).flatMap((s) => s.lines ?? []).map((l) => String(l).replace(/\s+/g, ' ').trim()).filter((l) => l.length > 1 && !MONTH_MENU.test(l));
+  const title = String(ex?.title ?? '').replace(/\s+/g, ' ').trim();
+  const codes = (ex?.cards ?? []).map((c) => [c?.code ?? '', c?.eventCode ?? ''].join('|')).filter((c) => c !== '|');
+  return sha256(Buffer.from(JSON.stringify({ title, lines, imgs: (ex?.images ?? []).map((i) => i?.url ?? i), codes }))).slice(0, 16);
 }
 
 /** 보관 원문(snapshots/official/…/<시각>_<해시8>.*.gz)을 지금 규칙으로 다시 읽기. 없거나 실패하면 null */

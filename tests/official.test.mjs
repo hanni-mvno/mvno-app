@@ -8,7 +8,7 @@ import { officialRequests, extractOfficial, OfficialReadError, parsePeriod, hasO
 import { readOfficial, suggestKind, periodMatch, brandsIn, pickEdition } from '../lib/official/read.mjs';
 import { htmlToLines, decodeEntities, sliceBetween } from '../lib/official/html.mjs';
 import { officialSummary, buildRecord, buildIndex } from '../collector/record.mjs';
-import { pickOfficialTargets, runOfficial, kstDate, migrateResult, monthsBefore, retentionReport } from '../collector/official.mjs';
+import { pickOfficialTargets, runOfficial, kstDate, migrateResult, monthsBefore, retentionReport, contentKey } from '../collector/official.mjs';
 import { mergeConditions, usageDaysDefault, benefitKind, computeMatch, buildMonths, conditionTitle, officialBadge } from '../js/view.mjs';
 
 // ── 가짜 공식 페이지 ──
@@ -677,4 +677,15 @@ test('판 고르기(12-18 유모바일 12711): 목록·요지 모두 시작일 �
   res.editions['2026-12-14@20261217T1638'] = ed('2026-12-14', '2026-12-22', '2026-12-17T16:38:00Z');
   res.latest = '2026-12-14@20261217T1638';
   assert.equal(pickEdition(res, { startDate: '2026-12-14', endDate: '2026-12-22' }).key, '2026-12-14@20261217T1638');
+});
+
+test('내용 지문(12-19 하니 님): 제목·글자·이미지·카드 코드가 바뀌면 다름, 지난 달 목록 메뉴만 늘면 같음', () => {
+  const base = { title: '후기 작성하고 Npay 받자', sections: [{ lines: ['사은품 3만원 X 6개월', '2026년 11월2026년 10월2026년 09월2026년 08월'] }], images: [{ url: 'https://x/a.png' }], cards: [{ code: 'PDLB000041' }] };
+  const k = contentKey(base);
+  assert.equal(contentKey({ ...base, sections: [{ lines: ['사은품 3만원 X 6개월', '2026년 12월2026년 11월2026년 10월2026년 09월2026년 08월'] }] }), k, '달 목록 메뉴는 무시');
+  assert.notEqual(contentKey({ ...base, title: '후기 작성하고 Npay 5만원 받자' }), k, '제목');
+  assert.notEqual(contentKey({ ...base, sections: [{ lines: ['사은품 2만원 X 6개월'] }] }), k, '혜택 글자');
+  assert.notEqual(contentKey({ ...base, images: [{ url: 'https://x/b.png' }] }), k, '이미지');
+  assert.notEqual(contentKey({ ...base, cards: [{ code: 'PDLB000042' }] }), k, '요금제 카드 코드');
+  assert.notEqual(contentKey({ ...base, cards: [{ code: 'PDLB000041', eventCode: '타임딜' }] }), k, '행사 코드');
 });
