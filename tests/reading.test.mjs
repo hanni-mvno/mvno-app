@@ -142,3 +142,29 @@ test('판독 불완전: 요금(fee)과 현금성 총액(total)이 모두 비면 
   assert.equal(readIncomplete({ plans: [{ name: 'a', fee: 0 }], benefits: [] }), false); // 0원 요금도 값
   assert.equal(readIncomplete(null), false);
 });
+
+test('판독 답: 이어지는 지급 after(12-20 유모바일 12738) — 다른 줄 이름일 때만 남김, 일시증정은 1회×1번', () => {
+  const r = parseReadResponse(JSON.stringify({
+    plans: [{ name: 'LTE 스페셜', fee: 32990 }, { name: '5G 95GB+', fee: 40900 }],
+    benefits: [
+      { name: 'N페이 3만원 X 3개월', medium: '네이버페이', perMonth: 30000, months: 3, plans: ['LTE 스페셜'], condition: 'none', after: null },
+      { name: 'N페이 2만원 X 21개월', medium: '네이버페이', perMonth: 20000, months: 21, plans: ['LTE 스페셜'], condition: 'none', after: 'N페이 3만원 X 3개월' },
+      { name: 'N페이 2만원 X 24개월', medium: '네이버페이', perMonth: 20000, months: 24, plans: ['5G 95GB+'], condition: 'none', after: '없는 이름' },
+      { name: '현대홈쇼핑 전용 요금제 가입 혜택', medium: '네이버페이', perMonth: null, months: null, total: 50000, plans: ['현대홈쇼핑 전용 요금제'], condition: 'none', note: '네이버페이 5만원 일시증정' },
+      { name: '기본 가입혜택', medium: '기타', perMonth: null, months: null, total: 100000, plans: 'all', condition: 'none' },
+    ],
+  }));
+  const [a, b, c, d, e] = r.benefits;
+  assert.equal('after' in a, false);
+  assert.equal(b.after, 'N페이 3만원 X 3개월');
+  assert.equal('after' in c, false);
+  assert.ok(r.warnings.some((w) => w.includes('이어지는 지급 표시를 뺌')));
+  assert.deepEqual([d.perMonth, d.months, d.total], [50000, 1, 50000]);
+  assert.deepEqual(d.plans, ['현대홈쇼핑 전용 요금제']);
+  assert.deepEqual([e.perMonth, e.months, e.total], [null, null, 100000]); // 총액만이면 그대로
+});
+
+test('판독 질문: 이어지는 지급·묶음 대상·일시증정·상당 묶음 규칙이 들어 있음(12-20)', () => {
+  const p = buildReadPrompt({ carrier: 'U+유모바일', title: 't', lines: [] });
+  for (const k of ['"after"', '첫 3개월 3만원', '이벤트코드·묶음', '일시증정', '상당']) assert.ok(p.includes(k), k);
+});

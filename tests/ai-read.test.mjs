@@ -367,3 +367,35 @@ test('무료 판독기 유모바일 글자 카드형(12-18, 12740 연말결산):
   // alt 카드가 있으면 글자 카드는 보지 않음(기존 HTML형 그대로), 글자 카드 없는 기획전은 넘김
   assert.equal(parseTextCards(['혜택형 요금제 N페이 기획전', 'LTE 스페셜 [혜택형](월 49,000원) 기준']).cards.length, 0);
 });
+
+test('다시 읽기 목록(REREAD, 12-20): 지정한 날짜 전 Gemini 판독만 한 번 더, 실패해도 기존 판독 유지·시도 횟수 제한', async () => {
+  const { REREAD } = await import('../collector/ai-read.mjs');
+  assert.equal(REREAD['umobile/12738'], '2026-12-20');
+  const dir = fixture();
+  const src = JSON.parse(readFileSync(join(dir, 'official/umobile/12713.json'), 'utf8'));
+  src.extId = '12738'; src.editions['2026-12-01'].extracted.end = '2026-12-31';
+  writeFileSync(join(dir, 'official/umobile/12738.json'), JSON.stringify(src));
+  let calls = 0;
+  const ok = async ({ models }) => { calls++; return { text: ANSWER, model: models[0], raw: {} }; };
+  await runAiRead({ archiveDir: dir, key: 'k', today: '2026-12-05', generateImpl: ok, prepare: fakePrepare, gapMs: 0, now: () => new Date('2026-12-18T00:00:00Z') });
+  // 12-18 판독은 목록 날짜(12-20) 전 → 다시 읽기 대상, 다른 행사는 아님
+  assert.deepEqual(pickAiTargets(dir, { today: '2026-12-05' }).map((x) => [x.key, x.reread]), [['umobile/12738', true]]);
+  // 실패(503 두 번): 기존 판독은 그대로, 시도 횟수만
+  const busy = Object.assign(new Error('Google 서버 바쁨(503)'), { status: 503, kind: 'http' });
+  for (let i = 0; i < 3; i++) {
+    const r = await runAiRead({ archiveDir: dir, key: 'k', today: '2026-12-05', generateImpl: async () => { throw busy; }, prepare: fakePrepare, gapMs: 0 });
+    assert.match(r.failed[0].error, /기존 판독 유지/);
+  }
+  let ai = JSON.parse(readFileSync(join(dir, 'official/umobile/12738.json'), 'utf8')).editions['2026-12-01'].ai;
+  assert.equal(ai.read.plans[0].fee, 16900);
+  assert.equal(ai.rereadTries, 3);
+  assert.equal(pickAiTargets(dir, { today: '2026-12-05' }).length, 0); // 3번 실패하면 더 안 읽음
+  // 성공하면 날짜가 지나 더는 대상 아님
+  ai.rereadTries = 0;
+  const d = JSON.parse(readFileSync(join(dir, 'official/umobile/12738.json'), 'utf8')); d.editions['2026-12-01'].ai.rereadTries = 0;
+  writeFileSync(join(dir, 'official/umobile/12738.json'), JSON.stringify(d));
+  const before = calls;
+  await runAiRead({ archiveDir: dir, key: 'k', today: '2026-12-05', generateImpl: ok, prepare: fakePrepare, gapMs: 0, now: () => new Date('2026-12-20T09:00:00Z') });
+  assert.equal(calls, before + 1);
+  assert.equal(pickAiTargets(dir, { today: '2026-12-05' }).length, 0);
+});

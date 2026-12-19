@@ -43,6 +43,15 @@ export function inputHash(lines, imgs) {
 export const nothingToRead = (lines, imgs) => !imgs.length && lines.length <= 3 && lines.some((l) => /바깥 페이지로 안내/.test(l));
 
 /**
+ * 판독 질문을 고친 뒤 '이 행사만' 다시 읽기(12-20). 판(READ_VERSION)을 올리면 모든 행사를 다시 읽어 한도를 넘기므로 골라서.
+ * 키: 통신사/번호 → 날짜. 최신 회차의 Gemini 판독이 이 날짜보다 앞이면 한 번 더 읽음. 실패해도 기존 판독은 지움 없이 두고 AI_MAX_TRIES번까지.
+ *  - umobile/12738: 이어지는 지급(첫 3개월 3만원 → 이후 2만원)·이벤트코드 묶음 대상(질문 9·10번)
+ *  - hellomobile/7711: '기본 가입혜택 10만원 상당' 종류(12번) / hellomobile/6691: 현대홈쇼핑 전용 요금제·일시증정(10·11번)
+ */
+export const REREAD = { 'umobile/12738': '2026-12-20', 'hellomobile/7711': '2026-12-20', 'hellomobile/6691': '2026-12-20' };
+const wantsReread = (key, ai) => Boolean(REREAD[key] && ai?.read && ai.model !== FREE_MODEL && String(ai.at ?? '') < REREAD[key] && (ai.rereadTries ?? 0) < AI_MAX_TRIES);
+
+/**
  * 판독할 회차 고르기: 각 공식 기록의 최신 회차 중 끝나지 않았고, 같은 판·모델·입력으로 아직 못 읽은 것.
  * 순서: 사은품 무관해 보이는 제목은 맨 뒤 → 통신사(KT M·헬로·유모바일·SK7…) → 새로 발견된 행사 → 빨리 끝나는 행사.
  */
@@ -70,9 +79,10 @@ export function pickAiTargets(archiveDir, { today, model = AI_MODEL, priorityKey
       const hash = inputHash(lines, imgs);
       const ai = ed.ai;
       const same = ai && ai.version === READ_VERSION && (ai.model === model || ai.model === FREE_MODEL) && ai.inputHash === hash;
-      if (same && (ai.read || (ai.tries ?? 0) >= AI_MAX_TRIES)) continue;
       const extId = f.replace(/\.json$/, '');
-      out.push({ slug, extId, edKey, path, hash, start: ex.start ?? '', end: ex.end ?? '9999-12-31', key: `${slug}/${extId}`, retry: Boolean(same && ai.error), low: LOW_VALUE.test(ex.title ?? '') });
+      const reread = wantsReread(`${slug}/${extId}`, ai);
+      if (same && !reread && (ai.read || (ai.tries ?? 0) >= AI_MAX_TRIES)) continue;
+      out.push({ slug, extId, edKey, path, hash, start: ex.start ?? '', end: ex.end ?? '9999-12-31', key: `${slug}/${extId}`, retry: Boolean(same && ai.error), reread, low: LOW_VALUE.test(ex.title ?? '') });
     }
   }
   // 무료 하루 한도(약 20건)가 빠듯해 순서가 중요: 사은품과 무관해 보이는 행사는 맨 뒤 → 통신사 순(KT M·헬로·유모바일 먼저) → 새로 발견된 행사 먼저
@@ -393,9 +403,15 @@ export async function runAiRead({ archiveDir, key, model = AI_MODEL, max = AI_MA
         report.stopped = `${e.kind}: ${String(e?.message ?? e).slice(0, 200)}`;
         break; // finally에서 이미지 정리
       }
-      const prevTries = ed.ai && ed.ai.inputHash === t.hash && ed.ai.version === READ_VERSION ? (ed.ai.tries ?? 1) : 0;
-      ed.ai = { ...base, model, error: String(e?.message ?? e).slice(0, 200), errorKind: e?.kind ?? null, tries: prevTries + 1, read: null, sec: Math.round((Date.now() - t0) / 1000) };
-      report.failed.push({ key: t.key, error: ed.ai.error, sec: ed.ai.sec });
+      if (t.reread && ed.ai?.read) { // 다시 읽기 실패: 기존 판독은 그대로 두고 시도 횟수만
+        ed.ai.rereadTries = (ed.ai.rereadTries ?? 0) + 1;
+        ed.ai.rereadError = String(e?.message ?? e).slice(0, 200);
+        report.failed.push({ key: t.key, error: `다시 읽기 실패(기존 판독 유지): ${ed.ai.rereadError}`, sec: Math.round((Date.now() - t0) / 1000) });
+      } else {
+        const prevTries = ed.ai && ed.ai.inputHash === t.hash && ed.ai.version === READ_VERSION ? (ed.ai.tries ?? 1) : 0;
+        ed.ai = { ...base, model, error: String(e?.message ?? e).slice(0, 200), errorKind: e?.kind ?? null, tries: prevTries + 1, read: null, sec: Math.round((Date.now() - t0) / 1000) };
+        report.failed.push({ key: t.key, error: ed.ai.error, sec: ed.ai.sec });
+      }
     } finally {
       prep.cleanup();
     }
