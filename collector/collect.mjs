@@ -13,6 +13,7 @@ import { parseEventPage, validateEventUrl, ParseError, PARSER_VERSION } from '..
 import { parseSitemap } from './sitemap.mjs';
 import { buildRecord, buildIndex, officialSummary } from './record.mjs';
 import { runDiscover, discoverSummaryText, enrichDiscovered } from './discover.mjs';
+import { analyzeNew, analysisChecks, FLAG_TEXT } from '../lib/analyze/event.mjs';
 import { runOfficial, officialResultPath, officialKey, officialSummaryText, kstDate, monthsBefore, OFFICIAL_MAX_PER_RUN } from './official.mjs';
 import { runAiRead, aiSummaryText, aiOverview, AI_MAX_PER_RUN, runFreeRead, freeSummaryText, runPlanListCheck, planListSummaryText, runFeeConditionCheck, feeCheckSummaryText } from './ai-read.mjs';
 import { runWaitPlans, waitSummaryText } from './waitplans.mjs';
@@ -219,7 +220,14 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
 
   // 새 행사 목록(공개 정보만). 내용이 같으면 파일을 건드리지 않아 불필요한 커밋을 막는다
   if (discovered) {
-    discovered = enrichDiscovered(discovered, officialSummary, (slug, extId) => readJson(officialResultPath(archiveDir, slug, extId), null));
+    const resOf = (slug, extId) => readJson(officialResultPath(archiveDir, slug, extId), null);
+    discovered = enrichDiscovered(discovered, officialSummary, resOf);
+    // ③ 분석(12-20): 행사마다 보여 줄 판·진행 상태·월 이득·혜택 분류·점검을 붙임(폰과 같은 계산 코드). 실패해도 수집은 계속
+    try {
+      const today = kstDate(now());
+      discovered = { ...discovered, items: discovered.items.map((it) => ({ ...it, analysis: analyzeNew(it, resOf(it.slug, it.extId), { today }) })) };
+      report.analysis = analysisChecks(discovered.items);
+    } catch (e) { report.analysisError = String(e?.message ?? e).slice(0, 160); }
     const strip = (d) => JSON.stringify({ items: d.items.map(({ firstSeen, ...x }) => x), sources: d.sources.map(({ at, ...x }) => x) });
     const dp = join(dataDir, 'discovered.json');
     const prev = readJson(dp, null);
@@ -278,6 +286,12 @@ export function buildHealth(r, { now = new Date(), url = null } = {}) {
   if (r.aiError) add('warn', `서버 판독 오류: ${r.aiError}`);
   if (r.wait && !r.wait.ok) add('warn', `대기 요금제(알뜰폰허브) 받기 실패 — ${r.wait.error} — 지난 목록을 보여 줌`);
   else if (r.wait?.warn) add('warn', `대기 요금제(알뜰폰허브) ${r.wait.warn}`);
+  // ③ 분석 점검(12-20): 화면 숫자가 틀어질 수 있는 것은 warn, 사람이 한 번 볼 것은 info
+  if (r.analysisError) add('warn', `분석 오류: ${r.analysisError}`);
+  const af = r.analysis?.flags ?? {};
+  const list = (l) => l.slice(0, 5).map((x) => `${x.key} ${x.title}${x.best ? ` (월 ${x.best.avg.toLocaleString('ko-KR')}원)` : ''}`).join(' / ') + (l.length > 5 ? ` 외 ${l.length - 5}` : '');
+  for (const f of ['not-latest', 'huge-avg']) if (af[f]) add('warn', `분석 점검: ${FLAG_TEXT[f]} ${af[f].length}건 — ${list(af[f])}`);
+  for (const f of ['short-hold', 'unknown-kind', 'review']) if (af[f]) add(f === 'review' && af[f].some((x) => x.overlap) ? 'warn' : 'info', `분석 점검: ${FLAG_TEXT[f]} ${af[f].length}건 — ${list(af[f])}`);
   if (r.ktm && !r.ktm.ok) add('warn', `KT M 요금제 혜택 받기 실패 — ${r.ktm.error} — 지난 목록을 보여 줌`);
   else if (r.ktm?.warn) add('warn', `KT M 요금제 혜택: ${r.ktm.warn}`);
   return { version: 1, checkedAt: now.toISOString(), warnings: w };
@@ -295,6 +309,8 @@ export function summaryText(r) {
   if (r.reparsed?.skipped.length) lines.push(...sec('다시 만들지 못한 기록(옛 기록 유지)', r.reparsed.skipped));
   if (r.listDropped) lines.push(`- 앱 목록 보관 기간(종료 후 ${LIST_KEEP_MONTHS}개월) 지나 목록에서 뺀 행사: ${r.listDropped}건(비공개 기록은 그대로)`);
   if (r.discover) lines.push(`- ${discoverSummaryText(r.discover)}`);
+  if (r.analysis) lines.push(`- ③ 분석: 진행 중 ${r.analysis.live}건 · 기준 충족 ${r.analysis.meets}건${Object.keys(r.analysis.flags).length ? ` · 점검 ${Object.entries(r.analysis.flags).map(([f, l]) => `${FLAG_TEXT[f]} ${l.length}(${l.map((x) => x.key).join(', ')})`).join(' / ')}` : ' · 점검 이상 없음'}`);
+  if (r.analysisError) lines.push(`- ③ 분석 오류: ${r.analysisError}`);
   if (r.discoverError) lines.push(`- 새 행사 찾기 실패: ${r.discoverError}`);
   if (r.official) lines.push(officialSummaryText(r.official));
   if (r.free) lines.push(freeSummaryText(r.free));

@@ -103,3 +103,32 @@ test('기타 혜택(12-19): 금액 없는 포함 혜택(야쿠르트 교환권)�
   assert.ok(!p.warnings.some((w) => w.includes('야쿠르트')), '경고가 아니라 기타 혜택');
   assert.equal(p.rows[1].gift, 30000);
 });
+
+test('겹치는 지급 검토(12-20 유모바일 12738): 같은 종류 매월 지급 여러 줄이 같은 달부터 겹치면 review', async () => {
+  const { holdAll } = await import('../lib/interpret/hold.mjs');
+  const r = { plans: [{ name: 'LTE 스페셜', fee: 32990 }], benefits: [
+    { name: '네이버페이 매월 2만원 × 24개월', medium: '네이버페이', perMonth: 20000, months: 24, total: 480000, plans: 'all', condition: 'none' },
+    { name: '첫 3개월 N페이 3만원', medium: '네이버페이', perMonth: 30000, months: 3, total: 90000, plans: 'all', condition: 'none' },
+  ] };
+  const p = holdAll(r, { joinDate: '2026-12-20', threshold: 15000 }).plans[0];
+  assert.ok(p.review.some((x) => x.includes('겹쳐')));
+  // after가 있으면 겹침 아님
+  r.benefits[0] = { ...r.benefits[0], months: 21, after: '첫 3개월 N페이 3만원' };
+  assert.ok(!holdAll(r, { joinDate: '2026-12-20', threshold: 15000 }).plans[0].review.some((x) => x.includes('겹쳐')));
+});
+
+test('③ 분석(12-20): analyzeNew — 판 최신 여부·월 이득·점검, analysisChecks는 끝난 행사 제외', async () => {
+  const { analyzeNew, analysisChecks } = await import('../lib/analyze/event.mjs');
+  const ai = { model: 'free-rules-1', plans: [{ name: 'A', fee: 1000 }], benefits: [{ name: 'N페이', medium: '네이버페이', perMonth: 200000, months: 6, total: 1200000, plans: 'all', condition: 'none', when: '익월' }] };
+  const res = { latest: '2026-12-10', editions: { '2026-12-01': { extracted: { start: '2026-12-01', end: '2026-12-31' } }, '2026-12-10': { extracted: { start: '2026-12-10', end: '2026-12-31' }, ai: {} } } };
+  const item = { slug: 'x', extId: '1', title: 't', startDate: '2026-12-10', endDate: '2026-12-31', official: { start: '2026-12-10', end: '2026-12-31', ai } };
+  const a = analyzeNew(item, res, { today: '2026-12-20' });
+  assert.equal(a.edition.isLatest, true);
+  assert.equal(a.status.state, 'active');
+  assert.ok(a.best.avg > 100000);
+  assert.ok(a.flags.includes('huge-avg'));
+  const ended = { ...item, extId: '2', analysis: { ...a, status: { state: 'ended' } } };
+  const c = analysisChecks([{ ...item, analysis: a }, ended]);
+  assert.equal(c.live, 1);
+  assert.equal(c.flags['huge-avg'].length, 1);
+});
