@@ -1,6 +1,6 @@
 {
  "version": 1,
- "checkedAt": "2026-12-19T01:18:30.493Z",
+ "checkedAt": "2026-12-19T04:12:58.167Z",
  "sources": [
   {
    "slug": "hellomobile",
@@ -9,7 +9,7 @@
    "listed": 13,
    "notInSsalmuk": 10,
    "windowDays": 30,
-   "at": "2026-12-19T01:18:20.362Z"
+   "at": "2026-12-19T04:12:48.336Z"
   },
   {
    "slug": "sk7mobile",
@@ -18,7 +18,7 @@
    "listed": 25,
    "notInSsalmuk": 23,
    "windowDays": 30,
-   "at": "2026-12-19T01:18:25.943Z"
+   "at": "2026-12-19T04:12:53.737Z"
   },
   {
    "slug": "umobile",
@@ -27,7 +27,7 @@
    "listed": 36,
    "notInSsalmuk": 12,
    "windowDays": 30,
-   "at": "2026-12-19T01:18:30.487Z"
+   "at": "2026-12-19T04:12:58.159Z"
   }
  ],
  "items": [
@@ -48,7 +48,7 @@
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3d7bd0d7c1670aaeea5128721e5c399b",
     "triedAt": "2026-12-19T01:18:51.533Z",
     "readAt": "2026-12-19T01:18:51.533Z",
-    "editions": 1,
+    "editions": 2,
     "currentStart": "2026-12-17",
     "currentEnd": "2026-12-31",
     "title": "[SK 세븐모바일 단독] 우리 아이 첫 키즈워치폰, 단말 무료 혜택!",
@@ -206,7 +206,7 @@
      "state": "free",
      "version": "read-3",
      "model": "free-rules-1",
-     "at": "2026-12-18T01:33:27.812Z",
+     "at": "2026-12-19T04:13:04.255Z",
      "input": {
       "lines": 57,
       "images": 0,
@@ -216,37 +216,37 @@
       {
        "name": "[Online] CMLink (1GB+)",
        "fee": 18400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (1GB+)",
        "fee": 9920,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (3GB+/200분)",
        "fee": 15180,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       }
      ],
      "benefits": [
@@ -425,7 +425,7 @@
      "state": "free",
      "version": "read-3",
      "model": "free-rules-1",
-     "at": "2026-12-18T16:19:23.730Z",
+     "at": "2026-12-19T04:13:04.300Z",
      "input": {
       "lines": 139,
       "images": 0,
@@ -595,14 +595,14 @@
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/10314",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/10314",
     "triedAt": "2026-12-18T16:17:41.023Z",
-    "readAt": "2026-12-16T09:52:33.202Z",
-    "editions": 3,
+    "readAt": "2026-12-18T16:17:41.023Z",
+    "editions": 4,
     "currentStart": "2026-12-17",
     "currentEnd": "2026-12-31",
     "title": "✨ 무제한 요금제 월 체감가 0원!",
-    "periodRaw": "2026-12-09 ~ 2026-12-17",
-    "start": "2026-12-09",
-    "end": "2026-12-17",
+    "periodRaw": "2026-12-17 ~ 2026-12-31",
+    "start": "2026-12-17",
+    "end": "2026-12-31",
     "periodMatch": "same",
     "conditions": [
      {
@@ -615,11 +615,11 @@
       "heading": "이벤트 공통 유의사항",
       "related": [
        {
-        "raw": "혜택 한눈에 보기. 이달 한정 14만원 혜택. 이벤트 코드 입력시 N페이 14만원 (최대 2만원 X 7개월 | M+2개월부터 매월 20일경 지급). 이벤트 코드 : 무제한. * 이벤트 코드 입력 + 마케팅 수신 동의 필수. 추천인 입력 또는 랜덤결합 시 데이터 최대 20GB (요금제별 매월 5~20GB X 24개월)",
+        "raw": "혜택 한눈에 보기. 이달 한정 24만원 혜택. 이벤트 코드 입력시 N페이 24만원 (2만원 X 12개월 | M+2개월부터 매월 20일경 지급). 이벤트 코드 : 무제한. * 이벤트 코드 입력 + 마케팅 수신 동의 필수. 추천인 입력 또는 랜덤결합 시 데이터 최대 20GB (요금제별 매월 5~20GB X 24개월)",
         "heading": "본문(이미지 설명)"
        },
        {
-        "raw": "혜택 받는 법. 코드만 붙여 넣으면 N페이 14만원 받아요. 이벤트 코드 : 무제한. STEP 1 대상 요금제 고르기 - 이마트24 혜택은 가입시 자동 적용. STEP 2 신청서에 코드 붙여넣기 - 이벤트 코드 입력란에 붙여넣기. STEP 3 마케팅 수신 동의하기 - 사은품 지급일 7일전까지 동의 필수. STEP 4 N페이 지급 - M+2개월부터 매월 20일경",
+        "raw": "혜택 받는 법. 코드만 붙여 넣으면 N페이 24만원 받아요. 이벤트 코드 : 무제한. STEP 1 대상 요금제 고르기 - 이마트24 혜택은 가입시 자동 적용. STEP 2 신청서에 코드 붙여넣기 - 이벤트 코드 입력란에 붙여넣기. STEP 3 마케팅 수신 동의하기 - 사은품 지급일 7일전까지 동의 필수. STEP 4 N페이 지급 - M+2개월부터 매월 20일경",
         "heading": "본문(이미지 설명)"
        }
       ]
@@ -708,9 +708,9 @@
      "state": "free",
      "version": "read-3",
      "model": "free-rules-1",
-     "at": "2026-12-16T09:54:48.208Z",
+     "at": "2026-12-19T04:13:04.286Z",
      "input": {
-      "lines": 73,
+      "lines": 72,
       "images": 0,
       "mode": "free"
      },
@@ -726,11 +726,6 @@
        "feeNote": null
       },
       {
-       "name": "LTE (7GB+/통화기본)",
-       "fee": 15900,
-       "feeNote": null
-      },
-      {
        "name": "LTE (15GB+/통화기본)",
        "fee": 20900,
        "feeNote": null
@@ -738,11 +733,11 @@
      ],
      "benefits": [
       {
-       "name": "N페이 2만원 X 7개월",
+       "name": "N페이 2만원 X 12개월",
        "medium": "네이버페이",
        "perMonth": 20000,
-       "months": 7,
-       "total": 140000,
+       "months": 12,
+       "total": 240000,
        "plans": [
         "데이터플러스 (7GB+/통화기본)"
        ],
@@ -752,11 +747,11 @@
        "note": null
       },
       {
-       "name": "N페이 2만원 X 7개월",
+       "name": "N페이 2만원 X 12개월",
        "medium": "네이버페이",
        "perMonth": 20000,
-       "months": 7,
-       "total": 140000,
+       "months": 12,
+       "total": 240000,
        "plans": [
         "데이터플러스 (15GB+/통화기본)"
        ],
@@ -766,39 +761,11 @@
        "note": null
       },
       {
-       "name": "N페이 2만원 X 7개월",
+       "name": "N페이 2만원 X 12개월",
        "medium": "네이버페이",
        "perMonth": 20000,
-       "months": 7,
-       "total": 140000,
-       "plans": [
-        "LTE (7GB+/통화기본)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "이마트24 5천원 X 24개월",
-       "medium": "쿠폰",
-       "perMonth": 5000,
-       "months": 24,
-       "total": 120000,
-       "plans": [
-        "LTE (7GB+/통화기본)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "N페이 2만원 X 7개월",
-       "medium": "네이버페이",
-       "perMonth": 20000,
-       "months": 7,
-       "total": 140000,
+       "months": 12,
+       "total": 240000,
        "plans": [
         "LTE (15GB+/통화기본)"
        ],
@@ -887,14 +854,14 @@
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12503",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12503",
     "triedAt": "2026-12-18T16:17:45.728Z",
-    "readAt": "2026-12-16T09:52:38.311Z",
-    "editions": 3,
+    "readAt": "2026-12-18T16:17:45.728Z",
+    "editions": 5,
     "currentStart": "2026-12-17",
     "currentEnd": "2026-12-31",
     "title": "요금은 줄이고, 데이터는 10GB 더!",
-    "periodRaw": "2026-12-09 ~ 2026-12-17",
-    "start": "2026-12-09",
-    "end": "2026-12-17",
+    "periodRaw": "2026-12-17 ~ 2026-12-31",
+    "start": "2026-12-17",
+    "end": "2026-12-31",
     "periodMatch": "same",
     "conditions": [
      {
@@ -903,11 +870,11 @@
        "kind": "marketing",
        "required": true
       },
-      "raw": "혜택 한눈에 보기. 가입만 해도 데이터, 코드 넣으면 N페이 까지. 가입 시 자동 적용 매달 데이터 10GB 추가 (10GB X 24개월 | LTE 4GB/기본·1.5GB/기본, 데이터차단 제외). 이벤트 코드 입력시 N페이 최대 10.5만원 지급 (7개월간 분할 지급 | M+2개월부터 매월 20일경). 이벤트 코드 : 가성비. * 이벤트 코드 입력 + 마케팅 수신 동의 필수",
+      "raw": "혜택 한눈에 보기. 가입만 해도 데이터, 코드 넣으면 N페이 까지. 가입 시 자동 적용 매달 데이터 10GB 추가 (10GB X 24개월 | LTE 1GB+/기본, 데이터차단 제외). 이벤트 코드 입력시 N페이 최대 18만원 지급 (12개월간 분할 지급 | M+2개월부터 매월 20일경). 이벤트 코드 : 가성비. * 이벤트 코드 입력 + 마케팅 수신 동의 필수",
       "heading": "본문(이미지 설명)",
       "related": [
        {
-        "raw": "혜택 받는 법. 코드만 붙여 넣으면 N페이 최대 10.5만원 받아요. 이벤트 코드 : 가성비. STEP 1 대상 요금제 고르기 - 데이터 10GB는 대상요금제 가입시 자동 적용. STEP 2 신청서 코드 붙여넣기 - 이벤트 코드 입력란에 붙여넣기. STEP 3 마케팅 수신 동의하기 - N페이 지급일 7일전까지 동의 필수. STEP 4 N페이 지급 - M+2개월부터 매월 20일경",
+        "raw": "혜택 받는 법. 코드만 붙여 넣으면 N페이 최대 18만원 받아요. 이벤트 코드 : 가성비. STEP 1 대상 요금제 고르기 - 데이터 10GB는 대상요금제 가입시 자동 적용. STEP 2 신청서 코드 붙여넣기 - 이벤트 코드 입력란에 붙여넣기. STEP 3 마케팅 수신 동의하기 - N페이 지급일 7일전까지 동의 필수. STEP 4 N페이 지급 - M+2개월부터 매월 20일경",
         "heading": "본문(이미지 설명)"
        },
        {
@@ -945,7 +912,7 @@
       "heading": "이벤트 공통 유의사항"
      },
      {
-      "raw": "- 사은품 지급일 : 가입월 기준 M+2개월 후부터 매월 20일경 지급됩니다.",
+      "raw": "- 지급일 : 가입월 기준 M+2개월 후부터 매월 20일경 지급됩니다.",
       "heading": "이벤트코드 혜택 유의사항"
      }
     ],
@@ -991,9 +958,9 @@
      "state": "free",
      "version": "read-3",
      "model": "free-rules-1",
-     "at": "2026-12-16T09:54:48.211Z",
+     "at": "2026-12-19T04:13:04.291Z",
      "input": {
-      "lines": 56,
+      "lines": 54,
       "images": 0,
       "mode": "free"
      },
@@ -1009,8 +976,8 @@
        "feeNote": null
       },
       {
-       "name": "LTE (6GB/통화기본)",
-       "fee": 9500,
+       "name": "LTE (1GB+/통화기본)",
+       "fee": 9900,
        "feeNote": null
       },
       {
@@ -1024,16 +991,6 @@
        "feeNote": null
       },
       {
-       "name": "LTE (4GB/통화기본)",
-       "fee": 7500,
-       "feeNote": null
-      },
-      {
-       "name": "LTE (1.5GB/통화기본)",
-       "fee": 5900,
-       "feeNote": null
-      },
-      {
        "name": "데이터차단 (0GB/통화기본)",
        "fee": 4900,
        "feeNote": null
@@ -1041,11 +998,11 @@
      ],
      "benefits": [
       {
-       "name": "N페이 1.5만원 X 7개월",
+       "name": "N페이 1.5만원 X 12개월",
        "medium": "네이버페이",
        "perMonth": 15000,
-       "months": 7,
-       "total": 105000,
+       "months": 12,
+       "total": 180000,
        "plans": [
         "5G (10GB/통화기본)"
        ],
@@ -1055,11 +1012,11 @@
        "note": null
       },
       {
-       "name": "N페이 1.5만원 X 7개월",
+       "name": "N페이 1.5만원 X 12개월",
        "medium": "네이버페이",
        "perMonth": 15000,
-       "months": 7,
-       "total": 105000,
+       "months": 12,
+       "total": 180000,
        "plans": [
         "LTE (4.5GB+/통화기본)"
        ],
@@ -1069,13 +1026,13 @@
        "note": null
       },
       {
-       "name": "N페이 1만원 X 7개월",
+       "name": "N페이 1만원 X 12개월",
        "medium": "네이버페이",
        "perMonth": 10000,
-       "months": 7,
-       "total": 70000,
+       "months": 12,
+       "total": 120000,
        "plans": [
-        "LTE (6GB/통화기본)"
+        "LTE (1GB+/통화기본)"
        ],
        "friend": false,
        "condition": "none",
@@ -1083,11 +1040,11 @@
        "note": null
       },
       {
-       "name": "N페이 1만원 X 7개월",
+       "name": "N페이 1만원 X 12개월",
        "medium": "네이버페이",
        "perMonth": 10000,
-       "months": 7,
-       "total": 70000,
+       "months": 12,
+       "total": 120000,
        "plans": [
         "5G (10GB/200분)"
        ],
@@ -1097,11 +1054,11 @@
        "note": null
       },
       {
-       "name": "N페이 1만원 X 7개월",
+       "name": "N페이 1만원 X 12개월",
        "medium": "네이버페이",
        "perMonth": 10000,
-       "months": 7,
-       "total": 70000,
+       "months": 12,
+       "total": 120000,
        "plans": [
         "5G (5GB/통화기본)"
        ],
@@ -1111,39 +1068,11 @@
        "note": null
       },
       {
-       "name": "N페이 5천원 X 7개월",
+       "name": "N페이 5천원 X 12개월",
        "medium": "네이버페이",
        "perMonth": 5000,
-       "months": 7,
-       "total": 35000,
-       "plans": [
-        "LTE (4GB/통화기본)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "N페이 5천원 X 7개월",
-       "medium": "네이버페이",
-       "perMonth": 5000,
-       "months": 7,
-       "total": 35000,
-       "plans": [
-        "LTE (1.5GB/통화기본)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "N페이 5천원 X 7개월",
-       "medium": "네이버페이",
-       "perMonth": 5000,
-       "months": 7,
-       "total": 35000,
+       "months": 12,
+       "total": 60000,
        "plans": [
         "데이터차단 (0GB/통화기본)"
        ],
@@ -1216,13 +1145,13 @@
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12738",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12738",
     "triedAt": "2026-12-19T01:19:06.512Z",
-    "readAt": "2026-12-16T19:57:20.782Z",
-    "editions": 2,
+    "readAt": "2026-12-19T01:19:06.512Z",
+    "editions": 3,
     "currentStart": "2026-12-17",
     "currentEnd": "2026-12-31",
     "title": "🍽️유모바일 첫 추천하고, 아웃백 외식해요!",
-    "periodRaw": "2026-12-11 ~ 2026-12-31",
-    "start": "2026-12-11",
+    "periodRaw": "2026-12-17 ~ 2026-12-31",
+    "start": "2026-12-17",
     "end": "2026-12-31",
     "periodMatch": "same",
     "conditions": [
@@ -1319,21 +1248,21 @@
      }
     ],
     "images": {
-     "found": 22,
+     "found": 23,
      "saved": 12,
      "urls": [
       "https://www.uplusumobile.com/upload/direct/img/evnt/01%20KV@2x(4).png",
       "https://www.uplusumobile.com/upload/direct/img/evnt/01-1%20KV%20%EC%B6%94%EC%B2%9C%20%EB%A7%81%ED%81%AC%20%EB%B2%84%ED%8A%BC%20(%EB%A7%81%ED%81%AC)@2x.png",
       "https://www.uplusumobile.com/upload/direct/img/evnt/02%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%ED%98%9C%ED%83%9D@2x.png",
       "https://www.uplusumobile.com/upload/direct/img/evnt/03%20%EB%82%98%EB%8F%84%C2%B7%EA%B0%80%EC%A1%B1%20%ED%98%9C%ED%83%9D@2x.png",
-      "https://www.uplusumobile.com/upload/direct/img/evnt/03-1a%20%ED%98%9C%ED%83%9D%ED%98%95%20%C2%B7%20%ED%97%A4%EB%8D%94%20(%EB%A7%81%ED%81%AC)@2x.png",
-      "https://www.uplusumobile.com/upload/direct/img/evnt/03-1a%20%ED%98%9C%ED%83%9D%ED%98%95%20%C2%B7%205G%20%EC%8A%A4%ED%8E%98%EC%85%9C%20(%EB%A7%81%ED%81%AC)@2x(1).png",
-      "https://www.uplusumobile.com/upload/direct/img/evnt/03-1a%20%ED%98%9C%ED%83%9D%ED%98%95%20%C2%B7%205G%20125GB+%20(%EB%A7%81%ED%81%AC)@2x(1).png",
-      "https://www.uplusumobile.com/upload/direct/img/evnt/03-1a%20%ED%98%9C%ED%83%9D%ED%98%95%20%C2%B7%205G%2095GB+%20(%EB%A7%81%ED%81%AC)@2x(1).png",
-      "https://www.uplusumobile.com/upload/direct/img/evnt/03-1a%20%ED%98%9C%ED%83%9D%ED%98%95%20%C2%B7%20LTE%20%EC%8A%A4%ED%8E%98%EC%85%9C%20%ED%94%8C%EB%9F%AC%EC%8A%A4%20(%EB%A7%81%ED%81%AC)@2x(1).png",
-      "https://www.uplusumobile.com/upload/direct/img/evnt/03-1a%20%ED%98%9C%ED%83%9D%ED%98%95%20%C2%B7%20LTE%20%EC%8A%A4%ED%8E%98%EC%85%9C%20(%EB%A7%81%ED%81%AC)@2x(1).png",
-      "https://www.uplusumobile.com/upload/direct/img/evnt/03-1b%20%EB%AC%B4%EC%A0%9C%ED%95%9C%20%C2%B7%20%ED%97%A4%EB%8D%94%20(%EB%A7%81%ED%81%AC)@2x.png",
-      "https://www.uplusumobile.com/upload/direct/img/evnt/03-1b%20%EB%AC%B4%EC%A0%9C%ED%95%9C%20%C2%B7%20%EB%8D%B0%EC%9D%B4%ED%84%B0%ED%94%8C%EB%9F%AC%EC%8A%A4%2015GB+%20(%EB%A7%81%ED%81%AC)@2x(1).png"
+      "https://www.uplusumobile.com/upload/direct/img/evnt/1%20v2%20%C2%B7%20%ED%98%9C%ED%83%9D%ED%98%95%20%C2%B7%20%ED%97%A4%EB%8D%94%20(%EB%A7%81%ED%81%AC)@2x.png",
+      "https://www.uplusumobile.com/upload/direct/img/evnt/2%20v2%20%C2%B7%20%ED%98%9C%ED%83%9D%ED%98%95%20%C2%B7%205G%2095GB+%20(%EB%A7%81%ED%81%AC)@2x.png",
+      "https://www.uplusumobile.com/upload/direct/img/evnt/3%20v2%20%C2%B7%20%ED%98%9C%ED%83%9D%ED%98%95%20%C2%B7%20LTE%20%EC%8A%A4%ED%8E%98%EC%85%9C%20%ED%94%8C%EB%9F%AC%EC%8A%A4%20(%EB%A7%81%ED%81%AC)@2x.png",
+      "https://www.uplusumobile.com/upload/direct/img/evnt/4%20v2%20%C2%B7%20%ED%98%9C%ED%83%9D%ED%98%95%20%C2%B7%20LTE%20%EC%8A%A4%ED%8E%98%EC%85%9C%20(%EB%A7%81%ED%81%AC)@2x.png",
+      "https://www.uplusumobile.com/upload/direct/img/evnt/5%20v2%20%C2%B7%20%EC%97%B0%EB%A7%90%EA%B2%B0%EC%82%B0%20%C2%B7%20%ED%97%A4%EB%8D%94%20(%EB%A7%81%ED%81%AC)@2x.png",
+      "https://www.uplusumobile.com/upload/direct/img/evnt/6%20v2%20%C2%B7%20%EC%97%B0%EB%A7%90%EA%B2%B0%EC%82%B0%20%C2%B7%205G%2015GB+%20(%EB%A7%81%ED%81%AC)@2x.png",
+      "https://www.uplusumobile.com/upload/direct/img/evnt/7%20v2%20%C2%B7%20%EC%97%B0%EB%A7%90%EA%B2%B0%EC%82%B0%20%C2%B7%20LTE%207GB+%20(%EB%A7%81%ED%81%AC)@2x.png",
+      "https://www.uplusumobile.com/upload/direct/img/evnt/8%20v2%20%C2%B7%20%EB%AC%B4%EC%A0%9C%ED%95%9C%20%C2%B7%20%ED%97%A4%EB%8D%94%20(%EB%A7%81%ED%81%AC)@2x.png"
      ]
     },
     "version": "official-read-1",
@@ -1341,24 +1270,14 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-16T10:03:34.782Z",
+     "at": "2026-12-18T16:23:36.371Z",
      "input": {
       "lines": 92,
       "images": 12,
       "mode": "sliced",
-      "kb": 468
+      "kb": 466
      },
      "plans": [
-      {
-       "name": "5G 스페셜",
-       "fee": 47300,
-       "feeNote": "월 요금 47,300원, 체감 월 27,300원 24개월간"
-      },
-      {
-       "name": "5G 125GB+",
-       "fee": 42100,
-       "feeNote": "월 요금 42,100원, 체감 월 22,100원 24개월간"
-      },
       {
        "name": "5G 95GB+",
        "fee": 40900,
@@ -1375,12 +1294,29 @@
        "feeNote": "월 요금 32,990원, 체감 월 2,990원 첫 3개월 · 이후 월 12,990원"
       },
       {
-       "name": "데이터플러스 15GB+",
-       "fee": 21900,
-       "feeNote": "월 요금 21,900원, 체감 월 1,900원 7개월간"
+       "name": "5G 15GB+",
+       "fee": 16900,
+       "feeNote": "월 요금 16,900원, 체감 월 0원 12개월간"
+      },
+      {
+       "name": "LTE 7GB+",
+       "fee": 15900,
+       "feeNote": "월 요금 15,900원, 체감 월 0원 12개월간"
       }
      ],
      "benefits": [
+      {
+       "name": "U포인트 기존 혜택",
+       "medium": "포인트",
+       "perMonth": 10000,
+       "months": 1,
+       "total": 10000,
+       "plans": "all",
+       "friend": true,
+       "condition": "friend",
+       "when": null,
+       "note": "가족 1명 추천 시 U포인트 1만P 적립"
+      },
       {
        "name": "네이버페이 1만원권",
        "medium": "네이버페이",
@@ -1391,19 +1327,7 @@
        "friend": true,
        "condition": "friend",
        "when": "2027.01.20 일괄 발송",
-       "note": "가족 1명 첫 추천 1회에 한해 지급"
-      },
-      {
-       "name": "U포인트 1만P",
-       "medium": "포인트",
-       "perMonth": 10000,
-       "months": 1,
-       "total": 10000,
-       "plans": "all",
-       "friend": true,
-       "condition": "friend",
-       "when": null,
-       "note": "기존 친구추천 혜택"
+       "note": "첫 추천 1회에 한해 지급, 피추천인이 월 9,900원 이상 요금제 가입 필요"
       },
       {
        "name": "아웃백 가족 식사권 10만원권",
@@ -1415,70 +1339,31 @@
        "friend": true,
        "condition": "friend",
        "when": "2027.01.20 일괄 발송",
-       "note": "이벤트 기간 내 가족 2명 추천 달성 시 1회 지급"
+       "note": "이벤트 기간 내 가족 2명 추천 달성 시 1회 지급, 제세공과금 당사 대납"
       },
       {
-       "name": "추천인 입력 데이터 추가 제공 20GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": [
-        "5G 스페셜",
-        "5G 125GB+",
-        "LTE 스페셜 플러스",
-        "LTE 스페셜"
-       ],
-       "friend": true,
-       "condition": "friend",
-       "when": "피추천인 가입월부터 24개월간 제공",
-       "note": "가입 시 추천인 등록 시 매월 20GB 24개월간 추가 제공"
-      },
-      {
-       "name": "추천인 입력 데이터 추가 제공 10GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": [
-        "5G 95GB+",
-        "데이터플러스 15GB+"
-       ],
-       "friend": true,
-       "condition": "friend",
-       "when": "피추천인 가입월부터 24개월간 제공",
-       "note": "가입 시 추천인 등록 시 매월 10GB 24개월간 추가 제공"
-      },
-      {
-       "name": "네이버페이 매월 2만원 (혜택형 요금제)",
+       "name": "네이버페이 매월 2만원 × 24개월",
        "medium": "네이버페이",
        "perMonth": 20000,
        "months": 24,
        "total": 480000,
-       "plans": [
-        "5G 스페셜",
-        "5G 125GB+",
-        "5G 95GB+",
-        "LTE 스페셜 플러스"
-       ],
+       "plans": "all",
        "friend": false,
        "condition": "none",
-       "when": "매달",
-       "note": "이벤트코드 '혜택형' 입력 시 네이버페이 매월 2만원 24개월 증정"
+       "when": null,
+       "note": "이벤트코드 '혜택형' 입력"
       },
       {
-       "name": "네이버페이 매월 2만원 (무제한 요금제)",
+       "name": "네이버페이 매월 2만원 × 12개월",
        "medium": "네이버페이",
        "perMonth": 20000,
-       "months": 7,
-       "total": 140000,
-       "plans": [
-        "데이터플러스 15GB+"
-       ],
+       "months": 12,
+       "total": 240000,
+       "plans": "all",
        "friend": false,
        "condition": "none",
-       "when": "매달",
-       "note": "이벤트코드 '무제한' 입력 시 네이버페이 매월 2만원 7개월 증정"
+       "when": null,
+       "note": "이벤트코드 '연말결산' 또는 '무제한' 입력"
       },
       {
        "name": "첫 3개월 N페이 3만원",
@@ -1492,12 +1377,54 @@
        "friend": false,
        "condition": "none",
        "when": null,
-       "note": "첫 3개월간 매월 N페이 3만원 증정 (체감 월 2,990원)"
+       "note": null
+      },
+      {
+       "name": "20GB 데이터 추가 증정",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "LTE 스페셜 플러스",
+        "LTE 스페셜"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": "피추천인 가입월에 제공되며 제공 시점 기준 24개월간 매월 1일 제공",
+       "note": "추천인 등록 후 20GB 대상 요금제 가입 시"
+      },
+      {
+       "name": "10GB 데이터 추가 증정",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "5G 95GB+"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": "피추천인 가입월에 제공되며 제공 시점 기준 24개월간 매월 1일 제공",
+       "note": "추천인 등록 후 10GB 대상 요금제 가입 시"
+      },
+      {
+       "name": "5GB 데이터 추가 증정",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "LTE 7GB+"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": "피추천인 가입월에 제공되며 제공 시점 기준 24개월간 매월 1일 제공",
+       "note": "추천인 등록 후 5GB 대상 요금제 가입 시"
       }
      ],
      "notes": [
-      "공식 본문 [혜택 지급] 안내에서 사은품 명칭이 공란으로 표기되어 있어 이미지상의 네이버페이 1만원권 및 아웃백 10만원권과 매칭함",
-      "추가 데이터 증정 대상 요금제가 본문에 다수 기재되어 있으나, 월 요금이 표시된 대표 요금제 위주로 plans를 구성함"
+      "공식 안내문의 [혜택 지급] 항목 일부 문구가 생략되어 있으나 이미지 내용(첫 추천 1회 네이버페이 1만원권, 2명 추천 달성 시 아웃백 10만원권)을 통해 확인됨"
      ],
      "warnings": []
     }
@@ -1750,7 +1677,7 @@
      "state": "free",
      "version": "read-3",
      "model": "free-rules-1",
-     "at": "2026-12-16T19:59:32.857Z",
+     "at": "2026-12-19T04:13:04.262Z",
      "input": {
       "lines": 109,
       "images": 0,
@@ -1760,232 +1687,232 @@
       {
        "name": "[셀프] LTE 유심 (2GB/2000분)",
        "fee": 5500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (4GB/2000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (6GB/2000분)",
        "fee": 8800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (2GB/200분)",
        "fee": 7590,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (10GB/200분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (1GB/500분)",
        "fee": 5500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (3GB/1000분)",
        "fee": 6900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (3GB/200분)",
        "fee": 6900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (5GB/1000분)",
        "fee": 8900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (6GB/200분)",
        "fee": 7900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (7GB/1000분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (1GB/1000분)",
        "fee": 5500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (3GB/1000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (5GB/1000분)",
        "fee": 7900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (2GB/2000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (3GB/200분)",
        "fee": 6900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (4GB/2000분)",
        "fee": 7700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (5GB/100분)",
        "fee": 7900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (6GB/2000분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (8GB/100분)",
        "fee": 8900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (2GB/2000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (4GB/2000분)",
        "fee": 7700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (6GB/2000분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "7 PICK (100GB+)",
        "fee": 43100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '7 PICK (100GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '7 PICK (100GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
       },
       {
        "name": "7 PICK (11GB+)",
        "fee": 35200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '7 PICK (11GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '7 PICK (11GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
       },
       {
        "name": "7 PICK (15GB+/300분)",
        "fee": 29700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "7 PICK (15GB+/100분)",
        "fee": 26400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "7 PICK (10GB+)",
        "fee": 21100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '7 PICK (10GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '7 PICK (10GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
       },
       {
        "name": "7 PICK (7GB+)",
        "fee": 19100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '7 PICK (7GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '7 PICK (7GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
       },
       {
        "name": "[셀프] LTE 유심 (10GB/2000분)",
        "fee": 11900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB/2000분)",
        "fee": 13900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (8GB/2000분)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (10GB/2000분)",
        "fee": 14190,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (4GB/200분)",
        "fee": 11220,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (6GB/200분)",
        "fee": 11770,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (10GB+/2000분)",
        "fee": 13900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (15GB+/2000분)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (20GB+/2000분)",
        "fee": 19900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (6GB+/2000분)",
        "fee": 11900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (8GB+/2000분)",
        "fee": 12900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (15GB/1000분)",
        "fee": 14900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (20GB/1000분)",
        "fee": 17900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (30GB/통화맘껏)",
        "fee": 22000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (9GB/1000분)",
        "fee": 11900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심 (10GB+/1000분)",
        "fee": 12900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심 (15GB+/1000분)",
        "fee": 15900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심 (2GB+/1000분)",
@@ -1995,7 +1922,7 @@
       {
        "name": "LTE 안심 (5GB+/1000분)",
        "fee": 10120,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (20GB/1000분)",
@@ -2010,322 +1937,322 @@
       {
        "name": "LTE 유심 (10GB/100분)",
        "fee": 10200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB/2000분)",
        "fee": 13000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB+/1000분)",
        "fee": 18900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/100분)",
        "fee": 11400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/2000분)",
        "fee": 15000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/200분)",
        "fee": 11700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/300분)",
        "fee": 12100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/1000분)",
        "fee": 21400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (20GB+/1000분)",
        "fee": 24750,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (25GB/100분)",
        "fee": 16300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (25GB/200분)",
        "fee": 17400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (25GB/300분)",
        "fee": 18500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (30GB+/통화맘껏)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (6GB+/1000분)",
        "fee": 15400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (8GB/2000분)",
        "fee": 12100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (8GB+/1000분)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (10GB/2000분)",
        "fee": 13000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (100GB+)",
        "fee": 47850,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (11GB+)",
        "fee": 41200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (15GB+)",
        "fee": 30800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (100GB+)",
        "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (11GB+)",
        "fee": 33000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB+/100분)",
        "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB+/300분)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (11GB+/통화맘껏)",
        "fee": 37400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (15GB+/100분)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (110GB+/통화맘껏)",
        "fee": 41500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (15GB+/통화맘껏)",
        "fee": 32450,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (200GB+/통화맘껏)",
        "fee": 47700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (24GB+/통화맘껏)",
        "fee": 34900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (37GB+/통화맘껏)",
        "fee": 36700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (54GB+/통화맘껏)",
        "fee": 37900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (74GB+/통화맘껏)",
        "fee": 39100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (99GB+/통화맘껏)",
        "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "FLO 유심 (11GB+/통화맘껏)",
        "fee": 39300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (100GB+/통화맘껏)",
        "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/100분)",
        "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/300분)",
        "fee": 28600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "롯데시네마 (11GB+/통화맘껏)",
        "fee": 37600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 15GB+",
        "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개유심 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (100GB+/통화맘껏)",
        "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (10GB+)",
        "fee": 24700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (7GB+)",
        "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (10GB+)",
        "fee": 18900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (7GB+)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (10GB+/통화맘껏)",
        "fee": 22000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (7GB+/통화맘껏)",
        "fee": 19800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB+/통화맘껏)",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "롯데시네마 (7GB+/통화맘껏)",
        "fee": 21600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (10GB+/통화맘껏)",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (10GB+/통화맘껏),",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '폰케어팩 (10GB+/통화맘껏)'"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '폰케어팩 (10GB+/통화맘껏)'"
       },
       {
        "name": "폰케어팩 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (1GB+)",
        "fee": 18400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (1GB+)",
        "fee": 9920,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (3GB+/200분)",
        "fee": 15180,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       }
      ],
      "benefits": [
@@ -2720,7 +2647,7 @@
      "state": "free",
      "version": "read-3",
      "model": "free-rules-1",
-     "at": "2026-12-16T19:59:32.859Z",
+     "at": "2026-12-19T04:13:04.264Z",
      "input": {
       "lines": 49,
       "images": 0,
@@ -2730,237 +2657,237 @@
       {
        "name": "[Online] CMLink (100GB+)",
        "fee": 47850,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (11GB+)",
        "fee": 41200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (15GB+)",
        "fee": 30800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (100GB+)",
        "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (11GB+)",
        "fee": 33000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB+/100분)",
        "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB+/300분)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (11GB+/통화맘껏)",
        "fee": 37400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (15GB+/100분)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (110GB+/통화맘껏)",
        "fee": 41500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (15GB+/통화맘껏)",
        "fee": 32450,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (200GB+/통화맘껏)",
        "fee": 47700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (24GB+/통화맘껏)",
        "fee": 34900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (37GB+/통화맘껏)",
        "fee": 36700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (54GB+/통화맘껏)",
        "fee": 37900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (74GB+/통화맘껏)",
        "fee": 39100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (99GB+/통화맘껏)",
        "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "FLO 유심 (11GB+/통화맘껏)",
        "fee": 39300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (100GB+/통화맘껏)",
        "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/100분)",
        "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/300분)",
        "fee": 28600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "롯데시네마 (11GB+/통화맘껏)",
        "fee": 37600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 15GB+",
        "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개유심 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (100GB+/통화맘껏)",
        "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (10GB+)",
        "fee": 24700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (7GB+)",
        "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (10GB+)",
        "fee": 18900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (7GB+)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (10GB+/통화맘껏)",
        "fee": 22000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (7GB+/통화맘껏)",
        "fee": 19800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB+/통화맘껏)",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "롯데시네마 (7GB+/통화맘껏)",
        "fee": 21600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (10GB+/통화맘껏)",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (10GB+/통화맘껏),",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '폰케어팩 (10GB+/통화맘껏)'"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '폰케어팩 (10GB+/통화맘껏)'"
       },
       {
        "name": "폰케어팩 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (1GB+)",
        "fee": 18400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (1GB+)",
        "fee": 9920,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (3GB+/200분)",
        "fee": 15180,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       }
      ],
      "benefits": [
@@ -3243,7 +3170,7 @@
      "state": "free",
      "version": "read-3",
      "model": "free-rules-1",
-     "at": "2026-12-16T09:54:48.195Z",
+     "at": "2026-12-19T04:13:04.273Z",
      "input": {
       "lines": 60,
       "images": 0,
@@ -3253,32 +3180,32 @@
       {
        "name": "7 PICK (100GB+)",
        "fee": 43100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '7 PICK (100GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '7 PICK (100GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
       },
       {
        "name": "7 PICK (11GB+)",
        "fee": 35200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '7 PICK (11GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '7 PICK (11GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
       },
       {
        "name": "7 PICK (15GB+/300분)",
        "fee": 29700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "7 PICK (15GB+/100분)",
        "fee": 26400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "7 PICK (10GB+)",
        "fee": 21100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '7 PICK (10GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '7 PICK (10GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
       },
       {
        "name": "7 PICK (7GB+)",
        "fee": 19100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '7 PICK (7GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '7 PICK (7GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
       }
      ],
      "benefits": [
@@ -3511,7 +3438,7 @@
      "state": "free",
      "version": "read-3",
      "model": "free-rules-1",
-     "at": "2026-12-16T09:54:48.202Z",
+     "at": "2026-12-19T04:13:04.281Z",
      "input": {
       "lines": 66,
       "images": 0,
@@ -3521,237 +3448,237 @@
       {
        "name": "[Online] CMLink (100GB+)",
        "fee": 47850,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (11GB+)",
        "fee": 41200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (15GB+)",
        "fee": 30800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (100GB+)",
        "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (11GB+)",
        "fee": 33000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB+/100분)",
        "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB+/300분)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (11GB+/통화맘껏)",
        "fee": 37400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (15GB+/100분)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (110GB+/통화맘껏)",
        "fee": 41500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (15GB+/통화맘껏)",
        "fee": 32450,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (200GB+/통화맘껏)",
        "fee": 47700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (24GB+/통화맘껏)",
        "fee": 34900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (37GB+/통화맘껏)",
        "fee": 36700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (54GB+/통화맘껏)",
        "fee": 37900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (74GB+/통화맘껏)",
        "fee": 39100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (99GB+/통화맘껏)",
        "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "FLO 유심 (11GB+/통화맘껏)",
        "fee": 39300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (100GB+/통화맘껏)",
        "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/100분)",
        "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/300분)",
        "fee": 28600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "롯데시네마 (11GB+/통화맘껏)",
        "fee": 37600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 15GB+",
        "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개유심 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (100GB+/통화맘껏)",
        "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (10GB+)",
        "fee": 24700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (7GB+)",
        "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (10GB+)",
        "fee": 18900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (7GB+)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (10GB+/통화맘껏)",
        "fee": 22000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (7GB+/통화맘껏)",
        "fee": 19800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB+/통화맘껏)",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "롯데시네마 (7GB+/통화맘껏)",
        "fee": 21600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (10GB+/통화맘껏)",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (10GB+/통화맘껏),",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '폰케어팩 (10GB+/통화맘껏)'"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '폰케어팩 (10GB+/통화맘껏)'"
       },
       {
        "name": "폰케어팩 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (1GB+)",
        "fee": 18400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (1GB+)",
        "fee": 9920,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (3GB+/200분)",
        "fee": 15180,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       }
      ],
      "benefits": [
@@ -4044,7 +3971,7 @@
      "state": "free",
      "version": "read-3",
      "model": "free-rules-1",
-     "at": "2026-12-16T19:59:32.849Z",
+     "at": "2026-12-19T04:13:04.248Z",
      "input": {
       "lines": 60,
       "images": 0,
@@ -4054,202 +3981,202 @@
       {
        "name": "[셀프] LTE 유심 (2GB/2000분)",
        "fee": 5500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (4GB/2000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (6GB/2000분)",
        "fee": 8800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (2GB/200분)",
        "fee": 7590,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (10GB/200분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (1GB/500분)",
        "fee": 5500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (3GB/1000분)",
        "fee": 6900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (3GB/200분)",
        "fee": 6900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (5GB/1000분)",
        "fee": 8900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (6GB/200분)",
        "fee": 7900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (7GB/1000분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (1GB/1000분)",
        "fee": 5500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (3GB/1000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (5GB/1000분)",
        "fee": 7900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (2GB/2000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (3GB/200분)",
        "fee": 6900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (4GB/2000분)",
        "fee": 7700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (5GB/100분)",
        "fee": 7900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (6GB/2000분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (8GB/100분)",
        "fee": 8900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (2GB/2000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (4GB/2000분)",
        "fee": 7700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (6GB/2000분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (10GB/2000분)",
        "fee": 11900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB/2000분)",
        "fee": 13900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (8GB/2000분)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (10GB/2000분)",
        "fee": 14190,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (4GB/200분)",
        "fee": 11220,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (6GB/200분)",
        "fee": 11770,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (10GB+/2000분)",
        "fee": 13900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (15GB+/2000분)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (20GB+/2000분)",
        "fee": 19900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (6GB+/2000분)",
        "fee": 11900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (8GB+/2000분)",
        "fee": 12900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (15GB/1000분)",
        "fee": 14900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (20GB/1000분)",
        "fee": 17900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (30GB/통화맘껏)",
        "fee": 22000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (9GB/1000분)",
        "fee": 11900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심 (10GB+/1000분)",
        "fee": 12900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심 (15GB+/1000분)",
        "fee": 15900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심 (2GB+/1000분)",
@@ -4259,7 +4186,7 @@
       {
        "name": "LTE 안심 (5GB+/1000분)",
        "fee": 10120,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (20GB/1000분)",
@@ -4274,87 +4201,87 @@
       {
        "name": "LTE 유심 (10GB/100분)",
        "fee": 10200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB/2000분)",
        "fee": 13000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB+/1000분)",
        "fee": 18900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/100분)",
        "fee": 11400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/2000분)",
        "fee": 15000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/200분)",
        "fee": 11700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/300분)",
        "fee": 12100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/1000분)",
        "fee": 21400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (20GB+/1000분)",
        "fee": 24750,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (25GB/100분)",
        "fee": 16300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (25GB/200분)",
        "fee": 17400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (25GB/300분)",
        "fee": 18500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (30GB+/통화맘껏)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (6GB+/1000분)",
        "fee": 15400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (8GB/2000분)",
        "fee": 12100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (8GB+/1000분)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (10GB/2000분)",
        "fee": 13000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       }
      ],
      "benefits": [
@@ -4666,7 +4593,7 @@
      "state": "free",
      "version": "read-3",
      "model": "free-rules-1",
-     "at": "2026-12-16T19:59:32.861Z",
+     "at": "2026-12-19T04:13:04.268Z",
      "input": {
       "lines": 73,
       "images": 0,
@@ -4676,202 +4603,202 @@
       {
        "name": "[셀프] LTE 유심 (2GB/2000분)",
        "fee": 5500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (4GB/2000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (6GB/2000분)",
        "fee": 8800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (2GB/200분)",
        "fee": 7590,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (10GB/200분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (1GB/500분)",
        "fee": 5500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (3GB/1000분)",
        "fee": 6900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (3GB/200분)",
        "fee": 6900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (5GB/1000분)",
        "fee": 8900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (6GB/200분)",
        "fee": 7900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (7GB/1000분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (1GB/1000분)",
        "fee": 5500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (3GB/1000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (5GB/1000분)",
        "fee": 7900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (2GB/2000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (3GB/200분)",
        "fee": 6900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (4GB/2000분)",
        "fee": 7700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (5GB/100분)",
        "fee": 7900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (6GB/2000분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (8GB/100분)",
        "fee": 8900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (2GB/2000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (4GB/2000분)",
        "fee": 7700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (6GB/2000분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (10GB/2000분)",
        "fee": 11900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB/2000분)",
        "fee": 13900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (8GB/2000분)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (10GB/2000분)",
        "fee": 14190,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (4GB/200분)",
        "fee": 11220,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (6GB/200분)",
        "fee": 11770,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (10GB+/2000분)",
        "fee": 13900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (15GB+/2000분)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (20GB+/2000분)",
        "fee": 19900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (6GB+/2000분)",
        "fee": 11900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (8GB+/2000분)",
        "fee": 12900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (15GB/1000분)",
        "fee": 14900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (20GB/1000분)",
        "fee": 17900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (30GB/통화맘껏)",
        "fee": 22000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (9GB/1000분)",
        "fee": 11900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심 (10GB+/1000분)",
        "fee": 12900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심 (15GB+/1000분)",
        "fee": 15900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심 (2GB+/1000분)",
@@ -4881,7 +4808,7 @@
       {
        "name": "LTE 안심 (5GB+/1000분)",
        "fee": 10120,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (20GB/1000분)",
@@ -4896,87 +4823,87 @@
       {
        "name": "LTE 유심 (10GB/100분)",
        "fee": 10200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB/2000분)",
        "fee": 13000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB+/1000분)",
        "fee": 18900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/100분)",
        "fee": 11400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/2000분)",
        "fee": 15000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/200분)",
        "fee": 11700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/300분)",
        "fee": 12100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/1000분)",
        "fee": 21400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (20GB+/1000분)",
        "fee": 24750,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (25GB/100분)",
        "fee": 16300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (25GB/200분)",
        "fee": 17400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (25GB/300분)",
        "fee": 18500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (30GB+/통화맘껏)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (6GB+/1000분)",
        "fee": 15400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (8GB/2000분)",
        "fee": 12100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (8GB+/1000분)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (10GB/2000분)",
        "fee": 13000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       }
      ],
      "benefits": [
@@ -5817,13 +5744,13 @@
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b0a5ffa8438f0fa0506a9994350063db",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b0a5ffa8438f0fa0506a9994350063db",
     "triedAt": "2026-12-18T16:17:17.448Z",
-    "readAt": "2026-12-14T23:35:25.646Z",
-    "editions": 2,
+    "readAt": "2026-12-18T16:17:17.448Z",
+    "editions": 3,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
     "title": "후기 작성하고 최대 Npay 5만원 선물 받자!",
-    "periodRaw": "2026-12-01 ~ 2026-12-31",
-    "start": "2026-12-01",
+    "periodRaw": "2026-12-16 ~ 2026-12-31",
+    "start": "2026-12-16",
     "end": "2026-12-31",
     "periodMatch": "same",
     "conditions": [
@@ -5880,6 +5807,10 @@
        {
         "raw": "아직 개통 전이라면 신청서 작성 시 '[선택] 고객 혜택 제공을 위한 정보 수집 및 이용 동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의 후 개통해 주세요.",
         "heading": "이벤트 공통 유의 사항"
+       },
+       {
+        "raw": "가입신청서 작성 시 약관동의 페이지의 '[선택] 고객 혜택 제공을 위한 정보수집 및 이용동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해야만 사은품 혜택이 제공됩니다.",
+        "heading": "[12월] 구매후기 이벤트 유의사항"
        }
       ]
      },
@@ -5916,7 +5847,12 @@
       ]
      }
     ],
-    "payouts": [],
+    "payouts": [
+     {
+      "raw": "당첨자 발표 및 사은품 발송일: 2027년 1월 셋째주 중 발송",
+      "heading": "[12월] 구매후기 이벤트 유의사항"
+     }
+    ],
     "targets": [],
     "expiries": [
      {
@@ -5925,12 +5861,19 @@
       "heading": "이벤트 공통 유의 사항"
      }
     ],
-    "sectionBrands": [],
+    "sectionBrands": [
+     {
+      "heading": "[12월] 구매후기 이벤트 유의사항",
+      "brands": [
+       "GS25"
+      ]
+     }
+    ],
     "images": {
      "found": 2,
      "saved": 2,
      "urls": [
-      "https://www.sk7mobile.com/telink/upload/event/1000151/261130_review_01.jpg",
+      "https://www.sk7mobile.com/telink/upload/event/1000151/261215_review_01.jpg",
       "https://www.sk7mobile.com/telink/upload/event/1000151/260407_review_02.jpg"
      ]
     },
@@ -5939,17 +5882,17 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-13T11:42:10.810Z",
+     "at": "2026-12-18T16:29:46.235Z",
      "input": {
-      "lines": 50,
-      "images": 6,
+      "lines": 65,
+      "images": 5,
       "mode": "sliced",
-      "kb": 737
+      "kb": 676
      },
      "plans": [],
      "benefits": [
       {
-       "name": "네이버 페이 5만원",
+       "name": "네이버 페이 5만원 증정",
        "medium": "네이버페이",
        "perMonth": 50000,
        "months": 1,
@@ -5957,11 +5900,11 @@
        "plans": "all",
        "friend": false,
        "condition": "other",
-       "when": null,
+       "when": "2027년 1월 셋째주 중 발송",
        "note": "우수후기 1등 (1명)"
       },
       {
-       "name": "네이버 페이 1만원",
+       "name": "네이버 페이 1만원 증정",
        "medium": "네이버페이",
        "perMonth": 10000,
        "months": 1,
@@ -5969,11 +5912,11 @@
        "plans": "all",
        "friend": false,
        "condition": "other",
-       "when": null,
+       "when": "2027년 1월 셋째주 중 발송",
        "note": "우수후기 2등 (3명)"
       },
       {
-       "name": "GS25 2,000원",
+       "name": "GS25 2,000원 증정",
        "medium": "상품권",
        "perMonth": 2000,
        "months": 1,
@@ -5981,12 +5924,12 @@
        "plans": "all",
        "friend": false,
        "condition": "other",
-       "when": null,
+       "when": "2027년 1월 셋째주 중 발송",
        "note": "후기 300byte 이상 작성 시 100% 증정"
       }
      ],
      "notes": [
-      "상세 대상 요금제 및 기본 월 요금 정보가 이미지와 본문에 표기되어 있지 않음"
+      "상세 요금제 명칭 및 월 요금 정보가 본문에 명시되어 있지 않음"
      ],
      "warnings": []
     }
@@ -6200,7 +6143,7 @@
      "state": "free",
      "version": "read-3",
      "model": "free-rules-1",
-     "at": "2026-12-16T19:59:32.848Z",
+     "at": "2026-12-19T04:13:04.246Z",
      "input": {
       "lines": 75,
       "images": 0,
@@ -6210,232 +6153,232 @@
       {
        "name": "[셀프] LTE 유심 (2GB/2000분)",
        "fee": 5500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (4GB/2000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (6GB/2000분)",
        "fee": 8800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (2GB/200분)",
        "fee": 7590,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (10GB/200분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (1GB/500분)",
        "fee": 5500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (3GB/1000분)",
        "fee": 6900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (3GB/200분)",
        "fee": 6900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (5GB/1000분)",
        "fee": 8900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (6GB/200분)",
        "fee": 7900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (7GB/1000분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (1GB/1000분)",
        "fee": 5500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (3GB/1000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (5GB/1000분)",
        "fee": 7900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (2GB/2000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (3GB/200분)",
        "fee": 6900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (4GB/2000분)",
        "fee": 7700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (5GB/100분)",
        "fee": 7900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (6GB/2000분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (8GB/100분)",
        "fee": 8900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (2GB/2000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (4GB/2000분)",
        "fee": 7700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (6GB/2000분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "7 PICK (100GB+)",
        "fee": 43100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '7 PICK (100GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '7 PICK (100GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
       },
       {
        "name": "7 PICK (11GB+)",
        "fee": 35200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '7 PICK (11GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '7 PICK (11GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
       },
       {
        "name": "7 PICK (15GB+/300분)",
        "fee": 29700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "7 PICK (15GB+/100분)",
        "fee": 26400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "7 PICK (10GB+)",
        "fee": 21100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '7 PICK (10GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '7 PICK (10GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
       },
       {
        "name": "7 PICK (7GB+)",
        "fee": 19100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '7 PICK (7GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '7 PICK (7GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
       },
       {
        "name": "[셀프] LTE 유심 (10GB/2000분)",
        "fee": 11900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB/2000분)",
        "fee": 13900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (8GB/2000분)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (10GB/2000분)",
        "fee": 14190,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (4GB/200분)",
        "fee": 11220,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (6GB/200분)",
        "fee": 11770,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (10GB+/2000분)",
        "fee": 13900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (15GB+/2000분)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (20GB+/2000분)",
        "fee": 19900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (6GB+/2000분)",
        "fee": 11900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (8GB+/2000분)",
        "fee": 12900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (15GB/1000분)",
        "fee": 14900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (20GB/1000분)",
        "fee": 17900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (30GB/통화맘껏)",
        "fee": 22000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (9GB/1000분)",
        "fee": 11900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심 (10GB+/1000분)",
        "fee": 12900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심 (15GB+/1000분)",
        "fee": 15900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심 (2GB+/1000분)",
@@ -6445,7 +6388,7 @@
       {
        "name": "LTE 안심 (5GB+/1000분)",
        "fee": 10120,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (20GB/1000분)",
@@ -6460,322 +6403,322 @@
       {
        "name": "LTE 유심 (10GB/100분)",
        "fee": 10200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB/2000분)",
        "fee": 13000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB+/1000분)",
        "fee": 18900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/100분)",
        "fee": 11400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/2000분)",
        "fee": 15000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/200분)",
        "fee": 11700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/300분)",
        "fee": 12100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/1000분)",
        "fee": 21400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (20GB+/1000분)",
        "fee": 24750,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (25GB/100분)",
        "fee": 16300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (25GB/200분)",
        "fee": 17400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (25GB/300분)",
        "fee": 18500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (30GB+/통화맘껏)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (6GB+/1000분)",
        "fee": 15400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (8GB/2000분)",
        "fee": 12100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (8GB+/1000분)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (10GB/2000분)",
        "fee": 13000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (100GB+)",
        "fee": 47850,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (11GB+)",
        "fee": 41200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (15GB+)",
        "fee": 30800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (100GB+)",
        "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (11GB+)",
        "fee": 33000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB+/100분)",
        "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB+/300분)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (11GB+/통화맘껏)",
        "fee": 37400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (15GB+/100분)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (110GB+/통화맘껏)",
        "fee": 41500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (15GB+/통화맘껏)",
        "fee": 32450,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (200GB+/통화맘껏)",
        "fee": 47700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (24GB+/통화맘껏)",
        "fee": 34900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (37GB+/통화맘껏)",
        "fee": 36700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (54GB+/통화맘껏)",
        "fee": 37900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (74GB+/통화맘껏)",
        "fee": 39100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (99GB+/통화맘껏)",
        "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "FLO 유심 (11GB+/통화맘껏)",
        "fee": 39300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (100GB+/통화맘껏)",
        "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/100분)",
        "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/300분)",
        "fee": 28600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "롯데시네마 (11GB+/통화맘껏)",
        "fee": 37600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 15GB+",
        "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개유심 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (100GB+/통화맘껏)",
        "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (10GB+)",
        "fee": 24700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (7GB+)",
        "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (10GB+)",
        "fee": 18900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (7GB+)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (10GB+/통화맘껏)",
        "fee": 22000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (7GB+/통화맘껏)",
        "fee": 19800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB+/통화맘껏)",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "롯데시네마 (7GB+/통화맘껏)",
        "fee": 21600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (10GB+/통화맘껏)",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (10GB+/통화맘껏),",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '폰케어팩 (10GB+/통화맘껏)'"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '폰케어팩 (10GB+/통화맘껏)'"
       },
       {
        "name": "폰케어팩 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (1GB+)",
        "fee": 18400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (1GB+)",
        "fee": 9920,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (3GB+/200분)",
        "fee": 15180,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       }
      ],
      "benefits": [
@@ -7400,7 +7343,7 @@
      "state": "free",
      "version": "read-3",
      "model": "free-rules-1",
-     "at": "2026-12-16T09:54:48.200Z",
+     "at": "2026-12-19T04:13:04.279Z",
      "input": {
       "lines": 113,
       "images": 0,
@@ -7410,237 +7353,237 @@
       {
        "name": "[Online] CMLink (100GB+)",
        "fee": 47850,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (11GB+)",
        "fee": 41200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (15GB+)",
        "fee": 30800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (100GB+)",
        "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (11GB+)",
        "fee": 33000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB+/100분)",
        "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB+/300분)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (11GB+/통화맘껏)",
        "fee": 37400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (15GB+/100분)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (110GB+/통화맘껏)",
        "fee": 41500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (15GB+/통화맘껏)",
        "fee": 32450,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (200GB+/통화맘껏)",
        "fee": 47700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (24GB+/통화맘껏)",
        "fee": 34900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (37GB+/통화맘껏)",
        "fee": 36700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (54GB+/통화맘껏)",
        "fee": 37900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (74GB+/통화맘껏)",
        "fee": 39100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (99GB+/통화맘껏)",
        "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "FLO 유심 (11GB+/통화맘껏)",
        "fee": 39300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (100GB+/통화맘껏)",
        "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/100분)",
        "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/300분)",
        "fee": 28600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "롯데시네마 (11GB+/통화맘껏)",
        "fee": 37600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 15GB+",
        "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개유심 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (100GB+/통화맘껏)",
        "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (10GB+)",
        "fee": 24700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (7GB+)",
        "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (10GB+)",
        "fee": 18900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (7GB+)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (10GB+/통화맘껏)",
        "fee": 22000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (7GB+/통화맘껏)",
        "fee": 19800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB+/통화맘껏)",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "롯데시네마 (7GB+/통화맘껏)",
        "fee": 21600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (10GB+/통화맘껏)",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (10GB+/통화맘껏),",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '폰케어팩 (10GB+/통화맘껏)'"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '폰케어팩 (10GB+/통화맘껏)'"
       },
       {
        "name": "폰케어팩 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (1GB+)",
        "fee": 18400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (1GB+)",
        "fee": 9920,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (3GB+/200분)",
        "fee": 15180,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       }
      ],
      "benefits": [
@@ -7987,7 +7930,7 @@
      "state": "free",
      "version": "read-3",
      "model": "free-rules-1",
-     "at": "2026-12-16T19:59:32.851Z",
+     "at": "2026-12-19T04:13:04.251Z",
      "input": {
       "lines": 115,
       "images": 0,
@@ -7997,202 +7940,202 @@
       {
        "name": "[셀프] LTE 유심 (2GB/2000분)",
        "fee": 5500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (4GB/2000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (6GB/2000분)",
        "fee": 8800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (2GB/200분)",
        "fee": 7590,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (10GB/200분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (1GB/500분)",
        "fee": 5500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (3GB/1000분)",
        "fee": 6900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (3GB/200분)",
        "fee": 6900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (5GB/1000분)",
        "fee": 8900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (6GB/200분)",
        "fee": 7900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (7GB/1000분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (1GB/1000분)",
        "fee": 5500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (3GB/1000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (5GB/1000분)",
        "fee": 7900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (2GB/2000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (3GB/200분)",
        "fee": 6900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (4GB/2000분)",
        "fee": 7700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (5GB/100분)",
        "fee": 7900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (6GB/2000분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (8GB/100분)",
        "fee": 8900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (2GB/2000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (4GB/2000분)",
        "fee": 7700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (6GB/2000분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (10GB/2000분)",
        "fee": 11900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB/2000분)",
        "fee": 13900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (8GB/2000분)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (10GB/2000분)",
        "fee": 14190,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (4GB/200분)",
        "fee": 11220,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (6GB/200분)",
        "fee": 11770,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (10GB+/2000분)",
        "fee": 13900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (15GB+/2000분)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (20GB+/2000분)",
        "fee": 19900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (6GB+/2000분)",
        "fee": 11900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (8GB+/2000분)",
        "fee": 12900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (15GB/1000분)",
        "fee": 14900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (20GB/1000분)",
        "fee": 17900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (30GB/통화맘껏)",
        "fee": 22000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (9GB/1000분)",
        "fee": 11900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심 (10GB+/1000분)",
        "fee": 12900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심 (15GB+/1000분)",
        "fee": 15900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심 (2GB+/1000분)",
@@ -8202,7 +8145,7 @@
       {
        "name": "LTE 안심 (5GB+/1000분)",
        "fee": 10120,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (20GB/1000분)",
@@ -8217,322 +8160,322 @@
       {
        "name": "LTE 유심 (10GB/100분)",
        "fee": 10200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB/2000분)",
        "fee": 13000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB+/1000분)",
        "fee": 18900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/100분)",
        "fee": 11400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/2000분)",
        "fee": 15000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/200분)",
        "fee": 11700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/300분)",
        "fee": 12100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/1000분)",
        "fee": 21400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (20GB+/1000분)",
        "fee": 24750,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (25GB/100분)",
        "fee": 16300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (25GB/200분)",
        "fee": 17400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (25GB/300분)",
        "fee": 18500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (30GB+/통화맘껏)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (6GB+/1000분)",
        "fee": 15400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (8GB/2000분)",
        "fee": 12100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (8GB+/1000분)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (10GB/2000분)",
        "fee": 13000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (100GB+)",
        "fee": 47850,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (11GB+)",
        "fee": 41200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (15GB+)",
        "fee": 30800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (100GB+)",
        "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (11GB+)",
        "fee": 33000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB+/100분)",
        "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB+/300분)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (11GB+/통화맘껏)",
        "fee": 37400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (15GB+/100분)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (110GB+/통화맘껏)",
        "fee": 41500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (15GB+/통화맘껏)",
        "fee": 32450,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (200GB+/통화맘껏)",
        "fee": 47700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (24GB+/통화맘껏)",
        "fee": 34900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (37GB+/통화맘껏)",
        "fee": 36700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (54GB+/통화맘껏)",
        "fee": 37900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (74GB+/통화맘껏)",
        "fee": 39100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (99GB+/통화맘껏)",
        "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "FLO 유심 (11GB+/통화맘껏)",
        "fee": 39300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (100GB+/통화맘껏)",
        "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/100분)",
        "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/300분)",
        "fee": 28600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "롯데시네마 (11GB+/통화맘껏)",
        "fee": 37600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 15GB+",
        "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개유심 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (100GB+/통화맘껏)",
        "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (10GB+)",
        "fee": 24700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (7GB+)",
        "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (10GB+)",
        "fee": 18900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (7GB+)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (10GB+/통화맘껏)",
        "fee": 22000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (7GB+/통화맘껏)",
        "fee": 19800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB+/통화맘껏)",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "롯데시네마 (7GB+/통화맘껏)",
        "fee": 21600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (10GB+/통화맘껏)",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (10GB+/통화맘껏),",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '폰케어팩 (10GB+/통화맘껏)'"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '폰케어팩 (10GB+/통화맘껏)'"
       },
       {
        "name": "폰케어팩 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (1GB+)",
        "fee": 18400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (1GB+)",
        "fee": 9920,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (3GB+/200분)",
        "fee": 15180,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       }
      ],
      "benefits": [
@@ -8920,7 +8863,7 @@
      "state": "free",
      "version": "read-3",
      "model": "free-rules-1",
-     "at": "2026-12-16T19:59:32.846Z",
+     "at": "2026-12-19T04:13:04.242Z",
      "input": {
       "lines": 79,
       "images": 0,
@@ -8930,232 +8873,232 @@
       {
        "name": "[셀프] LTE 유심 (2GB/2000분)",
        "fee": 5500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (4GB/2000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (6GB/2000분)",
        "fee": 8800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (2GB/200분)",
        "fee": 7590,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (10GB/200분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (1GB/500분)",
        "fee": 5500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (3GB/1000분)",
        "fee": 6900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (3GB/200분)",
        "fee": 6900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (5GB/1000분)",
        "fee": 8900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (6GB/200분)",
        "fee": 7900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (7GB/1000분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (1GB/1000분)",
        "fee": 5500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (3GB/1000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (5GB/1000분)",
        "fee": 7900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (2GB/2000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (3GB/200분)",
        "fee": 6900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (4GB/2000분)",
        "fee": 7700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (5GB/100분)",
        "fee": 7900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (6GB/2000분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (8GB/100분)",
        "fee": 8900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (2GB/2000분)",
        "fee": 6600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (4GB/2000분)",
        "fee": 7700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (6GB/2000분)",
        "fee": 9900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "7 PICK (100GB+)",
        "fee": 43100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '7 PICK (100GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '7 PICK (100GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
       },
       {
        "name": "7 PICK (11GB+)",
        "fee": 35200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '7 PICK (11GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '7 PICK (11GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
       },
       {
        "name": "7 PICK (15GB+/300분)",
        "fee": 29700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "7 PICK (15GB+/100분)",
        "fee": 26400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "7 PICK (10GB+)",
        "fee": 21100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '7 PICK (10GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '7 PICK (10GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
       },
       {
        "name": "7 PICK (7GB+)",
        "fee": 19100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '7 PICK (7GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '7 PICK (7GB+/통화맘껏)' — 행사 글이 이름을 줄여 씀"
       },
       {
        "name": "[셀프] LTE 유심 (10GB/2000분)",
        "fee": 11900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB/2000분)",
        "fee": 13900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (8GB/2000분)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (10GB/2000분)",
        "fee": 14190,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (4GB/200분)",
        "fee": 11220,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (6GB/200분)",
        "fee": 11770,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (10GB+/2000분)",
        "fee": 13900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (15GB+/2000분)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (20GB+/2000분)",
        "fee": 19900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (6GB+/2000분)",
        "fee": 11900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 안심 (8GB+/2000분)",
        "fee": 12900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (15GB/1000분)",
        "fee": 14900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (20GB/1000분)",
        "fee": 17900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (30GB/통화맘껏)",
        "fee": 22000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (9GB/1000분)",
        "fee": 11900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심 (10GB+/1000분)",
        "fee": 12900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심 (15GB+/1000분)",
        "fee": 15900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심 (2GB+/1000분)",
@@ -9165,7 +9108,7 @@
       {
        "name": "LTE 안심 (5GB+/1000분)",
        "fee": 10120,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 안심차단 (20GB/1000분)",
@@ -9180,322 +9123,322 @@
       {
        "name": "LTE 유심 (10GB/100분)",
        "fee": 10200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB/2000분)",
        "fee": 13000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB+/1000분)",
        "fee": 18900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/100분)",
        "fee": 11400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/2000분)",
        "fee": 15000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/200분)",
        "fee": 11700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB/300분)",
        "fee": 12100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/1000분)",
        "fee": 21400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (20GB+/1000분)",
        "fee": 24750,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (25GB/100분)",
        "fee": 16300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (25GB/200분)",
        "fee": 17400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (25GB/300분)",
        "fee": 18500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (30GB+/통화맘껏)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (6GB+/1000분)",
        "fee": 15400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (8GB/2000분)",
        "fee": 12100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (8GB+/1000분)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (10GB/2000분)",
        "fee": 13000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (100GB+)",
        "fee": 47850,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (11GB+)",
        "fee": 41200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (15GB+)",
        "fee": 30800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (100GB+)",
        "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (11GB+)",
        "fee": 33000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB+/100분)",
        "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB+/300분)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (11GB+/통화맘껏)",
        "fee": 37400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (15GB+/100분)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (110GB+/통화맘껏)",
        "fee": 41500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (15GB+/통화맘껏)",
        "fee": 32450,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (200GB+/통화맘껏)",
        "fee": 47700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (24GB+/통화맘껏)",
        "fee": 34900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (37GB+/통화맘껏)",
        "fee": 36700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (54GB+/통화맘껏)",
        "fee": 37900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (74GB+/통화맘껏)",
        "fee": 39100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (99GB+/통화맘껏)",
        "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "FLO 유심 (11GB+/통화맘껏)",
        "fee": 39300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (100GB+/통화맘껏)",
        "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/100분)",
        "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/300분)",
        "fee": 28600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "롯데시네마 (11GB+/통화맘껏)",
        "fee": 37600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 15GB+",
        "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개유심 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (100GB+/통화맘껏)",
        "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (10GB+)",
        "fee": 24700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (7GB+)",
        "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (10GB+)",
        "fee": 18900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (7GB+)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (10GB+/통화맘껏)",
        "fee": 22000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (7GB+/통화맘껏)",
        "fee": 19800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB+/통화맘껏)",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "롯데시네마 (7GB+/통화맘껏)",
        "fee": 21600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (10GB+/통화맘껏)",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (10GB+/통화맘껏),",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '폰케어팩 (10GB+/통화맘껏)'"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '폰케어팩 (10GB+/통화맘껏)'"
       },
       {
        "name": "폰케어팩 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (1GB+)",
        "fee": 18400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (1GB+)",
        "fee": 9920,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (3GB+/200분)",
        "fee": 15180,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       }
      ],
      "benefits": [
@@ -9893,7 +9836,7 @@
      "state": "free",
      "version": "read-3",
      "model": "free-rules-1",
-     "at": "2026-12-16T19:59:32.852Z",
+     "at": "2026-12-19T04:13:04.254Z",
      "input": {
       "lines": 81,
       "images": 0,
@@ -9903,237 +9846,237 @@
       {
        "name": "[Online] CMLink (100GB+)",
        "fee": 47850,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (11GB+)",
        "fee": 41200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (15GB+)",
        "fee": 30800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (100GB+)",
        "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (11GB+)",
        "fee": 33000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB+/100분)",
        "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB+/300분)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (11GB+/통화맘껏)",
        "fee": 37400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (15GB+/100분)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (110GB+/통화맘껏)",
        "fee": 41500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (15GB+/통화맘껏)",
        "fee": 32450,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (200GB+/통화맘껏)",
        "fee": 47700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (24GB+/통화맘껏)",
        "fee": 34900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (37GB+/통화맘껏)",
        "fee": 36700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (54GB+/통화맘껏)",
        "fee": 37900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (74GB+/통화맘껏)",
        "fee": 39100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (99GB+/통화맘껏)",
        "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "FLO 유심 (11GB+/통화맘껏)",
        "fee": 39300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (100GB+/통화맘껏)",
        "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/100분)",
        "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/300분)",
        "fee": 28600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "롯데시네마 (11GB+/통화맘껏)",
        "fee": 37600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 15GB+",
        "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개유심 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (100GB+/통화맘껏)",
        "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (10GB+)",
        "fee": 24700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (7GB+)",
        "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (10GB+)",
        "fee": 18900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (7GB+)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (10GB+/통화맘껏)",
        "fee": 22000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (7GB+/통화맘껏)",
        "fee": 19800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB+/통화맘껏)",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "롯데시네마 (7GB+/통화맘껏)",
        "fee": 21600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (10GB+/통화맘껏)",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (10GB+/통화맘껏),",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '폰케어팩 (10GB+/통화맘껏)'"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '폰케어팩 (10GB+/통화맘껏)'"
       },
       {
        "name": "폰케어팩 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (1GB+)",
        "fee": 18400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (1GB+)",
        "fee": 9920,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (3GB+/200분)",
        "fee": 15180,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       }
      ],
      "benefits": [
@@ -10441,7 +10384,7 @@
      "state": "free",
      "version": "read-3",
      "model": "free-rules-1",
-     "at": "2026-12-16T19:59:32.856Z",
+     "at": "2026-12-19T04:13:04.259Z",
      "input": {
       "lines": 106,
       "images": 0,
@@ -10451,237 +10394,237 @@
       {
        "name": "[Online] CMLink (100GB+)",
        "fee": 47850,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (11GB+)",
        "fee": 41200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (15GB+)",
        "fee": 30800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (100GB+)",
        "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (11GB+)",
        "fee": 33000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB+/100분)",
        "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB+/300분)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (11GB+/통화맘껏)",
        "fee": 37400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (15GB+/100분)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (110GB+/통화맘껏)",
        "fee": 41500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (15GB+/통화맘껏)",
        "fee": 32450,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (200GB+/통화맘껏)",
        "fee": 47700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (24GB+/통화맘껏)",
        "fee": 34900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (37GB+/통화맘껏)",
        "fee": 36700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (54GB+/통화맘껏)",
        "fee": 37900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (74GB+/통화맘껏)",
        "fee": 39100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (99GB+/통화맘껏)",
        "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "FLO 유심 (11GB+/통화맘껏)",
        "fee": 39300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (100GB+/통화맘껏)",
        "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/100분)",
        "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/300분)",
        "fee": 28600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "롯데시네마 (11GB+/통화맘껏)",
        "fee": 37600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 15GB+",
        "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개유심 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (100GB+/통화맘껏)",
        "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (10GB+)",
        "fee": 24700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (7GB+)",
        "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (10GB+)",
        "fee": 18900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (7GB+)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (10GB+/통화맘껏)",
        "fee": 22000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (7GB+/통화맘껏)",
        "fee": 19800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB+/통화맘껏)",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "롯데시네마 (7GB+/통화맘껏)",
        "fee": 21600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (10GB+/통화맘껏)",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (10GB+/통화맘껏),",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '폰케어팩 (10GB+/통화맘껏)'"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '폰케어팩 (10GB+/통화맘껏)'"
       },
       {
        "name": "폰케어팩 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (1GB+)",
        "fee": 18400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (1GB+)",
        "fee": 9920,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (3GB+/200분)",
        "fee": 15180,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-16)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       }
      ],
      "benefits": [
@@ -10972,7 +10915,7 @@
      "state": "free",
      "version": "read-3",
      "model": "free-rules-1",
-     "at": "2026-12-16T09:54:48.198Z",
+     "at": "2026-12-19T04:13:04.276Z",
      "input": {
       "lines": 77,
       "images": 0,
@@ -10982,237 +10925,237 @@
       {
        "name": "[Online] CMLink (100GB+)",
        "fee": 47850,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (11GB+)",
        "fee": 41200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (15GB+)",
        "fee": 30800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (100GB+)",
        "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (11GB+)",
        "fee": 33000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB+/100분)",
        "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (15GB+/300분)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (11GB+/통화맘껏)",
        "fee": 37400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (15GB+/100분)",
        "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (110GB+/통화맘껏)",
        "fee": 41500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (15GB+/통화맘껏)",
        "fee": 32450,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (200GB+/통화맘껏)",
        "fee": 47700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (24GB+/통화맘껏)",
        "fee": 34900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (37GB+/통화맘껏)",
        "fee": 36700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (54GB+/통화맘껏)",
        "fee": 37900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (74GB+/통화맘껏)",
        "fee": 39100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "5G 유심 (99GB+/통화맘껏)",
        "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "FLO 유심 (11GB+/통화맘껏)",
        "fee": 39300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (100GB+/통화맘껏)",
        "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/100분)",
        "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (15GB+/300분)",
        "fee": 28600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "롯데시네마 (11GB+/통화맘껏)",
        "fee": 37600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 15GB+",
        "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개유심 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (100GB+/통화맘껏)",
        "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (11GB+/통화맘껏)",
        "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (10GB+)",
        "fee": 24700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (7GB+)",
        "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (10GB+)",
        "fee": 18900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (7GB+)",
        "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (10GB+/통화맘껏)",
        "fee": 22000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (7GB+/통화맘껏)",
        "fee": 19800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (10GB+/통화맘껏)",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "롯데시네마 (7GB+/통화맘껏)",
        "fee": 21600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (10GB+/통화맘껏)",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "폰케어팩 (10GB+/통화맘껏),",
        "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-17) '폰케어팩 (10GB+/통화맘껏)'"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18) '폰케어팩 (10GB+/통화맘껏)'"
       },
       {
        "name": "폰케어팩 (7GB+/통화맘껏)",
        "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[Online] CMLink (1GB+)",
        "fee": 18400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "[셀프] LTE 유심 (1GB+)",
        "fee": 9920,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "10% 포인트 (3GB+/200분)",
        "fee": 15180,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "LTE 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (1GB+/통화맘껏)",
        "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       },
       {
        "name": "번개 유심 (3GB+/200분)",
        "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-14)"
+       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
       }
      ],
      "benefits": [
@@ -11763,13 +11706,13 @@
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
     "triedAt": "2026-12-18T16:17:50.378Z",
-    "readAt": "2026-12-13T23:16:25.503Z",
+    "readAt": "2026-12-18T16:17:50.378Z",
     "editions": 3,
     "currentStart": "2026-12-14",
     "currentEnd": "2026-12-22",
     "title": "[역대급] 24개월간 N페이 받는 요금제 출시!",
-    "periodRaw": "2026-12-09 ~ 2026-12-22",
-    "start": "2026-12-09",
+    "periodRaw": "2026-12-14 ~ 2026-12-22",
+    "start": "2026-12-14",
     "end": "2026-12-22",
     "periodMatch": "same",
     "conditions": [
@@ -11782,10 +11725,6 @@
       "raw": "※ 혜택 안내를 위한 마케팅 수신 동의 (선택항목)에 미동의 시 사은품 및 경품 혜택을 받을 수 없습니다. (25년 8월 13일 이후 개통 고객부터 적용됩니다. 홈페이지 가입 하시는 경우 가입신청서와 동일하게 마케팅 수신 동의를 하셔야 적용됩니다. )",
       "heading": "이벤트 공통 유의사항",
       "related": [
-       {
-        "raw": "매달 돌려받는 N페이. 요금은 그대로 내고, 24개월간 돌려받아요. 이벤트 코드 입력시 24개월간 분할 지급 | M+1개월부터 매월 20일경. 이벤트 코드 : 혜택형. * 이벤트 코드 입력 + 마케팅 수신 동의 필수",
-        "heading": "본문(이미지 설명)"
-       },
        {
         "raw": "혜택 받는 법. 코드만 붙여 넣으면 매달 N페이 받아요. 이벤트 코드 : 혜택형. STEP 1 대상 요금제 고르기 - 혜택형 요금제 선택. STEP 2 신청서 코드 붙여넣기 - 이벤트 코드 입력란에 붙여넣기. STEP 3 마케팅 수신 동의하기 - N페이 지급일 7일전까지 동의 필수. STEP 4 N페이 지급 - 가입 익월부터 매월 20일경, 24개월간",
         "heading": "본문(이미지 설명)"
@@ -11825,7 +11764,7 @@
     ],
     "payouts": [
      {
-      "raw": "5G 125GB+ 실 체감가 월 2만원대, N pay 48만원. 125GB 무제한 요금제를 월 2만원대에! 24개월간 매달 2만원씩 돌려드려요. * 혜택형 요금제 대상, 24개월간 매월 N페이 지급. * 무제한 : 데이터 소진 후 속도제어로 무제한 사용",
+      "raw": "매달 돌려받는 N페이. 요금은 그대로 내고, 24개월간 돌려받아요. 이벤트 코드 입력시 24개월간 분할 지급 | 개통 다음 달부터 매월 20일경. 이벤트 코드 : 혜택형. LTE 스페셜 [혜택형] 첫 3개월 3만원 · 이후 2만원. 5G 요금제 · LTE 스페셜 플러스 [혜택형] 매달 2만원",
       "heading": "본문(이미지 설명)"
      },
      {
@@ -11883,13 +11822,18 @@
      "state": "free",
      "version": "read-3",
      "model": "free-rules-1",
-     "at": "2026-12-12T23:13:57.087Z",
+     "at": "2026-12-19T04:13:04.294Z",
      "input": {
       "lines": 54,
       "images": 0,
       "mode": "free"
      },
      "plans": [
+      {
+       "name": "LTE 스페셜 [혜택형]",
+       "fee": 32990,
+       "feeNote": null
+      },
       {
        "name": "5G 스페셜 [혜택형]",
        "fee": 47300,
@@ -11906,17 +11850,41 @@
        "feeNote": null
       },
       {
-       "name": "LTE 스페셜 [혜택형]",
-       "fee": 32990,
-       "feeNote": null
-      },
-      {
        "name": "LTE 스페셜 플러스 [혜택형]",
        "fee": 38200,
        "feeNote": null
       }
      ],
      "benefits": [
+      {
+       "name": "N페이 3만원 X 3개월",
+       "medium": "네이버페이",
+       "perMonth": 30000,
+       "months": 3,
+       "total": 90000,
+       "plans": [
+        "LTE 스페셜 [혜택형]"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "N페이 2만원 X 21개월",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 21,
+       "total": 420000,
+       "plans": [
+        "LTE 스페셜 [혜택형]"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null,
+       "after": "N페이 3만원 X 3개월"
+      },
       {
        "name": "N페이 2만원 X 24개월",
        "medium": "네이버페이",
@@ -11953,20 +11921,6 @@
        "total": 480000,
        "plans": [
         "5G (95GB+/통화기본) [혜택형]"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "N페이 2만원 X 24개월",
-       "medium": "네이버페이",
-       "perMonth": 20000,
-       "months": 24,
-       "total": 480000,
-       "plans": [
-        "LTE 스페셜 [혜택형]"
        ],
        "friend": false,
        "condition": "none",
@@ -12052,7 +12006,7 @@
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
     "triedAt": "2026-12-18T16:18:45.570Z",
     "readAt": "2026-12-18T16:18:45.570Z",
-    "editions": 2,
+    "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
     "title": "[LG 알뜰폰 헬로모바일] 외국인 전용 요금제 출시 외국인도 스스로 가입 가능!",
@@ -12408,7 +12362,7 @@
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
     "triedAt": "2026-12-18T16:18:07.728Z",
     "readAt": "2026-12-18T16:18:07.728Z",
-    "editions": 2,
+    "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
     "title": "[알뜰폰, 알뜰요금제] 올리브영 부터 네이버페이까지 2년간 매월 쿠폰을 드려요!",
@@ -12915,7 +12869,7 @@
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
     "triedAt": "2026-12-18T16:18:41.216Z",
     "readAt": "2026-12-18T16:18:41.216Z",
-    "editions": 2,
+    "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
     "title": "[제휴요금제]교보문고 sam으로 매월 샘나는 독서 혜택 1만원!",
@@ -13390,7 +13344,7 @@
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
     "triedAt": "2026-12-18T16:18:37.484Z",
     "readAt": "2026-12-18T16:18:37.484Z",
-    "editions": 2,
+    "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
     "title": "[12월 프로모션, 기간한정] 프로모션 코드 입력만 해도 누구나 12만원 증정!",
@@ -14225,7 +14179,7 @@
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
     "triedAt": "2026-12-18T16:17:55.146Z",
     "readAt": "2026-12-18T16:17:55.146Z",
-    "editions": 2,
+    "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
     "title": "[알뜰폰] 5G 요금제 요즘 대세인거 아시죠? 빠른만큼 혜택도 빠르게 받아가세요!",
@@ -14526,7 +14480,7 @@
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
     "triedAt": "2026-12-18T16:17:59.252Z",
     "readAt": "2026-12-18T16:17:59.252Z",
-    "editions": 2,
+    "editions": 6,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
     "title": "[체감가 0원] 최대 3만원 100% 페이백으로 2026년 한 달 통신비 0원!",
@@ -16895,7 +16849,7 @@
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=c7b48737f0b188987778bb555dfa5ca3",
     "triedAt": "2026-12-18T16:17:24.182Z",
     "readAt": "2026-12-18T16:17:24.182Z",
-    "editions": 1,
+    "editions": 2,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
     "title": "집에서 유심 받고 간편하게 개통까지! 유심 배송 안내",

@@ -30,7 +30,7 @@
    "officialActive": true,
    "officialMatch": "same",
    "officialCurrent": "2026-12-18~2026-12-31",
-   "rev": "244102cf4d19",
+   "rev": "2184617f0c5e",
    "path": "events/ktmmobile/1764/2026-12-18.json"
   },
   {
@@ -61,7 +61,7 @@
    "officialActive": true,
    "officialMatch": "same",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "7b141b832f6e",
+   "rev": "0dc70fe82912",
    "path": "events/hellomobile/586/2026-12-11.json"
   },
   {
@@ -92,7 +92,7 @@
    "officialActive": true,
    "officialMatch": "same",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "6b19c81135a3",
+   "rev": "2ff79ff94d8c",
    "path": "events/hellomobile/8231/2026-12-11.json"
   },
   {
@@ -154,7 +154,7 @@
    "officialActive": true,
    "officialMatch": "same",
    "officialCurrent": "2026-12-18~2026-12-31",
-   "rev": "65cabf846504",
+   "rev": "3730b13d8128",
    "path": "events/ktmmobile/1764/2026-12-09.json"
   },
   {
@@ -214,7 +214,7 @@
    "officialActive": true,
    "officialMatch": "same",
    "officialCurrent": "2026-12-18~2026-12-31",
-   "rev": "e855817b57ac",
+   "rev": "7838dc922ca0",
    "path": "events/ktmmobile/1764/2026-12-04.json"
   },
   {
@@ -245,7 +245,7 @@
    "officialActive": false,
    "officialMatch": "same",
    "officialCurrent": "2026-12-03~2026-12-04",
-   "rev": "1969b4661643",
+   "rev": "d0443e97a05b",
    "path": "events/hellomobile/9151/2026-12-03.json"
   },
   {
@@ -276,7 +276,7 @@
    "officialActive": true,
    "officialMatch": "same",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "752d8dfdccab",
+   "rev": "f017ea445141",
    "path": "events/hellomobile/586/2026-12-02.json"
   },
   {
@@ -307,7 +307,7 @@
    "officialActive": true,
    "officialMatch": "same",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "a9e92742c377",
+   "rev": "a8cce0eaf634",
    "path": "events/hellomobile/8231/2026-12-02.json"
   },
   {
@@ -338,7 +338,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-18~2026-12-31",
-   "rev": "e3e333ce7b67",
+   "rev": "e7b7032a4a0e",
    "path": "events/ktmmobile/1764/2026-11-27.json"
   },
   {
@@ -400,7 +400,7 @@
    "officialActive": true,
    "officialMatch": "same",
    "officialCurrent": "2026-12-18~2026-12-31",
-   "rev": "c971edb0582b",
+   "rev": "37deade56001",
    "path": "events/ktmmobile/1764/2026-11-17.json"
   },
   {
@@ -431,7 +431,7 @@
    "officialActive": false,
    "officialMatch": "different",
    "officialCurrent": "2026-11-17~2026-11-30",
-   "rev": "db0fd073897d",
+   "rev": "9d870daf65da",
    "path": "events/ktmmobile/1818/2026-11-11.json"
   },
   {
@@ -491,7 +491,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "d2c3ba2def88",
+   "rev": "106ea1b0adf3",
    "path": "events/hellomobile/586/2026-11-09.json"
   },
   {
@@ -522,7 +522,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "f9686b38d173",
+   "rev": "cbe4fe41004e",
    "path": "events/hellomobile/8231/2026-11-09.json"
   },
   {
@@ -553,7 +553,7 @@
    "officialActive": false,
    "officialMatch": "same",
    "officialCurrent": "2025-11-06~2026-11-10",
-   "rev": "7b9adcf0be1b",
+   "rev": "61ff63874fa1",
    "path": "events/sk7mobile/a88d103f286762d920008cd3d6fa5a9c/2026-11-06.json"
   },
   {
@@ -584,7 +584,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "4f0c7224ebab",
+   "rev": "ec6e4572b380",
    "path": "events/hellomobile/586/2026-11-02.json"
   },
   {
@@ -615,7 +615,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "c9a2581fa279",
+   "rev": "d83b577311cf",
    "path": "events/hellomobile/8231/2026-11-02.json"
   },
   {
@@ -643,10 +643,10 @@
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:46.003Z",
    "official": "ok",
-   "officialActive": false,
+   "officialActive": true,
    "officialMatch": "different",
-   "officialCurrent": "2026-12-01~2026-12-15",
-   "rev": "948e2a56ac60",
+   "officialCurrent": "2026-12-16~2026-12-31",
+   "rev": "a0f5f221d2be",
    "path": "events/ktmmobile/1828/2026-11-01.json"
   },
   {
@@ -799,7 +799,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "61b1d12a8321",
+   "rev": "55182f34237e",
    "path": "events/hellomobile/4071/2026-10-16.json"
   },
   {
@@ -830,7 +830,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "46fa8af3a115",
+   "rev": "86d9c6788319",
    "path": "events/hellomobile/586/2026-10-16.json"
   },
   {
@@ -861,7 +861,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "00a21c4408f8",
+   "rev": "5d4bd5f3accd",
    "path": "events/hellomobile/6691/2026-10-16.json"
   },
   {
@@ -892,7 +892,7 @@
    "officialActive": false,
    "officialMatch": "different",
    "officialCurrent": "2026-11-17~2026-11-30",
-   "rev": "55284644f65f",
+   "rev": "ae254cd60ce9",
    "path": "events/ktmmobile/1818/2026-10-16.json"
   },
   {
@@ -1076,7 +1076,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "ff38a0dcd6c2",
+   "rev": "c3e311958623",
    "path": "events/hellomobile/4071/2026-10-01.json"
   },
   {
@@ -1107,7 +1107,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "15c51f38510b",
+   "rev": "669093083dd9",
    "path": "events/hellomobile/586/2026-10-01.json"
   },
   {
@@ -1138,7 +1138,7 @@
    "officialActive": false,
    "officialMatch": "different",
    "officialCurrent": "2026-11-17~2026-11-30",
-   "rev": "d8010f9ae44c",
+   "rev": "2420366c545f",
    "path": "events/ktmmobile/1818/2026-10-01.json"
   },
   {
