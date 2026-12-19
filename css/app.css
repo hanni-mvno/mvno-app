@@ -350,3 +350,5 @@ details.more>summary{font-size:.85rem;color:var(--accent);cursor:pointer;margin-
 .unkbox h4{margin:0 0 .2rem;font-size:.92rem}
 .unkrow{padding:.4rem 0;border-top:1px dashed #ead6a8}
 .unkrow .t{font-size:.86rem;margin-bottom:.3rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge.extra{background:#e8f4ea;color:#2e6b3a}
+.extraline{margin:.35rem 0;padding:.4rem .6rem;border-radius:.5rem;background:#eef7ef;color:#2e6b3a;font-size:.86rem}

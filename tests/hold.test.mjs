@@ -49,7 +49,7 @@ test('모르는 값: 요금 모름·금액 모름·지급 시작 모름·도중 
   assert.equal(holdPlan({ fee: null, joinDate: '2026-12-03', benefits: [np(1, 1, 'M+1')] }).reason, '월 요금을 모름');
   const h = holdPlan({ fee: 10000, joinDate: '2026-12-03', benefits: [np(30000, 3, null), { name: '?', medium: '상품권', perMonth: null, months: 2, total: null, friend: false }] });
   assert.ok(h.warnings.some((w) => /지급 시작 달을 모름/.test(w)));
-  assert.ok(h.warnings.some((w) => /금액 모름/.test(w)));
+  assert.ok(h.extras.length >= 1, '금액 모르는 포함 혜택은 기타 혜택(12-19)');
   assert.equal(h.rows[1].gift, 30000);
   const a = holdAll({ plans: [{ name: 'x', fee: 10000, feeNote: '7개월 후 25,300원' }], benefits: [np(30000, 3, 'M+1')] }, { joinDate: '2026-12-03' });
   assert.ok(a.plans[0].warnings.some((w) => /도중에 바뀔/.test(w)));
@@ -90,4 +90,16 @@ test('검토 필요(12-19): 총액만 있고 1회 금액·횟수를 모르는 �
   assert.equal(p.review.length, 2);
   assert.ok(Math.max(...p.rows.map((x) => x.gift)) <= 20000, '한 달에 22만원 몰아 세지 않음');
   assert.equal(p.recommend.meets, false);
+});
+
+test('기타 혜택(12-19): 금액 없는 포함 혜택(야쿠르트 교환권)은 월 이득에 넣지 않고 extras로 따로', async () => {
+  const { holdAll } = await import('../lib/interpret/hold.mjs');
+  const r = { plans: [{ name: 'A', fee: 10000 }], benefits: [
+    { name: '네이버페이', medium: '네이버페이', perMonth: 30000, months: 6, total: 180000, plans: 'all', condition: 'none', when: '익월' },
+    { name: '야쿠르트 X.0 2개 무료교환쿠폰', medium: '쿠폰', perMonth: null, months: 1, total: null, plans: 'all', condition: 'none' },
+  ] };
+  const p = holdAll(r, { joinDate: '2026-12-01', threshold: 15000 }).plans[0];
+  assert.deepEqual(p.extras.map((x) => x.name), ['야쿠르트 X.0 2개 무료교환쿠폰']);
+  assert.ok(!p.warnings.some((w) => w.includes('야쿠르트')), '경고가 아니라 기타 혜택');
+  assert.equal(p.rows[1].gift, 30000);
 });

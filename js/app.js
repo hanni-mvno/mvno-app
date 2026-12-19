@@ -147,6 +147,13 @@ function classCell(c) {
   if (c.rule !== 'mine') return tag;
   return el('div', { class: 'clspick' }, tag, el('button', { type: 'button', class: 'btn sm ghost', text: '되돌리기', onclick: () => { const o = { ...ovr() }; delete o[c.kind]; S.prefs.benefitClass = o; savePrefs(); renderNew(); renderList(); } }));
 }
+/** 기타 혜택 배지: 금액으로 환산되지 않는 포함 혜택(월 이득과 따로, 12-19) */
+function extrasBadge(extras) {
+  if (!extras?.length) return null;
+  const short = (n) => n.replace(/\s*\(.*?\)\s*/g, ' ').replace(/무료\s*/g, '').trim();
+  const names = [...new Set(extras.map((x) => short(x.name)))];
+  return el('span', { class: 'badge extra', text: `+ ${names[0]}${names.length > 1 ? ` 외 ${names.length - 1}` : ''}`, title: `기타 혜택(금액 환산 안 됨, 월 이득에 넣지 않음): ${names.join(', ')}` });
+}
 /** 공식 새 행사(쌀먹에 없음)의 판독·계산 — 목록 배지·월 평균 정렬·기준 거르기에 같이 씀 */
 function newCalc(e) {
   const rd = readOf(e);
@@ -157,7 +164,9 @@ function newCalc(e) {
   try { calc = rd && st.kind !== 'incomplete' ? holdAll(rd.result, { joinDate: rd.joinDate || todayStr(), threshold: S.prefs.threshold, overrides: ovr() }).best : null; } catch { calc = null; }
   const unknownKinds = rd ? unknownKindsOf(rd.result) : [];
   const review = calc?.review ?? [];
-  return { rd, best, st, calc, unknownKinds, review };
+  // 기타 혜택: 셈한 요금제(없으면 첫 요금제)의 금액 없는 포함 혜택
+  const extras = calc?.extras ?? (tot?.[0]?.extras ?? []).map((name) => ({ name }));
+  return { rd, best, st, calc, unknownKinds, review, extras };
 }
 /** 진행 상태 배지(종료·오늘 마감·D-n). 진행 중이고 3일 넘게 남으면 쌀먹 행사엔 안 붙임(칸 높이) */
 function statusBadge(st, always = false) {
@@ -189,6 +198,7 @@ function newRow(r) {
     review.length ? el('span', { class: 'badge warnb', text: '⚠ 검토 필요', title: review.join(' / ') }) : null,
     unknownKinds.length ? el('span', { class: 'badge warnb', text: `⚠ 분류 필요 ${unknownKinds.length}`, title: `처음 보는 혜택 종류(숫자에서 뺌): ${unknownKinds.join(', ')} — 행사를 열어 포함·조건부·미포함을 골라 주세요` }) : null,
     calc ? el('span', { class: `badge ${calc.recommend.avg >= S.prefs.threshold ? 'okb' : 'gray'}`, text: `월 ${signed(calc.recommend.avg)}원 · ${calc.recommend.months}개월`, title: `판독 값으로 계산(포함 혜택만, 가입월 일할). ${calc.name}, ${calc.recommend.untilYm}까지 유지 → ${calc.recommend.moveYm} 번호이동` }) : null,
+    extrasBadge(r.calc.extras),
     statusBadge(r.st, true),
     e.npayTitle ? el('span', { class: 'badge okb', text: '제목에 네이버페이', title: '제목 글자 기준 — 금액·조건은 공식 페이지에서 확인' }) : null,
     el('span', { text: `${e.startDate ?? '?'} ~ ${e.endDate ?? '?'}` }),
@@ -350,6 +360,7 @@ function holdSection(rd) {
     el('label', { class: 'f' }, '가입(개통) 예정일 ', dateIn),
     el('p', { class: 'hint', text: `해당 월 받는 사은품 − 해당 월 요금이 기준(${won(thr)}원) 이상인 동안 유지하고, 기준 밑으로 떨어지기 전에 번호이동하는 것으로 계산합니다. 가입월 요금은 일할, 사은품은 지급되는 달에 셉니다(지급일에 회선 유지 필요). 사은품은 '포함' 혜택만 셉니다(조건부·미포함·분류 필요는 뺌).` }),
     sum, monthly,
+    ...(() => { const ex = [...new Set(calc.plans.flatMap((p) => (p.extras ?? []).map((x) => `${x.name}${x.months ? ` ×${x.months}회` : ''}`)))]; return ex.length ? [el('p', { class: 'extraline', text: `🎁 기타 혜택(금액 환산 안 됨, 월 이득과 별도): ${ex.join(', ')}` })] : []; })(),
     ...reviews.map((w) => el('p', { class: 'warn', text: `⚠ 검토 필요: ${w} — 공식 페이지에서 지급 방식을 보고 '값 수정'으로 1회 금액·횟수를 넣으면 계산에 들어갑니다.` })),
     ...warns.map((w) => el('p', { class: 'warn', text: `⚠ ${w}` })));
 }
@@ -363,7 +374,7 @@ function renderReadResult(rd) {
   const tot = planTotals(r, ovr());
   const planTab = el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
     el('thead', {}, el('tr', {}, th('요금제'), th('월 요금'), th('포함 사은품 합'), th('네이버페이'), th('최대 지급 횟수'), th('친구초대'), th('조건부·할인쿠폰'))),
-    el('tbody', {}, ...tot.map((t) => el('tr', {}, td(t.name), td(t.fee === null ? '?' : `${won(t.fee)}원`), td(`${won(t.total)}원${t.unknown ? ` (+금액 모름 ${t.unknown})` : ''}`), td(t.naverPay ? `${won(t.naverPay)}원` : '—'), td(t.maxMonths ? `${t.maxMonths}회` : '?'), td(t.friend ? `${won(t.friend)}원` : '—'), td([t.conditional ? `조건부 ${won(t.conditional)}원` : '', t.coupon ? `쿠폰 ${won(t.coupon)}원` : ''].filter(Boolean).join(' · ') || '—'))))));
+    el('tbody', {}, ...tot.map((t) => el('tr', {}, td(t.name), td(t.fee === null ? '?' : `${won(t.fee)}원`), td(`${won(t.total)}원${t.unknown ? ` (+금액 모름 ${t.unknown})` : ''}${t.extras?.length ? ` + 기타 ${t.extras.length}` : ''}`), td(t.naverPay ? `${won(t.naverPay)}원` : '—'), td(t.maxMonths ? `${t.maxMonths}회` : '?'), td(t.friend ? `${won(t.friend)}원` : '—'), td([t.conditional ? `조건부 ${won(t.conditional)}원` : '', t.coupon ? `쿠폰 ${won(t.coupon)}원` : ''].filter(Boolean).join(' · ') || '—'))))));
   const fmtPlans = (p) => (p === 'all' ? '전체' : p.join(', '));
   const benTab = el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
     el('thead', {}, el('tr', {}, th('계산'), th('사은품'), th('종류'), th('1회'), th('횟수'), th('총액'), th('대상'), th('지급 시기'))),
