@@ -1,12 +1,15 @@
 // 새 행사 찾기(F-2): 통신사 공식 '진행 중 행사 목록'에서 행사 번호·제목·기간을 읽는다.
 // 쌀먹에 아직 없는 행사(쌀먹이 늦거나 안 올리는 경우)를 앱 목록에 따로 보여 주기 위한 것.
-// 대상: 헬로모바일(목록 JSON, 요청 1건) · 유모바일(목록 HTML, 요청 1건) · SK세븐(진행 목록 HTML, 요청 1건 — 12-05 추가). KT M 목록은 배너 이미지라 제목을 못 읽어 제외.
+// 대상: 헬로모바일(목록 JSON, 요청 1건) · 유모바일(목록 HTML, 요청 1건) · SK세븐(진행 목록 HTML, 요청 1건 — 12-05 추가)
+//   · KT M(12-20 추가): 목록 HTML은 빈 칸이고 페이지 스크립트가 채움 → 헤드리스로 화면을 그려 읽음(내부 주소 직접 호출 안 함, robots.txt 'Allow: /').
+//     탭 중 프로모션(01)·요금제(02)만 — 제휴(03)·결합(04)과 바깥 사이트로 가는 항목은 뺌.
 // 원칙: 요청 최소(통신사당 1건), 재시도 없음, 실패는 기록만, 개인정보 없음. 공개 저장소에는 목록에 나온 공개 정보(번호·제목·기간·주소)만 둔다.
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { getOnce, FetchError } from './http.mjs';
 import { decodeEntities } from '../lib/official/html.mjs';
 import { pickEdition } from '../lib/official/read.mjs';
+import { pathToFileURL } from 'node:url';
 
 export const DISCOVER_SOURCES = {
   hellomobile: {
@@ -18,6 +21,11 @@ export const DISCOVER_SOURCES = {
     carrier: 'SK 7모바일',
     request: { url: 'https://www.sk7mobile.com/bnef/event/eventIngList.do', method: 'GET', accept: /^text\/html/i },
     page: (id) => `https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=${id}`,
+  },
+  ktmmobile: {
+    carrier: 'KT M모바일',
+    request: { url: 'https://www.ktmmobile.com/event/eventBoardList.do', render: true },
+    page: (id) => `https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=${id}`,
   },
   umobile: {
     carrier: '유모바일',
@@ -85,6 +93,41 @@ export function parseSk7List(html) {
   return out;
 }
 
+/** KT M 행사 목록 화면(헤드리스)의 항목 → 행사. 프로모션(01)·요금제(02)만, 바깥 주소로 가는 항목 제외 */
+export const KTM_CATEGORIES = { '01': '프로모션', '02': '요금제' };
+export function parseKtmList(rows) {
+  if (!Array.isArray(rows)) throw new Error('KT M 목록을 읽지 못함');
+  const ymd = (s) => { const m = String(s ?? '').match(/(\d{4})\.(\d{1,2})\.(\d{1,2})/); return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : null; };
+  const out = [];
+  for (const r of rows) {
+    const extId = String(r?.seq ?? '').trim();
+    if (!/^\d+$/.test(extId) || !KTM_CATEGORIES[r.category]) continue;
+    if (r.linkTarget === 'Y' || String(r.linkUrl ?? '').trim()) continue; // 바깥 사이트·다른 화면으로 가는 안내
+    const [a, b] = String(r.period ?? '').split('~');
+    out.push({ extId, title: String(r.title ?? '').replace(/\s+/g, ' ').trim(), startDate: ymd(a), endDate: ymd(b) });
+  }
+  return out;
+}
+
+/** KT M 행사 목록을 헤드리스 브라우저로 그려 항목을 읽음(사람이 화면을 여는 것과 같음). playwright 모듈 경로는 PLAYWRIGHT_MODULE */
+export async function renderKtmEventList({ modulePath = process.env.PLAYWRIGHT_MODULE } = {}) {
+  if (!modulePath) throw new Error('헤드리스 브라우저(playwright)가 설치되지 않음');
+  const pw = await import(pathToFileURL(modulePath).href);
+  const chromium = pw.chromium ?? pw.default?.chromium;
+  const b = await chromium.launch();
+  try {
+    const p = await (await b.newContext({ viewport: { width: 1280, height: 2000 }, locale: 'ko-KR' })).newPage();
+    await p.goto(DISCOVER_SOURCES.ktmmobile.request.url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await p.waitForSelector('#listArea1 li.event-list__item', { timeout: 60000 });
+    await p.waitForTimeout(2000);
+    return await p.evaluate(() => [...document.querySelectorAll('#listArea1 li.event-list__item')].map((li) => {
+      const a = li.querySelector('a[ntcartseq]');
+      const sub = [...li.querySelectorAll('.event-list__sub__item')].find((x) => /기간/.test(x.textContent));
+      return { seq: a?.getAttribute('ntcartseq'), category: li.getAttribute('eventcategory'), linkTarget: a?.getAttribute('linktarget'), linkUrl: a?.getAttribute('linkurladr'), title: li.querySelector('.event-list__title__sub')?.textContent ?? '', period: (sub?.textContent ?? '').replace('기간', '').trim() };
+    }));
+  } finally { await b.close(); }
+}
+
 const PARSERS = { hellomobile: parseHelloList, sk7mobile: parseSk7List, umobile: parseUplusList };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const readJson = (p, fb) => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : fb);
@@ -102,7 +145,7 @@ export function pickNotInSsalmuk(listed, records, slug) {
 /**
  * @returns {Promise<{checkedAt: string, sources: object[], items: object[]}>} 그대로 data/discovered.json 이 된다
  */
-export async function runDiscover({ archiveDir, records, today, fetchImpl, now = () => new Date(), gapMs = 3000 }) {
+export async function runDiscover({ archiveDir, records, today, fetchImpl, now = () => new Date(), gapMs = 3000, renderImpl = { ktmmobile: renderKtmEventList } }) {
   const statePath = join(archiveDir, 'state', 'discovered.json');
   const state = readJson(statePath, { version: 1, firstSeen: {}, last: {} });
   const sources = [];
@@ -113,8 +156,14 @@ export async function runDiscover({ archiveDir, records, today, fetchImpl, now =
     first = false;
     const rq = src.request;
     try {
-      const got = await getOnce(rq.url, { accept: rq.accept, method: rq.method, form: rq.form ?? null, fetchImpl });
-      const listed = PARSERS[slug](got.body.toString('utf8'));
+      let listed;
+      if (rq.render) {
+        if (!renderImpl?.[slug]) throw new Error('헤드리스 화면 읽기 없음');
+        listed = parseKtmList(await renderImpl[slug]());
+      } else {
+        const got = await getOnce(rq.url, { accept: rq.accept, method: rq.method, form: rq.form ?? null, fetchImpl });
+        listed = PARSERS[slug](got.body.toString('utf8'));
+      }
       const since = daysBefore(today, NEW_WINDOW_DAYS);
       const fresh = pickNotInSsalmuk(listed, records, slug).filter((e) => (!e.endDate || e.endDate >= today) && (!e.startDate || e.startDate >= since));
       state.last[slug] = fresh.map((e) => ({ ...e }));

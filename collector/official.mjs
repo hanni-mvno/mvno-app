@@ -36,7 +36,7 @@ export const officialKey = (slug, extId) => `${slug}/${extId}`;
 export const officialResultPath = (archiveDir, slug, extId) => join(archiveDir, 'official', slug, `${extId}.json`);
 
 /** 공식 수집 대상 고르기(순수 함수 — 테스트 대상) */
-export const OFFICIAL_MAX_PER_RUN = 24; // 진행 중 약 40건 × 하루 1번(20시간마다) ÷ 하루 2회 수집 + 여유
+export const OFFICIAL_MAX_PER_RUN = 40; // 12-20: KT M 행사 목록 추가로 진행 중 약 85건 × 20시간마다 ÷ 하루 2회 수집(그전 24 — 진행 중 52건)
 export function pickOfficialTargets(records, state, { forced = new Set(), max = OFFICIAL_MAX_PER_RUN, nowMs }) {
   const today = kstDate(new Date(nowMs));
   const byId = new Map();
