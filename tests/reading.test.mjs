@@ -39,10 +39,11 @@ test('판독 답 검사: 코드 울타리 제거, 금액 숫자화, 총액 채�
   assert.equal(odd.warnings.length, 2);
 });
 
-test('요금제별 합계: 친구초대·현물 제외, 네이버페이 따로, 금액 모르는 줄 개수', () => {
+test('요금제별 합계: 친구초대·현물 제외, 네이버페이 따로, 처음 보는 종류(기타)는 합계에서 빼고 분류 요청(12-19)', () => {
   const t = planTotals(parseReadResponse(ANSWER));
   assert.equal(t[0].name, '보편 안심 유심 10GB 100분');
-  assert.equal(t[0].total, 210000 + 20000);
+  assert.equal(t[0].total, 210000);
+  assert.deepEqual(t[0].unknownKinds, ['이상한 금액']);
   assert.equal(t[0].naverPay, 210000);
   assert.equal(t[0].friend, 10000);
   assert.equal(t[0].maxMonths, 6);
@@ -87,7 +88,7 @@ test('판독용 공식 글자: 금액·요금제 줄만, 전화번호 가림, 40
   assert.deepEqual(officialLines({ status: 'pending' }), []);
 });
 
-test('read-2: 쿠폰·조건부(휴대폰 구매) 혜택은 현금성 합계에서 빠지고 따로 셈', () => {
+test('read-2 + 하니 님 분류(12-19): 쿠폰·휴대폰 구매 조건은 미포함, 결합은 조건부로 따로 셈', () => {
   const r = parseReadResponse(JSON.stringify({
     plans: [{ name: 'A', fee: 10000 }],
     benefits: [
@@ -95,6 +96,7 @@ test('read-2: 쿠폰·조건부(휴대폰 구매) 혜택은 현금성 합계에�
       { name: '휴대폰 교체 지원금', medium: '네이버페이', perMonth: 100000, months: 1, plans: 'all', condition: 'phone' },
       { name: 'hy 할인쿠폰', medium: '쿠폰', perMonth: null, months: null, total: 20000, plans: 'all', condition: 'none' },
       { name: '친구 초대', medium: '상품권', perMonth: 10000, months: 1, plans: 'all', condition: 'friend' },
+      { name: '인터넷 결합 상품권', medium: '상품권', perMonth: 50000, months: 1, plans: 'all', condition: 'bundle' },
     ],
   }));
   assert.equal(r.version, 'read-3');
@@ -102,7 +104,8 @@ test('read-2: 쿠폰·조건부(휴대폰 구매) 혜택은 현금성 합계에�
   assert.equal(r.benefits[3].friend, true);
   const t = planTotals(r)[0];
   assert.equal(t.total, 210000);
-  assert.equal(t.conditional, 100000);
+  assert.equal(t.conditional, 50000);
+  assert.ok(t.excluded.includes('휴대폰 교체 지원금') && t.excluded.includes('hy 할인쿠폰'));
   assert.equal(t.friend, 10000);
   assert.equal(t.coupon, 20000);
 });

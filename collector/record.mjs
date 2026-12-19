@@ -76,7 +76,7 @@ export function aiPublic(ai) {
   return {
     ...base,
     plans: r.plans.map((p) => ({ name: safe(p.name, 80), fee: p.fee ?? null, feeNote: safeN(p.feeNote, 120) })),
-    benefits: r.benefits.map((b) => ({ name: safe(b.name, 120), medium: mediumOf(b), perMonth: b.perMonth, months: b.months, total: b.total, plans: b.plans === 'all' ? 'all' : b.plans.map((x) => safe(x, 80)), friend: b.friend, condition: b.condition ?? (b.friend ? 'friend' : 'none'), when: safeN(b.when, 120), note: safeN(b.note, 200) })),
+    benefits: r.benefits.map((b) => ({ name: safe(b.name, 120), medium: mediumOf(b), perMonth: b.perMonth, months: b.months, total: b.total, plans: b.plans === 'all' ? 'all' : b.plans.map((x) => safe(x, 80)), friend: b.friend, condition: b.condition ?? (b.friend ? 'friend' : 'none'), when: safeN(b.when, 120), note: safeN(b.note, 200), ...(b.after ? { after: safe(b.after, 120) } : {}) })),
     notes: (r.notes ?? []).map((x) => safe(x, 200)),
     warnings: (r.warnings ?? []).map((x) => safe(x, 200)),
   };

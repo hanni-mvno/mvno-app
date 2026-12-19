@@ -41,9 +41,9 @@ test("'최대 14만원'을 모든 요금제에 붙이고 요금 하나를 틀리
 });
 
 test('정답도 총액을 모르는 줄(매월 쿠폰)은 합계 비교에서 빠지고, 판독이 금액을 모르는 줄이 더 많으면 틀림', () => {
-  const g = { plans: [{ name: 'A', fee: 1000 }], benefits: [{ name: '쿠폰', medium: '네이버페이', perMonth: 5000, months: null, total: null, plans: 'all', friend: false }, { name: 'P', medium: '포인트', perMonth: 1000, months: 2, total: 2000, plans: 'all', friend: false }] };
+  const g = { plans: [{ name: 'A', fee: 1000 }], benefits: [{ name: '쿠폰', medium: '네이버페이', perMonth: 5000, months: null, total: null, plans: 'all', friend: false }, { name: 'M마켓 포인트', medium: '포인트', perMonth: 1000, months: 2, total: 2000, plans: 'all', friend: false }] };
   assert.equal(compareRead(g, g).plans[0].cashTotal.ok, true);
-  const worse = { plans: [{ name: 'A', fee: 1000 }], benefits: [{ name: '쿠폰', medium: '네이버페이', perMonth: 5000, months: null, total: null, plans: 'all', friend: false }, { name: 'P', medium: '포인트', perMonth: null, months: 2, total: null, plans: 'all', friend: false }] };
+  const worse = { plans: [{ name: 'A', fee: 1000 }], benefits: [{ name: '쿠폰', medium: '네이버페이', perMonth: 5000, months: null, total: null, plans: 'all', friend: false }, { name: 'M마켓 포인트', medium: '포인트', perMonth: null, months: 2, total: null, plans: 'all', friend: false }] };
   assert.equal(compareRead(g, worse).plans[0].cashTotal.ok, false);
 });
 

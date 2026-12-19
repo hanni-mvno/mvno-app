@@ -283,8 +283,8 @@ export const isInconsistency = (reason) => /(≠|다름|서로 다른|카드에 
  * - 넘기면(defer) 그대로 Gemini 차례. 사유가 '페이지 안 불일치'면 freeCheck에 남겨 Gemini 판독 경고로 붙임.
  * 키·네트워크 불필요. 정답지 16건: Gemini만 75.8 → 무료 우선 91.7(scripts/hybrid-score.mjs, 12-11).
  */
-/** 무료 규칙 판(바뀌면 넘겼던 회차도 한 번 다시 봄). 2 = 유모바일 글자 카드형(12-18) */
-const FREE_RULES = 2;
+/** 무료 규칙 판(바뀌면 넘겼던 회차도 한 번 다시 봄). 2 = 유모바일 글자 카드형(12-18), 3 = 이어지는 지급 after(12-19) */
+const FREE_RULES = 3;
 export function runFreeRead(archiveDir, { today, now = () => new Date(), log = () => {} } = {}) {
   const report = { read: [], deferred: 0, filled: 0, flagged: [], listFilled: 0 };
   const dir = join(archiveDir, 'official');
@@ -302,7 +302,7 @@ export function runFreeRead(archiveDir, { today, now = () => new Date(), log = (
       const ex = ed?.extracted;
       if (!ex?.sections || (ex.end && ex.end < today)) continue;
       const hash = inputHash(allLines(ex), usableImages(archiveDir, ed));
-      if (ed.ai?.model === FREE_MODEL && ed.ai.version === READ_VERSION && ed.ai.inputHash === hash) {
+      if (ed.ai?.model === FREE_MODEL && ed.ai.version === READ_VERSION && ed.ai.inputHash === hash && (ed.ai.rules ?? 2) >= FREE_RULES) {
         // 같은 입력이라도 SK세븐 요금제 목록이 새로 들어왔으면 빈 요금만 채움
         if (slug === 'sk7mobile' && planList && ed.ai.planList !== planList.sha) {
           report.listFilled += fillFromPlanList(ed.ai.read, planList);
@@ -337,7 +337,7 @@ export function runFreeRead(archiveDir, { today, now = () => new Date(), log = (
       for (const p of read.plans) if (p.fee == null && keep[p.name]) { p.fee = keep[p.name].fee; p.feeNote = keep[p.name].feeNote; n++; }
       if (n) { read.notes.push(`월 요금 ${n}개는 같은 회차의 Gemini 판독에서 가져옴(이미지 카드 — 글자에는 없음)`); report.filled += n; }
       if (slug === 'sk7mobile' && planList) report.listFilled += fillFromPlanList(read, planList);
-      ed.ai = { version: READ_VERSION, inputHash: hash, at: now().toISOString(), model: FREE_MODEL, state: 'free', input: { lines: allLines(ex).length, images: 0, mode: 'free' }, read, sec: 0, ...(gem ? { gemini: { model: gem.model, at: gem.at } } : {}), ...(slug === 'sk7mobile' && planList ? { planList: planList.sha } : {}) };
+      ed.ai = { version: READ_VERSION, rules: FREE_RULES, inputHash: hash, at: now().toISOString(), model: FREE_MODEL, state: 'free', input: { lines: allLines(ex).length, images: 0, mode: 'free' }, read, sec: 0, ...(gem ? { gemini: { model: gem.model, at: gem.at } } : {}), ...(slug === 'sk7mobile' && planList ? { planList: planList.sha } : {}) };
       delete ed.freeCheck;
       writeFileSync(path, JSON.stringify(d, null, 1) + '\n');
       report.read.push(key);

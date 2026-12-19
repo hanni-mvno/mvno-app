@@ -56,3 +56,38 @@ test('모르는 값: 요금 모름·금액 모름·지급 시작 모름·도중 
   assert.throws(() => holdPlan({ fee: 1, joinDate: '12/3', benefits: [] }), /가입일/);
   assert.equal(holdPlan({ fee: 1000, joinDate: '2026-12-03', benefits: [{ name: '데이터', medium: '현물', perMonth: null, months: null, total: null, friend: false }] }).ok, false);
 });
+
+test('하니 님 분류(12-19): 휴대폰 구매 조건·할인쿠폰팩은 빼고, 이어지는 지급(after)은 앞 지급이 끝난 다음 달부터', async () => {
+  const { holdAll } = await import('../lib/interpret/hold.mjs');
+  // 헬로 2018 500MB(월 1,900원): 예전엔 휴대폰 지원금 10만 + 토스미 할인쿠폰팩 15만을 더해 월 +17만원
+  const hello = { plans: [{ name: '500MB', fee: 1900 }], benefits: [
+    { name: '휴대폰 지원금 쿠폰 10만원 (네이버페이)', medium: '네이버페이', perMonth: 100000, months: 1, total: 100000, plans: 'all', condition: 'phone', when: '휴대폰 개통 완료 익월' },
+    { name: '토스미, 오픽미 최대 15만원 할인쿠폰팩', medium: '쿠폰팩', perMonth: null, months: 1, total: 150000, plans: 'all', condition: 'none' },
+    { name: '프레딧 할인쿠폰 2만원', medium: '쿠폰', perMonth: 5000, months: 4, total: 20000, plans: 'all', condition: 'none' },
+  ] };
+  const h = holdAll(hello, { joinDate: '2026-12-19', threshold: 15000 });
+  assert.equal(h.best, null, '셀 사은품이 없음');
+  assert.equal(h.plans[0].reason, '계산할 사은품이 없음');
+  // 유모바일 12711 LTE 스페셜(월 32,990원): 3만원×3 → 2만원×21
+  const u = { plans: [{ name: 'LTE 스페셜 [혜택형]', fee: 32990 }], benefits: [
+    { name: 'N페이 3만원 X 3개월', medium: '네이버페이', perMonth: 30000, months: 3, total: 90000, plans: ['LTE 스페셜 [혜택형]'], condition: 'none', when: '가입 익월부터' },
+    { name: 'N페이 2만원 X 21개월', medium: '네이버페이', perMonth: 20000, months: 21, total: 420000, plans: ['LTE 스페셜 [혜택형]'], condition: 'none', after: 'N페이 3만원 X 3개월' },
+  ] };
+  const p = holdAll(u, { joinDate: '2026-12-18', threshold: 10000 }).plans[0];
+  assert.deepEqual(p.rows.slice(1, 6).map((r) => r.gift), [30000, 30000, 30000, 20000, 20000]);
+  assert.ok(p.recommend.avg < 0, '손해 행사');
+  assert.equal(p.recommend.meets, false);
+});
+
+test('검토 필요(12-19): 총액만 있고 1회 금액·횟수를 모르는 혜택은 첫 달에 몰아 세지 않고 빼서 알림 — 헬로 7711', async () => {
+  const { holdAll } = await import('../lib/interpret/hold.mjs');
+  const r = { plans: [{ name: '쿠폰팩 15GB', fee: 31220 }], benefits: [
+    { name: '네이버페이 12만원', medium: '네이버페이', perMonth: 20000, months: 6, total: 120000, plans: 'all', condition: 'none', when: '27년 2월 23일 이후 매월 23일 발송' },
+    { name: '기본 가입혜택', medium: '상품권', perMonth: null, months: null, total: 100000, plans: 'all', condition: 'none' },
+    { name: '쿠폰팩 요금제 혜택', medium: '쿠폰팩', perMonth: null, months: null, total: 120000, plans: 'all', condition: 'none' },
+  ] };
+  const p = holdAll(r, { joinDate: '2026-12-19', threshold: 15000 }).plans[0];
+  assert.equal(p.review.length, 2);
+  assert.ok(Math.max(...p.rows.map((x) => x.gift)) <= 20000, '한 달에 22만원 몰아 세지 않음');
+  assert.equal(p.recommend.meets, false);
+});

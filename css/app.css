@@ -343,3 +343,10 @@ select.mt{margin-top:.55rem}
 details.more{margin-top:.5rem}
 details.more>summary{font-size:.85rem;color:var(--accent);cursor:pointer;margin-bottom:.3rem}
 #setPanes .setsec{margin-top:0}
+
+.clspick{display:flex;gap:.25rem;align-items:center;flex-wrap:nowrap;white-space:nowrap}
+.btn.sm{padding:.15rem .45rem;font-size:.78rem;min-height:0}
+.unkbox{margin:.5rem 0;padding:.6rem .7rem;border-radius:.6rem;background:#fff6e5;border:1px solid #f1d39a}
+.unkbox h4{margin:0 0 .2rem;font-size:.92rem}
+.unkrow{padding:.4rem 0;border-top:1px dashed #ead6a8}
+.unkrow .t{font-size:.86rem;margin-bottom:.3rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
