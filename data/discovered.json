@@ -1,6 +1,6 @@
 {
  "version": 1,
- "checkedAt": "2026-12-18T16:16:18.073Z",
+ "checkedAt": "2026-12-19T01:18:30.493Z",
  "sources": [
   {
    "slug": "hellomobile",
@@ -9,7 +9,7 @@
    "listed": 13,
    "notInSsalmuk": 10,
    "windowDays": 30,
-   "at": "2026-12-18T16:16:08.532Z"
+   "at": "2026-12-19T01:18:20.362Z"
   },
   {
    "slug": "sk7mobile",
@@ -18,7 +18,7 @@
    "listed": 25,
    "notInSsalmuk": 23,
    "windowDays": 30,
-   "at": "2026-12-18T16:16:13.793Z"
+   "at": "2026-12-19T01:18:25.943Z"
   },
   {
    "slug": "umobile",
@@ -27,7 +27,7 @@
    "listed": 36,
    "notInSsalmuk": 12,
    "windowDays": 30,
-   "at": "2026-12-18T16:16:18.067Z"
+   "at": "2026-12-19T01:18:30.487Z"
   }
  ],
  "items": [
@@ -46,8 +46,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3d7bd0d7c1670aaeea5128721e5c399b",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3d7bd0d7c1670aaeea5128721e5c399b",
-    "triedAt": "2026-12-18T01:30:48.435Z",
-    "readAt": "2026-12-18T01:30:48.435Z",
+    "triedAt": "2026-12-19T01:18:51.533Z",
+    "readAt": "2026-12-19T01:18:51.533Z",
     "editions": 1,
     "currentStart": "2026-12-17",
     "currentEnd": "2026-12-31",
@@ -273,7 +273,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 7개는 SK세븐 요금제 목록 화면(2026-12-17)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 7개는 SK세븐 요금제 목록 화면(2026-12-18)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -1215,7 +1215,7 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12738",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12738",
-    "triedAt": "2026-12-18T01:31:24.215Z",
+    "triedAt": "2026-12-19T01:19:06.512Z",
     "readAt": "2026-12-16T19:57:20.782Z",
     "editions": 2,
     "currentStart": "2026-12-17",
@@ -1560,8 +1560,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=45a44b7fe87c60dc0dbbe82efb13e63b",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=45a44b7fe87c60dc0dbbe82efb13e63b",
-    "triedAt": "2026-12-18T01:33:03.932Z",
-    "readAt": "2026-12-18T01:33:03.932Z",
+    "triedAt": "2026-12-19T01:19:52.799Z",
+    "readAt": "2026-12-19T01:19:52.799Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -2511,7 +2511,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 111개는 SK세븐 요금제 목록 화면(2026-12-17)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 111개는 SK세븐 요금제 목록 화면(2026-12-18)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": [
       "'[12월 2차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
@@ -2576,8 +2576,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=6539d79bd5e3e5467a272e01d5183143",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=6539d79bd5e3e5467a272e01d5183143",
-    "triedAt": "2026-12-18T01:33:07.361Z",
-    "readAt": "2026-12-18T01:33:07.361Z",
+    "triedAt": "2026-12-19T01:19:56.206Z",
+    "readAt": "2026-12-19T01:19:56.206Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -3040,7 +3040,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-17)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-18)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -3304,7 +3304,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 6개는 SK세븐 요금제 목록 화면(2026-12-17)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 6개는 SK세븐 요금제 목록 화면(2026-12-18)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -3831,7 +3831,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-17)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-18)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -3894,8 +3894,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=187ab63f1cde7d34166f8ae0c02138b5",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=187ab63f1cde7d34166f8ae0c02138b5",
-    "triedAt": "2026-12-18T01:32:46.865Z",
-    "readAt": "2026-12-18T01:32:46.865Z",
+    "triedAt": "2026-12-19T01:19:35.784Z",
+    "readAt": "2026-12-19T01:19:35.784Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -4448,7 +4448,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 58개는 SK세븐 요금제 목록 화면(2026-12-17)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 58개는 SK세븐 요금제 목록 화면(2026-12-18)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": [
       "'[12월 2차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
@@ -4513,8 +4513,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=9132af107c90a1f31d9bcf3986eb1887",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=9132af107c90a1f31d9bcf3986eb1887",
-    "triedAt": "2026-12-18T01:33:14.202Z",
-    "readAt": "2026-12-18T01:33:14.202Z",
+    "triedAt": "2026-12-19T01:20:03.007Z",
+    "readAt": "2026-12-19T01:20:03.007Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -5070,7 +5070,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 58개는 SK세븐 요금제 목록 화면(2026-12-17)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 58개는 SK세븐 요금제 목록 화면(2026-12-18)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": [
       "'[12월 2차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
@@ -5344,8 +5344,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=812d8b69c912225cffa1f66242cf8921",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=812d8b69c912225cffa1f66242cf8921",
-    "triedAt": "2026-12-18T01:33:10.782Z",
-    "readAt": "2026-12-18T01:33:10.782Z",
+    "triedAt": "2026-12-19T01:19:59.608Z",
+    "readAt": "2026-12-19T01:19:59.608Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -5505,7 +5505,7 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-18T16:28:22.402Z",
+     "at": "2026-12-19T01:21:50.633Z",
      "input": {
       "lines": 86,
       "images": 7,
@@ -5513,7 +5513,7 @@
       "kb": 1054
      },
      "error": "판독 답 JSON이 깨짐(다시 읽어 주세요)",
-     "tries": 2
+     "tries": 3
     }
    },
    "readLines": [
@@ -5574,8 +5574,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=91e4ae4d9146335d06b1c326d511b9a7",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=91e4ae4d9146335d06b1c326d511b9a7",
-    "triedAt": "2026-12-18T01:33:17.613Z",
-    "readAt": "2026-12-18T01:33:17.613Z",
+    "triedAt": "2026-12-19T01:20:06.397Z",
+    "readAt": "2026-12-19T01:20:06.397Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -6044,8 +6044,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=0b36fa35c4e2d08126b2ae8b2249c7f1",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=0b36fa35c4e2d08126b2ae8b2249c7f1",
-    "triedAt": "2026-12-18T01:32:43.470Z",
-    "readAt": "2026-12-18T01:32:43.470Z",
+    "triedAt": "2026-12-19T01:19:32.366Z",
+    "readAt": "2026-12-19T01:19:32.366Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -6961,7 +6961,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 111개는 SK세븐 요금제 목록 화면(2026-12-17)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 111개는 SK세븐 요금제 목록 화면(2026-12-18)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": [
       "'[12월 2차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
@@ -7720,7 +7720,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-17)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-18)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -7783,8 +7783,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=1cb708c65e82ff7cc2e544c6aa33ef30",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=1cb708c65e82ff7cc2e544c6aa33ef30",
-    "triedAt": "2026-12-18T01:32:50.271Z",
-    "readAt": "2026-12-18T01:32:50.271Z",
+    "triedAt": "2026-12-19T01:19:39.185Z",
+    "readAt": "2026-12-19T01:19:39.185Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -8699,7 +8699,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 105개는 SK세븐 요금제 목록 화면(2026-12-17)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 105개는 SK세븐 요금제 목록 화면(2026-12-18)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": [
       "'[12월 2차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
@@ -8764,8 +8764,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=001012fb780a258336607b7751ef04dc",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=001012fb780a258336607b7751ef04dc",
-    "triedAt": "2026-12-18T01:32:19.847Z",
-    "readAt": "2026-12-18T01:32:19.847Z",
+    "triedAt": "2026-12-19T01:19:24.824Z",
+    "readAt": "2026-12-19T01:19:24.824Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -9681,7 +9681,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 111개는 SK세븐 요금제 목록 화면(2026-12-17)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 111개는 SK세븐 요금제 목록 화면(2026-12-18)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": [
       "'[12월 2차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
@@ -9746,8 +9746,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3cd529f1f7291aa968b97631c7d8fe52",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3cd529f1f7291aa968b97631c7d8fe52",
-    "triedAt": "2026-12-18T01:32:53.724Z",
-    "readAt": "2026-12-18T01:32:53.724Z",
+    "triedAt": "2026-12-19T01:19:42.588Z",
+    "readAt": "2026-12-19T01:19:42.588Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -10213,7 +10213,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-17)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-18)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -10276,8 +10276,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=418424b584452b471bfd6c835a70abae",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=418424b584452b471bfd6c835a70abae",
-    "triedAt": "2026-12-18T01:33:00.527Z",
-    "readAt": "2026-12-18T01:33:00.527Z",
+    "triedAt": "2026-12-19T01:19:49.362Z",
+    "readAt": "2026-12-19T01:19:49.362Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -10761,7 +10761,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-17)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-18)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -11292,7 +11292,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-17)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-18)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -11355,8 +11355,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12422",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12422",
-    "triedAt": "2026-12-18T01:32:14.529Z",
-    "readAt": "2026-12-18T01:32:14.529Z",
+    "triedAt": "2026-12-19T01:19:19.653Z",
+    "readAt": "2026-12-19T01:19:19.653Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": null,
@@ -11557,8 +11557,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12723",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12723",
-    "triedAt": "2026-12-18T01:31:13.533Z",
-    "readAt": "2026-12-18T01:31:13.533Z",
+    "triedAt": "2026-12-19T01:18:56.003Z",
+    "readAt": "2026-12-19T01:18:56.003Z",
     "editions": 1,
     "currentStart": "2026-12-15",
     "currentEnd": null,
@@ -12237,15 +12237,115 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-18T16:21:47.930Z",
+     "at": "2026-12-19T01:20:10.036Z",
      "input": {
       "lines": 173,
       "images": 4,
       "mode": "sliced",
       "kb": 560
      },
-     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-     "tries": 2
+     "plans": [
+      {
+       "name": "데이터 속도 걱정없는 유심 7GB",
+       "fee": 22900,
+       "feeNote": "평생 동일가격 월 22,900원"
+      },
+      {
+       "name": "월 데이터 11GB",
+       "fee": 33290,
+       "feeNote": "평생 동일가격 월 33,290원"
+      },
+      {
+       "name": "월 데이터 10GB",
+       "fee": 18500,
+       "feeNote": "평생 동일가격 월 18,500원"
+      },
+      {
+       "name": "월 데이터 500MB",
+       "fee": 1900,
+       "feeNote": "평생 동일가격 월 1,900원"
+      }
+     ],
+     "benefits": [
+      {
+       "name": "매월 추가 데이터 10GB",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "데이터 속도 걱정없는 유심 7GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "가입월 익월 5영업일 이내",
+       "note": "24개월간 매월 추가 데이터 10GB 제공"
+      },
+      {
+       "name": "네이버페이 12만원(2만원*6개월 증정)",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 6,
+       "total": 120000,
+       "plans": [
+        "데이터 속도 걱정없는 유심 7GB",
+        "월 데이터 11GB",
+        "월 데이터 10GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "27년 2월 23일 이후 매월 23일 발송",
+       "note": "15,900원 이상 요금제 개통, 신청서 내 프로모션 코드 '셀프개통' 입력 및 셀프개통 필수"
+      },
+      {
+       "name": "네이버페이 9만원 또는 CU 상품권 9만원 (택1)",
+       "medium": "네이버페이",
+       "perMonth": 15000,
+       "months": 6,
+       "total": 90000,
+       "plans": [
+        "데이터 속도 걱정없는 유심 7GB",
+        "월 데이터 11GB",
+        "월 데이터 10GB"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": "27년 2월 부터 매월 23일",
+       "note": "친구추천 링크를 통해 5,000원 이상 요금제 개통 시 1.5만원씩 6개월간 지급"
+      },
+      {
+       "name": "네이버페이 1.2만원 또는 CU 상품권 1.2만원 (택1)",
+       "medium": "네이버페이",
+       "perMonth": 2000,
+       "months": 6,
+       "total": 12000,
+       "plans": [
+        "월 데이터 500MB"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": "27년 2월 부터 매월 23일",
+       "note": "친구추천 링크를 통해 5,000원 미만 요금제 개통 시 2천원씩 6개월간 지급"
+      },
+      {
+       "name": "친구추천 추가 데이터 5GB",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "데이터 속도 걱정없는 유심 7GB"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": "1회차 : 개통일 익일 지급, 2~24개월차 : 매월 1일 지급",
+       "note": "친구추천 링크 가입 시 24개월간 매월 데이터 5GB 추가 제공"
+      }
+     ],
+     "notes": [
+      "이미지 1페이지의 '월 데이터 17GB' 요금제는 기본 7GB에 외국인 전용 프로모션 추가 데이터 10GB가 합산된 '데이터 속도 걱정없는 유심 7GB' 요금제임"
+     ],
+     "warnings": []
     }
    },
    "readLines": [
@@ -12751,7 +12851,7 @@
       "일부 요금제는 공식 텍스트에만 상세 제외 조건(15,900원 이상~28,820원 미만 프레딧 쿠폰 미제공 등)이 기재되어 있어 해당 조건을 반영함."
      ],
      "warnings": [
-      "헬로 요금제 목록(2026-12-17)에는 '쿠폰팩 유심 11GB' 월 35,730원 — 판독 35,720원(이미지 확인 필요)"
+      "헬로 요금제 목록(2026-12-18)에는 '쿠폰팩 유심 11GB' 월 35,730원 — 판독 35,720원(이미지 확인 필요)"
      ]
     }
    },
@@ -15397,8 +15497,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12641",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12641",
-    "triedAt": "2026-12-18T01:30:41.543Z",
-    "readAt": "2026-12-18T01:30:41.543Z",
+    "triedAt": "2026-12-19T01:18:45.090Z",
+    "readAt": "2026-12-19T01:18:45.090Z",
     "editions": 1,
     "currentStart": "2026-12-09",
     "currentEnd": "2026-12-31",
@@ -15597,8 +15697,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12735",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12735",
-    "triedAt": "2026-12-17T16:41:07.449Z",
-    "readAt": "2026-12-17T16:41:07.449Z",
+    "triedAt": "2026-12-19T01:18:30.496Z",
+    "readAt": "2026-12-19T01:18:30.496Z",
     "editions": 1,
     "currentStart": "2026-12-09",
     "currentEnd": "2026-12-31",
@@ -16141,8 +16241,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=06fdf00d474f38097d0ad76fa351a161",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=06fdf00d474f38097d0ad76fa351a161",
-    "triedAt": "2026-12-18T01:32:40.074Z",
-    "readAt": "2026-12-18T01:32:40.074Z",
+    "triedAt": "2026-12-19T01:19:28.958Z",
+    "readAt": "2026-12-19T01:19:28.958Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -16367,8 +16467,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=4125c97e1ad709090d01ff15b3f72196",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=4125c97e1ad709090d01ff15b3f72196",
-    "triedAt": "2026-12-18T01:31:49.890Z",
-    "readAt": "2026-12-18T01:31:49.890Z",
+    "triedAt": "2026-12-19T01:19:10.978Z",
+    "readAt": "2026-12-19T01:19:10.978Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -16589,8 +16689,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3f48c6e50b701ab0ea7b953bf210e030",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3f48c6e50b701ab0ea7b953bf210e030",
-    "triedAt": "2026-12-18T01:32:57.154Z",
-    "readAt": "2026-12-18T01:32:57.154Z",
+    "triedAt": "2026-12-19T01:19:45.996Z",
+    "readAt": "2026-12-19T01:19:45.996Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -17018,8 +17118,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12598",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12598",
-    "triedAt": "2026-12-18T01:31:18.940Z",
-    "readAt": "2026-12-18T01:31:18.940Z",
+    "triedAt": "2026-12-19T01:19:01.131Z",
+    "readAt": "2026-12-19T01:19:01.131Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -17256,8 +17356,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12419",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12419",
-    "triedAt": "2026-12-18T01:32:10.075Z",
-    "readAt": "2026-12-18T01:32:10.075Z",
+    "triedAt": "2026-12-19T01:19:15.095Z",
+    "readAt": "2026-12-19T01:19:15.095Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -17441,8 +17541,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/11406",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/11406",
-    "triedAt": "2026-12-18T01:30:37.109Z",
-    "readAt": "2026-12-18T01:30:37.109Z",
+    "triedAt": "2026-12-19T01:18:40.515Z",
+    "readAt": "2026-12-19T01:18:40.515Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": null,

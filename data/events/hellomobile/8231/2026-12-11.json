@@ -592,7 +592,7 @@
    "state": "ai",
    "version": "read-3",
    "model": "gemini-3.8-flash",
-   "at": "2026-12-18T16:22:29.947Z",
+   "at": "2026-12-19T01:21:10.111Z",
    "input": {
     "lines": 255,
     "images": 5,
@@ -600,7 +600,7 @@
     "kb": 742
    },
    "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-   "tries": 2
+   "tries": 3
   }
  }
 }
