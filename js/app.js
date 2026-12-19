@@ -163,10 +163,17 @@ function newCalc(e) {
   let calc = null;
   try { calc = rd && st.kind !== 'incomplete' ? holdAll(rd.result, { joinDate: rd.joinDate || todayStr(), threshold: S.prefs.threshold, overrides: ovr() }).best : null; } catch { calc = null; }
   const unknownKinds = rd ? unknownKindsOf(rd.result) : [];
+  // 분류 필요 혜택을 모두 '포함'으로 쳤을 때의 최고 월 이득(12-20): 이래도 기준 미만이면 어떻게 분류해도 쌀먹이 아님
+  let upper = null;
+  if (rd && unknownKinds.length && st.kind !== 'incomplete') {
+    const all = { ...ovr() };
+    for (const b of rd.result.benefits ?? []) { const c = classifyBenefit(b, ovr()); if (c.cls === 'unknown') all[c.kind] = 'include'; }
+    try { upper = holdAll(rd.result, { joinDate: rd.joinDate || todayStr(), threshold: S.prefs.threshold, overrides: all }).best?.recommend?.avg ?? null; } catch { upper = null; }
+  }
   const review = calc?.review ?? [];
   // 기타 혜택: 셈한 요금제(없으면 첫 요금제)의 금액 없는 포함 혜택
   const extras = calc?.extras ?? (tot?.[0]?.extras ?? []).map((name) => ({ name }));
-  return { rd, best, st, calc, unknownKinds, review, extras };
+  return { rd, best, st, calc, unknownKinds, review, extras, upper };
 }
 /** 진행 상태 배지(종료·오늘 마감·D-n). 진행 중이고 3일 넘게 남으면 쌀먹 행사엔 안 붙임(칸 높이) */
 function statusBadge(st, always = false) {
@@ -456,8 +463,13 @@ function renderList() {
   let hiddenLowNew = 0;
   let hiddenNpayNew = 0;
   let hiddenNoReadNew = 0;
+  let keptPending = 0;
   const fresh = S.onlyMine ? [] : dv.items.map((item) => ({ item, calc: newCalc(item) })).filter((x) => {
     if (picking) return true;
+    // 분류 필요·검토 필요가 있으면 숫자가 일부 빠진 값 → 기준 미만이어도 숨기지 않고 사유와 함께 남김(12-20 하니 님)
+    // 분류 필요: 모두 포함으로 쳐서 기준을 넘을 수 있을 때만. 검토 필요: 숫자를 믿기 어려우니 남김
+    const pending = (x.calc.unknownKinds.length > 0 && x.calc.upper !== null && x.calc.upper >= threshold) || x.calc.review.length > 0;
+    if (pending) { keptPending++; return true; }
     if (minOnly && x.calc.calc && x.calc.calc.recommend.avg < threshold) { hiddenLowNew++; return false; }
     // 판독 계산이 없으면 쌀먹인지 알 수 없음 — 제목에 네이버페이가 있는 것만 남김(유심·중고폰 보상 같은 행사가 쌀먹 목록에 섞이지 않게, 12-19)
     // 판독이 있는데 셀 사은품이 없으면(휴대폰 구매 조건·할인쿠폰뿐 등) 숨김. 제목의 네이버페이는 판독 전·실패일 때만 남기는 근거
@@ -473,9 +485,10 @@ function renderList() {
     npayOnly && view.hiddenNpay + hiddenNpayNew ? `네이버페이 없음 ${view.hiddenNpay + hiddenNpayNew}` : null,
     hiddenNoReadNew ? `쌀먹에 없음·셀 사은품 없음 ${hiddenNoReadNew}` : null,
   ].filter(Boolean);
+  const pendNote = minOnly && keptPending ? ` · 분류·검토 필요 ${keptPending}건은 거르지 않고 표시` : '';
   const noNum = minOnly && view.noNumber ? ` · 쌀먹 숫자 없는 ${view.noNumber}건은 거르지 않고 표시` : '';
   const failed = dv.sources.filter((x) => !x.ok).map((x) => ` · ⚠ ${x.carrier} 공식 목록 확인 실패(${x.error}) — 지난번 목록`).join('');
-  $('listInfo').textContent = `진행 ${live.length}건${ended.length ? ` · 종료 ${ended.length}건(아래)` : ''}${hidden.length ? ` (숨김: ${hidden.join(' · ')})` : ''}${noNum}${anyNumbers ? '' : ' · 쌀먹 숫자는 다음 수집 때 채워집니다'} · 목록 ${S.indexFrom}${S.indexAt ? ` (${fmtTime(S.indexAt)} 확인)` : ''}${failed}`;
+  $('listInfo').textContent = `진행 ${live.length}건${ended.length ? ` · 종료 ${ended.length}건(아래)` : ''}${hidden.length ? ` (숨김: ${hidden.join(' · ')})` : ''}${pendNote}${noNum}${anyNumbers ? '' : ' · 쌀먹 숫자는 다음 수집 때 채워집니다'} · 목록 ${S.indexFrom}${S.indexAt ? ` (${fmtTime(S.indexAt)} 확인)` : ''}${failed}`;
   const now = Date.now();
   const ssRow = (r) => {
     const e = r.item;
