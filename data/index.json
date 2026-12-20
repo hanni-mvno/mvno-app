@@ -553,7 +553,7 @@
    "officialActive": false,
    "officialMatch": "same",
    "officialCurrent": "2025-11-06~2026-11-10",
-   "rev": "61ff63874fa1",
+   "rev": "498aac83609d",
    "path": "events/sk7mobile/a88d103f286762d920008cd3d6fa5a9c/2026-11-06.json"
   },
   {
@@ -646,7 +646,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-16~2026-12-31",
-   "rev": "a0f5f221d2be",
+   "rev": "3bbdf48a7bf6",
    "path": "events/ktmmobile/1828/2026-11-01.json"
   },
   {
@@ -861,7 +861,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "1aaa3b6a7771",
+   "rev": "4e440ab0cf36",
    "path": "events/hellomobile/6691/2026-10-16.json"
   },
   {

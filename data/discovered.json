@@ -1,6 +1,6 @@
 {
  "version": 1,
- "checkedAt": "2026-12-19T22:31:45.763Z",
+ "checkedAt": "2026-12-20T00:58:46.694Z",
  "sources": [
   {
    "slug": "hellomobile",
@@ -9,7 +9,7 @@
    "listed": 13,
    "notInSsalmuk": 10,
    "windowDays": 30,
-   "at": "2026-12-19T22:31:19.360Z"
+   "at": "2026-12-20T00:58:24.375Z"
   },
   {
    "slug": "sk7mobile",
@@ -18,7 +18,7 @@
    "listed": 25,
    "notInSsalmuk": 23,
    "windowDays": 30,
-   "at": "2026-12-19T22:31:25.004Z"
+   "at": "2026-12-20T00:58:29.696Z"
   },
   {
    "slug": "ktmmobile",
@@ -27,7 +27,7 @@
    "listed": 37,
    "notInSsalmuk": 34,
    "windowDays": 30,
-   "at": "2026-12-19T22:31:40.769Z"
+   "at": "2026-12-20T00:58:42.443Z"
   },
   {
    "slug": "umobile",
@@ -36,7 +36,7 @@
    "listed": 36,
    "notInSsalmuk": 12,
    "windowDays": 30,
-   "at": "2026-12-19T22:31:45.762Z"
+   "at": "2026-12-20T00:58:46.692Z"
   }
  ],
  "items": [
@@ -353,6 +353,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -641,6 +642,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -930,15 +932,14 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": -2877,
     "conditional": 0,
     "extras": [],
     "unknown": [
      "이마트24 5천원 X 24개월"
     ],
     "review": [],
-    "flags": [
-     "unknown-kind"
-    ]
+    "flags": []
    }
   },
   {
@@ -1255,6 +1256,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -1277,8 +1279,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12738",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12738",
-    "triedAt": "2026-12-19T01:19:06.512Z",
-    "readAt": "2026-12-19T01:19:06.512Z",
+    "triedAt": "2026-12-20T00:58:46.698Z",
+    "readAt": "2026-12-20T00:58:46.698Z",
     "editions": 3,
     "currentStart": "2026-12-17",
     "currentEnd": "2026-12-31",
@@ -1403,7 +1405,7 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-18T16:23:36.371Z",
+     "at": "2026-12-20T01:02:38.830Z",
      "input": {
       "lines": 92,
       "images": 12,
@@ -1414,42 +1416,30 @@
       {
        "name": "5G 95GB+",
        "fee": 40900,
-       "feeNote": "월 요금 40,900원, 체감 월 20,900원 24개월간"
+       "feeNote": "월 요금 40,900원 체감 월 20,900원 24개월간"
       },
       {
        "name": "LTE 스페셜 플러스",
        "fee": 38200,
-       "feeNote": "월 요금 38,200원, 체감 월 18,200원 24개월간"
+       "feeNote": "월 요금 38,200원 체감 월 18,200원 24개월간"
       },
       {
        "name": "LTE 스페셜",
        "fee": 32990,
-       "feeNote": "월 요금 32,990원, 체감 월 2,990원 첫 3개월 · 이후 월 12,990원"
+       "feeNote": "월 요금 32,990원 체감 월 2,990원 첫 3개월 · 이후 월 12,990원"
       },
       {
        "name": "5G 15GB+",
        "fee": 16900,
-       "feeNote": "월 요금 16,900원, 체감 월 0원 12개월간"
+       "feeNote": "월 요금 16,900원 체감 월 0원 12개월간"
       },
       {
        "name": "LTE 7GB+",
        "fee": 15900,
-       "feeNote": "월 요금 15,900원, 체감 월 0원 12개월간"
+       "feeNote": "월 요금 15,900원 체감 월 0원 12개월간"
       }
      ],
      "benefits": [
-      {
-       "name": "U포인트 기존 혜택",
-       "medium": "포인트",
-       "perMonth": 10000,
-       "months": 1,
-       "total": 10000,
-       "plans": "all",
-       "friend": true,
-       "condition": "friend",
-       "when": null,
-       "note": "가족 1명 추천 시 U포인트 1만P 적립"
-      },
       {
        "name": "네이버페이 1만원권",
        "medium": "네이버페이",
@@ -1460,7 +1450,19 @@
        "friend": true,
        "condition": "friend",
        "when": "2027.01.20 일괄 발송",
-       "note": "첫 추천 1회에 한해 지급, 피추천인이 월 9,900원 이상 요금제 가입 필요"
+       "note": "가족 1명 첫 추천 1회에 한해 지급, 피추천인이 월 9,900원 이상 요금제로 가입 시"
+      },
+      {
+       "name": "U포인트",
+       "medium": "포인트",
+       "perMonth": 10000,
+       "months": 1,
+       "total": 10000,
+       "plans": "all",
+       "friend": true,
+       "condition": "friend",
+       "when": null,
+       "note": "가족 1명 추천 시 U포인트 기존 혜택 1만P 적립"
       },
       {
        "name": "아웃백 가족 식사권 10만원권",
@@ -1475,31 +1477,22 @@
        "note": "이벤트 기간 내 가족 2명 추천 달성 시 1회 지급, 제세공과금 당사 대납"
       },
       {
-       "name": "네이버페이 매월 2만원 × 24개월",
+       "name": "네이버페이 매월 2만원 (이벤트코드 혜택형)",
        "medium": "네이버페이",
        "perMonth": 20000,
        "months": 24,
        "total": 480000,
-       "plans": "all",
+       "plans": [
+        "5G 95GB+",
+        "LTE 스페셜 플러스"
+       ],
        "friend": false,
        "condition": "none",
        "when": null,
-       "note": "이벤트코드 '혜택형' 입력"
+       "note": "이벤트코드 '혜택형' 입력 시 매달 증정"
       },
       {
-       "name": "네이버페이 매월 2만원 × 12개월",
-       "medium": "네이버페이",
-       "perMonth": 20000,
-       "months": 12,
-       "total": 240000,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "이벤트코드 '연말결산' 또는 '무제한' 입력"
-      },
-      {
-       "name": "첫 3개월 N페이 3만원",
+       "name": "네이버페이 첫 3개월 3만원 (이벤트코드 혜택형)",
        "medium": "네이버페이",
        "perMonth": 30000,
        "months": 3,
@@ -1510,10 +1503,53 @@
        "friend": false,
        "condition": "none",
        "when": null,
-       "note": null
+       "note": "첫 3개월 N페이 3만원 지급"
       },
       {
-       "name": "20GB 데이터 추가 증정",
+       "name": "네이버페이 매월 2만원 (이벤트코드 혜택형)",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 21,
+       "total": 420000,
+       "plans": [
+        "LTE 스페셜"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "첫 3개월 이후 21개월간 지급 (체감 월 12,990원)",
+       "after": "네이버페이 첫 3개월 3만원 (이벤트코드 혜택형)"
+      },
+      {
+       "name": "네이버페이 매월 2만원 (이벤트코드 연말결산)",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 12,
+       "total": 240000,
+       "plans": [
+        "5G 15GB+"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "이벤트코드 '연말결산' 입력 시 매달 증정"
+      },
+      {
+       "name": "네이버페이 매월 2만원 (이벤트코드 무제한)",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 12,
+       "total": 240000,
+       "plans": [
+        "LTE 7GB+"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "이벤트코드 '무제한' 입력 시 매달 증정"
+      },
+      {
+       "name": "데이터 추가 증정 20GB",
        "medium": "현물",
        "perMonth": null,
        "months": 24,
@@ -1524,11 +1560,11 @@
        ],
        "friend": true,
        "condition": "friend",
-       "when": "피추천인 가입월에 제공되며 제공 시점 기준 24개월간 매월 1일 제공",
-       "note": "추천인 등록 후 20GB 대상 요금제 가입 시"
+       "when": "피추천인 가입월에 제공되며, 제공 시점 기준 24개월간 매월 1일 증정",
+       "note": "추천인 등록 후 20GB 데이터 추가 증정 대상 요금제 가입 시"
       },
       {
-       "name": "10GB 데이터 추가 증정",
+       "name": "데이터 추가 증정 10GB",
        "medium": "현물",
        "perMonth": null,
        "months": 24,
@@ -1538,11 +1574,11 @@
        ],
        "friend": true,
        "condition": "friend",
-       "when": "피추천인 가입월에 제공되며 제공 시점 기준 24개월간 매월 1일 제공",
-       "note": "추천인 등록 후 10GB 대상 요금제 가입 시"
+       "when": "피추천인 가입월에 제공되며, 제공 시점 기준 24개월간 매월 1일 증정",
+       "note": "추천인 등록 후 10GB 데이터 추가 증정 대상 요금제 가입 시"
       },
       {
-       "name": "5GB 데이터 추가 증정",
+       "name": "데이터 추가 증정 5GB",
        "medium": "현물",
        "perMonth": null,
        "months": 24,
@@ -1552,12 +1588,13 @@
        ],
        "friend": true,
        "condition": "friend",
-       "when": "피추천인 가입월에 제공되며 제공 시점 기준 24개월간 매월 1일 제공",
-       "note": "추천인 등록 후 5GB 대상 요금제 가입 시"
+       "when": "피추천인 가입월에 제공되며, 제공 시점 기준 24개월간 매월 1일 증정",
+       "note": "추천인 등록 후 5GB 데이터 추가 증정 대상 요금제 가입 시"
       }
      ],
      "notes": [
-      "공식 안내문의 [혜택 지급] 항목 일부 문구가 생략되어 있으나 이미지 내용(첫 추천 1회 네이버페이 1만원권, 2명 추천 달성 시 아웃백 10만원권)을 통해 확인됨"
+      "공식 텍스트의 혜택 지급 안내 문구 중 일부 명칭(예: '[ ]은 첫 추천 1회에 한해...')이 공란 처리되어 있으나 이미지 상에서 네이버페이 1만원권 및 아웃백 외식 상품권 10만원권으로 확인됨",
+      "이벤트코드 혜택형 중 LTE 스페셜 요금제는 총 24개월 중 첫 3개월은 월 3만원, 이후 체감가 12,990원 표기(월 2만원 할인 기준)에 따라 나머지 21개월간 월 2만원 지급으로 확인됨"
      ],
      "warnings": []
     }
@@ -1620,23 +1657,20 @@
     },
     "reader": "gemini-3.8-flash",
     "best": {
-     "plan": "LTE 스페셜",
-     "fee": 32990,
-     "avg": 29010,
-     "months": 4,
-     "untilYm": "2027-03",
-     "moveYm": "2027-04",
-     "meets": true
+     "plan": "LTE 7GB+",
+     "fee": 15900,
+     "avg": -1482,
+     "months": 2,
+     "untilYm": "2027-01",
+     "moveYm": "2027-02",
+     "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
-    "review": [
-     "네이버페이 매월 지급 3줄(네이버페이 매월 2만원 × 24개월 · 네이버페이 매월 2만원 × 12개월 · 첫 3개월 N페이 3만원)이 같은 달부터 겹쳐 셈 — 이어서 주는 지급이면 실제보다 크게 계산됨"
-    ],
-    "flags": [
-     "review"
-    ]
+    "review": [],
+    "flags": []
    }
   },
   {
@@ -2020,6 +2054,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -2042,8 +2077,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1828",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1828",
-    "triedAt": "2026-12-19T04:12:58.170Z",
-    "readAt": "2026-12-19T04:12:58.170Z",
+    "triedAt": "2026-12-20T01:00:01.333Z",
+    "readAt": "2026-12-20T01:00:01.333Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -2137,15 +2172,14 @@
     },
     "reader": "free-rules-1",
     "best": null,
+    "upper": -14895,
     "conditional": 0,
     "extras": [],
     "unknown": [
      "매달 5천원 쿠폰"
     ],
     "review": [],
-    "flags": [
-     "unknown-kind"
-    ]
+    "flags": []
    }
   },
   {
@@ -2384,6 +2418,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -2553,15 +2588,14 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": 4414,
     "conditional": 0,
     "extras": [],
     "unknown": [
      "M코드 혜택"
     ],
     "review": [],
-    "flags": [
-     "unknown-kind"
-    ]
+    "flags": []
    }
   },
   {
@@ -2630,6 +2664,7 @@
     },
     "reader": null,
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -2705,6 +2740,7 @@
     },
     "reader": null,
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -2793,6 +2829,7 @@
     },
     "reader": null,
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -2881,6 +2918,7 @@
     },
     "reader": null,
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -2996,6 +3034,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -3220,6 +3259,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": -19272,
     "conditional": 0,
     "extras": [],
     "unknown": [
@@ -3228,9 +3268,7 @@
      "올리브영 5000P"
     ],
     "review": [],
-    "flags": [
-     "unknown-kind"
-    ]
+    "flags": []
    }
   },
   {
@@ -3356,6 +3394,7 @@
     },
     "reader": null,
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -3579,6 +3618,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -3879,6 +3919,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": 1323,
     "conditional": 0,
     "extras": [
      "특별 CU 쿠폰 증정 (간편식 30% 할인권 또는 GET커피 아이스아메리카노 50% 할인권 2매 택1)"
@@ -3887,9 +3928,7 @@
      "CU 결제 시 20% 할인"
     ],
     "review": [],
-    "flags": [
-     "unknown-kind"
-    ]
+    "flags": []
    }
   },
   {
@@ -4104,15 +4143,14 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": -14895,
     "conditional": 0,
     "extras": [],
     "unknown": [
      "가입 혜택 최대 금액"
     ],
     "review": [],
-    "flags": [
-     "unknown-kind"
-    ]
+    "flags": []
    }
   },
   {
@@ -4229,6 +4267,7 @@
     },
     "reader": null,
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -4339,6 +4378,7 @@
     },
     "reader": null,
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -4485,6 +4525,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -4589,6 +4630,7 @@
     },
     "reader": null,
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -4679,6 +4721,7 @@
     },
     "reader": null,
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -4881,6 +4924,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": -8421,
     "conditional": 0,
     "extras": [],
     "unknown": [
@@ -4888,9 +4932,7 @@
      "후후 보이스피싱 예방 솔루션 및 보장보험 제공"
     ],
     "review": [],
-    "flags": [
-     "unknown-kind"
-    ]
+    "flags": []
    }
   },
   {
@@ -5068,15 +5110,14 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [
      "모아진 매거진 구독 무료"
     ],
     "review": [],
-    "flags": [
-     "unknown-kind"
-    ]
+    "flags": []
    }
   },
   {
@@ -5256,15 +5297,14 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": -14035,
     "conditional": 0,
     "extras": [],
     "unknown": [
      "웨이브 광고형 이용권"
     ],
     "review": [],
-    "flags": [
-     "unknown-kind"
-    ]
+    "flags": []
    }
   },
   {
@@ -5519,6 +5559,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": -40095,
     "conditional": 0,
     "extras": [],
     "unknown": [
@@ -5526,9 +5567,7 @@
      "CU 결제 시 20% 할인"
     ],
     "review": [],
-    "flags": [
-     "unknown-kind"
-    ]
+    "flags": []
    }
   },
   {
@@ -5696,15 +5735,14 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [
      "밀리의서재 평생구독 0원"
     ],
     "review": [],
-    "flags": [
-     "unknown-kind"
-    ]
+    "flags": []
    }
   },
   {
@@ -5889,15 +5927,14 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": 1624,
     "conditional": 0,
     "extras": [],
     "unknown": [
      "100% 페이백 20만원"
     ],
     "review": [],
-    "flags": [
-     "unknown-kind"
-    ]
+    "flags": []
    }
   },
   {
@@ -5987,6 +6024,7 @@
     },
     "reader": null,
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -6115,6 +6153,7 @@
     },
     "reader": null,
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -6353,6 +6392,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -6441,6 +6481,7 @@
     },
     "reader": null,
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -6465,8 +6506,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=45a44b7fe87c60dc0dbbe82efb13e63b",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=45a44b7fe87c60dc0dbbe82efb13e63b",
-    "triedAt": "2026-12-19T01:19:52.799Z",
-    "readAt": "2026-12-19T01:19:52.799Z",
+    "triedAt": "2026-12-20T00:59:44.484Z",
+    "readAt": "2026-12-20T00:59:44.484Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -7489,6 +7530,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -7511,8 +7553,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=6539d79bd5e3e5467a272e01d5183143",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=6539d79bd5e3e5467a272e01d5183143",
-    "triedAt": "2026-12-19T01:19:56.206Z",
-    "readAt": "2026-12-19T01:19:56.206Z",
+    "triedAt": "2026-12-20T00:59:47.849Z",
+    "readAt": "2026-12-20T00:59:47.849Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -8042,6 +8084,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -8340,6 +8383,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -8897,6 +8941,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -8919,8 +8964,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=187ab63f1cde7d34166f8ae0c02138b5",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=187ab63f1cde7d34166f8ae0c02138b5",
-    "triedAt": "2026-12-19T01:19:35.784Z",
-    "readAt": "2026-12-19T01:19:35.784Z",
+    "triedAt": "2026-12-20T00:59:27.654Z",
+    "readAt": "2026-12-20T00:59:27.654Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -9546,6 +9591,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -9568,8 +9614,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=9132af107c90a1f31d9bcf3986eb1887",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=9132af107c90a1f31d9bcf3986eb1887",
-    "triedAt": "2026-12-19T01:20:03.007Z",
-    "readAt": "2026-12-19T01:20:03.007Z",
+    "triedAt": "2026-12-20T00:59:54.580Z",
+    "readAt": "2026-12-20T00:59:54.580Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -10198,6 +10244,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -10429,6 +10476,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -10451,8 +10499,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=812d8b69c912225cffa1f66242cf8921",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=812d8b69c912225cffa1f66242cf8921",
-    "triedAt": "2026-12-19T01:19:59.608Z",
-    "readAt": "2026-12-19T01:19:59.608Z",
+    "triedAt": "2026-12-20T00:59:51.210Z",
+    "readAt": "2026-12-20T00:59:51.210Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -10681,6 +10729,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -10703,8 +10752,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=91e4ae4d9146335d06b1c326d511b9a7",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=91e4ae4d9146335d06b1c326d511b9a7",
-    "triedAt": "2026-12-19T01:20:06.397Z",
-    "readAt": "2026-12-19T01:20:06.397Z",
+    "triedAt": "2026-12-20T00:59:57.951Z",
+    "readAt": "2026-12-20T00:59:57.951Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -10945,6 +10994,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -11211,6 +11261,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -11233,8 +11284,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=0b36fa35c4e2d08126b2ae8b2249c7f1",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=0b36fa35c4e2d08126b2ae8b2249c7f1",
-    "triedAt": "2026-12-19T01:19:32.366Z",
-    "readAt": "2026-12-19T01:19:32.366Z",
+    "triedAt": "2026-12-20T00:59:24.281Z",
+    "readAt": "2026-12-20T00:59:24.281Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -12223,6 +12274,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -12460,6 +12512,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -13032,6 +13085,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -13054,8 +13108,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=1cb708c65e82ff7cc2e544c6aa33ef30",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=1cb708c65e82ff7cc2e544c6aa33ef30",
-    "triedAt": "2026-12-19T01:19:39.185Z",
-    "readAt": "2026-12-19T01:19:39.185Z",
+    "triedAt": "2026-12-20T00:59:31.017Z",
+    "readAt": "2026-12-20T00:59:31.017Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -14043,6 +14097,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -14065,8 +14120,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=001012fb780a258336607b7751ef04dc",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=001012fb780a258336607b7751ef04dc",
-    "triedAt": "2026-12-19T01:19:24.824Z",
-    "readAt": "2026-12-19T01:19:24.824Z",
+    "triedAt": "2026-12-20T00:59:16.849Z",
+    "readAt": "2026-12-20T00:59:16.849Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -15055,6 +15110,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -15077,8 +15133,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3cd529f1f7291aa968b97631c7d8fe52",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3cd529f1f7291aa968b97631c7d8fe52",
-    "triedAt": "2026-12-19T01:19:42.588Z",
-    "readAt": "2026-12-19T01:19:42.588Z",
+    "triedAt": "2026-12-20T00:59:34.390Z",
+    "readAt": "2026-12-20T00:59:34.390Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -15615,6 +15671,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -15637,8 +15694,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=418424b584452b471bfd6c835a70abae",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=418424b584452b471bfd6c835a70abae",
-    "triedAt": "2026-12-19T01:19:49.362Z",
-    "readAt": "2026-12-19T01:19:49.362Z",
+    "triedAt": "2026-12-20T00:59:41.089Z",
+    "readAt": "2026-12-20T00:59:41.089Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -16193,6 +16250,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -16754,6 +16812,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -16776,8 +16835,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12422",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12422",
-    "triedAt": "2026-12-19T01:19:19.653Z",
-    "readAt": "2026-12-19T01:19:19.653Z",
+    "triedAt": "2026-12-20T00:59:12.091Z",
+    "readAt": "2026-12-20T00:59:12.091Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": null,
@@ -16978,15 +17037,14 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": -3690,
     "conditional": 0,
     "extras": [],
     "unknown": [
      "모바일티머니 적립 쿠폰 1만원"
     ],
     "review": [],
-    "flags": [
-     "unknown-kind"
-    ]
+    "flags": []
    }
   },
   {
@@ -17209,6 +17267,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -17538,6 +17597,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -17924,6 +17984,7 @@
      "moveYm": "2027-03",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -18195,7 +18256,7 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-17T16:45:22.365Z",
+     "at": "2026-12-20T01:00:13.710Z",
      "input": {
       "lines": 301,
       "images": 8,
@@ -18246,19 +18307,49 @@
      ],
      "benefits": [
       {
-       "name": "프로모션 코드 혜택 네이버페이 12만원",
+       "name": "네이버페이 12만원(2만원*6개월 증정)",
        "medium": "네이버페이",
        "perMonth": 20000,
        "months": 6,
        "total": 120000,
-       "plans": "all",
+       "plans": [
+        "쿠폰팩 유심 7GB",
+        "쿠폰팩 유심 15GB 100분",
+        "쿠폰팩 유심 11GB",
+        "쿠폰팩 유심 일5GB",
+        "쿠폰팩 데이터 더주는 유심 7GB",
+        "쿠폰팩 데이터 더주는 유심 15GB 100분",
+        "쿠폰팩 데이터 더주는 유심 11GB",
+        "쿠폰팩 데이터 더주는 유심 일5GB"
+       ],
        "friend": false,
        "condition": "none",
        "when": "27년 2월 23일 이후 매월 23일 발송",
-       "note": "15,900원 이상 요금제 가입 시 프로모션 코드 [셀프개통] 입력 및 셀프개통 필수"
+       "note": "15,900원 이상 요금제 개통 및 프로모션 코드 '셀프개통' 입력 후 셀프개통 시"
       },
       {
-       "name": "쿠폰팩 5천원권",
+       "name": "친구 추천 혜택(네이버페이 9만원 또는 CU 상품권 9만원)",
+       "medium": "네이버페이",
+       "perMonth": 15000,
+       "months": 6,
+       "total": 90000,
+       "plans": [
+        "쿠폰팩 유심 7GB",
+        "쿠폰팩 유심 15GB 100분",
+        "쿠폰팩 유심 11GB",
+        "쿠폰팩 유심 일5GB",
+        "쿠폰팩 데이터 더주는 유심 7GB",
+        "쿠폰팩 데이터 더주는 유심 15GB 100분",
+        "쿠폰팩 데이터 더주는 유심 11GB",
+        "쿠폰팩 데이터 더주는 유심 일5GB"
+       ],
+       "friend": true,
+       "condition": "friend",
+       "when": "27년 2월 부터 매월 23일",
+       "note": "친구추천 링크를 통해 5,000원 이상 요금제로 가입 시"
+      },
+      {
+       "name": "매월 5천원 쿠폰팩 증정",
        "medium": "쿠폰팩",
        "perMonth": 5000,
        "months": 24,
@@ -18276,87 +18367,36 @@
        "friend": false,
        "condition": "none",
        "when": "개통 후 익월 말 (20일~23일 경)",
-       "note": "8종 제휴처 중 매월 택1"
+       "note": "8종 제휴 브랜드 쿠폰 중 매월 택1"
       },
       {
-       "name": "데이터 추가 +10GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
+       "name": "현대홈쇼핑 혜택 네이버페이 5만원 일시증정",
+       "medium": "네이버페이",
+       "perMonth": 50000,
+       "months": 1,
+       "total": 50000,
        "plans": [
-        "쿠폰팩 데이터 더주는 유심 7GB",
-        "쿠폰팩 데이터 더주는 유심 15GB 100분",
-        "쿠폰팩 데이터 더주는 유심 11GB",
-        "쿠폰팩 데이터 더주는 유심 일5GB"
+        "현대홈쇼핑 전용 요금제"
        ],
        "friend": false,
        "condition": "none",
-       "when": "1회차 개통일 익일, 2~24개월차 매월 1일",
-       "note": "2년간 매월 데이터 10GB 추가 제공"
-      },
-      {
-       "name": "친구추천 혜택 (네이버페이 또는 CU 상품권 9만원)",
-       "medium": "네이버페이",
-       "perMonth": 15000,
-       "months": 6,
-       "total": 90000,
-       "plans": "all",
-       "friend": true,
-       "condition": "friend",
-       "when": "27년 2월 부터 매월 23일",
-       "note": "5,000원 이상 요금제로 친구추천 링크 가입 시 매월 1.5만원씩 6개월간 지급"
-      },
-      {
-       "name": "친구추천 데이터 추가제공 (최대 20GB)",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": "all",
-       "friend": true,
-       "condition": "friend",
-       "when": "1회차 개통일 익일, 2~24개월차 매월 1일",
-       "note": "친구추천 가입 시 대상 요금제에 24개월간 데이터 추가 제공"
-      },
-      {
-       "name": "현대홈쇼핑 전용 요금제 가입 혜택",
-       "medium": "네이버페이",
-       "perMonth": null,
-       "months": null,
-       "total": 50000,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
        "when": null,
-       "note": "현대홈쇼핑 요금제 가입 시 네이버페이 5만원 일시증정"
+       "note": "현대홈쇼핑 요금제 가입 시"
       },
       {
-       "name": "휴대폰 지원금 쿠폰 (교체지원금)",
+       "name": "휴대폰 지원금 쿠폰 10만원 (네이버페이)",
        "medium": "네이버페이",
-       "perMonth": null,
-       "months": null,
+       "perMonth": 100000,
+       "months": 1,
        "total": 100000,
        "plans": "all",
        "friend": false,
        "condition": "phone",
-       "when": "쿠폰 발행일로부터 3개월 내 휴대폰 개통 완료 익월",
-       "note": "3개월 내 직영몰 기기변경으로 휴대폰 개통 시 네이버페이 10만원 일시 지급"
+       "when": "휴대폰 개통 완료 익월 네이버페이 10만원 일시 지급",
+       "note": "유심/eSIM 가입 후 3개월 내 직영몰 기기변경 개통 완료 시"
       },
       {
-       "name": "eSIM 가입비 면제",
-       "medium": "요금할인",
-       "perMonth": null,
-       "months": 1,
-       "total": 2750,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": "개통 시",
-       "note": "eSIM 가입 시 2,750원 가입비 1회 면제"
-      },
-      {
-       "name": "프레딧 할인쿠폰 및 야쿠르트 X.0 교환쿠폰",
+       "name": "프레딧 할인쿠폰 2만원",
        "medium": "쿠폰",
        "perMonth": 5000,
        "months": 4,
@@ -18372,23 +18412,84 @@
        "friend": false,
        "condition": "none",
        "when": "1개월차 27년 1월 3주차, 2~4개월차 매월 3주차 발송",
-       "note": "15,900원 미만 및 28,820원 이상 요금제 대상(15,900원 이상~28,820원 미만 요금제 제외)"
+       "note": "15,900원 미만 또는 28,820원 이상 요금제 가입 시"
       },
       {
-       "name": "토스미, 오픽미 AI 모의고사 응시권 및 할인쿠폰팩",
+       "name": "야쿠르트 X.0 2개 무료교환쿠폰",
        "medium": "쿠폰",
        "perMonth": null,
-       "months": null,
+       "months": 1,
+       "total": null,
+       "plans": [
+        "쿠폰팩 유심 15GB 100분",
+        "쿠폰팩 유심 11GB",
+        "쿠폰팩 유심 일5GB",
+        "쿠폰팩 데이터 더주는 유심 15GB 100분",
+        "쿠폰팩 데이터 더주는 유심 11GB",
+        "쿠폰팩 데이터 더주는 유심 일5GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "1개월차 지급",
+       "note": "15,900원 미만 또는 28,820원 이상 요금제 가입 시"
+      },
+      {
+       "name": "eSIM 가입비 무료",
+       "medium": "요금할인",
+       "perMonth": 2750,
+       "months": 1,
+       "total": 2750,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "eSIM 가입 시 2,750원 가입비 1회 면제"
+      },
+      {
+       "name": "토스미, 오픽미 AI 모의고사 응시권",
+       "medium": "기타",
+       "perMonth": null,
+       "months": 1,
        "total": null,
        "plans": "all",
        "friend": false,
        "condition": "none",
        "when": "27년 1월 3주차",
-       "note": "AI 모의고사 총 4회권 및 최대 15만원 할인쿠폰팩 증정"
+       "note": "토스미 AI 모의고사 2회, 오픽미 AI 모의고사 2회 총 4회 증정"
+      },
+      {
+       "name": "최대 15만원 할인쿠폰팩 증정",
+       "medium": "쿠폰",
+       "perMonth": null,
+       "months": 1,
+       "total": 150000,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": "AI 모의고사 쿠폰코드 입력 후 3영업일 이내 발급",
+       "note": "토스미 및 오픽미 멤버십·모의고사 할인쿠폰팩"
+      },
+      {
+       "name": "쿠폰팩에 2년간 추가 +10GB 증정",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "쿠폰팩 데이터 더주는 유심 7GB",
+        "쿠폰팩 데이터 더주는 유심 15GB 100분",
+        "쿠폰팩 데이터 더주는 유심 11GB",
+        "쿠폰팩 데이터 더주는 유심 일5GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "1회차 개통일 익일, 2~24개월차 매월 1일 지급",
+       "note": "데이터 더주는 요금제 가입 시 매월 데이터 10GB 추가 제공"
       }
      ],
      "notes": [
-      "일부 요금제는 공식 텍스트에만 상세 제외 조건(15,900원 이상~28,820원 미만 프레딧 쿠폰 미제공 등)이 기재되어 있어 해당 조건을 반영함."
+      "이미지에 표기된 요금제 명칭(7GB, 15GB 등)은 상세 본문의 '쿠폰팩 유심' 및 '쿠폰팩 데이터 더주는 유심' 요금제명과 대조하여 기재했습니다.",
+      "헬로인터넷 결합 시 3년간 매월 2,200원 추가 할인 혜택은 인터넷 결합 안내로 분리되어 있습니다."
      ],
      "warnings": [
       "헬로 요금제 목록(2026-12-19)에는 '쿠폰팩 유심 11GB' 월 35,730원 — 판독 35,720원(이미지 확인 필요)"
@@ -18455,20 +18556,19 @@
     "best": {
      "plan": "쿠폰팩 유심 7GB",
      "fee": 18330,
-     "avg": -14725,
+     "avg": 93415,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
-     "meets": false
+     "meets": true
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
-    "review": [
-     "현대홈쇼핑 전용 요금제 가입 혜택: 총액 50,000원만 있고 몇 번에 나눠 주는지 모름 — 계산에서 뺌"
-    ],
+    "review": [],
     "flags": [
-     "review"
+     "short-hold"
     ]
    }
   },
@@ -18970,6 +19070,7 @@
      "moveYm": "2027-03",
      "meets": false
     },
+    "upper": -942,
     "conditional": 0,
     "extras": [],
     "unknown": [
@@ -18977,9 +19078,7 @@
      "교보문고 e교환권 1천원권"
     ],
     "review": [],
-    "flags": [
-     "unknown-kind"
-    ]
+    "flags": []
    }
   },
   {
@@ -19257,6 +19356,7 @@
      "moveYm": "2027-03",
      "meets": false
     },
+    "upper": null,
     "conditional": 79200,
     "extras": [],
     "unknown": [],
@@ -19874,6 +19974,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [
      "야쿠르트 X.0 2개 무료교환쿠폰"
@@ -20199,6 +20300,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -20753,6 +20855,7 @@
      "moveYm": "2027-03",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -21171,6 +21274,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -21246,6 +21350,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -21376,6 +21481,7 @@
     },
     "reader": null,
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -21600,6 +21706,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -21822,6 +21929,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -22196,6 +22304,7 @@
      "moveYm": "2027-02",
      "meets": false
     },
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -22308,6 +22417,7 @@
     },
     "reader": null,
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -22436,6 +22546,7 @@
     },
     "reader": null,
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -22524,6 +22635,7 @@
     },
     "reader": null,
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -22603,6 +22715,7 @@
     },
     "reader": null,
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -22627,8 +22740,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=06fdf00d474f38097d0ad76fa351a161",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=06fdf00d474f38097d0ad76fa351a161",
-    "triedAt": "2026-12-19T01:19:28.958Z",
-    "readAt": "2026-12-19T01:19:28.958Z",
+    "triedAt": "2026-12-20T00:59:20.955Z",
+    "readAt": "2026-12-20T00:59:20.955Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -22853,6 +22966,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -22875,8 +22989,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=4125c97e1ad709090d01ff15b3f72196",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=4125c97e1ad709090d01ff15b3f72196",
-    "triedAt": "2026-12-19T01:19:10.978Z",
-    "readAt": "2026-12-19T01:19:10.978Z",
+    "triedAt": "2026-12-20T00:58:48.103Z",
+    "readAt": "2026-12-20T00:58:48.103Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -23097,6 +23211,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -23119,8 +23234,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3f48c6e50b701ab0ea7b953bf210e030",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3f48c6e50b701ab0ea7b953bf210e030",
-    "triedAt": "2026-12-19T01:19:45.996Z",
-    "readAt": "2026-12-19T01:19:45.996Z",
+    "triedAt": "2026-12-20T00:59:37.758Z",
+    "readAt": "2026-12-20T00:59:37.758Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -23323,6 +23438,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -23570,6 +23686,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -23830,6 +23947,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -23852,8 +23970,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12419",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12419",
-    "triedAt": "2026-12-19T01:19:15.095Z",
-    "readAt": "2026-12-19T01:19:15.095Z",
+    "triedAt": "2026-12-20T00:59:07.813Z",
+    "readAt": "2026-12-20T00:59:07.813Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -24037,6 +24155,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
@@ -24243,6 +24362,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
