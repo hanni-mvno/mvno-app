@@ -1,6 +1,6 @@
 {
  "version": 1,
- "checkedAt": "2026-12-20T15:42:37.729Z",
+ "checkedAt": "2026-12-21T01:17:41.629Z",
  "sources": [
   {
    "slug": "hellomobile",
@@ -9,7 +9,7 @@
    "listed": 13,
    "notInSsalmuk": 10,
    "windowDays": 30,
-   "at": "2026-12-20T15:42:15.563Z"
+   "at": "2026-12-21T01:17:17.089Z"
   },
   {
    "slug": "sk7mobile",
@@ -18,7 +18,7 @@
    "listed": 25,
    "notInSsalmuk": 23,
    "windowDays": 30,
-   "at": "2026-12-20T15:42:20.875Z"
+   "at": "2026-12-21T01:17:22.623Z"
   },
   {
    "slug": "ktmmobile",
@@ -27,7 +27,7 @@
    "listed": 37,
    "notInSsalmuk": 34,
    "windowDays": 30,
-   "at": "2026-12-20T15:42:33.431Z"
+   "at": "2026-12-21T01:17:36.889Z"
   },
   {
    "slug": "umobile",
@@ -36,7 +36,7 @@
    "listed": 36,
    "notInSsalmuk": 12,
    "windowDays": 30,
-   "at": "2026-12-20T15:42:37.728Z"
+   "at": "2026-12-21T01:17:41.628Z"
   }
  ],
  "items": [
@@ -55,8 +55,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3d7bd0d7c1670aaeea5128721e5c399b",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3d7bd0d7c1670aaeea5128721e5c399b",
-    "triedAt": "2026-12-19T22:44:46.429Z",
-    "readAt": "2026-12-19T22:44:46.429Z",
+    "triedAt": "2026-12-21T01:20:53.499Z",
+    "readAt": "2026-12-21T01:20:53.499Z",
     "editions": 2,
     "currentStart": "2026-12-17",
     "currentEnd": "2026-12-31",
@@ -282,7 +282,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 7개는 SK세븐 요금제 목록 화면(2026-12-19)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 7개는 SK세븐 요금제 목록 화면(2026-12-20)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -1688,8 +1688,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1892",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1892",
-    "triedAt": "2026-12-19T22:38:25.638Z",
-    "readAt": "2026-12-19T22:38:25.638Z",
+    "triedAt": "2026-12-21T01:19:09.998Z",
+    "readAt": "2026-12-21T01:19:09.998Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -2197,8 +2197,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1108",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1108",
-    "triedAt": "2026-12-19T22:32:06.124Z",
-    "readAt": "2026-12-19T22:32:06.124Z",
+    "triedAt": "2026-12-21T01:17:43.710Z",
+    "readAt": "2026-12-21T01:17:43.710Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -2245,7 +2245,7 @@
     ],
     "images": {
      "found": 21,
-     "saved": 11,
+     "saved": 12,
      "urls": [
       "https://img.ktmmobile.com/resources/upload/editor/202612031658420464/202612031658428c126a280ac142e59809e8d56d86111a.png",
       "https://img.ktmmobile.com/resources/upload/editor/202611301717220670/20261130171722b538fa38d0574f53812a72a00f15e77c.png",
@@ -2266,12 +2266,12 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-19T22:46:24.558Z",
+     "at": "2026-12-21T01:21:08.720Z",
      "input": {
       "lines": 67,
-      "images": 9,
+      "images": 10,
       "mode": "sliced",
-      "kb": 394
+      "kb": 475
      },
      "plans": [
       {
@@ -2297,28 +2297,47 @@
        "perMonth": null,
        "months": 1,
        "total": null,
-       "plans": "all",
+       "plans": [
+        "키즈 안심 2GB+",
+        "키즈 안심 4GB+",
+        "키즈 안심 8GB+"
+       ],
        "friend": false,
        "condition": "none",
-       "when": "즉시",
-       "note": "가입 일 기준 3개월 간 사용 가능, 만 4세 ~ 만 12세 가입 가능"
+       "when": "즉시 증정",
+       "note": "가입 일 기준 3개월 간 사용 가능"
       },
       {
-       "name": "이벤트 코드 M 입력 (네이버페이 2.5만원 x 6개월 + 2만원 x 2개월)",
+       "name": "네이버페이 2.5만원 x 6개월",
        "medium": "네이버페이",
-       "perMonth": null,
-       "months": 8,
-       "total": 190000,
+       "perMonth": 25000,
+       "months": 6,
+       "total": 150000,
        "plans": [
         "키즈 안심 8GB+"
        ],
        "friend": false,
        "condition": "none",
        "when": null,
-       "note": "가입 신청 단계에서 이벤트 코드 M 입력 시 지급"
+       "note": "이벤트 코드 M 입력 시 (키즈 안심 8GB+/10GB+ 요금제 가입 시)"
       },
       {
-       "name": "친구초대 추천인 ID 입력 (M마켓 포인트 5천원 x 6개월)",
+       "name": "네이버페이 2만원 x 2개월",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 2,
+       "total": 40000,
+       "plans": [
+        "키즈 안심 8GB+"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "이벤트 코드 M 입력 시 (키즈 안심 8GB+/10GB+ 요금제 가입 시)",
+       "after": "네이버페이 2.5만원 x 6개월"
+      },
+      {
+       "name": "M마켓 포인트 5천원 x 6개월",
        "medium": "포인트",
        "perMonth": 5000,
        "months": 6,
@@ -2329,13 +2348,13 @@
        "friend": true,
        "condition": "friend",
        "when": null,
-       "note": "가입 신청 단계에서 추천인 ID 입력 시 지급"
+       "note": "친구초대 추천인 ID 입력 시"
       },
       {
        "name": "3대 마트 + 네이버페이 포인트",
        "medium": "네이버페이",
-       "perMonth": null,
-       "months": null,
+       "perMonth": 20000,
+       "months": 1,
        "total": 20000,
        "plans": [
         "키즈 안심 8GB+"
@@ -2343,7 +2362,7 @@
        "friend": false,
        "condition": "none",
        "when": null,
-       "note": "바로배송유심 / 바로유심 가입 시 지급"
+       "note": "바로배송유심 / 바로유심 가입 시"
       },
       {
        "name": "M쇼핑할인으로 매월 2만원 자동 차감",
@@ -2355,11 +2374,11 @@
        "friend": false,
        "condition": "other",
        "when": "가입 후 매월",
-       "note": "실 청구금액 최대 2만원 할인"
+       "note": "M쇼핑할인 실 청구금액 차감 할인"
       }
      ],
      "notes": [
-      "최대 24만원 증정 혜택 안내 문구에 '키즈 안심 8GB+/10GB+ 요금제 가입 시'로 표기되어 있으나 상세 요금제 목록에는 10GB+ 요금제 정보가 명시되어 있지 않음"
+      "공식 글자에 '키즈 안심 10GB+' 요금제가 언급되나 요금 세부 정보가 없어 plans 목록에는 표기된 요금제만 포함함"
      ],
      "warnings": []
     }
@@ -2412,21 +2431,19 @@
     "best": {
      "plan": "키즈 안심 8GB+",
      "fee": 10900,
-     "avg": 6630,
+     "avg": 22314,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
-     "meets": false
+     "meets": true
     },
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
-    "review": [
-     "3대 마트 + 네이버페이 포인트: 총액 20,000원만 있고 몇 번에 나눠 주는지 모름 — 계산에서 뺌"
-    ],
+    "review": [],
     "flags": [
-     "review"
+     "short-hold"
     ]
    }
   },
@@ -2445,8 +2462,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1786",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1786",
-    "triedAt": "2026-12-19T22:36:14.383Z",
-    "readAt": "2026-12-19T22:36:14.383Z",
+    "triedAt": "2026-12-21T01:18:41.183Z",
+    "readAt": "2026-12-21T01:18:41.183Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -2613,8 +2630,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=937",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=937",
-    "triedAt": "2026-12-19T22:39:33.677Z",
-    "readAt": "2026-12-19T22:39:33.677Z",
+    "triedAt": "2026-12-21T01:19:24.544Z",
+    "readAt": "2026-12-21T01:19:24.544Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -2769,8 +2786,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=938",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=938",
-    "triedAt": "2026-12-19T22:39:47.171Z",
-    "readAt": "2026-12-19T22:39:47.171Z",
+    "triedAt": "2026-12-21T01:19:29.399Z",
+    "readAt": "2026-12-21T01:19:29.399Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -2920,8 +2937,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=940",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=940",
-    "triedAt": "2026-12-19T22:40:23.513Z",
-    "readAt": "2026-12-19T22:40:23.513Z",
+    "triedAt": "2026-12-21T01:19:39.637Z",
+    "readAt": "2026-12-21T01:19:39.637Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -3056,8 +3073,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=934",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=934",
-    "triedAt": "2026-12-19T22:39:14.739Z",
-    "readAt": "2026-12-19T22:39:14.739Z",
+    "triedAt": "2026-12-21T01:19:19.628Z",
+    "readAt": "2026-12-21T01:19:19.628Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -3145,8 +3162,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1435",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1435",
-    "triedAt": "2026-12-19T22:33:17.221Z",
-    "readAt": "2026-12-19T22:33:17.221Z",
+    "triedAt": "2026-12-21T01:18:00.619Z",
+    "readAt": "2026-12-21T01:18:00.619Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -3259,8 +3276,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1768",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1768",
-    "triedAt": "2026-12-19T22:35:55.622Z",
-    "readAt": "2026-12-19T22:35:55.622Z",
+    "triedAt": "2026-12-21T01:18:36.234Z",
+    "readAt": "2026-12-21T01:18:36.234Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -3488,8 +3505,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=939",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=939",
-    "triedAt": "2026-12-19T22:40:00.684Z",
-    "readAt": "2026-12-19T22:40:00.684Z",
+    "triedAt": "2026-12-21T01:19:34.264Z",
+    "readAt": "2026-12-21T01:19:34.264Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -3632,8 +3649,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1012",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1012",
-    "triedAt": "2026-12-19T22:31:45.766Z",
-    "readAt": "2026-12-19T22:31:45.766Z",
+    "triedAt": "2026-12-21T01:17:41.632Z",
+    "readAt": "2026-12-21T01:17:41.632Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -3854,8 +3871,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1556",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1556",
-    "triedAt": "2026-12-19T22:34:15.620Z",
-    "readAt": "2026-12-19T22:34:15.620Z",
+    "triedAt": "2026-12-21T01:18:12.509Z",
+    "readAt": "2026-12-21T01:18:12.509Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -4159,8 +4176,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1830",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1830",
-    "triedAt": "2026-12-19T22:36:56.528Z",
-    "readAt": "2026-12-19T22:36:56.528Z",
+    "triedAt": "2026-12-21T01:18:51.080Z",
+    "readAt": "2026-12-21T01:18:51.080Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -4381,8 +4398,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=908",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=908",
-    "triedAt": "2026-12-19T22:38:51.431Z",
-    "readAt": "2026-12-19T22:38:51.431Z",
+    "triedAt": "2026-12-21T01:19:14.766Z",
+    "readAt": "2026-12-21T01:19:14.766Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -4505,8 +4522,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=954",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=954",
-    "triedAt": "2026-12-19T22:41:33.363Z",
-    "readAt": "2026-12-19T22:41:33.363Z",
+    "triedAt": "2026-12-21T01:19:54.161Z",
+    "readAt": "2026-12-21T01:19:54.161Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -4732,8 +4749,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1686",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1686",
-    "triedAt": "2026-12-19T22:35:00.510Z",
-    "readAt": "2026-12-19T22:35:00.510Z",
+    "triedAt": "2026-12-21T01:18:24.294Z",
+    "readAt": "2026-12-21T01:18:24.294Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -4877,8 +4894,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1862",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1862",
-    "triedAt": "2026-12-19T22:37:40.426Z",
-    "readAt": "2026-12-19T22:37:40.426Z",
+    "triedAt": "2026-12-21T01:19:00.548Z",
+    "readAt": "2026-12-21T01:19:00.548Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -4995,8 +5012,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=941",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=941",
-    "triedAt": "2026-12-19T22:40:42.432Z",
-    "readAt": "2026-12-19T22:40:42.432Z",
+    "triedAt": "2026-12-21T01:19:44.306Z",
+    "readAt": "2026-12-21T01:19:44.306Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -5097,8 +5114,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1810",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1810",
-    "triedAt": "2026-12-19T22:36:33.409Z",
-    "readAt": "2026-12-19T22:36:33.409Z",
+    "triedAt": "2026-12-21T01:18:46.297Z",
+    "readAt": "2026-12-21T01:18:46.297Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -5301,8 +5318,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1734",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1734",
-    "triedAt": "2026-12-19T22:35:32.061Z",
-    "readAt": "2026-12-19T22:35:32.061Z",
+    "triedAt": "2026-12-21T01:18:31.424Z",
+    "readAt": "2026-12-21T01:18:31.424Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -5486,8 +5503,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1840",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1840",
-    "triedAt": "2026-12-19T22:37:17.095Z",
-    "readAt": "2026-12-19T22:37:17.095Z",
+    "triedAt": "2026-12-21T01:18:55.857Z",
+    "readAt": "2026-12-21T01:18:55.857Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -5673,8 +5690,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1387",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1387",
-    "triedAt": "2026-12-19T22:32:53.298Z",
-    "readAt": "2026-12-19T22:32:53.298Z",
+    "triedAt": "2026-12-21T01:17:55.733Z",
+    "readAt": "2026-12-21T01:17:55.733Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -5936,8 +5953,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1675",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1675",
-    "triedAt": "2026-12-19T22:34:38.920Z",
-    "readAt": "2026-12-19T22:34:38.920Z",
+    "triedAt": "2026-12-21T01:18:17.516Z",
+    "readAt": "2026-12-21T01:18:17.516Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -6111,8 +6128,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1293",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1293",
-    "triedAt": "2026-12-19T22:32:30.033Z",
-    "readAt": "2026-12-19T22:32:30.033Z",
+    "triedAt": "2026-12-21T01:17:50.628Z",
+    "readAt": "2026-12-21T01:17:50.628Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -6303,8 +6320,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=944",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=944",
-    "triedAt": "2026-12-19T22:41:02.429Z",
-    "readAt": "2026-12-19T22:41:02.429Z",
+    "triedAt": "2026-12-21T01:19:49.198Z",
+    "readAt": "2026-12-21T01:19:49.198Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -6411,8 +6428,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1866",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1866",
-    "triedAt": "2026-12-19T22:38:02.311Z",
-    "readAt": "2026-12-19T22:38:02.311Z",
+    "triedAt": "2026-12-21T01:19:05.250Z",
+    "readAt": "2026-12-21T01:19:05.250Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -6551,8 +6568,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1486",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1486",
-    "triedAt": "2026-12-19T22:33:41.727Z",
-    "readAt": "2026-12-19T22:33:41.727Z",
+    "triedAt": "2026-12-21T01:18:05.585Z",
+    "readAt": "2026-12-21T01:18:05.585Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -6788,8 +6805,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=994",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=994",
-    "triedAt": "2026-12-19T22:41:57.124Z",
-    "readAt": "2026-12-19T22:41:57.124Z",
+    "triedAt": "2026-12-21T01:19:59.133Z",
+    "readAt": "2026-12-21T01:19:59.133Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -7897,7 +7914,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 111개는 SK세븐 요금제 목록 화면(2026-12-19)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 111개는 SK세븐 요금제 목록 화면(2026-12-20)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": [
       "'[12월 2차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
@@ -8457,7 +8474,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-19)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-20)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -8752,7 +8769,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 6개는 SK세븐 요금제 목록 화면(2026-12-19)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 6개는 SK세븐 요금제 목록 화면(2026-12-20)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -9310,7 +9327,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-19)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-20)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -9958,7 +9975,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 58개는 SK세븐 요금제 목록 화면(2026-12-19)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 58개는 SK세븐 요금제 목록 화면(2026-12-20)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": [
       "'[12월 2차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
@@ -10611,7 +10628,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 58개는 SK세븐 요금제 목록 화면(2026-12-19)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 58개는 SK세븐 요금제 목록 화면(2026-12-20)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": [
       "'[12월 2차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
@@ -12641,7 +12658,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 111개는 SK세븐 요금제 목록 화면(2026-12-19)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 111개는 SK세븐 요금제 목록 화면(2026-12-20)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": [
       "'[12월 2차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
@@ -13454,7 +13471,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-19)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-20)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -14464,7 +14481,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 105개는 SK세븐 요금제 목록 화면(2026-12-19)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 105개는 SK세븐 요금제 목록 화면(2026-12-20)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": [
       "'[12월 2차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
@@ -15477,7 +15494,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 111개는 SK세븐 요금제 목록 화면(2026-12-19)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 111개는 SK세븐 요금제 목록 화면(2026-12-20)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": [
       "'[12월 2차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
@@ -16040,7 +16057,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-19)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-20)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -16619,7 +16636,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-19)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-20)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -17181,7 +17198,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-19)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-20)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -17502,8 +17519,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12723",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12723",
-    "triedAt": "2026-12-19T22:44:50.903Z",
-    "readAt": "2026-12-19T22:44:50.903Z",
+    "triedAt": "2026-12-21T01:20:57.855Z",
+    "readAt": "2026-12-21T01:20:57.855Z",
     "editions": 1,
     "currentStart": "2026-12-15",
     "currentEnd": null,
@@ -18932,7 +18949,7 @@
       "헬로인터넷 결합 시 3년간 매월 2,200원 추가 할인 혜택은 인터넷 결합 안내로 분리되어 있습니다."
      ],
      "warnings": [
-      "헬로 요금제 목록(2026-12-19)에는 '쿠폰팩 유심 11GB' 월 35,730원 — 판독 35,720원(이미지 확인 필요)"
+      "헬로 요금제 목록(2026-12-20)에는 '쿠폰팩 유심 11GB' 월 35,730원 — 판독 35,720원(이미지 확인 필요)"
      ]
     }
    },
@@ -21819,8 +21836,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1824",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1824",
-    "triedAt": "2026-12-19T22:42:20.444Z",
-    "readAt": "2026-12-19T22:42:20.444Z",
+    "triedAt": "2026-12-21T01:20:04.040Z",
+    "readAt": "2026-12-21T01:20:04.040Z",
     "editions": 1,
     "currentStart": "2026-12-11",
     "currentEnd": "2026-12-31",
@@ -21872,7 +21889,263 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-21T01:21:44.276Z",
+     "input": {
+      "lines": 71,
+      "images": 2,
+      "mode": "sliced",
+      "kb": 156
+     },
+     "plans": [
+      {
+       "name": "통화 맘껏 2.5GB",
+       "fee": 5400,
+       "feeNote": "월 5,400원"
+      },
+      {
+       "name": "키즈 안심 4GB+",
+       "fee": 6900,
+       "feeNote": "월 6,900원"
+      },
+      {
+       "name": "모두다 맘껏 안심 4.5GB+",
+       "fee": 7400,
+       "feeNote": "월 7,400원"
+      },
+      {
+       "name": "모두다 맘껏 안심 10GB+",
+       "fee": 12400,
+       "feeNote": "월 12,400원"
+      },
+      {
+       "name": "통화 맘껏 15GB",
+       "fee": 12400,
+       "feeNote": "월 12,400원"
+      },
+      {
+       "name": "5G 통화 맘껏 15GB",
+       "fee": 13400,
+       "feeNote": "월 13,400원"
+      },
+      {
+       "name": "모두다 맘껏 7GB+ (밀리의 서재 FREE)",
+       "fee": 16300,
+       "feeNote": "월 16,300원"
+      },
+      {
+       "name": "5G 데이터 충분 30GB/200분",
+       "fee": 16400,
+       "feeNote": "월 16,400원"
+      },
+      {
+       "name": "5G 모두다 맘껏 안심 15GB+",
+       "fee": 17900,
+       "feeNote": "월 17,900원"
+      }
+     ],
+     "benefits": [
+      {
+       "name": "M마켓 포인트",
+       "medium": "포인트",
+       "perMonth": 10000,
+       "months": 12,
+       "total": 120000,
+       "plans": [
+        "통화 맘껏 2.5GB",
+        "키즈 안심 4GB+",
+        "모두다 맘껏 안심 4.5GB+"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "이벤트 코드 [패밀리] 입력 시 제공 (5천원~1만원 구간)"
+      },
+      {
+       "name": "M마켓 포인트",
+       "medium": "포인트",
+       "perMonth": 16000,
+       "months": 12,
+       "total": 192000,
+       "plans": [
+        "모두다 맘껏 안심 10GB+",
+        "통화 맘껏 15GB",
+        "5G 통화 맘껏 15GB"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "이벤트 코드 [패밀리] 입력 시 제공 (1만원~1만 6천원 구간)"
+      },
+      {
+       "name": "M마켓 포인트",
+       "medium": "포인트",
+       "perMonth": 20000,
+       "months": 12,
+       "total": 240000,
+       "plans": [
+        "모두다 맘껏 7GB+ (밀리의 서재 FREE)",
+        "5G 데이터 충분 30GB/200분",
+        "5G 모두다 맘껏 안심 15GB+"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "이벤트 코드 [패밀리] 입력 시 제공 (1만 6천원 이상 구간)"
+      },
+      {
+       "name": "M마켓 포인트",
+       "medium": "포인트",
+       "perMonth": 5000,
+       "months": 6,
+       "total": 30000,
+       "plans": "all",
+       "friend": true,
+       "condition": "friend",
+       "when": null,
+       "note": "친구초대 추천인 ID 입력"
+      },
+      {
+       "name": "3대 마트 + 네이버페이 포인트 2만원",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 1,
+       "total": 20000,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "바로배송유심 / 바로유심으로 구매, 가입"
+      },
+      {
+       "name": "M쇼핑할인 실 청구금액 자동 차감",
+       "medium": "요금할인",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "other",
+       "when": null,
+       "note": "M쇼핑할인으로 캐시 적립 시 매월 최대 2만원 자동 차감"
+      },
+      {
+       "name": "아무나SOLO 결합 매월 최대 20GB 추가 제공",
+       "medium": "현물",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "bundle",
+       "when": null,
+       "note": "아무나SOLO 결합 시 제공"
+      },
+      {
+       "name": "데이터 쿠폰 제공 (20GB × 3회)",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 3,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "데이터 60GB 제공 (20GB 쿠폰 3회)"
+      },
+      {
+       "name": "데이터 함께쓰기 무료 제공",
+       "medium": "현물",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "2GB/월 무료 제공"
+      },
+      {
+       "name": "매월 데이터 10GB 추가 제공",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "24개월간 매월 데이터 10GB 추가 제공"
+      },
+      {
+       "name": "N페이 3천원",
+       "medium": "네이버페이",
+       "perMonth": 3000,
+       "months": 1,
+       "total": 3000,
+       "plans": "all",
+       "friend": false,
+       "condition": "other",
+       "when": null,
+       "note": "온가족건강케어 가입 시"
+      },
+      {
+       "name": "N페이 3천원",
+       "medium": "네이버페이",
+       "perMonth": 3000,
+       "months": 1,
+       "total": 3000,
+       "plans": "all",
+       "friend": false,
+       "condition": "other",
+       "when": null,
+       "note": "캐치콜플러스 가입 시"
+      },
+      {
+       "name": "메가커피 쿠폰 제공",
+       "medium": "쿠폰",
+       "perMonth": null,
+       "months": 1,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "other",
+       "when": null,
+       "note": "링투유 부가서비스 가입 시"
+      },
+      {
+       "name": "다이렉트몰 이용후기 작성 혜택",
+       "medium": "기타",
+       "perMonth": null,
+       "months": null,
+       "total": 200000,
+       "plans": "all",
+       "friend": false,
+       "condition": "other",
+       "when": null,
+       "note": "다이렉트몰 이용후기 남기면 최대 20만원"
+      },
+      {
+       "name": "데이터쉐어링 1회선 무료 제공",
+       "medium": "요금할인",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "데이터쉐어링 1회선 무료"
+      }
+     ],
+     "notes": [
+      "통신비 0원은 혜택 지급을 반영한 체감가이며 청구서상 실제 납부 금액과 다를 수 있습니다."
+     ],
+     "warnings": []
+    }
    },
    "readLines": [
     "1년간 통신비 0원",
@@ -21925,15 +22198,23 @@
      "latest": "2026-12-11",
      "isLatest": true
     },
-    "reader": null,
-    "best": null,
+    "reader": "gemini-3.8-flash",
+    "best": {
+     "plan": "통화 맘껏 2.5GB",
+     "fee": 5400,
+     "avg": 16743,
+     "months": 2,
+     "untilYm": "2027-01",
+     "moveYm": "2027-02",
+     "meets": true
+    },
     "upper": null,
-    "conditional": 0,
+    "conditional": 206000,
     "extras": [],
     "unknown": [],
     "review": [],
     "flags": [
-     "no-read"
+     "short-hold"
     ]
    }
   },
@@ -21952,8 +22233,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12641",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12641",
-    "triedAt": "2026-12-19T22:44:39.391Z",
-    "readAt": "2026-12-19T22:44:39.391Z",
+    "triedAt": "2026-12-21T01:20:45.932Z",
+    "readAt": "2026-12-21T01:20:45.932Z",
     "editions": 1,
     "currentStart": "2026-12-09",
     "currentEnd": "2026-12-31",
@@ -22175,8 +22456,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12735",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12735",
-    "triedAt": "2026-12-19T22:44:20.877Z",
-    "readAt": "2026-12-19T22:44:20.877Z",
+    "triedAt": "2026-12-21T01:20:28.556Z",
+    "readAt": "2026-12-21T01:20:28.556Z",
     "editions": 1,
     "currentStart": "2026-12-09",
     "currentEnd": "2026-12-31",
@@ -22773,8 +23054,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1772",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1772",
-    "triedAt": "2026-12-19T22:43:17.673Z",
-    "readAt": "2026-12-19T22:43:17.673Z",
+    "triedAt": "2026-12-21T01:20:14.083Z",
+    "readAt": "2026-12-21T01:20:14.083Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -22888,8 +23169,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1878",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1878",
-    "triedAt": "2026-12-19T22:43:58.681Z",
-    "readAt": "2026-12-19T22:43:58.681Z",
+    "triedAt": "2026-12-21T01:20:23.661Z",
+    "readAt": "2026-12-21T01:20:23.661Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -22932,7 +23213,37 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-21T01:22:50.218Z",
+     "input": {
+      "lines": 154,
+      "images": 10,
+      "mode": "sliced",
+      "kb": 982
+     },
+     "plans": [],
+     "benefits": [
+      {
+       "name": "네이버페이 포인트 쿠폰 3천원",
+       "medium": "네이버페이",
+       "perMonth": 3000,
+       "months": 1,
+       "total": 3000,
+       "plans": "all",
+       "friend": false,
+       "condition": "other",
+       "when": "부가서비스 가입 후 익월 말까지 서비스 가입 유지 시 익익월 말 증정",
+       "note": "당월 신규/기존 가입고객 모두 해당하며 가입 요금제 무관, 온가족 건강케어 부가서비스(월 1,980원) 가입 및 유지 조건"
+      }
+     ],
+     "notes": [
+      "통신 요금제 가입 행사가 아닌 '온가족 건강케어' 부가서비스(월 1,980원) 출시 및 가입 혜택 안내 프로모션입니다."
+     ],
+     "warnings": []
+    }
    },
    "readLines": [
     "가입 전원 네이버페이 3천원 증정",
@@ -22990,16 +23301,14 @@
      "latest": "2026-12-01",
      "isLatest": true
     },
-    "reader": null,
+    "reader": "gemini-3.8-flash",
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
     "review": [],
-    "flags": [
-     "no-read"
-    ]
+    "flags": []
    }
   },
   {
@@ -23017,8 +23326,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1628",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1628",
-    "triedAt": "2026-12-19T22:42:47.200Z",
-    "readAt": "2026-12-19T22:42:47.200Z",
+    "triedAt": "2026-12-21T01:20:09.117Z",
+    "readAt": "2026-12-21T01:20:09.117Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -23059,7 +23368,20 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-21T01:22:07.215Z",
+     "input": {
+      "lines": 50,
+      "images": 4,
+      "mode": "sliced",
+      "kb": 381
+     },
+     "error": "판독 답에 요금제·사은품이 하나도 없음",
+     "tries": 1
+    }
    },
    "readLines": [
     "유심 구매 후 약정 없는 요금제로 빠르게 셀프 개통하세요.",
@@ -23079,16 +23401,14 @@
      "latest": "2026-12-01",
      "isLatest": true
     },
-    "reader": null,
+    "reader": "gemini-3.8-flash",
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
     "review": [],
-    "flags": [
-     "no-read"
-    ]
+    "flags": []
    }
   },
   {
@@ -23106,8 +23426,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1868",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1868",
-    "triedAt": "2026-12-19T22:43:43.270Z",
-    "readAt": "2026-12-19T22:43:43.270Z",
+    "triedAt": "2026-12-21T01:20:18.951Z",
+    "readAt": "2026-12-21T01:20:18.951Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -23132,7 +23452,37 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-21T01:22:17.230Z",
+     "input": {
+      "lines": 16,
+      "images": 3,
+      "mode": "sliced",
+      "kb": 278
+     },
+     "plans": [],
+     "benefits": [
+      {
+       "name": "팝테일 50캔디 (5,000원 상당) 쿠폰",
+       "medium": "쿠폰",
+       "perMonth": 5000,
+       "months": 1,
+       "total": 5000,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "M쿠폰에서 다운로드 후 팝테일 앱에 등록, 회원가입 시 10캔디 추가 지급"
+      }
+     ],
+     "notes": [
+      "요금제 가입 행사가 아닌 M모바일 고객 대상 M쿠폰 제휴 혜택으로 요금제 정보가 없습니다."
+     ],
+     "warnings": []
+    }
    },
    "readLines": [
     "웹툰소설 팝테일에서 사용 가능한 5,000원 상당 쿠폰 지급!",
@@ -23159,16 +23509,16 @@
      "latest": "2026-12-01",
      "isLatest": true
     },
-    "reader": null,
+    "reader": "gemini-3.8-flash",
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
-    "unknown": [],
+    "unknown": [
+     "팝테일 50캔디 (5,000원 상당) 쿠폰"
+    ],
     "review": [],
-    "flags": [
-     "no-read"
-    ]
+    "flags": []
    }
   },
   {
@@ -24155,8 +24505,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12598",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12598",
-    "triedAt": "2026-12-19T22:44:56.453Z",
-    "readAt": "2026-12-19T22:44:56.453Z",
+    "triedAt": "2026-12-21T01:21:02.981Z",
+    "readAt": "2026-12-21T01:21:02.981Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -24624,8 +24974,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/11406",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/11406",
-    "triedAt": "2026-12-19T22:44:34.777Z",
-    "readAt": "2026-12-19T22:44:34.777Z",
+    "triedAt": "2026-12-21T01:20:41.503Z",
+    "readAt": "2026-12-21T01:20:41.503Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": null,
