@@ -1,6 +1,6 @@
 {
  "version": 1,
- "checkedAt": "2026-12-21T01:17:41.629Z",
+ "checkedAt": "2026-12-21T19:50:20.516Z",
  "sources": [
   {
    "slug": "hellomobile",
@@ -9,7 +9,7 @@
    "listed": 13,
    "notInSsalmuk": 10,
    "windowDays": 30,
-   "at": "2026-12-21T01:17:17.089Z"
+   "at": "2026-12-21T19:49:58.123Z"
   },
   {
    "slug": "sk7mobile",
@@ -18,7 +18,7 @@
    "listed": 25,
    "notInSsalmuk": 23,
    "windowDays": 30,
-   "at": "2026-12-21T01:17:22.623Z"
+   "at": "2026-12-21T19:50:03.405Z"
   },
   {
    "slug": "ktmmobile",
@@ -27,19 +27,215 @@
    "listed": 37,
    "notInSsalmuk": 34,
    "windowDays": 30,
-   "at": "2026-12-21T01:17:36.889Z"
+   "at": "2026-12-21T19:50:16.210Z"
   },
   {
    "slug": "umobile",
    "carrier": "유모바일",
    "ok": true,
    "listed": 36,
-   "notInSsalmuk": 12,
+   "notInSsalmuk": 13,
    "windowDays": 30,
-   "at": "2026-12-21T01:17:41.628Z"
+   "at": "2026-12-21T19:50:20.514Z"
   }
  ],
  "items": [
+  {
+   "slug": "umobile",
+   "carrier": "유모바일",
+   "extId": "11673",
+   "title": "교통비 절약하는 이즐 K-패스 요금제",
+   "startDate": "2026-12-21",
+   "endDate": "2027-02-28",
+   "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/11673",
+   "firstSeen": "2026-12-21T19:50:20.514Z",
+   "official": {
+    "status": "ok",
+    "lastStatus": "ok",
+    "lastError": null,
+    "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/11673",
+    "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/11673",
+    "triedAt": "2026-12-21T19:50:20.520Z",
+    "readAt": "2026-12-21T19:50:20.520Z",
+    "editions": 1,
+    "currentStart": "2026-12-21",
+    "currentEnd": null,
+    "title": "교통비 절약하는 이즐 K-패스 요금제",
+    "periodRaw": "2026-12-21 ~ 응모 마감까지",
+    "start": "2026-12-21",
+    "end": null,
+    "periodMatch": "same",
+    "conditions": [
+     {
+      "type": "consent",
+      "spec": {
+       "kind": "marketing",
+       "required": true
+      },
+      "raw": "※ 혜택 안내를 위한 마케팅 수신 동의 (선택항목)에 미동의 시 사은품 및 경품 혜택을 받을 수 없습니다. (25년 8월 13일 이후 개통 고객부터 적용됩니다. 홈페이지 회원가입 하시는 경우 가입신청서와 동일하게 마케팅 수신 동의를 하셔야 적용됩니다. ) 사은품 발송일로부터 7일 전까지 회원정보 '광고 수신 동의' 미동의한 경우, 지급 대상에서 제외됩니다.",
+      "heading": "이벤트 공통 유의사항",
+      "related": []
+     },
+     {
+      "type": "retention",
+      "spec": {
+       "kind": "no_change_until_paid",
+       "events": [
+        "요금제 변경",
+        "해지",
+        "일시정지",
+        "회선정지",
+        "명의변경"
+       ],
+       "suspension_once_excluded": true
+      },
+      "raw": "가입한 요금제를 변경(개통 시점의 요금제에서 다른 요금제로 변경 시), 해지, 일시정지, 부정가입 방지를 위한 회선정지, 명의변경 시 상품권 증정 대상에서 제외됩니다.",
+      "heading": "이벤트 공통 유의사항",
+      "related": [
+       {
+        "raw": "ㄴ 일시정지 시에는 혜택이 중단되지만 정지 기간이 12개월에 포함 (예: 1회 혜택 제공 후 3개월 일시정지 시 → 혜택 제공 횟수 12회 중 4회 차감)",
+        "heading": "이즐 K-패스 요금제 혜택 안내"
+       },
+       {
+        "raw": "※ 가입일 이후 사은품 지급 시점 이전에 일시정지 / 부정가입 방지를 위한 회선정지 1회 발생 시 사은품 대상에서 제외됩니다.",
+        "heading": "이벤트 공통 유의사항"
+       }
+      ]
+     }
+    ],
+    "payouts": [
+     {
+      "raw": "요금제 환급 혜택은 요금제 개통 및 이즐 K-패스 결합 완료일로부터 계산되며, 최초 환급 쿠폰 지급일은 결합 익월 말일입니다.",
+      "heading": "이즐 K-패스 요금제 혜택 안내"
+     },
+     {
+      "raw": "사은품은 개통일 기준으로 지급되며, 사은품은 당사 사정에 의해 예고 없이 변경될 수 있습니다.",
+      "heading": "이벤트 공통 유의사항"
+     }
+    ],
+    "targets": [
+     {
+      "raw": "요금제를 신규 가입/ 번호 이동으로 가입한 고객님 대상으로 조건에 따라 증정됩니다. (휴대폰 요금제/ 선불 요금제 개통 건 제외)",
+      "heading": "이벤트 공통 유의사항"
+     },
+     {
+      "raw": "※ S Plus 요금제는 사은품 대상에서 제외됩니다.",
+      "heading": "이벤트 공통 유의사항"
+     }
+    ],
+    "expiries": [
+     {
+      "days": 7,
+      "raw": "■ 쿠폰 유효기간: 발급 후 7일 이내 확인/충전 (말일부터 7일간)",
+      "heading": "이즐 K-패스 요금제 혜택 안내"
+     },
+     {
+      "days": 60,
+      "raw": "모바일 상품권 유효기간은 발송 일부터 60일이며 유효기간 연장은 불가합니다.",
+      "heading": "이벤트 공통 유의사항"
+     }
+    ],
+    "sectionBrands": [],
+    "images": {
+     "found": 20,
+     "saved": 12,
+     "urls": [
+      "https://www.uplusumobile.com/upload/direct/img/evnt/1_2026_%ED%9B%84%ED%82%B9KV%20(1).png",
+      "https://www.uplusumobile.com/upload/direct/img/evnt/2_%EC%8A%A4%ED%86%A0%EB%A6%AC%ED%85%94%EB%A7%81KV%20-%20%EB%B3%B5%EC%82%AC%EB%B3%B8.png",
+      "https://www.uplusumobile.com/upload/direct/img/evnt/0_1(1).png",
+      "https://www.uplusumobile.com/upload/direct/img/evnt/2(27).png",
+      "https://www.uplusumobile.com/upload/direct/img/evnt/1%20(2)(1).png",
+      "https://www.uplusumobile.com/upload/direct/img/evnt/4_1_2026%ED%98%9C%ED%83%9D(1).png",
+      "https://www.uplusumobile.com/upload/direct/img/evnt/4_2_2026%ED%98%9C%ED%83%9D.png",
+      "https://www.uplusumobile.com/upload/direct/img/evnt/4_3_2026%ED%98%9C%ED%83%9D.png",
+      "https://www.uplusumobile.com/upload/direct/img/evnt/4_4_2026%ED%98%9C%ED%83%9D.png",
+      "https://www.uplusumobile.com/upload/direct/img/evnt/%EB%AF%B8%EB%A3%B0%EC%88%98%EB%A1%9D%20%EC%86%90%ED%95%B4(2).png",
+      "https://www.uplusumobile.com/upload/direct/img/evnt/s_100GB+%20(1)(2).png",
+      "https://www.uplusumobile.com/upload/direct/img/evnt/s_71GB+%20(1)(2).png"
+     ]
+    },
+    "version": "official-read-1",
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-21T20:10:08.619Z",
+     "input": {
+      "lines": 75,
+      "images": 14,
+      "mode": "sliced",
+      "kb": 1561
+     },
+     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+     "tries": 1
+    }
+   },
+   "readLines": [
+    "※ 매월 이즐 K-패스 20% 추가 환급 제공! (최대 1만원 / 12개월)",
+    "■ 쿠폰 유효기간: 발급 후 7일 이내 확인/충전 (말일부터 7일간)",
+    "요금제 환급 혜택은 요금제 개통 및 이즐 K-패스 결합 완료일로부터 계산되며, 최초 환급 쿠폰 지급일은 결합 익월 말일입니다.",
+    "1) 요금제 개통과 이즐 K-패스 가입을 모두 완료한 시점부터 12개월간 요금제 혜택이 제공됩니다.",
+    "- 이즐 K-패스 카드 먼저 발급 후, 요금제를 개통한 경우에는 요금제 개통 익월부터 혜택이 제공됩니다.",
+    "- 요금제를 먼저 개통한 후, 이즐 K-패스를 발급한 경우에는 이즐 K-패스 카드 발급일 익월부터 혜택이 제공됩니다. 이즐 K-패스 카드 발급 후 K-패스 홈페이지에 꼭 등록해 주세요.",
+    "2) 요금제 혜택은 이즐 K-패스 카드를 통한 교통비 이용분을 기준으로 합니다. (유통/온라인 사용 내역 불포함)",
+    "ㄴ전월분 혜택 수령을 위해서는 당월 20일까지 요금제를 유지해야 합니다.",
+    "ㄴ최초 혜택 대상월은 결합일로부터 혜택을 산정하지만, 결합일로부터 1-2일간의 차이가 발생할 수 있습니다. (4/10 요금제 개통 및 이즐 K-패스 카드 발급 시, 4/10-30 교통비 사용 내역에 대해 혜택 제공하나 1-2일 간의 차이 발생 가능)",
+    "3) 아래와 같은 경우에는 요금제 혜택이 지급되지 않습니다.",
+    "① 혜택 수령 시점에 요금제 일시정지/해지/변경/명의 변경한 경우",
+    "ㄴ 일시정지 시에는 혜택이 중단되지만 정지 기간이 12개월에 포함 (예: 1회 혜택 제공 후 3개월 일시정지 시 → 혜택 제공 횟수 12회 중 4회 차감)",
+    "② 요금제 가입 후 카드 관련 변경이 일어나는 경우 (K-패스 탈퇴, 이즐 탈퇴, 타 교통카드 등록, 후불형 전환, 모바일페이앱(예: 삼성페이, 카카오페이)에 선불카드 등록 등)",
+    "ㄴ 단, 다른 통신사로 모바일이즐을 이용하다가 이즐 K-패스 요금제 가입으로 인해 유심을 변경하는 경우, 이즐 K-패스 카드 번호가 변경됩니다. K-패스 홈페이지에서 변경된 카드 번호 등록 시 혜택이 누락되지 않습니다.",
+    "1) 이즐 K-패스 카드(선불형)만 이즐 K-패스 요금제 혜택 대상입니다.",
+    "- 대상 카드: 이즐 K-패스 카드, 이즐 카드, 이즐 알뜰교통카드, 이즐 경기패스 카드, 로카M 알뜰교통카드, 광주 G-패스 카드, 모바일이즐 앱(선불형)",
+    "3) 이즐 K-패스 요금제는 NFC 유심으로만 가입 가능합니다. (※ 안드로이드의 모바일이즐 및 IOS 동시 서비스하기 위함)",
+    "4) K-패스 정책에 의해 만 19세 미만은 이동의즐거움 K-패스 요금제 가입이 불가합니다.",
+    "5) 요금제 가입일, 사용 기간 등 정책으로 인해 K-패스 환급 20% 금액과 요금제 추가 혜택 20% 금액에는 일부 차이가 있을 수 있습니다.",
+    "6) 이즐 K-패스 요금제는 인당 누적 1회선 가입 가능합니다.",
+    "7) 신규 가입고객의 경우 이즐 K-패스 요금제 가입 후 타 요금제로 변경 시 이즐 K-패스 요금제로의 재변경은 불가합니다",
+    "8) 기존 타 요금제 이용 고객의 경우 이즐 K-패스 요금제로 변경 가능하나, 고객센터를 통해서만 변경이 가능하며 할인 전 기본 요금으로만 이용 가능합니다.",
+    "9) 부적절한 방법을 통한 요금제 가입은 혜택이 제공되지 않습니다.",
+    "1) K-패스 지원 대상은 K-패스 사업에 참여하는 지자체에 주민등록상 등록된 만 19세 이상 주민입니다.",
+    "ㄴ 일 2회 초과 이용 시 적립 금액이 높은 순서로 최대 2회까지 지급하며, 월 15회 이상 이용 시 적립 금액이 높은 순서대로 최대 60회까지 지급합니다.",
+    "ㄴ K-패스 가입 첫 달은 15회 미만 이용 시에도 K-패스 적립금이 지급됩니다.",
+    "3) 환급금 쿠폰은 사용 익월 말일에 이즐 앱(이즐충전소/모바일이즐)에 발행되며, 다운로드 및 충전 유효기간은 7일입니다. (만료 후 재발행 불가)",
+    "ㄴ 국토교통부 쿠폰과 요금제 혜택 쿠폰은 별도 발행되며, 국토교통부 쿠폰은 K-패스 고객센터로 문의 부탁드립니다.",
+    "ㄴ K-패스 정책 및 제도 문의: 국토교통부 대도시권광역교통위원회 044-201-5084, 5086",
+    "[유심/eSIM 요금제 할인 이벤트]",
+    "당사의 사정에 따라 조기 종료, 변경될 수 있으며, 가입 후 명의변경/ 해지/ 요금제 변경 시 할인 종료됩니다.",
+    "[모바일 상품권 증정 공통사항]",
+    "모바일 상품권은 U+유모바일 공식 대행사인 (주)GS엠비즈가 대행합니다.",
+    "- 모바일 상품권 발송을 위해서는 개인정보(전화번호)가 대행사에 제공됩니다.",
+    "- 모바일 상품권 관련 문의 : 유모바일 고객센터 (114(자사 휴대폰 무료) 1644-5353(유료))",
+    "모바일 상품권은 최초 가입한 번호로 발송됩니다. (가입 후 번호 변경 시 반드시 고객센터를 통해 정보 수정을 요청해 주시기 바랍니다.)",
+    "- 이벤트 상에서 제시된 상품권 이미지와 실제 발송되는 모바일 상품권은 다를 수 있으며, 당사 사정에 의해 상품권이 변경될 수 있습니다.",
+    "모바일 상품권 유효기간은 발송 일부터 60일이며 유효기간 연장은 불가합니다.",
+    "- 유효기간 만료 후에는 상품권 사용이 불가하며, 재발송도 불가합니다.",
+    "요금제를 신규 가입/ 번호 이동으로 가입한 고객님 대상으로 조건에 따라 증정됩니다. (휴대폰 요금제/ 선불 요금제 개통 건 제외)"
+   ],
+   "analysis": {
+    "v": "analyze-1",
+    "on": "2026-12-22",
+    "threshold": 15000,
+    "status": {
+     "state": "active",
+     "end": "2027-02-28",
+     "early": false
+    },
+    "edition": {
+     "shown": "2026-12-21",
+     "latest": "2026-12-21",
+     "isLatest": true
+    },
+    "reader": "gemini-3.8-flash",
+    "best": null,
+    "upper": null,
+    "conditional": 0,
+    "extras": [],
+    "unknown": [],
+    "review": [],
+    "flags": []
+   }
+  },
   {
    "slug": "sk7mobile",
    "carrier": "SK 7모바일",
@@ -331,7 +527,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -347,7 +543,7 @@
     "best": {
      "plan": "[셀프] LTE 유심 (1GB+)",
      "fee": 9920,
-     "avg": -2539,
+     "avg": -2359,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -376,8 +572,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12740",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12740",
-    "triedAt": "2026-12-20T15:42:54.804Z",
-    "readAt": "2026-12-20T15:42:54.804Z",
+    "triedAt": "2026-12-21T19:52:25.476Z",
+    "readAt": "2026-12-21T19:52:25.476Z",
     "editions": 1,
     "currentStart": "2026-12-17",
     "currentEnd": "2026-12-31",
@@ -620,7 +816,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -636,7 +832,7 @@
     "best": {
      "plan": "LTE 4GB",
      "fee": 7500,
-     "avg": -119,
+     "avg": 61,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -665,8 +861,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/10314",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/10314",
-    "triedAt": "2026-12-20T15:43:43.225Z",
-    "readAt": "2026-12-20T15:43:43.225Z",
+    "triedAt": "2026-12-21T19:53:14.079Z",
+    "readAt": "2026-12-21T19:53:14.079Z",
     "editions": 4,
     "currentStart": "2026-12-17",
     "currentEnd": "2026-12-31",
@@ -910,7 +1106,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -926,13 +1122,13 @@
     "best": {
      "plan": "데이터플러스 (7GB+/통화기본)",
      "fee": 17500,
-     "avg": -2738,
+     "avg": -2378,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
      "meets": false
     },
-    "upper": -2448,
+    "upper": -1998,
     "conditional": 0,
     "extras": [],
     "unknown": [
@@ -957,8 +1153,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12503",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12503",
-    "triedAt": "2026-12-20T15:43:48.039Z",
-    "readAt": "2026-12-20T15:43:48.039Z",
+    "triedAt": "2026-12-21T19:53:18.938Z",
+    "readAt": "2026-12-21T19:53:18.938Z",
     "editions": 5,
     "currentStart": "2026-12-17",
     "currentEnd": "2026-12-31",
@@ -1234,7 +1430,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -1250,7 +1446,7 @@
     "best": {
      "plan": "데이터차단 (0GB/통화기본)",
      "fee": 4900,
-     "avg": -1210,
+     "avg": -1120,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -1279,8 +1475,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12738",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12738",
-    "triedAt": "2026-12-20T00:58:46.698Z",
-    "readAt": "2026-12-20T00:58:46.698Z",
+    "triedAt": "2026-12-21T19:51:05.776Z",
+    "readAt": "2026-12-21T19:51:05.776Z",
     "editions": 3,
     "currentStart": "2026-12-17",
     "currentEnd": "2026-12-31",
@@ -1643,7 +1839,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -1659,7 +1855,7 @@
     "best": {
      "plan": "LTE 7GB+",
      "fee": 15900,
-     "avg": -1138,
+     "avg": -778,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -2032,7 +2228,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -2048,7 +2244,7 @@
     "best": {
      "plan": "모두다 맘껏 11GB+(PAY쿠폰 5000P)",
      "fee": 35600,
-     "avg": -2386,
+     "avg": -1576,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -2077,8 +2273,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1828",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1828",
-    "triedAt": "2026-12-20T01:00:01.333Z",
-    "readAt": "2026-12-20T01:00:01.333Z",
+    "triedAt": "2026-12-21T19:52:07.985Z",
+    "readAt": "2026-12-21T19:52:07.985Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -2158,7 +2354,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -2172,7 +2368,7 @@
     },
     "reader": "free-rules-1",
     "best": null,
-    "upper": -14810,
+    "upper": -14720,
     "conditional": 0,
     "extras": [],
     "unknown": [
@@ -2415,7 +2611,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -2431,7 +2627,7 @@
     "best": {
      "plan": "키즈 안심 8GB+",
      "fee": 10900,
-     "avg": 22314,
+     "avg": 23124,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -2591,7 +2787,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -2605,7 +2801,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
-    "upper": 4671,
+    "upper": 4941,
     "conditional": 0,
     "extras": [],
     "unknown": [
@@ -2747,7 +2943,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -2761,7 +2957,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
-    "upper": 4671,
+    "upper": 4941,
     "conditional": 0,
     "extras": [],
     "unknown": [
@@ -2898,7 +3094,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -2912,7 +3108,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
-    "upper": 5672,
+    "upper": 5941,
     "conditional": 0,
     "extras": [],
     "unknown": [
@@ -3036,7 +3232,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -3110,7 +3306,20 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-21T20:15:50.000Z",
+     "input": {
+      "lines": 22,
+      "images": 5,
+      "mode": "sliced",
+      "kb": 190
+     },
+     "error": "시간 초과(180초) — 구글이 이미지를 받는 데 오래 걸림",
+     "tries": 1
+    }
    },
    "readLines": [
     "월 2천원대 요금제",
@@ -3123,7 +3332,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -3135,16 +3344,14 @@
      "latest": "2026-12-16",
      "isLatest": true
     },
-    "reader": null,
+    "reader": "gemini-3.8-flash",
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
     "review": [],
-    "flags": [
-     "no-read"
-    ]
+    "flags": []
    }
   },
   {
@@ -3207,7 +3414,7 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-19T22:51:21.346Z",
+     "at": "2026-12-21T19:54:19.039Z",
      "input": {
       "lines": 76,
       "images": 8,
@@ -3215,7 +3422,7 @@
       "kb": 296
      },
      "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-     "tries": 1
+     "tries": 2
     }
    },
    "readLines": [
@@ -3239,7 +3446,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -3464,7 +3671,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -3478,7 +3685,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
-    "upper": -18757,
+    "upper": -18217,
     "conditional": 0,
     "extras": [],
     "unknown": [
@@ -3578,7 +3785,7 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-20T16:03:22.811Z",
+     "at": "2026-12-21T20:01:58.026Z",
      "input": {
       "lines": 84,
       "images": 10,
@@ -3586,7 +3793,7 @@
       "kb": 560
      },
      "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-     "tries": 1
+     "tries": 2
     }
    },
    "readLines": [
@@ -3612,7 +3819,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -3826,7 +4033,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -3842,7 +4049,7 @@
     "best": {
      "plan": "네이버페이 매월 5,000P 최대 22GB 무제한",
      "fee": 18500,
-     "avg": -14810,
+     "avg": -14720,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -4127,7 +4334,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -4143,13 +4350,13 @@
     "best": {
      "plan": "모두다 맘껏 7GB+(CU 20%할인)",
      "fee": 16700,
-     "avg": -1938,
+     "avg": -1578,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
      "meets": false
     },
-    "upper": 1752,
+    "upper": 2203,
     "conditional": 0,
     "extras": [
      "특별 CU 쿠폰 증정 (간편식 30% 할인권 또는 GET커피 아이스아메리카노 50% 할인권 2매 택1)"
@@ -4351,7 +4558,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -4367,13 +4574,13 @@
     "best": {
      "plan": "최대 22GB 무제한",
      "fee": 18500,
-     "avg": -14810,
+     "avg": -14720,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
      "meets": false
     },
-    "upper": -14810,
+    "upper": -14720,
     "conditional": 0,
     "extras": [],
     "unknown": [
@@ -4444,7 +4651,20 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-21T20:10:46.581Z",
+     "input": {
+      "lines": 84,
+      "images": 9,
+      "mode": "sliced",
+      "kb": 474
+     },
+     "error": "시간 초과(180초) — 구글이 이미지를 받는 데 오래 걸림",
+     "tries": 1
+    }
    },
    "readLines": [
     "1등 상품 네이버페이",
@@ -4483,7 +4703,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -4495,16 +4715,14 @@
      "latest": "2026-12-16",
      "isLatest": true
     },
-    "reader": null,
+    "reader": "gemini-3.8-flash",
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
     "review": [],
-    "flags": [
-     "no-read"
-    ]
+    "flags": []
    }
   },
   {
@@ -4712,7 +4930,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -4857,7 +5075,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -4947,15 +5165,32 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-20T15:49:40.094Z",
+     "at": "2026-12-21T19:56:50.172Z",
      "input": {
       "lines": 47,
       "images": 8,
       "mode": "sliced",
       "kb": 533
      },
-     "error": "시간 초과(180초) — 구글이 이미지를 받는 데 오래 걸림",
-     "tries": 1
+     "plans": [],
+     "benefits": [
+      {
+       "name": "M마켓 포인트",
+       "medium": "포인트",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": "all",
+       "friend": true,
+       "condition": "friend",
+       "when": "12월까지 5건 이상 초대 달성 고객에 한해 익월 말 일괄 지급",
+       "note": "친구 5명 이상 초대 시 건당 10,000P 무제한 적립 (5명 미만 적립 불가, 초대받은 고객 5천원 이상 요금제 가입 필수)"
+      }
+     ],
+     "notes": [
+      "구체적인 개별 요금제명 및 기본 요금 정보는 페이지에 기재되어 있지 않음 (초대받은 고객의 5천원 이상 요금제 가입 조건만 명시됨)"
+     ],
+     "warnings": []
     }
    },
    "readLines": [
@@ -4975,7 +5210,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -5055,15 +5290,102 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-20T16:09:03.446Z",
+     "at": "2026-12-21T20:02:37.496Z",
      "input": {
       "lines": 27,
       "images": 6,
       "mode": "sliced",
       "kb": 201
      },
-     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-     "tries": 1
+     "plans": [
+      {
+       "name": "최대 120GB 무제한 (CU 결제 시 20% 할인)",
+       "fee": 38200,
+       "feeNote": "38,200원"
+      },
+      {
+       "name": "최대 120GB 무제한 (밀리의서재 평생구독 0원)",
+       "fee": 38300,
+       "feeNote": "38,300원"
+      },
+      {
+       "name": "최대 120GB 무제한 (네이버페이 매월 5,000P)",
+       "fee": 41700,
+       "feeNote": "41,700원"
+      }
+     ],
+     "benefits": [
+      {
+       "name": "CU 결제 시 20% 할인",
+       "medium": "쿠폰",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": [
+        "최대 120GB 무제한 (CU 결제 시 20% 할인)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "밀리의서재 평생구독 0원",
+       "medium": "현물",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": [
+        "최대 120GB 무제한 (밀리의서재 평생구독 0원)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "네이버페이 매월 5,000P",
+       "medium": "네이버페이",
+       "perMonth": 5000,
+       "months": null,
+       "total": null,
+       "plans": [
+        "최대 120GB 무제한 (네이버페이 매월 5,000P)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "매월 5,000P"
+      },
+      {
+       "name": "20GB 추가 데이터 (아무나 SOLO 결합)",
+       "medium": "현물",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "bundle",
+       "when": null,
+       "note": "아무나 SOLO 결합 시 제공"
+      },
+      {
+       "name": "데이터쉐어링 1회선 무료",
+       "medium": "요금할인",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "스마트폰과 태블릿 등 스마트기기 데이터 공유 1회선 무료"
+      }
+     ],
+     "notes": [
+      "각 요금제의 정식 명칭이 명시되지 않고 상단 뱃지와 스펙(최대 120GB 무제한)으로만 표기되어 있어 이를 조합하여 요금제명을 작성했습니다."
+     ],
+     "warnings": []
     }
    },
    "readLines": [
@@ -5077,7 +5399,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -5090,11 +5412,21 @@
      "isLatest": true
     },
     "reader": "gemini-3.8-flash",
-    "best": null,
-    "upper": null,
+    "best": {
+     "plan": "최대 120GB 무제한 (네이버페이 매월 5,000P)",
+     "fee": 41700,
+     "avg": -37920,
+     "months": 2,
+     "untilYm": "2027-01",
+     "moveYm": "2027-02",
+     "meets": false
+    },
+    "upper": -37920,
     "conditional": 0,
     "extras": [],
-    "unknown": [],
+    "unknown": [
+     "CU 결제 시 20% 할인"
+    ],
     "review": [],
     "flags": []
    }
@@ -5278,7 +5610,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -5292,7 +5624,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
-    "upper": -8216,
+    "upper": -8003,
     "conditional": 0,
     "extras": [],
     "unknown": [
@@ -5464,7 +5796,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -5651,7 +5983,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -5665,7 +5997,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
-    "upper": -13940,
+    "upper": -13841,
     "conditional": 0,
     "extras": [],
     "unknown": [
@@ -5905,7 +6237,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -5921,13 +6253,13 @@
     "best": {
      "plan": "최대 130GB 무제한",
      "fee": 43700,
-     "avg": -40009,
+     "avg": -39920,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
      "meets": false
     },
-    "upper": -40009,
+    "upper": -39920,
     "conditional": 0,
     "extras": [],
     "unknown": [
@@ -6089,7 +6421,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -6281,7 +6613,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -6295,7 +6627,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
-    "upper": 2053,
+    "upper": 2503,
     "conditional": 0,
     "extras": [],
     "unknown": [
@@ -6365,15 +6697,69 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-20T16:09:43.397Z",
+     "at": "2026-12-21T20:04:44.841Z",
      "input": {
       "lines": 33,
       "images": 4,
       "mode": "sliced",
       "kb": 239
      },
-     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-     "tries": 1
+     "plans": [],
+     "benefits": [
+      {
+       "name": "M마켓 포인트쿠폰",
+       "medium": "포인트",
+       "perMonth": 50000,
+       "months": 1,
+       "total": 50000,
+       "plans": "all",
+       "friend": false,
+       "condition": "phone",
+       "when": null,
+       "note": "신규/번호이동 휴대폰 개통 시 100% 증정 (기기변경 제외)"
+      },
+      {
+       "name": "M마켓 포인트쿠폰",
+       "medium": "포인트",
+       "perMonth": 30000,
+       "months": 1,
+       "total": 30000,
+       "plans": "all",
+       "friend": true,
+       "condition": "friend",
+       "when": null,
+       "note": "초대 ID 입력 및 5천원 이상 요금제 가입 고객"
+      },
+      {
+       "name": "M마켓 포인트쿠폰",
+       "medium": "포인트",
+       "perMonth": 30000,
+       "months": null,
+       "total": 90000,
+       "plans": "all",
+       "friend": true,
+       "condition": "friend",
+       "when": null,
+       "note": "초대받은 친구가 5천원 이상 요금제 가입 시 1명당 3만원 (최대 3명)"
+      },
+      {
+       "name": "KT인터넷 트리플할인",
+       "medium": "기타",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "bundle",
+       "when": null,
+       "note": "인터넷+TV+모바일 결합 시 혜택"
+      }
+     ],
+     "notes": [
+      "이미지 및 공식 텍스트에 개별 요금제 명칭과 월 통신요금 정보가 명시되어 있지 않아 plans 항목을 비워둠",
+      "이미지 3의 KT인터넷 트리플할인 배너에는 '226+30만원 혜택'으로, 공식 텍스트에는 '226만원+35만원 추가 혜택'으로 서로 다르게 기재되어 있음"
+     ],
+     "warnings": []
     }
    },
    "readLines": [
@@ -6391,7 +6777,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -6491,15 +6877,135 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-20T15:53:19.436Z",
+     "at": "2026-12-21T19:59:34.934Z",
      "input": {
       "lines": 41,
       "images": 11,
       "mode": "sliced",
       "kb": 507
      },
-     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-     "tries": 1
+     "plans": [
+      {
+       "name": "모두다 맘껏 7GB+(밀리의 서재 FREE)",
+       "fee": 16300,
+       "feeNote": "월 16,300원 (월 체감가 0원으로 가입하기)"
+      },
+      {
+       "name": "모두다 맘껏 10GB+(CU 20%할인)",
+       "fee": 19400,
+       "feeNote": "월 19,400원 (월 체감가 0원으로 가입하기)"
+      }
+     ],
+     "benefits": [
+      {
+       "name": "M마켓 포인트 20만원",
+       "medium": "포인트",
+       "perMonth": 25000,
+       "months": 8,
+       "total": 200000,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "이벤트코드에 '쯔양' 입력하고 16,000원 이상 요금제 가입 시 (2.5만원x8개월)"
+      },
+      {
+       "name": "M마켓 포인트 3만원",
+       "medium": "포인트",
+       "perMonth": null,
+       "months": null,
+       "total": 30000,
+       "plans": "all",
+       "friend": true,
+       "condition": "friend",
+       "when": null,
+       "note": "추천인ID 입력 시"
+      },
+      {
+       "name": "3대마트+네이버페이 2만원",
+       "medium": "네이버페이",
+       "perMonth": null,
+       "months": null,
+       "total": 20000,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "바로배송유심(퀵)/편의점 바로유심으로 가입(개통) 시 (3대 마트 쿠폰 + 네이버페이 포인트)"
+      },
+      {
+       "name": "키즈/시니어 요금제 가입 혜택",
+       "medium": "포인트",
+       "perMonth": null,
+       "months": null,
+       "total": 20000,
+       "plans": "all",
+       "friend": false,
+       "condition": "other",
+       "when": null,
+       "note": "키즈/시니어 요금제 가입 시 +2만원"
+      },
+      {
+       "name": "KT인터넷 가입 혜택",
+       "medium": "포인트",
+       "perMonth": null,
+       "months": null,
+       "total": 50000,
+       "plans": "all",
+       "friend": false,
+       "condition": "bundle",
+       "when": null,
+       "note": "KT인터넷 가입 시 +5만원"
+      },
+      {
+       "name": "데이터 추가 제공 (10GB)",
+       "medium": "현물",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "모두다 맘껏 7GB+(밀리의 서재 FREE)",
+        "모두다 맘껏 10GB+(CU 20%할인)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "10GB(24개월)"
+      },
+      {
+       "name": "SOLO결합 데이터 추가 제공",
+       "medium": "현물",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": [
+        "모두다 맘껏 7GB+(밀리의 서재 FREE)"
+       ],
+       "friend": false,
+       "condition": "bundle",
+       "when": null,
+       "note": "+5GB(SOLO결합)"
+      },
+      {
+       "name": "SOLO결합 데이터 추가 제공",
+       "medium": "현물",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": [
+        "모두다 맘껏 10GB+(CU 20%할인)"
+       ],
+       "friend": false,
+       "condition": "bundle",
+       "when": null,
+       "note": "+10GB(SOLO결합)"
+      }
+     ],
+     "notes": [
+      "상세 유의사항 내용 및 하단 대상 요금제 목록이 일부 잘려 있어 표시된 요금제 카드 2종을 우선 기재함",
+      "공식 텍스트의 행사 기간(2026.11.17~2026.11.30)과 이미지 배너 표기(2026.12.16~2026.12.31)에 차이가 있음"
+     ],
+     "warnings": []
     }
    },
    "readLines": [
@@ -6531,7 +7037,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -6544,13 +7050,25 @@
      "isLatest": true
     },
     "reader": "gemini-3.8-flash",
-    "best": null,
+    "best": {
+     "plan": "모두다 맘껏 7GB+(밀리의 서재 FREE)",
+     "fee": 16300,
+     "avg": 2602,
+     "months": 2,
+     "untilYm": "2027-01",
+     "moveYm": "2027-02",
+     "meets": false
+    },
     "upper": null,
-    "conditional": 0,
+    "conditional": 70000,
     "extras": [],
     "unknown": [],
-    "review": [],
-    "flags": []
+    "review": [
+     "3대마트+네이버페이 2만원: 총액 20,000원만 있고 몇 번에 나눠 주는지 모름 — 계산에서 뺌"
+    ],
+    "flags": [
+     "review"
+    ]
    }
   },
   {
@@ -6768,7 +7286,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -6926,7 +7444,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -6963,8 +7481,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=45a44b7fe87c60dc0dbbe82efb13e63b",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=45a44b7fe87c60dc0dbbe82efb13e63b",
-    "triedAt": "2026-12-20T00:59:44.484Z",
-    "readAt": "2026-12-20T00:59:44.484Z",
+    "triedAt": "2026-12-21T19:51:51.012Z",
+    "readAt": "2026-12-21T19:51:51.012Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -7965,7 +8483,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -7981,7 +8499,7 @@
     "best": {
      "plan": "[셀프] LTE 유심 (2GB/2000분)",
      "fee": 5500,
-     "avg": 1881,
+     "avg": 2061,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -8010,8 +8528,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=6539d79bd5e3e5467a272e01d5183143",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=6539d79bd5e3e5467a272e01d5183143",
-    "triedAt": "2026-12-20T00:59:47.849Z",
-    "readAt": "2026-12-20T00:59:47.849Z",
+    "triedAt": "2026-12-21T19:51:54.413Z",
+    "readAt": "2026-12-21T19:51:54.413Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -8519,7 +9037,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -8535,7 +9053,7 @@
     "best": {
      "plan": "[셀프] LTE 유심 (7GB+)",
      "fee": 16900,
-     "avg": -2138,
+     "avg": -1778,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -8564,8 +9082,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b43b68ea363ee2132e6d00402b481c48",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b43b68ea363ee2132e6d00402b481c48",
-    "triedAt": "2026-12-20T15:43:23.054Z",
-    "readAt": "2026-12-20T15:43:23.054Z",
+    "triedAt": "2026-12-21T19:52:53.673Z",
+    "readAt": "2026-12-21T19:52:53.673Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -8818,7 +9336,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -8834,7 +9352,7 @@
     "best": {
      "plan": "7 PICK (7GB+)",
      "fee": 19100,
-     "avg": -4338,
+     "avg": -3978,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -8863,8 +9381,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=f3a26d507e944caa5d8d21e3a8da3cbf",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=f3a26d507e944caa5d8d21e3a8da3cbf",
-    "triedAt": "2026-12-20T15:43:39.869Z",
-    "readAt": "2026-12-20T15:43:39.869Z",
+    "triedAt": "2026-12-21T19:53:10.688Z",
+    "readAt": "2026-12-21T19:53:10.688Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -9376,7 +9894,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -9392,7 +9910,7 @@
     "best": {
      "plan": "[셀프] LTE 유심 (7GB+)",
      "fee": 16900,
-     "avg": -2138,
+     "avg": -1778,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -9421,8 +9939,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=187ab63f1cde7d34166f8ae0c02138b5",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=187ab63f1cde7d34166f8ae0c02138b5",
-    "triedAt": "2026-12-20T00:59:27.654Z",
-    "readAt": "2026-12-20T00:59:27.654Z",
+    "triedAt": "2026-12-21T19:51:33.979Z",
+    "readAt": "2026-12-21T19:51:33.979Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -10026,7 +10544,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -10042,7 +10560,7 @@
     "best": {
      "plan": "[셀프] LTE 유심 (2GB/2000분)",
      "fee": 5500,
-     "avg": 1881,
+     "avg": 2061,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -10071,8 +10589,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=9132af107c90a1f31d9bcf3986eb1887",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=9132af107c90a1f31d9bcf3986eb1887",
-    "triedAt": "2026-12-20T00:59:54.580Z",
-    "readAt": "2026-12-20T00:59:54.580Z",
+    "triedAt": "2026-12-21T19:52:01.202Z",
+    "readAt": "2026-12-21T19:52:01.202Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -10679,7 +11197,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -10695,7 +11213,7 @@
     "best": {
      "plan": "[셀프] LTE 유심 (2GB/2000분)",
      "fee": 5500,
-     "avg": 1881,
+     "avg": 2061,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -10724,8 +11242,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=e0e499cc8b86355378cba3d9f2b2ddf5",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=e0e499cc8b86355378cba3d9f2b2ddf5",
-    "triedAt": "2026-12-20T15:43:33.140Z",
-    "readAt": "2026-12-20T15:43:33.140Z",
+    "triedAt": "2026-12-21T19:53:03.876Z",
+    "readAt": "2026-12-21T19:53:03.876Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -10919,7 +11437,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -10956,8 +11474,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=812d8b69c912225cffa1f66242cf8921",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=812d8b69c912225cffa1f66242cf8921",
-    "triedAt": "2026-12-20T00:59:51.210Z",
-    "readAt": "2026-12-20T00:59:51.210Z",
+    "triedAt": "2026-12-21T19:51:57.811Z",
+    "readAt": "2026-12-21T19:51:57.811Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -11172,7 +11690,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -11209,8 +11727,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=91e4ae4d9146335d06b1c326d511b9a7",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=91e4ae4d9146335d06b1c326d511b9a7",
-    "triedAt": "2026-12-20T00:59:57.951Z",
-    "readAt": "2026-12-20T00:59:57.951Z",
+    "triedAt": "2026-12-21T19:52:04.600Z",
+    "readAt": "2026-12-21T19:52:04.600Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -11437,7 +11955,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -11474,8 +11992,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b0a5ffa8438f0fa0506a9994350063db",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b0a5ffa8438f0fa0506a9994350063db",
-    "triedAt": "2026-12-20T15:43:19.635Z",
-    "readAt": "2026-12-20T15:43:19.635Z",
+    "triedAt": "2026-12-21T19:52:50.262Z",
+    "readAt": "2026-12-21T19:52:50.262Z",
     "editions": 3,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -11704,7 +12222,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -11741,8 +12259,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=0b36fa35c4e2d08126b2ae8b2249c7f1",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=0b36fa35c4e2d08126b2ae8b2249c7f1",
-    "triedAt": "2026-12-20T00:59:24.281Z",
-    "readAt": "2026-12-20T00:59:24.281Z",
+    "triedAt": "2026-12-21T19:51:30.592Z",
+    "readAt": "2026-12-21T19:51:30.592Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -12709,7 +13227,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -12725,7 +13243,7 @@
     "best": {
      "plan": "[셀프] LTE 유심 (2GB/2000분)",
      "fee": 5500,
-     "avg": 1881,
+     "avg": 2061,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -12754,8 +13272,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=c78475f59f3a54731002777df4b844a7",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=c78475f59f3a54731002777df4b844a7",
-    "triedAt": "2026-12-20T15:42:59.867Z",
-    "readAt": "2026-12-20T15:42:59.867Z",
+    "triedAt": "2026-12-21T19:52:30.389Z",
+    "readAt": "2026-12-21T19:52:30.389Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -12955,7 +13473,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -12992,8 +13510,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=efd6a777ba2cbf33705fd1213b6e825c",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=efd6a777ba2cbf33705fd1213b6e825c",
-    "triedAt": "2026-12-20T15:43:36.493Z",
-    "readAt": "2026-12-20T15:43:36.493Z",
+    "triedAt": "2026-12-21T19:53:07.274Z",
+    "readAt": "2026-12-21T19:53:07.274Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -13520,7 +14038,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -13536,7 +14054,7 @@
     "best": {
      "plan": "[셀프] LTE 유심 (7GB+)",
      "fee": 16900,
-     "avg": -2138,
+     "avg": -1778,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -13565,8 +14083,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=1cb708c65e82ff7cc2e544c6aa33ef30",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=1cb708c65e82ff7cc2e544c6aa33ef30",
-    "triedAt": "2026-12-20T00:59:31.017Z",
-    "readAt": "2026-12-20T00:59:31.017Z",
+    "triedAt": "2026-12-21T19:51:37.388Z",
+    "readAt": "2026-12-21T19:51:37.388Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -14532,7 +15050,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -14548,7 +15066,7 @@
     "best": {
      "plan": "[셀프] LTE 유심 (2GB/2000분)",
      "fee": 5500,
-     "avg": 1881,
+     "avg": 2061,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -14577,8 +15095,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=001012fb780a258336607b7751ef04dc",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=001012fb780a258336607b7751ef04dc",
-    "triedAt": "2026-12-20T00:59:16.849Z",
-    "readAt": "2026-12-20T00:59:16.849Z",
+    "triedAt": "2026-12-21T19:51:23.237Z",
+    "readAt": "2026-12-21T19:51:23.237Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -15545,7 +16063,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -15561,7 +16079,7 @@
     "best": {
      "plan": "[셀프] LTE 유심 (2GB/2000분)",
      "fee": 5500,
-     "avg": 1881,
+     "avg": 2061,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -15590,8 +16108,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3cd529f1f7291aa968b97631c7d8fe52",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3cd529f1f7291aa968b97631c7d8fe52",
-    "triedAt": "2026-12-20T00:59:34.390Z",
-    "readAt": "2026-12-20T00:59:34.390Z",
+    "triedAt": "2026-12-21T19:51:40.807Z",
+    "readAt": "2026-12-21T19:51:40.807Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -16106,7 +16624,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -16122,7 +16640,7 @@
     "best": {
      "plan": "[셀프] LTE 유심 (7GB+)",
      "fee": 16900,
-     "avg": -2138,
+     "avg": -1778,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -16151,8 +16669,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=418424b584452b471bfd6c835a70abae",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=418424b584452b471bfd6c835a70abae",
-    "triedAt": "2026-12-20T00:59:41.089Z",
-    "readAt": "2026-12-20T00:59:41.089Z",
+    "triedAt": "2026-12-21T19:51:47.580Z",
+    "readAt": "2026-12-21T19:51:47.580Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -16685,7 +17203,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -16701,7 +17219,7 @@
     "best": {
      "plan": "[셀프] LTE 유심 (7GB+)",
      "fee": 16900,
-     "avg": -2138,
+     "avg": -1778,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -16730,8 +17248,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=d7b5d1770bab211ef30d73974df3a9b4",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=d7b5d1770bab211ef30d73974df3a9b4",
-    "triedAt": "2026-12-20T15:43:29.771Z",
-    "readAt": "2026-12-20T15:43:29.771Z",
+    "triedAt": "2026-12-21T19:53:00.436Z",
+    "readAt": "2026-12-21T19:53:00.436Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -17247,7 +17765,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -17263,7 +17781,7 @@
     "best": {
      "plan": "[셀프] LTE 유심 (7GB+)",
      "fee": 16900,
-     "avg": -2138,
+     "avg": -1778,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -17292,8 +17810,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12422",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12422",
-    "triedAt": "2026-12-20T00:59:12.091Z",
-    "readAt": "2026-12-20T00:59:12.091Z",
+    "triedAt": "2026-12-21T19:51:18.548Z",
+    "readAt": "2026-12-21T19:51:18.548Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": null,
@@ -17480,7 +17998,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -17494,7 +18012,7 @@
     },
     "reader": "gemini-3.8-flash",
     "best": null,
-    "upper": -3519,
+    "upper": -3339,
     "conditional": 0,
     "extras": [],
     "unknown": [
@@ -17710,7 +18228,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -17738,7 +18256,7 @@
    "extId": "12711",
    "title": "[역대급] 24개월간 N페이 받는 요금제 출시!",
    "startDate": "2026-12-14",
-   "endDate": "2026-12-22",
+   "endDate": "2026-12-31",
    "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
    "firstSeen": "2026-12-14T12:03:31.108Z",
    "official": {
@@ -17747,15 +18265,15 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
-    "triedAt": "2026-12-20T15:43:52.947Z",
-    "readAt": "2026-12-20T15:43:52.947Z",
-    "editions": 3,
+    "triedAt": "2026-12-21T19:53:23.664Z",
+    "readAt": "2026-12-21T19:53:23.664Z",
+    "editions": 4,
     "currentStart": "2026-12-14",
-    "currentEnd": "2026-12-22",
+    "currentEnd": "2026-12-31",
     "title": "[역대급] 24개월간 N페이 받는 요금제 출시!",
-    "periodRaw": "2026-12-14 ~ 2026-12-22",
+    "periodRaw": "2026-12-14 ~ 2026-12-31",
     "start": "2026-12-14",
-    "end": "2026-12-22",
+    "end": "2026-12-31",
     "periodMatch": "same",
     "conditions": [
      {
@@ -17864,7 +18382,7 @@
      "state": "free",
      "version": "read-3",
      "model": "free-rules-1",
-     "at": "2026-12-19T04:13:04.294Z",
+     "at": "2026-12-21T19:54:18.810Z",
      "input": {
       "lines": 54,
       "images": 0,
@@ -18026,29 +18544,29 @@
     "※ 혜택 안내를 위한 마케팅 수신 동의 (선택항목)에 미동의 시 사은품 및 경품 혜택을 받을 수 없습니다. 홈페이지 회원가입 하시는 경우 가입신청서와 동일하게 마케팅 수신 동의를 하셔야 적용됩니다. 사은품 발송일로부터 7일 전까지 회원정보 '광고 수신 동의' 미동의한 경우, 지급 대상에서 제외됩니다.",
     "본 프로모션은 이벤트 기간 내 대상 이벤트코드 입력 후 대상요금제 개통 시 사은품 지급하는 이벤트입니다.",
     "이벤트코드 : 혜택형",
-    "- 이벤트 기간 : 12월 14일 ~ 12월 22일까지 (※ 당사 사정으로 인해 조기종료될 수 있습니다.)",
+    "- 이벤트 기간 : 12월 14일 ~ 12월 31일까지 (※ 당사 사정으로 인해 조기종료될 수 있습니다.)",
     "- 사은품 지급일 : 가입월 기준 M+1개월 후부터 매월 20일경 지급됩니다.",
     "※ 이벤트코드 프로모션끼리는 중복 적용이 불가능합니다."
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
-     "state": "ending",
-     "end": "2026-12-22",
+     "state": "active",
+     "end": "2026-12-31",
      "early": false
     },
     "edition": {
-     "shown": "2026-12-14",
-     "latest": "2026-12-14",
+     "shown": "2026-12-14@20261221T1953",
+     "latest": "2026-12-14@20261221T1953",
      "isLatest": true
     },
     "reader": "free-rules-1",
     "best": {
      "plan": "LTE 스페셜 [혜택형]",
      "fee": 32990,
-     "avg": -10847,
+     "avg": -10307,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -18419,7 +18937,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -18435,7 +18953,7 @@
     "best": {
      "plan": "월 데이터 10GB",
      "fee": 18500,
-     "avg": -10007,
+     "avg": -9889,
      "months": 3,
      "untilYm": "2027-02",
      "moveYm": "2027-03",
@@ -18464,8 +18982,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=6691",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-20T15:44:10.266Z",
-    "readAt": "2026-12-20T15:44:10.266Z",
+    "triedAt": "2026-12-21T19:53:40.773Z",
+    "readAt": "2026-12-21T19:53:40.773Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -18997,7 +19515,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -19013,7 +19531,7 @@
     "best": {
      "plan": "쿠폰팩 유심 7GB",
      "fee": 18330,
-     "avg": 96075,
+     "avg": 98865,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -19044,8 +19562,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8515",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-20T15:44:43.864Z",
-    "readAt": "2026-12-20T15:44:43.864Z",
+    "triedAt": "2026-12-21T19:54:14.388Z",
+    "readAt": "2026-12-21T19:54:14.388Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -19505,7 +20023,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -19521,13 +20039,13 @@
     "best": {
      "plan": "교보문고 유심 7GB",
      "fee": 17200,
-     "avg": -8707,
+     "avg": -8589,
      "months": 3,
      "untilYm": "2027-02",
      "moveYm": "2027-03",
      "meets": false
     },
-    "upper": -755,
+    "upper": -559,
     "conditional": 0,
     "extras": [],
     "unknown": [
@@ -19553,8 +20071,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=7711",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-20T15:44:39.967Z",
-    "readAt": "2026-12-20T15:44:39.967Z",
+    "triedAt": "2026-12-21T19:54:10.599Z",
+    "readAt": "2026-12-21T19:54:10.599Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -19799,7 +20317,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -19815,13 +20333,13 @@
     "best": {
      "plan": "DATA 걱정없는 유심 7GB",
      "fee": 15900,
-     "avg": -7407,
+     "avg": -7289,
      "months": 3,
      "untilYm": "2027-02",
      "moveYm": "2027-03",
      "meets": false
     },
-    "upper": -7407,
+    "upper": -7289,
     "conditional": 79200,
     "extras": [],
     "unknown": [
@@ -19846,8 +20364,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=2018",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-20T15:42:37.732Z",
-    "readAt": "2026-12-20T15:42:37.732Z",
+    "triedAt": "2026-12-21T19:52:12.598Z",
+    "readAt": "2026-12-21T19:52:12.598Z",
     "editions": 2,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -20415,7 +20933,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -20431,7 +20949,7 @@
     "best": {
      "plan": "쿠폰팩 유심 1GB",
      "fee": 9900,
-     "avg": -6210,
+     "avg": -6120,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -20462,8 +20980,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=2193",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-20T15:43:57.635Z",
-    "readAt": "2026-12-20T15:43:57.635Z",
+    "triedAt": "2026-12-21T19:53:28.302Z",
+    "readAt": "2026-12-21T19:53:28.302Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -20749,7 +21267,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -20786,8 +21304,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4071",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-20T15:44:01.786Z",
-    "readAt": "2026-12-20T15:44:01.786Z",
+    "triedAt": "2026-12-21T19:53:32.588Z",
+    "readAt": "2026-12-21T19:53:32.588Z",
     "editions": 6,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -21296,7 +21814,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -21312,7 +21830,7 @@
     "best": {
      "plan": "7GB + 1Mbps",
      "fee": 15900,
-     "avg": -7407,
+     "avg": -7289,
      "months": 3,
      "untilYm": "2027-02",
      "moveYm": "2027-03",
@@ -21341,8 +21859,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4631",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-20T15:44:05.955Z",
-    "readAt": "2026-12-20T15:44:05.955Z",
+    "triedAt": "2026-12-21T19:53:36.637Z",
+    "readAt": "2026-12-21T19:53:36.637Z",
     "editions": 2,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -21723,7 +22241,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -21799,7 +22317,7 @@
    "readLines": [],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -22186,7 +22704,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -22202,7 +22720,7 @@
     "best": {
      "plan": "통화 맘껏 2.5GB",
      "fee": 5400,
-     "avg": 16743,
+     "avg": 17283,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -22419,7 +22937,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -22642,7 +23160,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -23009,7 +23527,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -23025,7 +23543,7 @@
     "best": {
      "plan": "[혜택형] The 착한 데이터 유심 11GB",
      "fee": 37990,
-     "avg": -30609,
+     "avg": -30429,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -23099,7 +23617,73 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-21T20:19:26.713Z",
+     "input": {
+      "lines": 93,
+      "images": 2,
+      "mode": "sliced",
+      "kb": 259
+     },
+     "plans": [
+      {
+       "name": "일본 무제한 3일",
+       "fee": null,
+       "feeNote": "9,625원 0원"
+      },
+      {
+       "name": "일본 무제한 4일",
+       "fee": null,
+       "feeNote": "12,500원 0원"
+      },
+      {
+       "name": "일본 2GB/일 · 3일 (1+1)",
+       "fee": null,
+       "feeNote": "10,250원 0원"
+      },
+      {
+       "name": "중국 무제한 3일",
+       "fee": null,
+       "feeNote": "10,380원 0원"
+      },
+      {
+       "name": "중국 무제한 4일",
+       "fee": null,
+       "feeNote": "14,000원 0원"
+      },
+      {
+       "name": "베트남 무제한 4일",
+       "fee": null,
+       "feeNote": "13,250원 0원"
+      },
+      {
+       "name": "베트남 무제한 5일",
+       "fee": null,
+       "feeNote": "17,663원 0원"
+      }
+     ],
+     "benefits": [
+      {
+       "name": "3개국 무제한 데이터 0원",
+       "medium": "요금할인",
+       "perMonth": null,
+       "months": 1,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "other",
+       "when": null,
+       "note": "mobi 첫 구매 시 다이렉트몰 방문 고객 한정 (1인 1개, 이벤트 전체 7개 상품 중 1개 구매 가능)"
+      }
+     ],
+     "notes": [
+      "본 행사는 국내 알뜰폰 월정액 요금제가 아닌 해외 eSIM 데이터 로밍 단기 상품 대상 프로모션으로, 월 납부 요금(fee)에 해당하지 않아 fee를 null로 표기함"
+     ],
+     "warnings": []
+    }
    },
    "readLines": [
     "일본·중국·베트남 무제한 0원",
@@ -23130,7 +23714,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -23142,16 +23726,14 @@
      "latest": "2026-12-01",
      "isLatest": true
     },
-    "reader": null,
+    "reader": "gemini-3.8-flash",
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
     "review": [],
-    "flags": [
-     "no-read"
-    ]
+    "flags": []
    }
   },
   {
@@ -23289,7 +23871,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -23372,7 +23954,7 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-21T01:22:07.215Z",
+     "at": "2026-12-21T20:08:04.530Z",
      "input": {
       "lines": 50,
       "images": 4,
@@ -23380,7 +23962,7 @@
       "kb": 381
      },
      "error": "판독 답에 요금제·사은품이 하나도 없음",
-     "tries": 1
+     "tries": 2
     }
    },
    "readLines": [
@@ -23389,7 +23971,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -23497,7 +24079,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -23536,8 +24118,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=06fdf00d474f38097d0ad76fa351a161",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=06fdf00d474f38097d0ad76fa351a161",
-    "triedAt": "2026-12-20T00:59:20.955Z",
-    "readAt": "2026-12-20T00:59:20.955Z",
+    "triedAt": "2026-12-21T19:51:27.197Z",
+    "readAt": "2026-12-21T19:51:27.197Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -23748,7 +24330,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -23785,8 +24367,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=4125c97e1ad709090d01ff15b3f72196",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=4125c97e1ad709090d01ff15b3f72196",
-    "triedAt": "2026-12-20T00:58:48.103Z",
-    "readAt": "2026-12-20T00:58:48.103Z",
+    "triedAt": "2026-12-21T19:51:10.056Z",
+    "readAt": "2026-12-21T19:51:10.056Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -23993,7 +24575,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -24030,8 +24612,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3f48c6e50b701ab0ea7b953bf210e030",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=3f48c6e50b701ab0ea7b953bf210e030",
-    "triedAt": "2026-12-20T00:59:37.758Z",
-    "readAt": "2026-12-20T00:59:37.758Z",
+    "triedAt": "2026-12-21T19:51:44.209Z",
+    "readAt": "2026-12-21T19:51:44.209Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -24220,7 +24802,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -24257,8 +24839,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=c7b48737f0b188987778bb555dfa5ca3",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=c7b48737f0b188987778bb555dfa5ca3",
-    "triedAt": "2026-12-20T15:43:26.417Z",
-    "readAt": "2026-12-20T15:43:26.417Z",
+    "triedAt": "2026-12-21T19:52:57.064Z",
+    "readAt": "2026-12-21T19:52:57.064Z",
     "editions": 2,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -24468,7 +25050,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -24729,7 +25311,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -24766,8 +25348,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12419",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12419",
-    "triedAt": "2026-12-20T00:59:07.813Z",
-    "readAt": "2026-12-20T00:59:07.813Z",
+    "triedAt": "2026-12-21T19:51:14.149Z",
+    "readAt": "2026-12-21T19:51:14.149Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
@@ -24937,7 +25519,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
@@ -25144,7 +25726,7 @@
    ],
    "analysis": {
     "v": "analyze-1",
-    "on": "2026-12-21",
+    "on": "2026-12-22",
     "threshold": 15000,
     "status": {
      "state": "active",
