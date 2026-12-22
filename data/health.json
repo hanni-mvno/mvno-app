@@ -1,14 +1,14 @@
 {
  "version": 1,
- "checkedAt": "2026-12-21T20:30:10.191Z",
+ "checkedAt": "2026-12-22T03:26:10.094Z",
  "warnings": [
   {
    "level": "info",
-   "text": "서버 판독: 판독 대기 6건 — 다음 수집 때 이어서"
+   "text": "서버 판독: 무료 하루 한도에 걸려 2건만 읽음 — 다음 수집 때 이어서(판독 대기 3건)"
   },
   {
    "level": "info",
-   "text": "서버 판독: 3건은 같은 내용으로 여러 번 실패해 더 읽지 않음(공식 페이지가 바뀌면 다시) — hellomobile/2193, hellomobile/8231, sk7mobile/812d8b69c912225cffa1f66242cf8921"
+   "text": "서버 판독: 4건은 같은 내용으로 여러 번 실패해 더 읽지 않음(공식 페이지가 바뀌면 다시) — hellomobile/2193, hellomobile/8231, ktmmobile/1628, sk7mobile/812d8b69c912225cffa1f66242cf8921"
   },
   {
    "level": "warn",
@@ -16,7 +16,7 @@
   },
   {
    "level": "warn",
-   "text": "대기 요금제(알뜰폰허브) 받기 실패 — 예상과 다른 형식(text/html; charset=utf-8) — 지난 목록을 보여 줌"
+   "text": "대기 요금제(알뜰폰허브) 받기 실패 — 연결 실패: UND_ERR_CONNECT_TIMEOUT — 지난 목록을 보여 줌"
   },
   {
    "level": "info",
