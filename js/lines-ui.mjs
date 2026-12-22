@@ -280,6 +280,8 @@ function manualSubForm(sub = null) {
     gifts ? gifts.box : null);
   modal(sub ? '가입 기록 수정' : '가입 추가(직접 입력)', body, [
     { label: '취소' },
+    // 행사에서 만든 가입: 계산 규칙이 고쳐졌을 때 개통일·요금제를 안 바꿔도 혜택 줄을 다시 계산(12-22 KT M 피날레 바로유심 '(27년 4월)' 표기)
+    ...(sub?.source === 'ssalmuk' && sub.eventKey ? [{ label: '혜택 줄 다시 계산', fn: () => regenSub(sub) }] : []),
     { label: '저장', cls: '', fn: async () => {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(act.value)) { toast('개통일을 넣어 주세요'); return; }
       const feeN = Number(String(fee.value).replace(/[^\d]/g, '')) || null;
