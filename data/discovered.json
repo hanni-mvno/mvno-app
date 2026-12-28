@@ -1,6 +1,6 @@
 {
  "version": 1,
- "checkedAt": "2026-12-27T17:15:08.297Z",
+ "checkedAt": "2026-12-28T02:12:35.445Z",
  "sources": [
   {
    "slug": "hellomobile",
@@ -9,7 +9,7 @@
    "listed": 13,
    "notInSsalmuk": 10,
    "windowDays": 30,
-   "at": "2026-12-27T17:14:43.729Z"
+   "at": "2026-12-28T02:12:11.566Z"
   },
   {
    "slug": "sk7mobile",
@@ -18,7 +18,7 @@
    "listed": 24,
    "notInSsalmuk": 22,
    "windowDays": 30,
-   "at": "2026-12-27T17:14:49.513Z"
+   "at": "2026-12-28T02:12:17.153Z"
   },
   {
    "slug": "ktmmobile",
@@ -27,7 +27,7 @@
    "listed": 37,
    "notInSsalmuk": 34,
    "windowDays": 30,
-   "at": "2026-12-27T17:15:03.620Z"
+   "at": "2026-12-28T02:12:31.002Z"
   },
   {
    "slug": "umobile",
@@ -36,7 +36,7 @@
    "listed": 35,
    "notInSsalmuk": 13,
    "windowDays": 30,
-   "at": "2026-12-27T17:15:08.296Z"
+   "at": "2026-12-28T02:12:35.443Z"
   }
  ],
  "items": [
@@ -518,7 +518,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 7개는 SK세븐 요금제 목록 화면(2026-12-26)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 7개는 SK세븐 요금제 목록 화면(2026-12-27)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -901,8 +901,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/10314",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/10314",
-    "triedAt": "2026-12-27T01:31:07.474Z",
-    "readAt": "2026-12-27T01:31:07.474Z",
+    "triedAt": "2026-12-28T02:13:12.843Z",
+    "readAt": "2026-12-28T02:13:12.843Z",
     "editions": 4,
     "currentStart": "2026-12-17",
     "currentEnd": "2026-12-31",
@@ -1193,8 +1193,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12503",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12503",
-    "triedAt": "2026-12-27T01:31:12.384Z",
-    "readAt": "2026-12-27T01:31:12.384Z",
+    "triedAt": "2026-12-28T02:13:17.782Z",
+    "readAt": "2026-12-28T02:13:17.782Z",
     "editions": 5,
     "currentStart": "2026-12-17",
     "currentEnd": "2026-12-31",
@@ -1924,8 +1924,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1892",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1892",
-    "triedAt": "2026-12-27T01:34:08.874Z",
-    "readAt": "2026-12-27T01:34:08.874Z",
+    "triedAt": "2026-12-28T02:16:20.047Z",
+    "readAt": "2026-12-28T02:16:20.047Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -2433,8 +2433,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1108",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1108",
-    "triedAt": "2026-12-27T01:32:54.892Z",
-    "readAt": "2026-12-27T01:32:54.892Z",
+    "triedAt": "2026-12-28T02:15:02.456Z",
+    "readAt": "2026-12-28T02:15:02.456Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -2698,8 +2698,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1786",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1786",
-    "triedAt": "2026-12-27T01:33:41.820Z",
-    "readAt": "2026-12-27T01:33:41.820Z",
+    "triedAt": "2026-12-28T02:15:50.843Z",
+    "readAt": "2026-12-28T02:15:50.843Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -2866,8 +2866,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=937",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=937",
-    "triedAt": "2026-12-27T01:34:23.371Z",
-    "readAt": "2026-12-27T01:34:23.371Z",
+    "triedAt": "2026-12-28T02:16:34.478Z",
+    "readAt": "2026-12-28T02:16:34.478Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -3309,8 +3309,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=934",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=934",
-    "triedAt": "2026-12-27T01:34:18.714Z",
-    "readAt": "2026-12-27T01:34:18.714Z",
+    "triedAt": "2026-12-28T02:16:29.773Z",
+    "readAt": "2026-12-28T02:16:29.773Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -3409,8 +3409,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1435",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1435",
-    "triedAt": "2026-12-27T01:33:08.796Z",
-    "readAt": "2026-12-27T01:33:08.796Z",
+    "triedAt": "2026-12-28T02:15:17.330Z",
+    "readAt": "2026-12-28T02:15:17.330Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -3643,8 +3643,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1768",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1768",
-    "triedAt": "2026-12-27T01:33:37.129Z",
-    "readAt": "2026-12-27T01:33:37.129Z",
+    "triedAt": "2026-12-28T02:15:46.116Z",
+    "readAt": "2026-12-28T02:15:46.116Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -4089,8 +4089,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1012",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1012",
-    "triedAt": "2026-12-27T01:32:50.240Z",
-    "readAt": "2026-12-27T01:32:50.240Z",
+    "triedAt": "2026-12-28T02:14:57.580Z",
+    "readAt": "2026-12-28T02:14:57.580Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -4311,8 +4311,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1556",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1556",
-    "triedAt": "2026-12-27T01:33:18.476Z",
-    "readAt": "2026-12-27T01:33:18.476Z",
+    "triedAt": "2026-12-28T02:15:26.953Z",
+    "readAt": "2026-12-28T02:15:26.953Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -4616,8 +4616,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1830",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1830",
-    "triedAt": "2026-12-27T01:33:50.862Z",
-    "readAt": "2026-12-27T01:33:50.862Z",
+    "triedAt": "2026-12-28T02:16:00.383Z",
+    "readAt": "2026-12-28T02:16:00.383Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -4838,8 +4838,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=908",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=908",
-    "triedAt": "2026-12-27T01:34:14.008Z",
-    "readAt": "2026-12-27T01:34:14.008Z",
+    "triedAt": "2026-12-28T02:16:24.861Z",
+    "readAt": "2026-12-28T02:16:24.861Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -5331,8 +5331,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1686",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1686",
-    "triedAt": "2026-12-27T01:33:27.641Z",
-    "readAt": "2026-12-27T01:33:27.641Z",
+    "triedAt": "2026-12-28T02:15:36.397Z",
+    "readAt": "2026-12-28T02:15:36.397Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -5476,8 +5476,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1862",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1862",
-    "triedAt": "2026-12-27T01:33:59.880Z",
-    "readAt": "2026-12-27T01:33:59.880Z",
+    "triedAt": "2026-12-28T02:16:09.995Z",
+    "readAt": "2026-12-28T02:16:09.995Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -5810,8 +5810,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1810",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1810",
-    "triedAt": "2026-12-27T01:33:46.343Z",
-    "readAt": "2026-12-27T01:33:46.343Z",
+    "triedAt": "2026-12-28T02:15:55.612Z",
+    "readAt": "2026-12-28T02:15:55.612Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -6014,8 +6014,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1734",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1734",
-    "triedAt": "2026-12-27T01:33:32.462Z",
-    "readAt": "2026-12-27T01:33:32.462Z",
+    "triedAt": "2026-12-28T02:15:41.214Z",
+    "readAt": "2026-12-28T02:15:41.214Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -6199,8 +6199,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1840",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1840",
-    "triedAt": "2026-12-27T01:33:55.374Z",
-    "readAt": "2026-12-27T01:33:55.374Z",
+    "triedAt": "2026-12-28T02:16:05.126Z",
+    "readAt": "2026-12-28T02:16:05.126Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -6386,8 +6386,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1387",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1387",
-    "triedAt": "2026-12-27T01:33:04.156Z",
-    "readAt": "2026-12-27T01:33:04.156Z",
+    "triedAt": "2026-12-28T02:15:11.952Z",
+    "readAt": "2026-12-28T02:15:11.952Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -6649,8 +6649,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1675",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1675",
-    "triedAt": "2026-12-27T01:33:23.130Z",
-    "readAt": "2026-12-27T01:33:23.130Z",
+    "triedAt": "2026-12-28T02:15:31.684Z",
+    "readAt": "2026-12-28T02:15:31.684Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -6824,8 +6824,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1293",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1293",
-    "triedAt": "2026-12-27T01:32:59.485Z",
-    "readAt": "2026-12-27T01:32:59.485Z",
+    "triedAt": "2026-12-28T02:15:07.213Z",
+    "readAt": "2026-12-28T02:15:07.213Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -7178,8 +7178,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1866",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1866",
-    "triedAt": "2026-12-27T01:34:04.354Z",
-    "readAt": "2026-12-27T01:34:04.354Z",
+    "triedAt": "2026-12-28T02:16:15.019Z",
+    "readAt": "2026-12-28T02:16:15.019Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -7450,8 +7450,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1486",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1486",
-    "triedAt": "2026-12-27T01:33:13.314Z",
-    "readAt": "2026-12-27T01:33:13.314Z",
+    "triedAt": "2026-12-28T02:15:22.117Z",
+    "readAt": "2026-12-28T02:15:22.117Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -8796,7 +8796,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 111개는 SK세븐 요금제 목록 화면(2026-12-26)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 111개는 SK세븐 요금제 목록 화면(2026-12-27)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": [
       "'[12월 2차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
@@ -9356,7 +9356,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-26)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-27)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -9446,8 +9446,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b43b68ea363ee2132e6d00402b481c48",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b43b68ea363ee2132e6d00402b481c48",
-    "triedAt": "2026-12-26T16:30:28.628Z",
-    "readAt": "2026-12-26T16:30:28.628Z",
+    "triedAt": "2026-12-28T02:12:52.456Z",
+    "readAt": "2026-12-28T02:12:52.456Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -9651,7 +9651,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 6개는 SK세븐 요금제 목록 화면(2026-12-26)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 6개는 SK세븐 요금제 목록 화면(2026-12-27)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -9745,8 +9745,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=f3a26d507e944caa5d8d21e3a8da3cbf",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=f3a26d507e944caa5d8d21e3a8da3cbf",
-    "triedAt": "2026-12-27T01:31:04.077Z",
-    "readAt": "2026-12-27T01:31:04.077Z",
+    "triedAt": "2026-12-28T02:13:09.449Z",
+    "readAt": "2026-12-28T02:13:09.449Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -10209,7 +10209,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-26)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-27)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -10857,7 +10857,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 58개는 SK세븐 요금제 목록 화면(2026-12-26)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 58개는 SK세븐 요금제 목록 화면(2026-12-27)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": [
       "'[12월 2차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
@@ -11510,7 +11510,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 58개는 SK세븐 요금제 목록 화면(2026-12-26)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 58개는 SK세븐 요금제 목록 화면(2026-12-27)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": [
       "'[12월 2차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
@@ -11606,8 +11606,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=e0e499cc8b86355378cba3d9f2b2ddf5",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=e0e499cc8b86355378cba3d9f2b2ddf5",
-    "triedAt": "2026-12-27T01:30:57.050Z",
-    "readAt": "2026-12-27T01:30:57.050Z",
+    "triedAt": "2026-12-28T02:13:02.653Z",
+    "readAt": "2026-12-28T02:13:02.653Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -12356,8 +12356,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b0a5ffa8438f0fa0506a9994350063db",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b0a5ffa8438f0fa0506a9994350063db",
-    "triedAt": "2026-12-26T16:30:25.135Z",
-    "readAt": "2026-12-26T16:30:25.135Z",
+    "triedAt": "2026-12-28T02:12:35.450Z",
+    "readAt": "2026-12-28T02:12:35.450Z",
     "editions": 3,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -13540,7 +13540,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 111개는 SK세븐 요금제 목록 화면(2026-12-26)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 111개는 SK세븐 요금제 목록 화면(2026-12-27)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": [
       "'[12월 2차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
@@ -13874,8 +13874,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=efd6a777ba2cbf33705fd1213b6e825c",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=efd6a777ba2cbf33705fd1213b6e825c",
-    "triedAt": "2026-12-27T01:31:00.473Z",
-    "readAt": "2026-12-27T01:31:00.473Z",
+    "triedAt": "2026-12-28T02:13:06.054Z",
+    "readAt": "2026-12-28T02:13:06.054Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -14353,7 +14353,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-26)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-27)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -15363,7 +15363,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 105개는 SK세븐 요금제 목록 화면(2026-12-26)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 105개는 SK세븐 요금제 목록 화면(2026-12-27)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": [
       "'[12월 2차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
@@ -16376,7 +16376,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 111개는 SK세븐 요금제 목록 화면(2026-12-26)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 111개는 SK세븐 요금제 목록 화면(2026-12-27)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": [
       "'[12월 2차] 1만원 이상 요금제 코드 프로모션 이벤트 유의사항': 'N종'은 40인데 목록은 38개(목록을 따름)"
@@ -16957,7 +16957,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-26)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-27)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -17051,8 +17051,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=d7b5d1770bab211ef30d73974df3a9b4",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=d7b5d1770bab211ef30d73974df3a9b4",
-    "triedAt": "2026-12-27T01:30:53.634Z",
-    "readAt": "2026-12-27T01:30:53.634Z",
+    "triedAt": "2026-12-28T02:12:59.234Z",
+    "readAt": "2026-12-28T02:12:59.234Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -17519,7 +17519,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-26)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-27)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -18068,8 +18068,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
-    "triedAt": "2026-12-27T01:31:17.219Z",
-    "readAt": "2026-12-27T01:31:17.219Z",
+    "triedAt": "2026-12-28T02:13:22.861Z",
+    "readAt": "2026-12-28T02:13:22.861Z",
     "editions": 4,
     "currentStart": "2026-12-14",
     "currentEnd": "2026-12-31",
@@ -18398,8 +18398,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8954",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-27T01:32:13.585Z",
-    "readAt": "2026-12-27T01:32:13.585Z",
+    "triedAt": "2026-12-28T02:14:20.022Z",
+    "readAt": "2026-12-28T02:14:20.022Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -18785,8 +18785,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=6691",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-27T01:31:35.186Z",
-    "readAt": "2026-12-27T01:31:35.186Z",
+    "triedAt": "2026-12-28T02:13:41.175Z",
+    "readAt": "2026-12-28T02:13:41.175Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -19270,7 +19270,7 @@
       "헬로인터넷 결합 시 3년간 매월 2,200원 추가 할인 혜택은 인터넷 결합 안내로 분리되어 있습니다."
      ],
      "warnings": [
-      "헬로 요금제 목록(2026-12-26)에는 '쿠폰팩 유심 11GB' 월 35,730원 — 판독 35,720원(이미지 확인 필요)"
+      "헬로 요금제 목록(2026-12-27)에는 '쿠폰팩 유심 11GB' 월 35,730원 — 판독 35,720원(이미지 확인 필요)"
      ]
     }
    },
@@ -19366,8 +19366,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8515",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-27T01:32:09.111Z",
-    "readAt": "2026-12-27T01:32:09.111Z",
+    "triedAt": "2026-12-28T02:14:15.387Z",
+    "readAt": "2026-12-28T02:14:15.387Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -19875,8 +19875,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=7711",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-27T01:32:05.064Z",
-    "readAt": "2026-12-27T01:32:05.064Z",
+    "triedAt": "2026-12-28T02:14:11.357Z",
+    "readAt": "2026-12-28T02:14:11.357Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -20784,8 +20784,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=2193",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-27T01:31:22.155Z",
-    "readAt": "2026-12-27T01:31:22.155Z",
+    "triedAt": "2026-12-28T02:13:27.913Z",
+    "readAt": "2026-12-28T02:13:27.913Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -21108,8 +21108,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4071",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-27T01:31:26.501Z",
-    "readAt": "2026-12-27T01:31:26.501Z",
+    "triedAt": "2026-12-28T02:13:32.449Z",
+    "readAt": "2026-12-28T02:13:32.449Z",
     "editions": 6,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -21663,8 +21663,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4631",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-27T01:31:30.860Z",
-    "readAt": "2026-12-27T01:31:30.860Z",
+    "triedAt": "2026-12-28T02:13:36.805Z",
+    "readAt": "2026-12-28T02:13:36.805Z",
     "editions": 2,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -22082,8 +22082,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=926",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-27T01:32:46.444Z",
-    "readAt": "2026-12-27T01:32:46.444Z",
+    "triedAt": "2026-12-28T02:14:53.762Z",
+    "readAt": "2026-12-28T02:14:53.762Z",
     "editions": 1,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -23001,8 +23001,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8012",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-27T01:32:43.232Z",
-    "readAt": "2026-12-27T01:32:43.232Z",
+    "triedAt": "2026-12-28T02:14:49.694Z",
+    "readAt": "2026-12-28T02:14:49.694Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2027-01-04",
@@ -24643,8 +24643,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=c7b48737f0b188987778bb555dfa5ca3",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=c7b48737f0b188987778bb555dfa5ca3",
-    "triedAt": "2026-12-27T01:30:52.491Z",
-    "readAt": "2026-12-27T01:30:52.491Z",
+    "triedAt": "2026-12-28T02:12:55.854Z",
+    "readAt": "2026-12-28T02:12:55.854Z",
     "editions": 2,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
