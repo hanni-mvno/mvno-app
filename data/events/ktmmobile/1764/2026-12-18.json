@@ -5,16 +5,16 @@
  "extId": "1764",
  "carrier": "KT M모바일",
  "title": "[피날레] 1만원대 요금제 6개월간 매월 4.5만원 혜택!",
- "statusRaw": "",
+ "statusRaw": "만료",
  "startDate": "2026-12-18",
- "endDate": "2026-12-31",
+ "endDate": "2026-12-28",
  "source": {
   "kind": "ssalmuk",
   "url": "https://ssalmuk.life/events/ktmmobile/1764/2026-12-18",
-  "fetchedAt": "2026-12-18T01:30:03.058Z",
-  "lastmod": "2026-12-18",
+  "fetchedAt": "2026-12-28T20:51:06.724Z",
+  "lastmod": "2026-12-28",
   "parserVersion": "ssalmuk-2",
-  "contentSha": "90be3980694501e02dd1c27ed1429e14f193736f01a38735d1686953d258726e"
+  "contentSha": "3acd5697ec8eddfbb06b72cc11b90db33f5217f3b30dcfd305e0b010461c0d9e"
  },
  "official": [
   {
@@ -170,10 +170,10 @@
     "name": "5G 데이터 충분 3GB/200분",
     "feeRaw": "5,400",
     "holdRaw": "8개월",
-    "feeTotalRaw": "40,239",
+    "feeTotalRaw": "43,200",
     "giftTotalRaw": "200,000",
-    "profitRaw": "+159,761",
-    "best": false,
+    "profitRaw": "+156,800",
+    "best": true,
     "giftLines": [
      "공통 바로배송/바로유심 가입 사은품 10,000원 x 2개월",
      "요금제 피날레 이벤트코드 사은품 #1 30,000원 x 6개월"
@@ -183,9 +183,9 @@
     "name": "모두다 맘껏 안심 2.5GB+",
     "feeRaw": "6,400",
     "holdRaw": "8개월",
-    "feeTotalRaw": "47,690",
+    "feeTotalRaw": "51,200",
     "giftTotalRaw": "200,000",
-    "profitRaw": "+152,310",
+    "profitRaw": "+148,800",
     "best": false,
     "giftLines": [
      "공통 바로배송/바로유심 가입 사은품 10,000원 x 2개월",
@@ -196,9 +196,9 @@
     "name": "통화 맘껏 10GB",
     "feeRaw": "10,400",
     "holdRaw": "8개월",
-    "feeTotalRaw": "77,497",
+    "feeTotalRaw": "83,200",
     "giftTotalRaw": "230,000",
-    "profitRaw": "+152,503",
+    "profitRaw": "+146,800",
     "best": false,
     "giftLines": [
      "공통 바로배송/바로유심 가입 사은품 10,000원 x 2개월",
@@ -209,9 +209,9 @@
     "name": "5G 데이터 충분 20GB/200분",
     "feeRaw": "14,400",
     "holdRaw": "8개월",
-    "feeTotalRaw": "107,303",
+    "feeTotalRaw": "115,200",
     "giftTotalRaw": "260,000",
-    "profitRaw": "+152,697",
+    "profitRaw": "+144,800",
     "best": false,
     "giftLines": [
      "공통 바로배송/바로유심 가입 사은품 10,000원 x 2개월",
@@ -222,9 +222,9 @@
     "name": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
     "feeRaw": "18,500",
     "holdRaw": "8개월",
-    "feeTotalRaw": "137,855",
+    "feeTotalRaw": "148,000",
     "giftTotalRaw": "295,000",
-    "profitRaw": "+157,145",
+    "profitRaw": "+147,000",
     "best": false,
     "giftLines": [
      "공통 바로배송/바로유심 가입 사은품 10,000원 x 2개월",
@@ -236,10 +236,10 @@
     "name": "5G 통화 맘껏 30GB",
     "feeRaw": "17,400",
     "holdRaw": "8개월",
-    "feeTotalRaw": "129,658",
+    "feeTotalRaw": "139,200",
     "giftTotalRaw": "290,000",
-    "profitRaw": "+160,342",
-    "best": true,
+    "profitRaw": "+150,800",
+    "best": false,
     "giftLines": [
      "공통 바로배송/바로유심 가입 사은품 10,000원 x 2개월",
      "요금제 피날레 이벤트코드 사은품 #4 45,000원 x 6개월"
@@ -247,14 +247,14 @@
    }
   ],
   "holdRaw": "8",
-  "feeTotalRaw": "129,658원",
-  "giftTotalRaw": "290,000원",
+  "feeTotalRaw": "43,200원",
+  "giftTotalRaw": "200,000원",
   "giftLines": [
    "공통 바로배송/바로유심 가입 사은품 10,000원 x 2개월",
-   "요금제 피날레 이벤트코드 사은품 #4 45,000원 x 6개월"
+   "요금제 피날레 이벤트코드 사은품 #1 30,000원 x 6개월"
   ],
-  "profitRaw": "+160,342원 · 쌀먹",
-  "monthlyRaw": "+20,043원"
+  "profitRaw": "+156,800원 · 쌀먹",
+  "monthlyRaw": "+19,600원"
  },
  "conditions": [
   {
@@ -273,10 +273,10 @@
   "lastError": null,
   "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1764",
   "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1764",
-  "triedAt": "2026-12-27T17:16:01.665Z",
+  "triedAt": "2026-12-28T20:51:30.130Z",
   "readAt": "2026-12-27T17:16:01.665Z",
-  "editions": 5,
-  "currentStart": "2026-12-18",
+  "editions": 6,
+  "currentStart": "2026-12-29",
   "currentEnd": "2026-12-31",
   "title": "[피날레] 1만원대 요금제 6개월간 매월 4.5만원 혜택!",
   "periodRaw": "2026.12.18~2026.12.31",
