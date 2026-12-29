@@ -1,6 +1,6 @@
 {
  "version": 1,
- "checkedAt": "2026-12-28T20:51:30.126Z",
+ "checkedAt": "2026-12-29T04:14:19.453Z",
  "sources": [
   {
    "slug": "hellomobile",
@@ -9,7 +9,7 @@
    "listed": 13,
    "notInSsalmuk": 10,
    "windowDays": 30,
-   "at": "2026-12-28T20:51:08.355Z"
+   "at": "2026-12-29T04:13:57.091Z"
   },
   {
    "slug": "sk7mobile",
@@ -18,7 +18,7 @@
    "listed": 18,
    "notInSsalmuk": 16,
    "windowDays": 30,
-   "at": "2026-12-28T20:51:13.177Z"
+   "at": "2026-12-29T04:14:02.099Z"
   },
   {
    "slug": "ktmmobile",
@@ -27,7 +27,7 @@
    "listed": 37,
    "notInSsalmuk": 35,
    "windowDays": 30,
-   "at": "2026-12-28T20:51:25.882Z"
+   "at": "2026-12-29T04:14:14.886Z"
   },
   {
    "slug": "umobile",
@@ -36,7 +36,7 @@
    "listed": 35,
    "notInSsalmuk": 13,
    "windowDays": 30,
-   "at": "2026-12-28T20:51:30.124Z"
+   "at": "2026-12-29T04:14:19.452Z"
   }
  ],
  "items": [
@@ -82,15 +82,15 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-28T20:54:51.401Z",
+     "at": "2026-12-29T04:18:28.859Z",
      "input": {
       "lines": 3,
       "images": 7,
       "mode": "sliced",
       "kb": 438
      },
-     "error": "판독 답에 요금제·사은품이 하나도 없음",
-     "tries": 1
+     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+     "tries": 2
     }
    },
    "readLines": [
@@ -354,14 +354,14 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=efd6a777ba2cbf33705fd1213b6e825c",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=efd6a777ba2cbf33705fd1213b6e825c",
-    "triedAt": "2026-12-28T02:13:06.054Z",
-    "readAt": "2026-12-28T02:13:06.054Z",
-    "editions": 2,
-    "currentStart": "2026-12-16",
+    "triedAt": "2026-12-29T04:14:48.881Z",
+    "readAt": "2026-12-29T04:14:48.881Z",
+    "editions": 3,
+    "currentStart": "2026-12-29",
     "currentEnd": "2026-12-31",
-    "title": "[최대 20만원 혜택] 안심 케어로 걱정 없는 폰케어팩 요금제",
-    "periodRaw": "2026-12-16 ~ 2026-12-31",
-    "start": "2026-12-16",
+    "title": "안심 케어로 걱정 없는 폰케어팩 요금제",
+    "periodRaw": "2026-12-29 ~ 2026-12-31",
+    "start": "2026-12-29",
     "end": "2026-12-31",
     "periodMatch": "same",
     "conditions": [
@@ -422,10 +422,6 @@
        {
         "raw": "아직 개통 전이라면 신청서 작성 시 '[선택] 고객 혜택 제공을 위한 정보 수집 및 이용 동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의 후 개통해 주세요.",
         "heading": "이벤트 공통 유의 사항"
-       },
-       {
-        "raw": "가입신청서 작성 시 약관동의 페이지의 '[선택] 고객 혜택 제공을 위한 정보수집 및 이용동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해야만 사은품 혜택이 제공됩니다.",
-        "heading": "[12월 2차] 무제한 요금제 코드 프로모션 이벤트 유의사항"
        }
       ]
      },
@@ -462,12 +458,7 @@
       ]
      }
     ],
-    "payouts": [
-     {
-      "raw": "사은품 발송일: 2027년 1월부터 매월 셋째주 중 발송",
-      "heading": "[12월 2차] 무제한 요금제 코드 프로모션 이벤트 유의사항"
-     }
-    ],
+    "payouts": [],
     "targets": [],
     "expiries": [
      {
@@ -482,19 +473,13 @@
       "brands": [
        "추가 데이터"
       ]
-     },
-     {
-      "heading": "[12월 2차] 무제한 요금제 코드 프로모션 이벤트 유의사항",
-      "brands": [
-       "신세계상품권"
-      ]
      }
     ],
     "images": {
      "found": 14,
      "saved": 12,
      "urls": [
-      "https://www.sk7mobile.com/telink/upload/event/1003485/261215_phonecare_01.jpg",
+      "https://www.sk7mobile.com/telink/upload/event/1003485/261228_phonecare_01.jpg",
       "https://www.sk7mobile.com/telink/upload/event/1003485/250728_phonecare_title_01.jpg",
       "https://www.sk7mobile.com/telink/upload/event/1003485/250728_phonecare_btn_01.jpg",
       "https://www.sk7mobile.com/telink/upload/event/1003485/250730_phonecare_content_01.jpg",
@@ -510,331 +495,77 @@
     },
     "version": "official-read-1",
     "ai": {
-     "state": "free",
+     "state": "ai",
      "version": "read-3",
-     "model": "free-rules-1",
-     "at": "2026-12-19T04:13:04.279Z",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-29T04:22:09.260Z",
      "input": {
-      "lines": 113,
-      "images": 0,
-      "mode": "free"
+      "lines": 102,
+      "images": 13,
+      "mode": "sliced",
+      "kb": 1233
      },
      "plans": [
       {
-       "name": "[Online] CMLink (100GB+)",
-       "fee": 47850,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
+       "name": "폰케어팩(7GB+/통화맘껏)",
+       "fee": 18000,
+       "feeNote": "18,000원"
       },
       {
-       "name": "[Online] CMLink (11GB+)",
-       "fee": 41200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
+       "name": "폰케어팩(10GB+/통화맘껏)",
+       "fee": 20000,
+       "feeNote": "20,000원"
       },
       {
-       "name": "[Online] CMLink (15GB+)",
-       "fee": 30800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
+       "name": "폰케어팩(11GB+/통화맘껏)",
+       "fee": 34100,
+       "feeNote": "34,100원"
       },
       {
-       "name": "[셀프] LTE 유심 (100GB+)",
-       "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "[셀프] LTE 유심 (11GB+)",
-       "fee": 33000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "[셀프] LTE 유심 (15GB+/100분)",
-       "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "[셀프] LTE 유심 (15GB+/300분)",
-       "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "10% 포인트 (11GB+/통화맘껏)",
-       "fee": 37400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "10% 포인트 (15GB+/100분)",
-       "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "5G 유심 (110GB+/통화맘껏)",
-       "fee": 41500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "5G 유심 (15GB+/통화맘껏)",
-       "fee": 32450,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "5G 유심 (200GB+/통화맘껏)",
-       "fee": 47700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "5G 유심 (24GB+/통화맘껏)",
-       "fee": 34900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "5G 유심 (37GB+/통화맘껏)",
-       "fee": 36700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "5G 유심 (54GB+/통화맘껏)",
-       "fee": 37900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "5G 유심 (74GB+/통화맘껏)",
-       "fee": 39100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "5G 유심 (99GB+/통화맘껏)",
-       "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "FLO 유심 (11GB+/통화맘껏)",
-       "fee": 39300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "LTE 유심 (100GB+/통화맘껏)",
+       "name": "폰케어팩(100GB+/통화맘껏)",
        "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "LTE 유심 (11GB+/통화맘껏)",
-       "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "LTE 유심 (15GB+/100분)",
-       "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "LTE 유심 (15GB+/300분)",
-       "fee": 28600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "롯데시네마 (11GB+/통화맘껏)",
-       "fee": 37600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "번개 유심 15GB+",
-       "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "번개유심 (11GB+/통화맘껏)",
-       "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "폰케어팩 (100GB+/통화맘껏)",
-       "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "폰케어팩 (11GB+/통화맘껏)",
-       "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "[Online] CMLink (10GB+)",
-       "fee": 24700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "[Online] CMLink (7GB+)",
-       "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "[셀프] LTE 유심 (10GB+)",
-       "fee": 18900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "[셀프] LTE 유심 (7GB+)",
-       "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "10% 포인트 (10GB+/통화맘껏)",
-       "fee": 22000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "10% 포인트 (7GB+/통화맘껏)",
-       "fee": 19800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "LTE 유심 (10GB+/통화맘껏)",
-       "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "LTE 유심 (7GB+/통화맘껏)",
-       "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "롯데시네마 (7GB+/통화맘껏)",
-       "fee": 21600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "번개 유심 (10GB+/통화맘껏)",
-       "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "번개 유심 (7GB+/통화맘껏)",
-       "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "폰케어팩 (10GB+/통화맘껏),",
-       "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18) '폰케어팩 (10GB+/통화맘껏)'"
-      },
-      {
-       "name": "폰케어팩 (7GB+/통화맘껏)",
-       "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "[Online] CMLink (1GB+)",
-       "fee": 18400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "[셀프] LTE 유심 (1GB+)",
-       "fee": 9920,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "10% 포인트 (3GB+/200분)",
-       "fee": 15180,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "LTE 유심 (1GB+/통화맘껏)",
-       "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "LTE 유심 (3GB+/200분)",
-       "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "번개 유심 (1GB+/통화맘껏)",
-       "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "번개 유심 (3GB+/200분)",
-       "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
+       "feeNote": "42,000원"
       }
      ],
      "benefits": [
       {
-       "name": "신세계 상품권 20만원 (2만원 X 10개월)",
-       "medium": "상품권",
-       "perMonth": 20000,
-       "months": 10,
-       "total": 200000,
-       "plans": [
-        "[Online] CMLink (100GB+)",
-        "[Online] CMLink (11GB+)",
-        "[Online] CMLink (15GB+)",
-        "[셀프] LTE 유심 (100GB+)",
-        "[셀프] LTE 유심 (11GB+)",
-        "[셀프] LTE 유심 (15GB+/100분)",
-        "[셀프] LTE 유심 (15GB+/300분)",
-        "10% 포인트 (11GB+/통화맘껏)",
-        "10% 포인트 (15GB+/100분)",
-        "5G 유심 (110GB+/통화맘껏)",
-        "5G 유심 (15GB+/통화맘껏)",
-        "5G 유심 (200GB+/통화맘껏)",
-        "5G 유심 (24GB+/통화맘껏)",
-        "5G 유심 (37GB+/통화맘껏)",
-        "5G 유심 (54GB+/통화맘껏)",
-        "5G 유심 (74GB+/통화맘껏)",
-        "5G 유심 (99GB+/통화맘껏)",
-        "FLO 유심 (11GB+/통화맘껏)",
-        "LTE 유심 (100GB+/통화맘껏)",
-        "LTE 유심 (11GB+/통화맘껏)",
-        "LTE 유심 (15GB+/100분)",
-        "LTE 유심 (15GB+/300분)",
-        "롯데시네마 (11GB+/통화맘껏)",
-        "번개 유심 15GB+",
-        "번개유심 (11GB+/통화맘껏)",
-        "폰케어팩 (100GB+/통화맘껏)",
-        "폰케어팩 (11GB+/통화맘껏)",
-        "[Online] CMLink (10GB+)",
-        "[Online] CMLink (7GB+)",
-        "[셀프] LTE 유심 (10GB+)",
-        "[셀프] LTE 유심 (7GB+)",
-        "10% 포인트 (10GB+/통화맘껏)",
-        "10% 포인트 (7GB+/통화맘껏)",
-        "LTE 유심 (10GB+/통화맘껏)",
-        "LTE 유심 (7GB+/통화맘껏)",
-        "롯데시네마 (7GB+/통화맘껏)",
-        "번개 유심 (10GB+/통화맘껏)",
-        "번개 유심 (7GB+/통화맘껏)",
-        "폰케어팩 (10GB+/통화맘껏),",
-        "폰케어팩 (7GB+/통화맘껏)"
-       ],
+       "name": "휴대폰 파손 보상",
+       "medium": "기타",
+       "perMonth": null,
+       "months": null,
+       "total": 100000,
+       "plans": "all",
        "friend": false,
        "condition": "none",
-       "when": null,
-       "note": null
+       "when": "서비스 가입 92일 이후부터 보상 신청 가능",
+       "note": "사고당 최대 10만원, 연 최대 10만원 (자기부담금 사고당 3만원, 최대 수령 가능액 7만원), 최대 24개월 제공"
       },
       {
-       "name": "신세계 상품권 12만원 (1만원 X 12개월)",
-       "medium": "상품권",
-       "perMonth": 10000,
-       "months": 12,
-       "total": 120000,
-       "plans": [
-        "[Online] CMLink (1GB+)",
-        "[셀프] LTE 유심 (1GB+)",
-        "10% 포인트 (3GB+/200분)",
-        "LTE 유심 (1GB+/통화맘껏)",
-        "LTE 유심 (3GB+/200분)",
-        "번개 유심 (1GB+/통화맘껏)",
-        "번개 유심 (3GB+/200분)"
-       ],
+       "name": "본인인증 설정/알림",
+       "medium": "기타",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": "all",
        "friend": false,
        "condition": "none",
        "when": null,
-       "note": null
+       "note": "본인 명의 인증 발생 시 SMS로 알림 제공, 최대 24개월 제공"
+      },
+      {
+       "name": "본인인증 조회/분석",
+       "medium": "기타",
+       "perMonth": null,
+       "months": null,
+       "total": null,
+       "plans": "all",
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": "최근 1년간 본인 명의 인증 내역 조회 및 분석, 최대 24개월 제공"
       }
      ],
-     "notes": [
-      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-27)에서 — 행사 글자·이미지에는 없음"
-     ],
+     "notes": [],
      "warnings": []
     }
    },
@@ -890,24 +621,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2026-12-29",
+     "latest": "2026-12-29",
      "isLatest": true
     },
-    "reader": "free-rules-1",
-    "best": {
-     "plan": "[셀프] LTE 유심 (7GB+)",
-     "fee": 16900,
-     "avg": 1336,
-     "months": 2,
-     "untilYm": "2027-01",
-     "moveYm": "2027-02",
-     "meets": false
-    },
+    "reader": "gemini-3.8-flash",
+    "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
-    "unknown": [],
+    "unknown": [
+     "휴대폰 파손 보상",
+     "본인인증 설정/알림",
+     "본인인증 조회/분석"
+    ],
     "review": [],
     "flags": []
    }
@@ -1105,15 +832,15 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-28T21:00:20.077Z",
+     "at": "2026-12-29T04:21:20.203Z",
      "input": {
       "lines": 86,
       "images": 12,
       "mode": "sliced",
       "kb": 1112
      },
-     "error": "판독 답 JSON이 깨짐(다시 읽어 주세요)",
-     "tries": 1
+     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+     "tries": 2
     }
    },
    "readLines": [
@@ -1323,7 +1050,7 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-28T20:56:38.697Z",
+     "at": "2026-12-29T04:20:12.036Z",
      "input": {
       "lines": 42,
       "images": 6,
@@ -1331,7 +1058,7 @@
       "kb": 914
      },
      "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-     "tries": 1
+     "tries": 2
     }
    },
    "readLines": [
@@ -1738,14 +1465,14 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=d7b5d1770bab211ef30d73974df3a9b4",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=d7b5d1770bab211ef30d73974df3a9b4",
-    "triedAt": "2026-12-28T02:12:59.234Z",
-    "readAt": "2026-12-28T02:12:59.234Z",
-    "editions": 2,
-    "currentStart": "2026-12-16",
+    "triedAt": "2026-12-29T04:14:39.762Z",
+    "readAt": "2026-12-29T04:14:39.762Z",
+    "editions": 3,
+    "currentStart": "2026-12-29",
     "currentEnd": "2026-12-31",
-    "title": "[최대 20만원 혜택] 무제한으로 음악 듣는 FLO 요금제",
-    "periodRaw": "2026-12-16 ~ 2026-12-31",
-    "start": "2026-12-16",
+    "title": "무제한 데이터로 무제한으로 음악 듣는 FLO 요금제",
+    "periodRaw": "2026-12-29 ~ 2026-12-31",
+    "start": "2026-12-29",
     "end": "2026-12-31",
     "periodMatch": "same",
     "conditions": [
@@ -1802,10 +1529,6 @@
        {
         "raw": "아직 개통 전이라면 신청서 작성 시 '[선택] 고객 혜택 제공을 위한 정보 수집 및 이용 동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의 후 개통해 주세요.",
         "heading": "이벤트 공통 유의 사항"
-       },
-       {
-        "raw": "가입신청서 작성 시 약관동의 페이지의 '[선택] 고객 혜택 제공을 위한 정보수집 및 이용동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해야만 사은품 혜택이 제공됩니다.",
-        "heading": "[12월 2차] 무제한 요금제 코드 프로모션 이벤트 유의사항"
        }
       ]
      },
@@ -1846,10 +1569,6 @@
      {
       "raw": "개통익일 오전 10시에 FLO 이용권이 발송되며, 이후 기준 요금제를 유지하고 있는 고객에 한해 매월 말일 오후 10시에 한달 이용권이 정기발송됩니다.",
       "heading": "FLO 이용권 제공/사용 안내"
-     },
-     {
-      "raw": "사은품 발송일: 2027년 1월부터 매월 셋째주 중 발송",
-      "heading": "[12월 2차] 무제한 요금제 코드 프로모션 이벤트 유의사항"
      }
     ],
     "targets": [],
@@ -1866,349 +1585,29 @@
       "brands": [
        "추가 데이터"
       ]
-     },
-     {
-      "heading": "[12월 2차] 무제한 요금제 코드 프로모션 이벤트 유의사항",
-      "brands": [
-       "신세계상품권"
-      ]
      }
     ],
     "images": {
      "found": 1,
      "saved": 1,
      "urls": [
-      "https://www.sk7mobile.com/telink/upload/event/1000994/261215_flo.jpg"
+      "https://www.sk7mobile.com/telink/upload/event/1000994/261228_flo.jpg"
      ]
     },
     "version": "official-read-1",
     "ai": {
-     "state": "free",
+     "state": "ai",
      "version": "read-3",
-     "model": "free-rules-1",
-     "at": "2026-12-19T04:13:04.276Z",
+     "model": "gemini-3.8-flash",
+     "at": "2026-12-29T04:19:13.225Z",
      "input": {
-      "lines": 77,
-      "images": 0,
-      "mode": "free"
+      "lines": 66,
+      "images": 2,
+      "mode": "sliced",
+      "kb": 288
      },
-     "plans": [
-      {
-       "name": "[Online] CMLink (100GB+)",
-       "fee": 47850,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "[Online] CMLink (11GB+)",
-       "fee": 41200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "[Online] CMLink (15GB+)",
-       "fee": 30800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "[셀프] LTE 유심 (100GB+)",
-       "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "[셀프] LTE 유심 (11GB+)",
-       "fee": 33000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "[셀프] LTE 유심 (15GB+/100분)",
-       "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "[셀프] LTE 유심 (15GB+/300분)",
-       "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "10% 포인트 (11GB+/통화맘껏)",
-       "fee": 37400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "10% 포인트 (15GB+/100분)",
-       "fee": 27500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "5G 유심 (110GB+/통화맘껏)",
-       "fee": 41500,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "5G 유심 (15GB+/통화맘껏)",
-       "fee": 32450,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "5G 유심 (200GB+/통화맘껏)",
-       "fee": 47700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "5G 유심 (24GB+/통화맘껏)",
-       "fee": 34900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "5G 유심 (37GB+/통화맘껏)",
-       "fee": 36700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "5G 유심 (54GB+/통화맘껏)",
-       "fee": 37900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "5G 유심 (74GB+/통화맘껏)",
-       "fee": 39100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "5G 유심 (99GB+/통화맘껏)",
-       "fee": 40900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "FLO 유심 (11GB+/통화맘껏)",
-       "fee": 39300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "LTE 유심 (100GB+/통화맘껏)",
-       "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "LTE 유심 (11GB+/통화맘껏)",
-       "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "LTE 유심 (15GB+/100분)",
-       "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "LTE 유심 (15GB+/300분)",
-       "fee": 28600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "롯데시네마 (11GB+/통화맘껏)",
-       "fee": 37600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "번개 유심 15GB+",
-       "fee": 25300,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "번개유심 (11GB+/통화맘껏)",
-       "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "폰케어팩 (100GB+/통화맘껏)",
-       "fee": 42000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "폰케어팩 (11GB+/통화맘껏)",
-       "fee": 34100,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "[Online] CMLink (10GB+)",
-       "fee": 24700,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "[Online] CMLink (7GB+)",
-       "fee": 24200,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "[셀프] LTE 유심 (10GB+)",
-       "fee": 18900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "[셀프] LTE 유심 (7GB+)",
-       "fee": 16900,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "10% 포인트 (10GB+/통화맘껏)",
-       "fee": 22000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "10% 포인트 (7GB+/통화맘껏)",
-       "fee": 19800,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "LTE 유심 (10GB+/통화맘껏)",
-       "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "LTE 유심 (7GB+/통화맘껏)",
-       "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "롯데시네마 (7GB+/통화맘껏)",
-       "fee": 21600,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "번개 유심 (10GB+/통화맘껏)",
-       "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "번개 유심 (7GB+/통화맘껏)",
-       "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "폰케어팩 (10GB+/통화맘껏),",
-       "fee": 20000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18) '폰케어팩 (10GB+/통화맘껏)'"
-      },
-      {
-       "name": "폰케어팩 (7GB+/통화맘껏)",
-       "fee": 18000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "[Online] CMLink (1GB+)",
-       "fee": 18400,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "[셀프] LTE 유심 (1GB+)",
-       "fee": 9920,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "10% 포인트 (3GB+/200분)",
-       "fee": 15180,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "LTE 유심 (1GB+/통화맘껏)",
-       "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "LTE 유심 (3GB+/200분)",
-       "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "번개 유심 (1GB+/통화맘껏)",
-       "fee": 11000,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      },
-      {
-       "name": "번개 유심 (3GB+/200분)",
-       "fee": 13860,
-       "feeNote": "SK세븐 요금제 목록(2026-12-18)"
-      }
-     ],
-     "benefits": [
-      {
-       "name": "신세계 상품권 20만원 (2만원 X 10개월)",
-       "medium": "상품권",
-       "perMonth": 20000,
-       "months": 10,
-       "total": 200000,
-       "plans": [
-        "[Online] CMLink (100GB+)",
-        "[Online] CMLink (11GB+)",
-        "[Online] CMLink (15GB+)",
-        "[셀프] LTE 유심 (100GB+)",
-        "[셀프] LTE 유심 (11GB+)",
-        "[셀프] LTE 유심 (15GB+/100분)",
-        "[셀프] LTE 유심 (15GB+/300분)",
-        "10% 포인트 (11GB+/통화맘껏)",
-        "10% 포인트 (15GB+/100분)",
-        "5G 유심 (110GB+/통화맘껏)",
-        "5G 유심 (15GB+/통화맘껏)",
-        "5G 유심 (200GB+/통화맘껏)",
-        "5G 유심 (24GB+/통화맘껏)",
-        "5G 유심 (37GB+/통화맘껏)",
-        "5G 유심 (54GB+/통화맘껏)",
-        "5G 유심 (74GB+/통화맘껏)",
-        "5G 유심 (99GB+/통화맘껏)",
-        "FLO 유심 (11GB+/통화맘껏)",
-        "LTE 유심 (100GB+/통화맘껏)",
-        "LTE 유심 (11GB+/통화맘껏)",
-        "LTE 유심 (15GB+/100분)",
-        "LTE 유심 (15GB+/300분)",
-        "롯데시네마 (11GB+/통화맘껏)",
-        "번개 유심 15GB+",
-        "번개유심 (11GB+/통화맘껏)",
-        "폰케어팩 (100GB+/통화맘껏)",
-        "폰케어팩 (11GB+/통화맘껏)",
-        "[Online] CMLink (10GB+)",
-        "[Online] CMLink (7GB+)",
-        "[셀프] LTE 유심 (10GB+)",
-        "[셀프] LTE 유심 (7GB+)",
-        "10% 포인트 (10GB+/통화맘껏)",
-        "10% 포인트 (7GB+/통화맘껏)",
-        "LTE 유심 (10GB+/통화맘껏)",
-        "LTE 유심 (7GB+/통화맘껏)",
-        "롯데시네마 (7GB+/통화맘껏)",
-        "번개 유심 (10GB+/통화맘껏)",
-        "번개 유심 (7GB+/통화맘껏)",
-        "폰케어팩 (10GB+/통화맘껏),",
-        "폰케어팩 (7GB+/통화맘껏)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "신세계 상품권 12만원 (1만원 X 12개월)",
-       "medium": "상품권",
-       "perMonth": 10000,
-       "months": 12,
-       "total": 120000,
-       "plans": [
-        "[Online] CMLink (1GB+)",
-        "[셀프] LTE 유심 (1GB+)",
-        "10% 포인트 (3GB+/200분)",
-        "LTE 유심 (1GB+/통화맘껏)",
-        "LTE 유심 (3GB+/200분)",
-        "번개 유심 (1GB+/통화맘껏)",
-        "번개 유심 (3GB+/200분)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      }
-     ],
-     "notes": [
-      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 47개는 SK세븐 요금제 목록 화면(2026-12-27)에서 — 행사 글자·이미지에는 없음"
-     ],
-     "warnings": []
+     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+     "tries": 1
     }
    },
    "readLines": [
@@ -2263,15 +1662,326 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2026-12-29",
+     "latest": "2026-12-29",
+     "isLatest": true
+    },
+    "reader": "gemini-3.8-flash",
+    "best": null,
+    "upper": null,
+    "conditional": 0,
+    "extras": [],
+    "unknown": [],
+    "review": [],
+    "flags": []
+   }
+  },
+  {
+   "slug": "umobile",
+   "carrier": "유모바일",
+   "extId": "12711",
+   "title": "[역대급] 24개월간 N페이 받는 요금제 출시!",
+   "startDate": "2026-12-29",
+   "endDate": "2026-12-31",
+   "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
+   "firstSeen": "2026-12-29T04:14:19.452Z",
+   "official": {
+    "status": "ok",
+    "lastStatus": "ok",
+    "lastError": null,
+    "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
+    "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
+    "triedAt": "2026-12-29T04:15:05.308Z",
+    "readAt": "2026-12-29T04:15:05.308Z",
+    "editions": 5,
+    "currentStart": "2026-12-29",
+    "currentEnd": "2026-12-31",
+    "title": "[역대급] 24개월간 N페이 받는 요금제 출시!",
+    "periodRaw": "2026-12-29 ~ 2026-12-31",
+    "start": "2026-12-29",
+    "end": "2026-12-31",
+    "periodMatch": "same",
+    "conditions": [
+     {
+      "type": "consent",
+      "spec": {
+       "kind": "marketing",
+       "required": true
+      },
+      "raw": "※ 혜택 안내를 위한 마케팅 수신 동의 (선택항목)에 미동의 시 사은품 및 경품 혜택을 받을 수 없습니다. (25년 8월 13일 이후 개통 고객부터 적용됩니다. 홈페이지 가입 하시는 경우 가입신청서와 동일하게 마케팅 수신 동의를 하셔야 적용됩니다. )",
+      "heading": "이벤트 공통 유의사항",
+      "related": [
+       {
+        "raw": "매달 돌려받는 N페이. 요금은 그대로 내고, 24개월간 돌려받아요. 이벤트 코드 입력시 24개월간 분할 지급 | M+1개월부터 매월 20일경. 이벤트 코드 : 혜택형. * 이벤트 코드 입력 + 마케팅 수신 동의 필수",
+        "heading": "본문(이미지 설명)"
+       },
+       {
+        "raw": "혜택 받는 법. 코드만 붙여 넣으면 매달 N페이 받아요. 이벤트 코드 : 혜택형. STEP 1 대상 요금제 고르기 - 혜택형 요금제 선택. STEP 2 신청서 코드 붙여넣기 - 이벤트 코드 입력란에 붙여넣기. STEP 3 마케팅 수신 동의하기 - N페이 지급일 7일전까지 동의 필수. STEP 4 N페이 지급 - 가입 익월부터 매월 20일경, 24개월간",
+        "heading": "본문(이미지 설명)"
+       },
+       {
+        "raw": "※ 혜택 안내를 위한 마케팅 수신 동의 (선택항목)에 미동의 시 사은품 및 경품 혜택을 받을 수 없습니다. 홈페이지 회원가입 하시는 경우 가입신청서와 동일하게 마케팅 수신 동의를 하셔야 적용됩니다. 사은품 발송일로부터 7일 전까지 회원정보 '광고 수신 동의' 미동의한 경우, 지급 대상에서 제외됩니다.",
+        "heading": "혜택형 요금제 유의사항"
+       }
+      ]
+     },
+     {
+      "type": "retention",
+      "spec": {
+       "kind": "no_change_until_paid",
+       "events": [
+        "요금제 변경",
+        "해지",
+        "일시정지",
+        "회선정지",
+        "명의변경"
+       ],
+       "suspension_once_excluded": true
+      },
+      "raw": "가입한 요금제를 변경(개통 시점의 요금제에서 다른 요금제로 변경 시), 해지, 일시정지, 부정가입 방지를 위한 회선정지, 명의변경 시 상품권 증정 대상에서 제외됩니다.",
+      "heading": "이벤트 공통 유의사항",
+      "related": [
+       {
+        "raw": "※ 가입일 이후 사은품 지급 시점 이전에 일시정지 / 부정가입 방지를 위한 회선정지 1회 발생 시 사은품 대상에서 제외됩니다.",
+        "heading": "이벤트 공통 유의사항"
+       },
+       {
+        "raw": "개통 후 요금제 변경 시 N페이 혜택이 지급되지 않습니다. (혜택형 요금제 내 변경 시에도 동일 적용)",
+        "heading": "혜택형 요금제 유의사항"
+       }
+      ]
+     }
+    ],
+    "payouts": [
+     {
+      "raw": "5G 125GB+ 실 체감가 월 2만원대, N pay 48만원. 125GB 무제한 요금제를 월 2만원대에! 24개월간 매달 2만원씩 돌려드려요. * 혜택형 요금제 대상, 24개월간 매월 N페이 지급. * 무제한 : 데이터 소진 후 속도제어로 무제한 사용",
+      "heading": "본문(이미지 설명)"
+     },
+     {
+      "raw": "사은품은 개통일 기준으로 지급되며, 사은품은 당사 사정에 의해 예고 없이 변경될 수 있습니다.",
+      "heading": "이벤트 공통 유의사항"
+     },
+     {
+      "raw": "N페이 혜택은 가입 익월부터 매달 20일경 지급됩니다.",
+      "heading": "혜택형 요금제 유의사항"
+     },
+     {
+      "raw": "- 사은품 지급일 : 가입월 기준 M+1개월 후부터 매월 20일경 지급됩니다.",
+      "heading": "이벤트코드 혜택 유의사항"
+     }
+    ],
+    "targets": [
+     {
+      "raw": "요금제를 신규 가입/ 번호 이동으로 가입한 고객님 대상으로 조건에 따라 증정됩니다. (휴대폰 요금제/ 선불 요금제 개통 건 제외)",
+      "heading": "이벤트 공통 유의사항"
+     },
+     {
+      "raw": "※ S Plus 요금제는 사은품 대상에서 제외됩니다.",
+      "heading": "이벤트 공통 유의사항"
+     }
+    ],
+    "expiries": [
+     {
+      "days": 60,
+      "raw": "모바일 상품권 유효기간은 발송 일부터 60일이며 유효기간 연장은 불가합니다.",
+      "heading": "이벤트 공통 유의사항"
+     }
+    ],
+    "sectionBrands": [
+     {
+      "heading": "본문(이미지 설명)",
+      "brands": [
+       "네이버페이",
+       "추가 데이터"
+      ]
+     },
+     {
+      "heading": "혜택형 요금제 유의사항",
+      "brands": [
+       "네이버페이"
+      ]
+     }
+    ],
+    "images": {
+     "found": 0,
+     "saved": 0,
+     "urls": []
+    },
+    "version": "official-read-1",
+    "ai": {
+     "state": "free",
+     "version": "read-3",
+     "model": "free-rules-1",
+     "at": "2026-12-29T04:18:27.945Z",
+     "input": {
+      "lines": 54,
+      "images": 0,
+      "mode": "free"
+     },
+     "plans": [
+      {
+       "name": "5G 스페셜 [혜택형]",
+       "fee": 47300,
+       "feeNote": null
+      },
+      {
+       "name": "5G (125GB+/통화기본) [혜택형]",
+       "fee": 42100,
+       "feeNote": null
+      },
+      {
+       "name": "5G (95GB+/통화기본) [혜택형]",
+       "fee": 40900,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 스페셜 [혜택형]",
+       "fee": 32990,
+       "feeNote": null
+      },
+      {
+       "name": "LTE 스페셜 플러스 [혜택형]",
+       "fee": 38200,
+       "feeNote": null
+      }
+     ],
+     "benefits": [
+      {
+       "name": "N페이 2만원 X 24개월",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 24,
+       "total": 480000,
+       "plans": [
+        "5G 스페셜 [혜택형]"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "N페이 2만원 X 24개월",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 24,
+       "total": 480000,
+       "plans": [
+        "5G (125GB+/통화기본) [혜택형]"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "N페이 2만원 X 24개월",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 24,
+       "total": 480000,
+       "plans": [
+        "5G (95GB+/통화기본) [혜택형]"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "N페이 2만원 X 24개월",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 24,
+       "total": 480000,
+       "plans": [
+        "LTE 스페셜 [혜택형]"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      },
+      {
+       "name": "N페이 2만원 X 24개월",
+       "medium": "네이버페이",
+       "perMonth": 20000,
+       "months": 24,
+       "total": 480000,
+       "plans": [
+        "LTE 스페셜 플러스 [혜택형]"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": null,
+       "note": null
+      }
+     ],
+     "notes": [
+      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)"
+     ],
+     "warnings": []
+    }
+   },
+   "readLines": [
+    "5G 125GB+ 실 체감가 월 2만원대, N pay 48만원. 125GB 무제한 요금제를 월 2만원대에! 24개월간 매달 2만원씩 돌려드려요. * 혜택형 요금제 대상, 24개월간 매월 N페이 지급. * 무제한 : 데이터 소진 후 속도제어로 무제한 사용",
+    "매달 돌려받는 N페이. 요금은 그대로 내고, 24개월간 돌려받아요. 이벤트 코드 입력시 24개월간 분할 지급 | M+1개월부터 매월 20일경. 이벤트 코드 : 혜택형. * 이벤트 코드 입력 + 마케팅 수신 동의 필수",
+    "추가 혜택. 추천인 넣으면 데이터 최대 20GB 더. 신청서에 추천인 입력시 매달 데이터 20GB 추가. 요금제별 10GB / 20GB, 24개월 제공",
+    "추천 요금제 데이터 걱정 없이 마음껏 쓰는 분께 추천 5G 스페셜 [혜택형] 통화 기본제공, 문자 기본제공. 매달 최대 170GB+ 무제한 기본 150GB + 추천인 입력 20GB + 소진 후 5Mbps. 월 57,200원에서 월 47,300원, N페이 적용 체감가 월 27,300원. N페이 2만원 X 24개월",
+    "매일 영상·OTT 넉넉하게 보는 분께 추천 5G (125GB+/통화기본) [혜택형] 통화 기본제공, 문자 기본제공. 매달 최대 145GB+ 무제한 기본 125GB + 추천인 입력 20GB + 소진 후 5Mbps. 월 52,000원에서 월 42,100원, N페이 적용 체감가 월 22,100원. N페이 2만원 X 24개월",
+    "5G를 부담 없이 시작하고 싶은 분께 추천 5G (95GB+/통화기본) [혜택형] 통화 기본제공, 문자 기본제공. 매달 최대 105GB+ 무제한 기본 95GB + 추천인 입력 10GB + 소진 후 3Mbps. 월 50,800원에서 월 40,900원, N페이 적용 체감가 월 20,900원. N페이 2만원 X 24개월",
+    "실속있는 LTE 요금제 쓰고 싶은 분께 추천 LTE 스페셜 [혜택형] 통화 기본제공, 문자 기본제공. 매달 최대 91GB+ 무제한 기본 11GB+ 일 2GB + 추천인 입력 20GB + 소진 후 3Mbps. 월 42,890원에서 월 32,990원, N페이 적용 체감가 월 12,990원. N페이 2만원 X 24개월",
+    "데이터 넉넉한 LTE 요금제 쓰고싶은 분께 추천 LTE 스페셜 플러스 [혜택형] 통화 기본제공, 문자 기본제공. 매달 최대 120GB+ 무제한 기본 100GB + 추천인 입력 20GB + 소진 후 5Mbps. 월 48,100원에서 월 38,200원, N페이 적용 체감가 월 18,200원. N페이 2만원 X 24개월",
+    "혜택 받는 법. 코드만 붙여 넣으면 매달 N페이 받아요. 이벤트 코드 : 혜택형. STEP 1 대상 요금제 고르기 - 혜택형 요금제 선택. STEP 2 신청서 코드 붙여넣기 - 이벤트 코드 입력란에 붙여넣기. STEP 3 마케팅 수신 동의하기 - N페이 지급일 7일전까지 동의 필수. STEP 4 N페이 지급 - 가입 익월부터 매월 20일경, 24개월간",
+    "알뜰폰이 처음이라면. 알뜰폰, 정말 괜찮을까? LG U+와 같은 망, 같은 품질 - 통화·데이터 품질 그대로, 요금만 가볍게. 랜덤결합, 혼자 신청해도 OK - 추천인 없이도 매월 최대 20GB 추가. 통신3사 수준 고객센터 - 셀프 서비스 32개로 상담 대기 없이 해결. 알뜰폰 유일 U포인트 제도 - 기본료·할부금 납부, 상품권 구매까지",
+    "[유심/eSIM 요금제 할인 이벤트]",
+    "당사의 사정에 따라 조기 종료, 변경될 수 있으며, 가입 후 명의변경/ 해지/ 요금제 변경 시 할인 종료됩니다.",
+    "[모바일 상품권 증정 공통사항]",
+    "모바일 상품권은 U+유모바일 공식 대행사인 (주)GS엠비즈가 대행합니다.",
+    "- 모바일 상품권 발송을 위해서는 개인정보(전화번호)가 대행사에 제공됩니다.",
+    "- 모바일 상품권 관련 문의 : 1544-1151(미수령, 재발송 등)",
+    "모바일 상품권은 최초 가입한 번호로 발송됩니다. (가입 후 번호 변경 시 반드시 고객센터를 통해 정보 수정을 요청해 주시기 바랍니다.)",
+    "- 이벤트 상에서 제시된 상품권 이미지와 실제 발송되는 모바일 상품권은 다를 수 있으며, 당사 사정에 의해 상품권이 변경될 수 있습니다.",
+    "모바일 상품권 유효기간은 발송 일부터 60일이며 유효기간 연장은 불가합니다.",
+    "- 유효기간 만료 후에는 상품권 사용이 불가하며, 재발송도 불가합니다.",
+    "요금제를 신규 가입/ 번호 이동으로 가입한 고객님 대상으로 조건에 따라 증정됩니다. (휴대폰 요금제/ 선불 요금제 개통 건 제외)",
+    "사은품 지급일의 경우 하단 각 프로모션마다 상이합니다. 각각의 유의사항을 참고해 주세요",
+    "가입한 요금제를 변경(개통 시점의 요금제에서 다른 요금제로 변경 시), 해지, 일시정지, 부정가입 방지를 위한 회선정지, 명의변경 시 상품권 증정 대상에서 제외됩니다.",
+    "사은품은 개통일 기준으로 지급되며, 사은품은 당사 사정에 의해 예고 없이 변경될 수 있습니다.",
+    "추첨 혜택은 다이렉트몰 및 다른 제휴처 대상자를 포함하여 추첨을 진행합니다.",
+    "5만 원 초과의 경품은 제세공과금 신고를 위해 당첨자 서류 수취가 필요하며, 서류 미제출 시 자동으로 당첨이 취소됩니다.",
+    "5만 원 초과의 경품은 제세공과금 신고를 위해 당첨자가 미성년자일 경우 가족관계증명서 확인 후 수령 가능합니다.",
+    "※ 혜택 안내를 위한 마케팅 수신 동의 (선택항목)에 미동의 시 사은품 및 경품 혜택을 받을 수 없습니다. (25년 8월 13일 이후 개통 고객부터 적용됩니다. 홈페이지 가입 하시는 경우 가입신청서와 동일하게 마케팅 수신 동의를 하셔야 적용됩니다. )",
+    "※ S Plus 요금제는 사은품 대상에서 제외됩니다.",
+    "※ 가입일 이후 사은품 지급 시점 이전에 일시정지 / 부정가입 방지를 위한 회선정지 1회 발생 시 사은품 대상에서 제외됩니다.",
+    "개통 후 요금제 변경 시 N페이 혜택이 지급되지 않습니다. (혜택형 요금제 내 변경 시에도 동일 적용)",
+    "N페이 혜택은 가입 익월부터 매달 20일경 지급됩니다.",
+    "※ 혜택 안내를 위한 마케팅 수신 동의 (선택항목)에 미동의 시 사은품 및 경품 혜택을 받을 수 없습니다. 홈페이지 회원가입 하시는 경우 가입신청서와 동일하게 마케팅 수신 동의를 하셔야 적용됩니다. 사은품 발송일로부터 7일 전까지 회원정보 '광고 수신 동의' 미동의한 경우, 지급 대상에서 제외됩니다.",
+    "본 프로모션은 이벤트 기간 내 대상 이벤트코드 입력 후 대상요금제 개통 시 사은품 지급하는 이벤트입니다.",
+    "이벤트코드 : 혜택형",
+    "- 이벤트 기간 : 12월 29일 ~ 12월 31일까지 (※ 당사 사정으로 인해 조기종료될 수 있습니다.)",
+    "- 사은품 지급일 : 가입월 기준 M+1개월 후부터 매월 20일경 지급됩니다.",
+    "※ 이벤트코드 프로모션끼리는 중복 적용이 불가능합니다."
+   ],
+   "analysis": {
+    "v": "analyze-1",
+    "on": "2026-12-29",
+    "threshold": 15000,
+    "status": {
+     "state": "ending",
+     "end": "2026-12-31",
+     "early": false
+    },
+    "edition": {
+     "shown": "2026-12-29",
+     "latest": "2026-12-29",
      "isLatest": true
     },
     "reader": "free-rules-1",
     "best": {
-     "plan": "[셀프] LTE 유심 (7GB+)",
-     "fee": 16900,
-     "avg": 1336,
+     "plan": "LTE 스페셜 [혜택형]",
+     "fee": 32990,
+     "avg": -14755,
      "months": 2,
      "untilYm": "2027-01",
      "moveYm": "2027-02",
@@ -2763,7 +2473,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 7개는 SK세븐 요금제 목록 화면(2026-12-27)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 7개는 SK세븐 요금제 목록 화면(2026-12-28)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -3146,8 +2856,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/10314",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/10314",
-    "triedAt": "2026-12-28T02:13:12.843Z",
-    "readAt": "2026-12-28T02:13:12.843Z",
+    "triedAt": "2026-12-29T04:14:55.543Z",
+    "readAt": "2026-12-29T04:14:55.543Z",
     "editions": 4,
     "currentStart": "2026-12-17",
     "currentEnd": "2026-12-31",
@@ -3438,8 +3148,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12503",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12503",
-    "triedAt": "2026-12-28T02:13:17.782Z",
-    "readAt": "2026-12-28T02:13:17.782Z",
+    "triedAt": "2026-12-29T04:15:00.406Z",
+    "readAt": "2026-12-29T04:15:00.406Z",
     "editions": 5,
     "currentStart": "2026-12-17",
     "currentEnd": "2026-12-31",
@@ -4169,8 +3879,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1892",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1892",
-    "triedAt": "2026-12-28T02:16:20.047Z",
-    "readAt": "2026-12-28T02:16:20.047Z",
+    "triedAt": "2026-12-29T04:17:57.856Z",
+    "readAt": "2026-12-29T04:17:57.856Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -4678,8 +4388,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1108",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1108",
-    "triedAt": "2026-12-28T02:15:02.456Z",
-    "readAt": "2026-12-28T02:15:02.456Z",
+    "triedAt": "2026-12-29T04:16:43.352Z",
+    "readAt": "2026-12-29T04:16:43.352Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -4943,8 +4653,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1786",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1786",
-    "triedAt": "2026-12-28T02:15:50.843Z",
-    "readAt": "2026-12-28T02:15:50.843Z",
+    "triedAt": "2026-12-29T04:17:30.794Z",
+    "readAt": "2026-12-29T04:17:30.794Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -5111,8 +4821,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=937",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=937",
-    "triedAt": "2026-12-28T02:16:34.478Z",
-    "readAt": "2026-12-28T02:16:34.478Z",
+    "triedAt": "2026-12-29T04:18:11.619Z",
+    "readAt": "2026-12-29T04:18:11.619Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -5554,8 +5264,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=934",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=934",
-    "triedAt": "2026-12-28T02:16:29.773Z",
-    "readAt": "2026-12-28T02:16:29.773Z",
+    "triedAt": "2026-12-29T04:18:07.082Z",
+    "readAt": "2026-12-29T04:18:07.082Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -5654,8 +5364,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1435",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1435",
-    "triedAt": "2026-12-28T02:15:17.330Z",
-    "readAt": "2026-12-28T02:15:17.330Z",
+    "triedAt": "2026-12-29T04:16:57.257Z",
+    "readAt": "2026-12-29T04:16:57.257Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -5888,8 +5598,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1768",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1768",
-    "triedAt": "2026-12-28T02:15:46.116Z",
-    "readAt": "2026-12-28T02:15:46.116Z",
+    "triedAt": "2026-12-29T04:17:26.247Z",
+    "readAt": "2026-12-29T04:17:26.247Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -6334,8 +6044,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1012",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1012",
-    "triedAt": "2026-12-28T02:14:57.580Z",
-    "readAt": "2026-12-28T02:14:57.580Z",
+    "triedAt": "2026-12-29T04:16:38.754Z",
+    "readAt": "2026-12-29T04:16:38.754Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -6556,8 +6266,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1556",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1556",
-    "triedAt": "2026-12-28T02:15:26.953Z",
-    "readAt": "2026-12-28T02:15:26.953Z",
+    "triedAt": "2026-12-29T04:17:06.991Z",
+    "readAt": "2026-12-29T04:17:06.991Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -6861,8 +6571,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1830",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1830",
-    "triedAt": "2026-12-28T02:16:00.383Z",
-    "readAt": "2026-12-28T02:16:00.383Z",
+    "triedAt": "2026-12-29T04:17:39.880Z",
+    "readAt": "2026-12-29T04:17:39.880Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -7083,8 +6793,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=908",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=908",
-    "triedAt": "2026-12-28T02:16:24.861Z",
-    "readAt": "2026-12-28T02:16:24.861Z",
+    "triedAt": "2026-12-29T04:18:02.462Z",
+    "readAt": "2026-12-29T04:18:02.462Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -7576,8 +7286,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1686",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1686",
-    "triedAt": "2026-12-28T02:15:36.397Z",
-    "readAt": "2026-12-28T02:15:36.397Z",
+    "triedAt": "2026-12-29T04:17:16.590Z",
+    "readAt": "2026-12-29T04:17:16.590Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -7721,8 +7431,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1862",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1862",
-    "triedAt": "2026-12-28T02:16:09.995Z",
-    "readAt": "2026-12-28T02:16:09.995Z",
+    "triedAt": "2026-12-29T04:17:48.846Z",
+    "readAt": "2026-12-29T04:17:48.846Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -8055,8 +7765,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1810",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1810",
-    "triedAt": "2026-12-28T02:15:55.612Z",
-    "readAt": "2026-12-28T02:15:55.612Z",
+    "triedAt": "2026-12-29T04:17:35.397Z",
+    "readAt": "2026-12-29T04:17:35.397Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -8259,8 +7969,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1734",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1734",
-    "triedAt": "2026-12-28T02:15:41.214Z",
-    "readAt": "2026-12-28T02:15:41.214Z",
+    "triedAt": "2026-12-29T04:17:21.061Z",
+    "readAt": "2026-12-29T04:17:21.061Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -8444,8 +8154,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1840",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1840",
-    "triedAt": "2026-12-28T02:16:05.126Z",
-    "readAt": "2026-12-28T02:16:05.126Z",
+    "triedAt": "2026-12-29T04:17:44.382Z",
+    "readAt": "2026-12-29T04:17:44.382Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -8631,8 +8341,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1387",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1387",
-    "triedAt": "2026-12-28T02:15:11.952Z",
-    "readAt": "2026-12-28T02:15:11.952Z",
+    "triedAt": "2026-12-29T04:16:52.569Z",
+    "readAt": "2026-12-29T04:16:52.569Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -8894,8 +8604,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1675",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1675",
-    "triedAt": "2026-12-28T02:15:31.684Z",
-    "readAt": "2026-12-28T02:15:31.684Z",
+    "triedAt": "2026-12-29T04:17:12.034Z",
+    "readAt": "2026-12-29T04:17:12.034Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -9069,8 +8779,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1293",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1293",
-    "triedAt": "2026-12-28T02:15:07.213Z",
-    "readAt": "2026-12-28T02:15:07.213Z",
+    "triedAt": "2026-12-29T04:16:47.970Z",
+    "readAt": "2026-12-29T04:16:47.970Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -9423,8 +9133,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1866",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1866",
-    "triedAt": "2026-12-28T02:16:15.019Z",
-    "readAt": "2026-12-28T02:16:15.019Z",
+    "triedAt": "2026-12-29T04:17:53.351Z",
+    "readAt": "2026-12-29T04:17:53.351Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -9695,8 +9405,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1486",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1486",
-    "triedAt": "2026-12-28T02:15:22.117Z",
-    "readAt": "2026-12-28T02:15:22.117Z",
+    "triedAt": "2026-12-29T04:17:01.732Z",
+    "readAt": "2026-12-29T04:17:01.732Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -10090,8 +9800,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=e0e499cc8b86355378cba3d9f2b2ddf5",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=e0e499cc8b86355378cba3d9f2b2ddf5",
-    "triedAt": "2026-12-28T02:13:02.653Z",
-    "readAt": "2026-12-28T02:13:02.653Z",
+    "triedAt": "2026-12-29T04:14:45.473Z",
+    "readAt": "2026-12-29T04:14:45.473Z",
     "editions": 2,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -10840,8 +10550,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b0a5ffa8438f0fa0506a9994350063db",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b0a5ffa8438f0fa0506a9994350063db",
-    "triedAt": "2026-12-28T02:12:35.450Z",
-    "readAt": "2026-12-28T02:12:35.450Z",
+    "triedAt": "2026-12-29T04:14:19.457Z",
+    "readAt": "2026-12-29T04:14:19.457Z",
     "editions": 3,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -11786,336 +11496,6 @@
    }
   },
   {
-   "slug": "umobile",
-   "carrier": "유모바일",
-   "extId": "12711",
-   "title": "[역대급] 24개월간 N페이 받는 요금제 출시!",
-   "startDate": "2026-12-14",
-   "endDate": "2026-12-29",
-   "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
-   "firstSeen": "2026-12-14T12:03:31.108Z",
-   "official": {
-    "status": "ok",
-    "lastStatus": "ok",
-    "lastError": null,
-    "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
-    "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
-    "triedAt": "2026-12-28T02:13:22.861Z",
-    "readAt": "2026-12-28T02:13:22.861Z",
-    "editions": 4,
-    "currentStart": "2026-12-14",
-    "currentEnd": "2026-12-31",
-    "title": "[역대급] 24개월간 N페이 받는 요금제 출시!",
-    "periodRaw": "2026-12-14 ~ 2026-12-31",
-    "start": "2026-12-14",
-    "end": "2026-12-31",
-    "periodMatch": "same",
-    "conditions": [
-     {
-      "type": "consent",
-      "spec": {
-       "kind": "marketing",
-       "required": true
-      },
-      "raw": "※ 혜택 안내를 위한 마케팅 수신 동의 (선택항목)에 미동의 시 사은품 및 경품 혜택을 받을 수 없습니다. (25년 8월 13일 이후 개통 고객부터 적용됩니다. 홈페이지 가입 하시는 경우 가입신청서와 동일하게 마케팅 수신 동의를 하셔야 적용됩니다. )",
-      "heading": "이벤트 공통 유의사항",
-      "related": [
-       {
-        "raw": "혜택 받는 법. 코드만 붙여 넣으면 매달 N페이 받아요. 이벤트 코드 : 혜택형. STEP 1 대상 요금제 고르기 - 혜택형 요금제 선택. STEP 2 신청서 코드 붙여넣기 - 이벤트 코드 입력란에 붙여넣기. STEP 3 마케팅 수신 동의하기 - N페이 지급일 7일전까지 동의 필수. STEP 4 N페이 지급 - 가입 익월부터 매월 20일경, 24개월간",
-        "heading": "본문(이미지 설명)"
-       },
-       {
-        "raw": "※ 혜택 안내를 위한 마케팅 수신 동의 (선택항목)에 미동의 시 사은품 및 경품 혜택을 받을 수 없습니다. 홈페이지 회원가입 하시는 경우 가입신청서와 동일하게 마케팅 수신 동의를 하셔야 적용됩니다. 사은품 발송일로부터 7일 전까지 회원정보 '광고 수신 동의' 미동의한 경우, 지급 대상에서 제외됩니다.",
-        "heading": "혜택형 요금제 유의사항"
-       }
-      ]
-     },
-     {
-      "type": "retention",
-      "spec": {
-       "kind": "no_change_until_paid",
-       "events": [
-        "요금제 변경",
-        "해지",
-        "일시정지",
-        "회선정지",
-        "명의변경"
-       ],
-       "suspension_once_excluded": true
-      },
-      "raw": "가입한 요금제를 변경(개통 시점의 요금제에서 다른 요금제로 변경 시), 해지, 일시정지, 부정가입 방지를 위한 회선정지, 명의변경 시 상품권 증정 대상에서 제외됩니다.",
-      "heading": "이벤트 공통 유의사항",
-      "related": [
-       {
-        "raw": "※ 가입일 이후 사은품 지급 시점 이전에 일시정지 / 부정가입 방지를 위한 회선정지 1회 발생 시 사은품 대상에서 제외됩니다.",
-        "heading": "이벤트 공통 유의사항"
-       },
-       {
-        "raw": "개통 후 요금제 변경 시 N페이 혜택이 지급되지 않습니다. (혜택형 요금제 내 변경 시에도 동일 적용)",
-        "heading": "혜택형 요금제 유의사항"
-       }
-      ]
-     }
-    ],
-    "payouts": [
-     {
-      "raw": "매달 돌려받는 N페이. 요금은 그대로 내고, 24개월간 돌려받아요. 이벤트 코드 입력시 24개월간 분할 지급 | 개통 다음 달부터 매월 20일경. 이벤트 코드 : 혜택형. LTE 스페셜 [혜택형] 첫 3개월 3만원 · 이후 2만원. 5G 요금제 · LTE 스페셜 플러스 [혜택형] 매달 2만원",
-      "heading": "본문(이미지 설명)"
-     },
-     {
-      "raw": "사은품은 개통일 기준으로 지급되며, 사은품은 당사 사정에 의해 예고 없이 변경될 수 있습니다.",
-      "heading": "이벤트 공통 유의사항"
-     },
-     {
-      "raw": "N페이 혜택은 가입 익월부터 매달 20일경 지급됩니다.",
-      "heading": "혜택형 요금제 유의사항"
-     },
-     {
-      "raw": "- 사은품 지급일 : 가입월 기준 M+1개월 후부터 매월 20일경 지급됩니다.",
-      "heading": "이벤트코드 혜택 유의사항"
-     }
-    ],
-    "targets": [
-     {
-      "raw": "요금제를 신규 가입/ 번호 이동으로 가입한 고객님 대상으로 조건에 따라 증정됩니다. (휴대폰 요금제/ 선불 요금제 개통 건 제외)",
-      "heading": "이벤트 공통 유의사항"
-     },
-     {
-      "raw": "※ S Plus 요금제는 사은품 대상에서 제외됩니다.",
-      "heading": "이벤트 공통 유의사항"
-     }
-    ],
-    "expiries": [
-     {
-      "days": 60,
-      "raw": "모바일 상품권 유효기간은 발송 일부터 60일이며 유효기간 연장은 불가합니다.",
-      "heading": "이벤트 공통 유의사항"
-     }
-    ],
-    "sectionBrands": [
-     {
-      "heading": "본문(이미지 설명)",
-      "brands": [
-       "네이버페이",
-       "추가 데이터"
-      ]
-     },
-     {
-      "heading": "혜택형 요금제 유의사항",
-      "brands": [
-       "네이버페이"
-      ]
-     }
-    ],
-    "images": {
-     "found": 0,
-     "saved": 0,
-     "urls": []
-    },
-    "version": "official-read-1",
-    "ai": {
-     "state": "free",
-     "version": "read-3",
-     "model": "free-rules-1",
-     "at": "2026-12-21T19:54:18.810Z",
-     "input": {
-      "lines": 54,
-      "images": 0,
-      "mode": "free"
-     },
-     "plans": [
-      {
-       "name": "LTE 스페셜 [혜택형]",
-       "fee": 32990,
-       "feeNote": null
-      },
-      {
-       "name": "5G 스페셜 [혜택형]",
-       "fee": 47300,
-       "feeNote": null
-      },
-      {
-       "name": "5G (125GB+/통화기본) [혜택형]",
-       "fee": 42100,
-       "feeNote": null
-      },
-      {
-       "name": "5G (95GB+/통화기본) [혜택형]",
-       "fee": 40900,
-       "feeNote": null
-      },
-      {
-       "name": "LTE 스페셜 플러스 [혜택형]",
-       "fee": 38200,
-       "feeNote": null
-      }
-     ],
-     "benefits": [
-      {
-       "name": "N페이 3만원 X 3개월",
-       "medium": "네이버페이",
-       "perMonth": 30000,
-       "months": 3,
-       "total": 90000,
-       "plans": [
-        "LTE 스페셜 [혜택형]"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "N페이 2만원 X 21개월",
-       "medium": "네이버페이",
-       "perMonth": 20000,
-       "months": 21,
-       "total": 420000,
-       "plans": [
-        "LTE 스페셜 [혜택형]"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null,
-       "after": "N페이 3만원 X 3개월"
-      },
-      {
-       "name": "N페이 2만원 X 24개월",
-       "medium": "네이버페이",
-       "perMonth": 20000,
-       "months": 24,
-       "total": 480000,
-       "plans": [
-        "5G 스페셜 [혜택형]"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "N페이 2만원 X 24개월",
-       "medium": "네이버페이",
-       "perMonth": 20000,
-       "months": 24,
-       "total": 480000,
-       "plans": [
-        "5G (125GB+/통화기본) [혜택형]"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "N페이 2만원 X 24개월",
-       "medium": "네이버페이",
-       "perMonth": 20000,
-       "months": 24,
-       "total": 480000,
-       "plans": [
-        "5G (95GB+/통화기본) [혜택형]"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "N페이 2만원 X 24개월",
-       "medium": "네이버페이",
-       "perMonth": 20000,
-       "months": 24,
-       "total": 480000,
-       "plans": [
-        "LTE 스페셜 플러스 [혜택형]"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      }
-     ],
-     "notes": [
-      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)"
-     ],
-     "warnings": []
-    }
-   },
-   "readLines": [
-    "LTE 91GB+ 첫 3개월 실 체감가 월 2,990원!, N pay 최대 51만원. 91GB+ 무제한 요금제 첫 3개월 월 2,990원! 4개월차부터도 월 12,990원. 24개월간 N페이 최대 51만원 돌려드려요. * 51만원 혜택 : LTE 스페셜 [혜택형] 요금제 이벤트코드 입력시 기준. * 91GB+ 무제한 : 추천인 입력 시 기준, 소진 후 속도",
-    "매달 돌려받는 N페이. 요금은 그대로 내고, 24개월간 돌려받아요. 이벤트 코드 입력시 24개월간 분할 지급 | 개통 다음 달부터 매월 20일경. 이벤트 코드 : 혜택형. LTE 스페셜 [혜택형] 첫 3개월 3만원 · 이후 2만원. 5G 요금제 · LTE 스페셜 플러스 [혜택형] 매달 2만원",
-    "추가 혜택. 추천인 넣으면 데이터 최대 20GB 더. 신청서에 추천인 입력시 매달 데이터 20GB 추가. 요금제별 10GB / 20GB, 24개월 제공",
-    "추천 요금제 실속있는 LTE 요금제 쓰고 싶은 분께 추천 LTE 스페셜 [혜택형] 통화 기본제공, 문자 기본제공. 매달 최대 91GB+ 무제한 기본 11GB+ 일 2GB + 추천인 입력 20GB + 소진 후 3Mbps. 월 42,890원에서 월 32,990원, N페이 적용 첫 3개월 체감가 월 2,990원, 4개월차부터 월 12,990원. N페이 3만원 X",
-    "데이터 걱정 없이 마음껏 쓰는 분께 추천 5G 스페셜 [혜택형] 통화 기본제공, 문자 기본제공. 매달 최대 170GB+ 무제한 기본 150GB + 추천인 입력 20GB + 소진 후 5Mbps. 월 57,200원에서 월 47,300원, N페이 적용 체감가 월 27,300원. N페이 2만원 X 24개월",
-    "매일 영상·OTT 넉넉하게 보는 분께 추천 5G (125GB+/통화기본) [혜택형] 통화 기본제공, 문자 기본제공. 매달 최대 145GB+ 무제한 기본 125GB + 추천인 입력 20GB + 소진 후 5Mbps. 월 52,000원에서 월 42,100원, N페이 적용 체감가 월 22,100원. N페이 2만원 X 24개월",
-    "5G를 부담 없이 시작하고 싶은 분께 추천 5G (95GB+/통화기본) [혜택형] 통화 기본제공, 문자 기본제공. 매달 최대 105GB+ 무제한 기본 95GB + 추천인 입력 10GB + 소진 후 3Mbps. 월 50,800원에서 월 40,900원, N페이 적용 체감가 월 20,900원. N페이 2만원 X 24개월",
-    "데이터 넉넉한 LTE 요금제 쓰고싶은 분께 추천 LTE 스페셜 플러스 [혜택형] 통화 기본제공, 문자 기본제공. 매달 최대 120GB+ 무제한 기본 100GB + 추천인 입력 20GB + 소진 후 5Mbps. 월 48,100원에서 월 38,200원, N페이 적용 체감가 월 18,200원. N페이 2만원 X 24개월",
-    "혜택 받는 법. 코드만 붙여 넣으면 매달 N페이 받아요. 이벤트 코드 : 혜택형. STEP 1 대상 요금제 고르기 - 혜택형 요금제 선택. STEP 2 신청서 코드 붙여넣기 - 이벤트 코드 입력란에 붙여넣기. STEP 3 마케팅 수신 동의하기 - N페이 지급일 7일전까지 동의 필수. STEP 4 N페이 지급 - 가입 익월부터 매월 20일경, 24개월간",
-    "알뜰폰이 처음이라면. 알뜰폰, 정말 괜찮을까? LG U+와 같은 망, 같은 품질 - 통화·데이터 품질 그대로, 요금만 가볍게. 랜덤결합, 혼자 신청해도 OK - 추천인 없이도 매월 최대 20GB 추가. 통신3사 수준 고객센터 - 셀프 서비스 32개로 상담 대기 없이 해결. 알뜰폰 유일 U포인트 제도 - 기본료·할부금 납부, 상품권 구매까지",
-    "[유심/eSIM 요금제 할인 이벤트]",
-    "당사의 사정에 따라 조기 종료, 변경될 수 있으며, 가입 후 명의변경/ 해지/ 요금제 변경 시 할인 종료됩니다.",
-    "[모바일 상품권 증정 공통사항]",
-    "모바일 상품권은 U+유모바일 공식 대행사인 (주)GS엠비즈가 대행합니다.",
-    "- 모바일 상품권 발송을 위해서는 개인정보(전화번호)가 대행사에 제공됩니다.",
-    "- 모바일 상품권 관련 문의 : 1544-1151(미수령, 재발송 등)",
-    "모바일 상품권은 최초 가입한 번호로 발송됩니다. (가입 후 번호 변경 시 반드시 고객센터를 통해 정보 수정을 요청해 주시기 바랍니다.)",
-    "- 이벤트 상에서 제시된 상품권 이미지와 실제 발송되는 모바일 상품권은 다를 수 있으며, 당사 사정에 의해 상품권이 변경될 수 있습니다.",
-    "모바일 상품권 유효기간은 발송 일부터 60일이며 유효기간 연장은 불가합니다.",
-    "- 유효기간 만료 후에는 상품권 사용이 불가하며, 재발송도 불가합니다.",
-    "요금제를 신규 가입/ 번호 이동으로 가입한 고객님 대상으로 조건에 따라 증정됩니다. (휴대폰 요금제/ 선불 요금제 개통 건 제외)",
-    "사은품 지급일의 경우 하단 각 프로모션마다 상이합니다. 각각의 유의사항을 참고해 주세요",
-    "가입한 요금제를 변경(개통 시점의 요금제에서 다른 요금제로 변경 시), 해지, 일시정지, 부정가입 방지를 위한 회선정지, 명의변경 시 상품권 증정 대상에서 제외됩니다.",
-    "사은품은 개통일 기준으로 지급되며, 사은품은 당사 사정에 의해 예고 없이 변경될 수 있습니다.",
-    "추첨 혜택은 다이렉트몰 및 다른 제휴처 대상자를 포함하여 추첨을 진행합니다.",
-    "5만 원 초과의 경품은 제세공과금 신고를 위해 당첨자 서류 수취가 필요하며, 서류 미제출 시 자동으로 당첨이 취소됩니다.",
-    "5만 원 초과의 경품은 제세공과금 신고를 위해 당첨자가 미성년자일 경우 가족관계증명서 확인 후 수령 가능합니다.",
-    "※ 혜택 안내를 위한 마케팅 수신 동의 (선택항목)에 미동의 시 사은품 및 경품 혜택을 받을 수 없습니다. (25년 8월 13일 이후 개통 고객부터 적용됩니다. 홈페이지 가입 하시는 경우 가입신청서와 동일하게 마케팅 수신 동의를 하셔야 적용됩니다. )",
-    "※ S Plus 요금제는 사은품 대상에서 제외됩니다.",
-    "※ 가입일 이후 사은품 지급 시점 이전에 일시정지 / 부정가입 방지를 위한 회선정지 1회 발생 시 사은품 대상에서 제외됩니다.",
-    "개통 후 요금제 변경 시 N페이 혜택이 지급되지 않습니다. (혜택형 요금제 내 변경 시에도 동일 적용)",
-    "N페이 혜택은 가입 익월부터 매달 20일경 지급됩니다.",
-    "※ 혜택 안내를 위한 마케팅 수신 동의 (선택항목)에 미동의 시 사은품 및 경품 혜택을 받을 수 없습니다. 홈페이지 회원가입 하시는 경우 가입신청서와 동일하게 마케팅 수신 동의를 하셔야 적용됩니다. 사은품 발송일로부터 7일 전까지 회원정보 '광고 수신 동의' 미동의한 경우, 지급 대상에서 제외됩니다.",
-    "본 프로모션은 이벤트 기간 내 대상 이벤트코드 입력 후 대상요금제 개통 시 사은품 지급하는 이벤트입니다.",
-    "이벤트코드 : 혜택형",
-    "- 이벤트 기간 : 12월 14일 ~ 12월 31일까지 (※ 당사 사정으로 인해 조기종료될 수 있습니다.)",
-    "- 사은품 지급일 : 가입월 기준 M+1개월 후부터 매월 20일경 지급됩니다.",
-    "※ 이벤트코드 프로모션끼리는 중복 적용이 불가능합니다."
-   ],
-   "analysis": {
-    "v": "analyze-1",
-    "on": "2026-12-29",
-    "threshold": 15000,
-    "status": {
-     "state": "ending",
-     "end": "2026-12-29",
-     "early": false
-    },
-    "edition": {
-     "shown": "2026-12-14@20261221T1953",
-     "latest": "2026-12-14@20261221T1953",
-     "isLatest": true
-    },
-    "reader": "free-rules-1",
-    "best": {
-     "plan": "LTE 스페셜 [혜택형]",
-     "fee": 32990,
-     "avg": -5637,
-     "months": 2,
-     "untilYm": "2027-01",
-     "moveYm": "2027-02",
-     "meets": false
-    },
-    "upper": null,
-    "conditional": 0,
-    "extras": [],
-    "unknown": [],
-    "review": [],
-    "flags": []
-   }
-  },
-  {
    "slug": "hellomobile",
    "carrier": "헬로모바일",
    "extId": "8954",
@@ -12130,8 +11510,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8954",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-28T02:14:20.022Z",
-    "readAt": "2026-12-28T02:14:20.022Z",
+    "triedAt": "2026-12-29T04:16:01.225Z",
+    "readAt": "2026-12-29T04:16:01.225Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -12517,8 +11897,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=6691",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-28T02:13:41.175Z",
-    "readAt": "2026-12-28T02:13:41.175Z",
+    "triedAt": "2026-12-29T04:15:23.232Z",
+    "readAt": "2026-12-29T04:15:23.232Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -13002,7 +12382,7 @@
       "헬로인터넷 결합 시 3년간 매월 2,200원 추가 할인 혜택은 인터넷 결합 안내로 분리되어 있습니다."
      ],
      "warnings": [
-      "헬로 요금제 목록(2026-12-27)에는 '쿠폰팩 유심 11GB' 월 35,730원 — 판독 35,720원(이미지 확인 필요)"
+      "헬로 요금제 목록(2026-12-28)에는 '쿠폰팩 유심 11GB' 월 35,730원 — 판독 35,720원(이미지 확인 필요)"
      ]
     }
    },
@@ -13098,8 +12478,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8515",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-28T02:14:15.387Z",
-    "readAt": "2026-12-28T02:14:15.387Z",
+    "triedAt": "2026-12-29T04:15:56.908Z",
+    "readAt": "2026-12-29T04:15:56.908Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -13607,8 +12987,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=7711",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-28T02:14:11.357Z",
-    "readAt": "2026-12-28T02:14:11.357Z",
+    "triedAt": "2026-12-29T04:15:52.943Z",
+    "readAt": "2026-12-29T04:15:52.943Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -14516,8 +13896,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=2193",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-28T02:13:27.913Z",
-    "readAt": "2026-12-28T02:13:27.913Z",
+    "triedAt": "2026-12-29T04:15:10.175Z",
+    "readAt": "2026-12-29T04:15:10.175Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -14840,8 +14220,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4071",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-28T02:13:32.449Z",
-    "readAt": "2026-12-28T02:13:32.449Z",
+    "triedAt": "2026-12-29T04:15:14.547Z",
+    "readAt": "2026-12-29T04:15:14.547Z",
     "editions": 6,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -15395,8 +14775,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4631",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-28T02:13:36.805Z",
-    "readAt": "2026-12-28T02:13:36.805Z",
+    "triedAt": "2026-12-29T04:15:18.841Z",
+    "readAt": "2026-12-29T04:15:18.841Z",
     "editions": 2,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -15814,8 +15194,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=926",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-28T02:14:53.762Z",
-    "readAt": "2026-12-28T02:14:53.762Z",
+    "triedAt": "2026-12-29T04:16:34.943Z",
+    "readAt": "2026-12-29T04:16:34.943Z",
     "editions": 1,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -16733,8 +16113,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8012",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-28T02:14:49.694Z",
-    "readAt": "2026-12-28T02:14:49.694Z",
+    "triedAt": "2026-12-29T04:16:30.955Z",
+    "readAt": "2026-12-29T04:16:30.955Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2027-01-04",
@@ -18375,8 +17755,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=c7b48737f0b188987778bb555dfa5ca3",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=c7b48737f0b188987778bb555dfa5ca3",
-    "triedAt": "2026-12-28T02:12:55.854Z",
-    "readAt": "2026-12-28T02:12:55.854Z",
+    "triedAt": "2026-12-29T04:14:36.389Z",
+    "readAt": "2026-12-29T04:14:36.389Z",
     "editions": 2,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",

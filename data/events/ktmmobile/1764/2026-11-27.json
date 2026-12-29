@@ -312,15 +312,15 @@
    "state": "ai",
    "version": "read-3",
    "model": "gemini-3.8-flash",
-   "at": "2026-12-28T20:54:51.401Z",
+   "at": "2026-12-29T04:18:28.859Z",
    "input": {
     "lines": 3,
     "images": 7,
     "mode": "sliced",
     "kb": 438
    },
-   "error": "판독 답에 요금제·사은품이 하나도 없음",
-   "tries": 1
+   "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "tries": 2
   }
  }
 }
