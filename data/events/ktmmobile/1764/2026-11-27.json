@@ -312,15 +312,40 @@
    "state": "ai",
    "version": "read-3",
    "model": "gemini-3.8-flash",
-   "at": "2026-12-29T04:18:28.859Z",
+   "at": "2026-12-29T18:10:38.182Z",
    "input": {
     "lines": 3,
     "images": 7,
     "mode": "sliced",
     "kb": 438
    },
-   "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-   "tries": 2
+   "plans": [
+    {
+     "name": "1만원대 요금제",
+     "fee": null,
+     "feeNote": null
+    }
+   ],
+   "benefits": [
+    {
+     "name": "6개월간 매월 4.5만원 혜택",
+     "medium": "기타",
+     "perMonth": 45000,
+     "months": 6,
+     "total": 270000,
+     "plans": [
+      "1만원대 요금제"
+     ],
+     "friend": false,
+     "condition": "none",
+     "when": null,
+     "note": null
+    }
+   ],
+   "notes": [
+    "이벤트 조기 마감 안내 팝업이 노출되어 있으며 첨부 이미지가 전반적으로 심하게 흐려져 세부 요금제명, 요금, 사은품 상세 내역 판독 불가"
+   ],
+   "warnings": []
   }
  }
 }
