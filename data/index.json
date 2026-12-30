@@ -61,7 +61,7 @@
    "officialActive": true,
    "officialMatch": "same",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "31662c61dcac",
+   "rev": "9396850e455b",
    "path": "events/hellomobile/586/2026-12-11.json"
   },
   {
@@ -245,7 +245,7 @@
    "officialActive": false,
    "officialMatch": "same",
    "officialCurrent": "2026-12-03~2026-12-04",
-   "rev": "1276a8fe790b",
+   "rev": "846fce0fd34c",
    "path": "events/hellomobile/9151/2026-12-03.json"
   },
   {
@@ -491,7 +491,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "23c10fd6f49a",
+   "rev": "e5b67c77c679",
    "path": "events/hellomobile/586/2026-11-09.json"
   },
   {
@@ -584,7 +584,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "6d3bd4aaef96",
+   "rev": "fe2c583bdcc7",
    "path": "events/hellomobile/586/2026-11-02.json"
   },
   {
@@ -799,7 +799,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "71ca64ffcf84",
+   "rev": "b2f2826ef681",
    "path": "events/hellomobile/4071/2026-10-16.json"
   },
   {
@@ -830,7 +830,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "ddfd13eb3b93",
+   "rev": "9ff507b4a2c5",
    "path": "events/hellomobile/586/2026-10-16.json"
   },
   {
@@ -861,7 +861,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "8696cd9e5966",
+   "rev": "67be62939d38",
    "path": "events/hellomobile/6691/2026-10-16.json"
   },
   {
@@ -1076,7 +1076,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "9e9ead34bf03",
+   "rev": "8e1583f5ee6a",
    "path": "events/hellomobile/4071/2026-10-01.json"
   },
   {
@@ -1107,7 +1107,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "7377e797c279",
+   "rev": "ded4c11080eb",
    "path": "events/hellomobile/586/2026-10-01.json"
   },
   {
@@ -1198,7 +1198,7 @@
    "officialActive": false,
    "officialMatch": "same",
    "officialCurrent": "2026-09-10~2026-09-29",
-   "rev": "3dd9972a038e",
+   "rev": "cd1281dd080d",
    "path": "events/umobile/12662/2026-09-10.json"
   }
  ]

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "checkedAt": "2026-12-29T18:07:03.948Z",
+ "checkedAt": "2026-12-30T02:43:01.762Z",
  "sources": [
   {
    "slug": "hellomobile",
@@ -9,7 +9,7 @@
    "listed": 13,
    "notInSsalmuk": 10,
    "windowDays": 30,
-   "at": "2026-12-29T18:06:40.133Z"
+   "at": "2026-12-30T02:42:37.466Z"
   },
   {
    "slug": "sk7mobile",
@@ -18,7 +18,7 @@
    "listed": 18,
    "notInSsalmuk": 16,
    "windowDays": 30,
-   "at": "2026-12-29T18:06:45.218Z"
+   "at": "2026-12-30T02:42:42.592Z"
   },
   {
    "slug": "ktmmobile",
@@ -27,7 +27,7 @@
    "listed": 36,
    "notInSsalmuk": 34,
    "windowDays": 30,
-   "at": "2026-12-29T18:06:59.225Z"
+   "at": "2026-12-30T02:42:57.093Z"
   },
   {
    "slug": "umobile",
@@ -36,7 +36,7 @@
    "listed": 32,
    "notInSsalmuk": 13,
    "windowDays": 30,
-   "at": "2026-12-29T18:07:03.946Z"
+   "at": "2026-12-30T02:43:01.760Z"
   }
  ],
  "items": [
@@ -288,9 +288,9 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=efd6a777ba2cbf33705fd1213b6e825c",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=efd6a777ba2cbf33705fd1213b6e825c",
-    "triedAt": "2026-12-29T04:14:48.881Z",
-    "readAt": "2026-12-29T04:14:48.881Z",
-    "editions": 3,
+    "triedAt": "2026-12-30T02:43:29.244Z",
+    "readAt": "2026-12-30T02:43:29.244Z",
+    "editions": 4,
     "currentStart": "2026-12-29",
     "currentEnd": "2026-12-31",
     "title": "안심 케어로 걱정 없는 폰케어팩 요금제",
@@ -428,80 +428,7 @@
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-29T04:22:09.260Z",
-     "input": {
-      "lines": 102,
-      "images": 13,
-      "mode": "sliced",
-      "kb": 1233
-     },
-     "plans": [
-      {
-       "name": "폰케어팩(7GB+/통화맘껏)",
-       "fee": 18000,
-       "feeNote": "18,000원"
-      },
-      {
-       "name": "폰케어팩(10GB+/통화맘껏)",
-       "fee": 20000,
-       "feeNote": "20,000원"
-      },
-      {
-       "name": "폰케어팩(11GB+/통화맘껏)",
-       "fee": 34100,
-       "feeNote": "34,100원"
-      },
-      {
-       "name": "폰케어팩(100GB+/통화맘껏)",
-       "fee": 42000,
-       "feeNote": "42,000원"
-      }
-     ],
-     "benefits": [
-      {
-       "name": "휴대폰 파손 보상",
-       "medium": "기타",
-       "perMonth": null,
-       "months": null,
-       "total": 100000,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": "서비스 가입 92일 이후부터 보상 신청 가능",
-       "note": "사고당 최대 10만원, 연 최대 10만원 (자기부담금 사고당 3만원, 최대 수령 가능액 7만원), 최대 24개월 제공"
-      },
-      {
-       "name": "본인인증 설정/알림",
-       "medium": "기타",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "본인 명의 인증 발생 시 SMS로 알림 제공, 최대 24개월 제공"
-      },
-      {
-       "name": "본인인증 조회/분석",
-       "medium": "기타",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "최근 1년간 본인 명의 인증 내역 조회 및 분석, 최대 24개월 제공"
-      }
-     ],
-     "notes": [],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "폰케어팩 요금제는 내국인 성인만 가입 가능합니다. (외국인, 미성년자, 법인 고객 가입 불가)",
@@ -528,7 +455,7 @@
     "개통 후부터 사은품 지급까지 해지, 명의변경 또는 이벤트 대상 외 요금제로 변경한 이력이 1회라도 있는 경우 사은품이 지급되지 않습니다.",
     "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
     "동일 명의로 반복적인 해지 후 재가입 등 기타 변칙적이거나 부정한 방법으로 가입한 경우 당사 규정에 따라 혜택 지급 대상에서 제외될 수 있습니다.",
-    "3개월 내 해지 이력이 있을 경우 프로모션 혜택이 제공되지 않습니다.",
+    "신규 회선 개통 후 90일 이내에 동일 명의의 기존 회선을 해지하는 경우에도 사은품이 지급되지 않습니다. (신규 회선과 기존 회선 모두 2027년 1월 1일 이후 개통한 경우에 한함)",
     "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용 시 사은품 혜택이 지급됩니다.",
     "단, M+1회차 사은품은 사용량과 관계없이 지급됩니다.",
     "개통일로부터 90일이 지난 시점까지 사용량 조건을 충족하지 못한 경우 남은 회차는 모두 지급되지 않습니다.",
@@ -555,22 +482,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-29",
-     "latest": "2026-12-29",
+     "shown": "2026-12-29@20261230T0243",
+     "latest": "2026-12-29@20261230T0243",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
+    "reader": null,
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
-    "unknown": [
-     "휴대폰 파손 보상",
-     "본인인증 설정/알림",
-     "본인인증 조회/분석"
-    ],
+    "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -1457,9 +1382,9 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=d7b5d1770bab211ef30d73974df3a9b4",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=d7b5d1770bab211ef30d73974df3a9b4",
-    "triedAt": "2026-12-29T04:14:39.762Z",
-    "readAt": "2026-12-29T04:14:39.762Z",
-    "editions": 3,
+    "triedAt": "2026-12-30T02:43:22.368Z",
+    "readAt": "2026-12-30T02:43:22.368Z",
+    "editions": 4,
     "currentStart": "2026-12-29",
     "currentEnd": "2026-12-31",
     "title": "무제한 데이터로 무제한으로 음악 듣는 FLO 요금제",
@@ -1591,15 +1516,38 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-29T18:23:14.255Z",
+     "at": "2026-12-30T02:48:00.561Z",
      "input": {
-      "lines": 66,
+      "lines": 67,
       "images": 2,
       "mode": "sliced",
       "kb": 288
      },
-     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-     "tries": 2
+     "plans": [
+      {
+       "name": "FLO 유심 (11GB+/통화맘껏)",
+       "fee": 39300,
+       "feeNote": "39,300원"
+      }
+     ],
+     "benefits": [
+      {
+       "name": "FLO 모바일 무제한 듣기 이용권",
+       "medium": "쿠폰",
+       "perMonth": null,
+       "months": 24,
+       "total": null,
+       "plans": [
+        "FLO 유심 (11GB+/통화맘껏)"
+       ],
+       "friend": false,
+       "condition": "none",
+       "when": "개통익일 오전 10시 발송, 이후 매월 말일 오후 10시 정기발송",
+       "note": "가입 후 최대 24개월까지 제공, 매월 신규 이용권 등록 필요"
+      }
+     ],
+     "notes": [],
+     "warnings": []
     }
    },
    "readLines": [
@@ -1621,7 +1569,7 @@
     "개통 후부터 사은품 지급까지 해지, 명의변경 또는 이벤트 대상 외 요금제로 변경한 이력이 1회라도 있는 경우 사은품이 지급되지 않습니다.",
     "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
     "동일 명의로 반복적인 해지 후 재가입 등 기타 변칙적이거나 부정한 방법으로 가입한 경우 당사 규정에 따라 혜택 지급 대상에서 제외될 수 있습니다.",
-    "3개월 내 해지 이력이 있을 경우 프로모션 혜택이 제공되지 않습니다.",
+    "신규 회선 개통 후 90일 이내에 동일 명의의 기존 회선을 해지하는 경우에도 사은품이 지급되지 않습니다. (신규 회선과 기존 회선 모두 2027년 1월 1일 이후 개통한 경우에 한함)",
     "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용 시 사은품 혜택이 지급됩니다.",
     "단, M+1회차 사은품은 사용량과 관계없이 지급됩니다.",
     "개통일로부터 90일이 지난 시점까지 사용량 조건을 충족하지 못한 경우 남은 회차는 모두 지급되지 않습니다.",
@@ -1654,8 +1602,8 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-29",
-     "latest": "2026-12-29",
+     "shown": "2026-12-29@20261230T0243",
+     "latest": "2026-12-29@20261230T0243",
      "isLatest": true
     },
     "reader": "gemini-3.8-flash",
@@ -1663,7 +1611,9 @@
     "upper": null,
     "conditional": 0,
     "extras": [],
-    "unknown": [],
+    "unknown": [
+     "FLO 모바일 무제한 듣기 이용권"
+    ],
     "review": [],
     "flags": []
    }
@@ -1683,8 +1633,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
-    "triedAt": "2026-12-29T04:15:05.308Z",
-    "readAt": "2026-12-29T04:15:05.308Z",
+    "triedAt": "2026-12-30T02:43:43.020Z",
+    "readAt": "2026-12-30T02:43:43.020Z",
     "editions": 5,
     "currentStart": "2026-12-29",
     "currentEnd": "2026-12-31",
@@ -2465,7 +2415,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 7개는 SK세븐 요금제 목록 화면(2026-12-28)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 7개는 SK세븐 요금제 목록 화면(2026-12-29)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -2848,8 +2798,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/10314",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/10314",
-    "triedAt": "2026-12-29T04:14:55.543Z",
-    "readAt": "2026-12-29T04:14:55.543Z",
+    "triedAt": "2026-12-30T02:43:32.684Z",
+    "readAt": "2026-12-30T02:43:32.684Z",
     "editions": 4,
     "currentStart": "2026-12-17",
     "currentEnd": "2026-12-31",
@@ -3140,8 +3090,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12503",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12503",
-    "triedAt": "2026-12-29T04:15:00.406Z",
-    "readAt": "2026-12-29T04:15:00.406Z",
+    "triedAt": "2026-12-30T02:43:37.831Z",
+    "readAt": "2026-12-30T02:43:37.831Z",
     "editions": 5,
     "currentStart": "2026-12-17",
     "currentEnd": "2026-12-31",
@@ -3871,8 +3821,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1892",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1892",
-    "triedAt": "2026-12-29T04:17:57.856Z",
-    "readAt": "2026-12-29T04:17:57.856Z",
+    "triedAt": "2026-12-30T02:46:42.388Z",
+    "readAt": "2026-12-30T02:46:42.388Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -4380,8 +4330,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1108",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1108",
-    "triedAt": "2026-12-29T04:16:43.352Z",
-    "readAt": "2026-12-29T04:16:43.352Z",
+    "triedAt": "2026-12-30T02:45:24.032Z",
+    "readAt": "2026-12-30T02:45:24.032Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -4645,8 +4595,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1786",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1786",
-    "triedAt": "2026-12-29T04:17:30.794Z",
-    "readAt": "2026-12-29T04:17:30.794Z",
+    "triedAt": "2026-12-30T02:46:13.406Z",
+    "readAt": "2026-12-30T02:46:13.406Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -4813,8 +4763,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=937",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=937",
-    "triedAt": "2026-12-29T04:18:11.619Z",
-    "readAt": "2026-12-29T04:18:11.619Z",
+    "triedAt": "2026-12-30T02:46:57.214Z",
+    "readAt": "2026-12-30T02:46:57.214Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -5256,8 +5206,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=934",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=934",
-    "triedAt": "2026-12-29T04:18:07.082Z",
-    "readAt": "2026-12-29T04:18:07.082Z",
+    "triedAt": "2026-12-30T02:46:52.344Z",
+    "readAt": "2026-12-30T02:46:52.344Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -5356,8 +5306,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1435",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1435",
-    "triedAt": "2026-12-29T04:16:57.257Z",
-    "readAt": "2026-12-29T04:16:57.257Z",
+    "triedAt": "2026-12-30T02:45:39.072Z",
+    "readAt": "2026-12-30T02:45:39.072Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -5590,8 +5540,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1768",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1768",
-    "triedAt": "2026-12-29T04:17:26.247Z",
-    "readAt": "2026-12-29T04:17:26.247Z",
+    "triedAt": "2026-12-30T02:46:08.339Z",
+    "readAt": "2026-12-30T02:46:08.339Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -6036,8 +5986,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1012",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1012",
-    "triedAt": "2026-12-29T04:16:38.754Z",
-    "readAt": "2026-12-29T04:16:38.754Z",
+    "triedAt": "2026-12-30T02:45:18.973Z",
+    "readAt": "2026-12-30T02:45:18.973Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -6258,8 +6208,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1556",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1556",
-    "triedAt": "2026-12-29T04:17:06.991Z",
-    "readAt": "2026-12-29T04:17:06.991Z",
+    "triedAt": "2026-12-30T02:45:49.104Z",
+    "readAt": "2026-12-30T02:45:49.104Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -6563,8 +6513,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1830",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1830",
-    "triedAt": "2026-12-29T04:17:39.880Z",
-    "readAt": "2026-12-29T04:17:39.880Z",
+    "triedAt": "2026-12-30T02:46:23.189Z",
+    "readAt": "2026-12-30T02:46:23.189Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -6785,8 +6735,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=908",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=908",
-    "triedAt": "2026-12-29T04:18:02.462Z",
-    "readAt": "2026-12-29T04:18:02.462Z",
+    "triedAt": "2026-12-30T02:46:47.307Z",
+    "readAt": "2026-12-30T02:46:47.307Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -7278,8 +7228,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1686",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1686",
-    "triedAt": "2026-12-29T04:17:16.590Z",
-    "readAt": "2026-12-29T04:17:16.590Z",
+    "triedAt": "2026-12-30T02:45:58.025Z",
+    "readAt": "2026-12-30T02:45:58.025Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -7423,8 +7373,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1862",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1862",
-    "triedAt": "2026-12-29T04:17:48.846Z",
-    "readAt": "2026-12-29T04:17:48.846Z",
+    "triedAt": "2026-12-30T02:46:32.827Z",
+    "readAt": "2026-12-30T02:46:32.827Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -7757,8 +7707,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1810",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1810",
-    "triedAt": "2026-12-29T04:17:35.397Z",
-    "readAt": "2026-12-29T04:17:35.397Z",
+    "triedAt": "2026-12-30T02:46:18.310Z",
+    "readAt": "2026-12-30T02:46:18.310Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -7961,8 +7911,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1734",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1734",
-    "triedAt": "2026-12-29T04:17:21.061Z",
-    "readAt": "2026-12-29T04:17:21.061Z",
+    "triedAt": "2026-12-30T02:46:03.421Z",
+    "readAt": "2026-12-30T02:46:03.421Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -8146,8 +8096,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1840",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1840",
-    "triedAt": "2026-12-29T04:17:44.382Z",
-    "readAt": "2026-12-29T04:17:44.382Z",
+    "triedAt": "2026-12-30T02:46:28.111Z",
+    "readAt": "2026-12-30T02:46:28.111Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -8333,8 +8283,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1387",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1387",
-    "triedAt": "2026-12-29T04:16:52.569Z",
-    "readAt": "2026-12-29T04:16:52.569Z",
+    "triedAt": "2026-12-30T02:45:34.186Z",
+    "readAt": "2026-12-30T02:45:34.186Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -8596,8 +8546,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1675",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1675",
-    "triedAt": "2026-12-29T04:17:12.034Z",
-    "readAt": "2026-12-29T04:17:12.034Z",
+    "triedAt": "2026-12-30T02:45:53.033Z",
+    "readAt": "2026-12-30T02:45:53.033Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -8771,8 +8721,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1293",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1293",
-    "triedAt": "2026-12-29T04:16:47.970Z",
-    "readAt": "2026-12-29T04:16:47.970Z",
+    "triedAt": "2026-12-30T02:45:28.923Z",
+    "readAt": "2026-12-30T02:45:28.923Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -9125,8 +9075,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1866",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1866",
-    "triedAt": "2026-12-29T04:17:53.351Z",
-    "readAt": "2026-12-29T04:17:53.351Z",
+    "triedAt": "2026-12-30T02:46:37.528Z",
+    "readAt": "2026-12-30T02:46:37.528Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -9397,8 +9347,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1486",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1486",
-    "triedAt": "2026-12-29T04:17:01.732Z",
-    "readAt": "2026-12-29T04:17:01.732Z",
+    "triedAt": "2026-12-30T02:45:44.111Z",
+    "readAt": "2026-12-30T02:45:44.111Z",
     "editions": 1,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
@@ -9792,9 +9742,9 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=e0e499cc8b86355378cba3d9f2b2ddf5",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=e0e499cc8b86355378cba3d9f2b2ddf5",
-    "triedAt": "2026-12-29T04:14:45.473Z",
-    "readAt": "2026-12-29T04:14:45.473Z",
-    "editions": 2,
+    "triedAt": "2026-12-30T02:43:25.821Z",
+    "readAt": "2026-12-30T02:43:25.821Z",
+    "editions": 3,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
     "title": "가입의 시작부터 알뜰하게! 유심 0원 혜택",
@@ -9890,7 +9840,7 @@
         "heading": "이벤트 공통 유의 사항"
        },
        {
-        "raw": "3개월 내 해지 이력이 있을 경우 프로모션 혜택이 제공되지 않습니다.",
+        "raw": "90일 이내 해지 이력이 있을 경우 프로모션 혜택이 제공되지 않습니다.",
         "heading": "이벤트 공통 유의 사항"
        }
       ]
@@ -9915,43 +9865,7 @@
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-16T10:05:33.408Z",
-     "input": {
-      "lines": 42,
-      "images": 4,
-      "mode": "sliced",
-      "kb": 501
-     },
-     "plans": [
-      {
-       "name": "[셀프] LTE 유심 (10GB+)",
-       "fee": 18900,
-       "feeNote": "월 예상 납부금액 18,900원 (부가세포함)"
-      }
-     ],
-     "benefits": [
-      {
-       "name": "일반유심 무상 제공 및 무료 배송",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "NFC 유심 제외, 우체국 택배 발송, 셀프개통 접수 한정"
-      }
-     ],
-     "notes": [
-      "상세 요금제 목록은 이벤트 페이지 내 신청서 예시 화면의 '[셀프] LTE 유심 (10GB+)' 외에는 별도 명시되어 있지 않음"
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "이벤트별 진행 기간 및 사은품 발송일이 다르므로 각 이벤트별 유의사항을 확인해 주세요.",
@@ -9965,7 +9879,7 @@
     "개통 후부터 사은품 지급까지 해지, 명의변경 또는 이벤트 대상 외 요금제로 변경한 이력이 1회라도 있는 경우 사은품이 지급되지 않습니다.",
     "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
     "동일 명의로 반복적인 해지 후 재가입 등 기타 변칙적이거나 부정한 방법으로 가입한 경우 당사 규정에 따라 혜택 지급 대상에서 제외될 수 있습니다.",
-    "3개월 내 해지 이력이 있을 경우 프로모션 혜택이 제공되지 않습니다.",
+    "신규 회선 개통 후 90일 이내에 동일 명의의 기존 회선을 해지하는 경우에도 사은품이 지급되지 않습니다. (신규 회선과 기존 회선 모두 2027년 1월 1일 이후 개통한 경우에 한함)",
     "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용 시 사은품 혜택이 지급됩니다.",
     "단, M+1회차 사은품은 사용량과 관계없이 지급됩니다.",
     "개통일로부터 90일이 지난 시점까지 사용량 조건을 충족하지 못한 경우 남은 회차는 모두 지급되지 않습니다.",
@@ -9995,18 +9909,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2026-12-16@20261230T0243",
+     "latest": "2026-12-16@20261230T0243",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
+    "reader": null,
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -11141,9 +11057,9 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b0a5ffa8438f0fa0506a9994350063db",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b0a5ffa8438f0fa0506a9994350063db",
-    "triedAt": "2026-12-29T04:14:19.457Z",
-    "readAt": "2026-12-29T04:14:19.457Z",
-    "editions": 3,
+    "triedAt": "2026-12-30T02:43:01.767Z",
+    "readAt": "2026-12-30T02:43:01.767Z",
+    "editions": 4,
     "currentStart": "2026-12-16",
     "currentEnd": "2026-12-31",
     "title": "후기 작성하고 최대 Npay 5만원 선물 받자!",
@@ -11239,7 +11155,7 @@
         "heading": "이벤트 공통 유의 사항"
        },
        {
-        "raw": "3개월 내 해지 이력이 있을 경우 프로모션 혜택이 제공되지 않습니다.",
+        "raw": "90일 이내 해지 이력이 있을 경우 프로모션 혜택이 제공되지 않습니다.",
         "heading": "이벤트 공통 유의 사항"
        }
       ]
@@ -11276,61 +11192,7 @@
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-18T16:29:46.235Z",
-     "input": {
-      "lines": 65,
-      "images": 5,
-      "mode": "sliced",
-      "kb": 676
-     },
-     "plans": [],
-     "benefits": [
-      {
-       "name": "네이버 페이 5만원 증정",
-       "medium": "네이버페이",
-       "perMonth": 50000,
-       "months": 1,
-       "total": 50000,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
-       "when": "2027년 1월 셋째주 중 발송",
-       "note": "우수후기 1등 (1명)"
-      },
-      {
-       "name": "네이버 페이 1만원 증정",
-       "medium": "네이버페이",
-       "perMonth": 10000,
-       "months": 1,
-       "total": 10000,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
-       "when": "2027년 1월 셋째주 중 발송",
-       "note": "우수후기 2등 (3명)"
-      },
-      {
-       "name": "GS25 2,000원 증정",
-       "medium": "상품권",
-       "perMonth": 2000,
-       "months": 1,
-       "total": 2000,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
-       "when": "2027년 1월 셋째주 중 발송",
-       "note": "후기 300byte 이상 작성 시 100% 증정"
-      }
-     ],
-     "notes": [
-      "상세 요금제 명칭 및 월 요금 정보가 본문에 명시되어 있지 않음"
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "이벤트별 진행 기간 및 사은품 발송일이 다르므로 각 이벤트별 유의사항을 확인해 주세요.",
@@ -11344,7 +11206,7 @@
     "개통 후부터 사은품 지급까지 해지, 명의변경 또는 이벤트 대상 외 요금제로 변경한 이력이 1회라도 있는 경우 사은품이 지급되지 않습니다.",
     "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
     "동일 명의로 반복적인 해지 후 재가입 등 기타 변칙적이거나 부정한 방법으로 가입한 경우 당사 규정에 따라 혜택 지급 대상에서 제외될 수 있습니다.",
-    "3개월 내 해지 이력이 있을 경우 프로모션 혜택이 제공되지 않습니다.",
+    "신규 회선 개통 후 90일 이내에 동일 명의의 기존 회선을 해지하는 경우에도 사은품이 지급되지 않습니다. (신규 회선과 기존 회선 모두 2027년 1월 1일 이후 개통한 경우에 한함)",
     "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용 시 사은품 혜택이 지급됩니다.",
     "단, M+1회차 사은품은 사용량과 관계없이 지급됩니다.",
     "개통일로부터 90일이 지난 시점까지 사용량 조건을 충족하지 못한 경우 남은 회차는 모두 지급되지 않습니다.",
@@ -11379,18 +11241,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2026-12-16@20261230T0243",
+     "latest": "2026-12-16@20261230T0243",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
+    "reader": null,
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -11708,7 +11572,7 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-29T18:13:21.250Z",
+     "at": "2026-12-30T02:47:11.093Z",
      "input": {
       "lines": 154,
       "images": 0,
@@ -11716,7 +11580,7 @@
       "kb": 0
      },
      "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-     "tries": 1
+     "tries": 2
     }
    },
    "readLines": [
@@ -12028,8 +11892,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8954",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-29T04:16:01.225Z",
-    "readAt": "2026-12-29T04:16:01.225Z",
+    "triedAt": "2026-12-30T02:44:40.281Z",
+    "readAt": "2026-12-30T02:44:40.281Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -12415,8 +12279,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=6691",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-29T04:15:23.232Z",
-    "readAt": "2026-12-29T04:15:23.232Z",
+    "triedAt": "2026-12-30T02:44:01.673Z",
+    "readAt": "2026-12-30T02:44:01.673Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -12900,7 +12764,7 @@
       "헬로인터넷 결합 시 3년간 매월 2,200원 추가 할인 혜택은 인터넷 결합 안내로 분리되어 있습니다."
      ],
      "warnings": [
-      "헬로 요금제 목록(2026-12-28)에는 '쿠폰팩 유심 11GB' 월 35,730원 — 판독 35,720원(이미지 확인 필요)"
+      "헬로 요금제 목록(2026-12-29)에는 '쿠폰팩 유심 11GB' 월 35,730원 — 판독 35,720원(이미지 확인 필요)"
      ]
     }
    },
@@ -12996,8 +12860,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8515",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-29T04:15:56.908Z",
-    "readAt": "2026-12-29T04:15:56.908Z",
+    "triedAt": "2026-12-30T02:44:35.525Z",
+    "readAt": "2026-12-30T02:44:35.525Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -13505,8 +13369,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=7711",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-29T04:15:52.943Z",
-    "readAt": "2026-12-29T04:15:52.943Z",
+    "triedAt": "2026-12-30T02:44:31.417Z",
+    "readAt": "2026-12-30T02:44:31.417Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -14414,8 +14278,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=2193",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-29T04:15:10.175Z",
-    "readAt": "2026-12-29T04:15:10.175Z",
+    "triedAt": "2026-12-30T02:43:47.886Z",
+    "readAt": "2026-12-30T02:43:47.886Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -14738,8 +14602,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4071",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-29T04:15:14.547Z",
-    "readAt": "2026-12-29T04:15:14.547Z",
+    "triedAt": "2026-12-30T02:43:52.549Z",
+    "readAt": "2026-12-30T02:43:52.549Z",
     "editions": 6,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -15293,8 +15157,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4631",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-29T04:15:18.841Z",
-    "readAt": "2026-12-29T04:15:18.841Z",
+    "triedAt": "2026-12-30T02:43:56.935Z",
+    "readAt": "2026-12-30T02:43:56.935Z",
     "editions": 2,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -15712,8 +15576,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=926",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-29T04:16:34.943Z",
-    "readAt": "2026-12-29T04:16:34.943Z",
+    "triedAt": "2026-12-30T02:45:15.271Z",
+    "readAt": "2026-12-30T02:45:15.271Z",
     "editions": 1,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -16631,8 +16495,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8012",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-29T04:16:30.955Z",
-    "readAt": "2026-12-29T04:16:30.955Z",
+    "triedAt": "2026-12-30T02:45:10.197Z",
+    "readAt": "2026-12-30T02:45:10.197Z",
     "editions": 1,
     "currentStart": "2026-12-01",
     "currentEnd": "2027-01-04",
@@ -18233,9 +18097,9 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=c7b48737f0b188987778bb555dfa5ca3",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=c7b48737f0b188987778bb555dfa5ca3",
-    "triedAt": "2026-12-29T04:14:36.389Z",
-    "readAt": "2026-12-29T04:14:36.389Z",
-    "editions": 2,
+    "triedAt": "2026-12-30T02:43:18.967Z",
+    "readAt": "2026-12-30T02:43:18.967Z",
+    "editions": 3,
     "currentStart": "2026-12-01",
     "currentEnd": "2026-12-31",
     "title": "집에서 유심 받고 간편하게 개통까지! 유심 배송 안내",
@@ -18327,7 +18191,7 @@
         "heading": "이벤트 공통 유의 사항"
        },
        {
-        "raw": "3개월 내 해지 이력이 있을 경우 프로모션 혜택이 제공되지 않습니다.",
+        "raw": "90일 이내 해지 이력이 있을 경우 프로모션 혜택이 제공되지 않습니다.",
         "heading": "이벤트 공통 유의 사항"
        }
       ]
@@ -18359,55 +18223,7 @@
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-18T16:27:42.589Z",
-     "input": {
-      "lines": 45,
-      "images": 14,
-      "mode": "sliced",
-      "kb": 1342
-     },
-     "plans": [
-      {
-       "name": "[셀프]LTE 유심 (100GB+/통화맘껏)",
-       "fee": 40900,
-       "feeNote": "40,900원/월"
-      }
-     ],
-     "benefits": [
-      {
-       "name": "간편당일배송 배송비 무료",
-       "medium": "기타",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "12/16(수)~12/31(목) 간편당일배송으로 일반유심 구매 고객"
-      },
-      {
-       "name": "간편퀵배송 배송비 2,000원",
-       "medium": "기타",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "12/16(수)~12/31(목) 간편퀵배송으로 일반유심 구매 고객"
-      }
-     ],
-     "notes": [
-      "유의사항에 모바일 상품권 및 사용량 충족 조건(음성 15분 또는 데이터 100MB)이 기재되어 있으나, 구체적인 사은품 품목 및 지급 금액은 본문에 명시되지 않음"
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "이벤트별 진행 기간 및 사은품 발송일이 다르므로 각 이벤트별 유의사항을 확인해 주세요.",
@@ -18421,7 +18237,7 @@
     "개통 후부터 사은품 지급까지 해지, 명의변경 또는 이벤트 대상 외 요금제로 변경한 이력이 1회라도 있는 경우 사은품이 지급되지 않습니다.",
     "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
     "동일 명의로 반복적인 해지 후 재가입 등 기타 변칙적이거나 부정한 방법으로 가입한 경우 당사 규정에 따라 혜택 지급 대상에서 제외될 수 있습니다.",
-    "3개월 내 해지 이력이 있을 경우 프로모션 혜택이 제공되지 않습니다.",
+    "신규 회선 개통 후 90일 이내에 동일 명의의 기존 회선을 해지하는 경우에도 사은품이 지급되지 않습니다. (신규 회선과 기존 회선 모두 2027년 1월 1일 이후 개통한 경우에 한함)",
     "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용 시 사은품 혜택이 지급됩니다.",
     "단, M+1회차 사은품은 사용량과 관계없이 지급됩니다.",
     "개통일로부터 90일이 지난 시점까지 사용량 조건을 충족하지 못한 경우 남은 회차는 모두 지급되지 않습니다.",
@@ -18452,18 +18268,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-01",
-     "latest": "2026-12-01",
+     "shown": "2026-12-01@20261230T0243",
+     "latest": "2026-12-01@20261230T0243",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
+    "reader": null,
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
