@@ -27,7 +27,7 @@
    "inSitemap": true,
    "fetchedAt": "2026-12-28T20:51:06.724Z",
    "official": "ok",
-   "officialActive": true,
+   "officialActive": false,
    "officialMatch": "same",
    "officialCurrent": "2026-12-29~2026-12-31",
    "rev": "cbeece096a4b",
@@ -61,7 +61,7 @@
    "officialActive": true,
    "officialMatch": "same",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "77b9006b85c1",
+   "rev": "dd137ff6e708",
    "path": "events/hellomobile/586/2026-12-11.json"
   },
   {
@@ -92,7 +92,7 @@
    "officialActive": true,
    "officialMatch": "same",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "c6f9f2e6e5c7",
+   "rev": "901e86531fb7",
    "path": "events/hellomobile/8231/2026-12-11.json"
   },
   {
@@ -151,7 +151,7 @@
    "inSitemap": true,
    "fetchedAt": "2026-12-08T23:16:04.775Z",
    "official": "ok",
-   "officialActive": true,
+   "officialActive": false,
    "officialMatch": "same",
    "officialCurrent": "2026-12-29~2026-12-31",
    "rev": "8d9da4229304",
@@ -211,7 +211,7 @@
    "inSitemap": true,
    "fetchedAt": "2026-12-04T11:12:20.890Z",
    "official": "ok",
-   "officialActive": true,
+   "officialActive": false,
    "officialMatch": "same",
    "officialCurrent": "2026-12-29~2026-12-31",
    "rev": "38578fd974fc",
@@ -276,7 +276,7 @@
    "officialActive": true,
    "officialMatch": "same",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "c5402fca1e87",
+   "rev": "f72fa245d8ed",
    "path": "events/hellomobile/586/2026-12-02.json"
   },
   {
@@ -307,7 +307,7 @@
    "officialActive": true,
    "officialMatch": "same",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "7bd4f10f9c1a",
+   "rev": "dcfcf8c7f1aa",
    "path": "events/hellomobile/8231/2026-12-02.json"
   },
   {
@@ -335,7 +335,7 @@
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:08.184Z",
    "official": "ok",
-   "officialActive": true,
+   "officialActive": false,
    "officialMatch": "different",
    "officialCurrent": "2026-12-29~2026-12-31",
    "rev": "2744bafcee86",
@@ -397,7 +397,7 @@
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:11.968Z",
    "official": "ok",
-   "officialActive": true,
+   "officialActive": false,
    "officialMatch": "same",
    "officialCurrent": "2026-12-29~2026-12-31",
    "rev": "0df634bf0f54",
@@ -491,7 +491,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "8531bb9b943b",
+   "rev": "a0f006109710",
    "path": "events/hellomobile/586/2026-11-09.json"
   },
   {
@@ -522,7 +522,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "1865f14b1248",
+   "rev": "29c772ca6cb8",
    "path": "events/hellomobile/8231/2026-11-09.json"
   },
   {
@@ -584,7 +584,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "1dd70226e0c2",
+   "rev": "4c4573af2cac",
    "path": "events/hellomobile/586/2026-11-02.json"
   },
   {
@@ -615,7 +615,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "84bc0f10b4e7",
+   "rev": "cb2d6310eee9",
    "path": "events/hellomobile/8231/2026-11-02.json"
   },
   {
@@ -645,8 +645,8 @@
    "official": "ok",
    "officialActive": true,
    "officialMatch": "different",
-   "officialCurrent": "2026-12-16~2026-12-31",
-   "rev": "80171c715bff",
+   "officialCurrent": "2027-01-01~2027-01-15",
+   "rev": "a1b4dbeb694c",
    "path": "events/ktmmobile/1828/2026-11-01.json"
   },
   {
@@ -830,7 +830,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "27b30e7fc03b",
+   "rev": "33d70f467dbc",
    "path": "events/hellomobile/586/2026-10-16.json"
   },
   {
@@ -1107,7 +1107,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "d51b1efa593b",
+   "rev": "2e5a937d3ed2",
    "path": "events/hellomobile/586/2026-10-01.json"
   },
   {
