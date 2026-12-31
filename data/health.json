@@ -1,14 +1,10 @@
 {
  "version": 1,
- "checkedAt": "2026-12-30T18:06:06.709Z",
+ "checkedAt": "2026-12-31T02:58:05.450Z",
  "warnings": [
   {
    "level": "info",
-   "text": "서버 판독: 판독 대기 3건 — 다음 수집 때 이어서"
-  },
-  {
-   "level": "info",
-   "text": "서버 판독: 4건은 같은 내용으로 여러 번 실패해 더 읽지 않음(공식 페이지가 바뀌면 다시) — hellomobile/2193, hellomobile/8231, ktmmobile/1628, ktmmobile/934"
+   "text": "서버 판독: 5건은 같은 내용으로 여러 번 실패해 더 읽지 않음(공식 페이지가 바뀌면 다시) — hellomobile/2193, hellomobile/8231, ktmmobile/1628, ktmmobile/934, sk7mobile/418424b584452b471bfd6c835a70abae"
   },
   {
    "level": "warn",
