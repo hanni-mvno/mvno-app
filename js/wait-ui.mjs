@@ -1,4 +1,4 @@
-// 대기 요금제 탭: 쌀먹 행사가 없을 때 몇 달 머무는 '청구 100원 이하' 요금제(알뜰폰허브 목록, 하루 1번 수집).
+// 대기 요금제 탭: 쌀먹 행사가 없을 때 몇 달 머무는 '청구 100원 이하' 요금제(알뜰폰허브에서 2026-12-09에 받은 목록, 수집은 2027-01-02에 그만둠).
 // 페이백으로 만든 체감 0원은 다루지 않는다. 화면 글자는 textContent로만 넣는다.
 import { $, el } from './shell.mjs';
 import { filterWait, discountUntil, blockedFor, lineNet, WAIT_MAX_FEE } from '../lib/waitplans.mjs';
@@ -46,7 +46,7 @@ export function renderWait() {
     el('input', { type: 'search', class: 'wq', placeholder: '브랜드·요금제 이름', 'aria-label': '브랜드·요금제 이름 찾기', value: W.q, oninput: (ev) => { W.q = ev.target.value; renderWaitList(); } }),
   );
   if (!d) {
-    info.textContent = W.loaded ? '대기 요금제 목록이 아직 없습니다(수집이 하루 1번 받아 옵니다).' : '불러오는 중…';
+    info.textContent = W.loaded ? '대기 요금제 목록이 없습니다.' : '불러오는 중…';
     list.replaceChildren();
     return;
   }
@@ -67,7 +67,7 @@ function renderWaitList() {
   info.replaceChildren(
     `${d.source?.name ?? '알뜰폰허브'} 요금제 ${won(d.total)}개 중 청구 ${WAIT_MAX_FEE}원 이하 ${won(d.count)}개 → 조건에 맞는 ${won(shown.length)}개. `,
     at ? `확인 ${at.getMonth() + 1}/${at.getDate()} ${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}. ` : '',
-    stale ? el('strong', { text: '⚠️ 이틀 넘게 갱신 안 됨. ' }) : '',
+    stale ? el('strong', { text: '이 목록은 더 새로 받지 않습니다(알뜰폰허브 수집 그만둠) — 지금은 끝난 요금제가 있을 수 있어요. ' }) : '',
     line ? (hidden ? `이 회선과 같은 통신사·같은 망 ${hidden}개를 뺐습니다. ` : lineNet(line.network) ? '' : '이 회선은 망이 통신 3사 직접 가입이거나 비어 있어 빼지 않았습니다(회선 수정에서 망을 넣어 주세요). ') : '같은 통신사·같은 망끼리는 번호이동이 안 됩니다(위에서 옮길 회선을 고르면 자동으로 뺌). ',
     '할인 기간·요금은 가입 전에 링크에서 다시 확인하세요.',
   );

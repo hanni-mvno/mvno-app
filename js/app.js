@@ -2,10 +2,9 @@
 // 화면에 넣는 값은 모두 textContent(el 도우미)로 넣는다.
 import { Store } from './store.mjs';
 import { $, el, toast, modal, banner, registerSW, checkUpdate, APP_VERSION } from './shell.mjs';
-import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions, usageDaysDefault, benefitKind, officialBadge, applyListView, ssBadges, ssOf, planNumbers, planSS, bestPlanIndex, discoveredView, filterFresh, signed, DEFAULT_THRESHOLD, mergeRows, statusLabel, ssEventStatus, newEventStatus, eventStatus } from './view.mjs';
+import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions, usageDaysDefault, benefitKind, officialBadge, applyListView, ssBadges, ssOf, planNumbers, planSS, bestPlanIndex, discoveredView, filterFresh, signed, DEFAULT_THRESHOLD, mergeRows, statusLabel, ssEventStatus, newEventStatus, eventStatus, healthPlace } from './view.mjs';
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { loadWait, renderWait } from './wait-ui.mjs';
-import { loadKtm, renderKtm, initKtm } from './ktm-ui.mjs';
 import { classifyBenefit, CLASS_LABEL, withPicks, benefitId, isAgePlan } from '../lib/interpret/benefit-class.mjs';
 import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES, normalizeRead, COUPON_PACK_NOTE, readIncomplete } from '../lib/interpret/reading.mjs';
 import { holdAll } from '../lib/interpret/hold.mjs';
@@ -62,10 +61,12 @@ async function loadIndex() {
   }
 }
 /** 공식 목록에서 찾은 새 행사(없거나 실패해도 앱은 그대로) */
-/** 수집 상태(data/health.json): 사이트 개편으로 0건이 되거나 수집이 멈추면 행사 탭 위에 알림 */
+/** 수집 상태(data/health.json): 사이트 개편으로 0건이 되거나 수집이 멈추면 행사 탭 위에 알림. 고장이 아닌 안내는 설정 탭에(healthPlace) */
 async function loadHealth() {
   try { const res = await fetch('data/health.json', { cache: 'no-cache' }); S.health = res.ok ? await res.json() : null; } catch { S.health = null; }
 }
+const healthAt = (place) => (S.health?.warnings ?? []).filter((w) => healthPlace(w) === place);
+const healthLine = (m) => el('p', { class: m.level === 'warn' ? 'warn' : 'hint', text: `${m.level === 'warn' ? '⚠ ' : 'ℹ '}${m.text}` });
 function renderHealth() {
   const box = $('healthBox');
   const h = S.health;
@@ -74,11 +75,11 @@ function renderHealth() {
     const hours = Math.floor((Date.now() - Date.parse(h.checkedAt)) / 3600e3);
     if (hours >= 30) msgs.push({ level: 'warn', text: `자료 수집이 ${hours}시간째 없습니다 — GitHub 수집(하루 2회)이 멈췄을 수 있습니다. 목록·판독이 오래된 내용일 수 있어요.` });
   }
-  for (const w of h?.warnings ?? []) msgs.push(w);
+  msgs.push(...healthAt('events'));
   if (!msgs.length) { box.hidden = true; box.replaceChildren(); return; }
   box.hidden = false;
   box.replaceChildren(el('p', { class: 'hint', text: `수집 상태${h?.checkedAt ? ` · 마지막 수집 ${fmtTime(h.checkedAt)}` : ''}` }),
-    ...msgs.map((m) => el('p', { class: m.level === 'warn' ? 'warn' : 'hint', text: `${m.level === 'warn' ? '⚠ ' : 'ℹ '}${m.text}` })));
+    ...msgs.map(healthLine));
 }
 /** 회선 탭 백업 알림: 회선 기록은 폰에만 있으니 14일 넘게 백업이 없으면 알림 */
 const BACKUP_REMIND_DAYS = 14;
@@ -1099,6 +1100,8 @@ async function renderSettings() {
         kv('검토·확정 / 붙여넣기', `${Object.keys(S.reviews).length}건 / ${Object.keys(S.pasted).length}건`))),
     el('div', { class: 'card setsec' }, el('h3', { text: '행사 자료' }),
       kv('목록', `${S.index.count ?? S.index.events.length}건 · ${S.indexFrom}`),
+      kv('마지막 수집', S.health?.checkedAt ? fmtTime(S.health.checkedAt) : '모름'),
+      healthAt('log').length ? el('details', {}, el('summary', { text: `수집 기록 ${healthAt('log').length}건` }), ...healthAt('log').map((m) => healthLine({ ...m, level: 'info' }))) : null,
       el('p', { class: 'hint', text: '행사 자료와 AI 판독 결과는 공개 저장소(hanni-mvno/mvno-app)에서 받습니다. 판독은 수집 서버(GitHub)가 하루 두 번 합니다. 개인 자료는 어디로도 보내지 않습니다.' })));
 }
 
@@ -1129,7 +1132,6 @@ async function start() {
   Store.persist();
   await loadIndex();
   await loadDiscovered();
-  initKtm(); loadKtm().then(renderKtm);
   await loadHealth();
   renderHealth();
   syncListControls();

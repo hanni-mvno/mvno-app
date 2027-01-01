@@ -365,3 +365,14 @@ export function mergeRows({ ss = [], fresh = [], today, sort = 'date', splitEnde
   const ended = splitEnded ? rows.filter((r) => r.st.state === 'ended').sort((a, b) => (b.st.end ?? '').localeCompare(a.st.end ?? '') || byDate(a, b)) : [];
   return { live, ended };
 }
+
+/**
+ * 수집 알림을 어디에 보일지(2027-01-02 하니 님: 정상이면 행사 탭에 안 떠야 함).
+ *  events 행사 탭 위 — 행사 목록·금액이 틀릴 수 있는 진짜 고장만 / log 설정 탭 — 진행 안내, 금액이 원래 없는 안내 글 / none 안 보임 — 그만둔 알뜰폰허브 수집
+ */
+export function healthPlace(w) {
+  const t = String(w?.text ?? '');
+  if (/^대기 요금제/.test(t)) return 'none';
+  if (w?.level !== 'warn' || /^판독 불완전/.test(t)) return 'log';
+  return 'events';
+}

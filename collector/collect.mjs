@@ -17,7 +17,6 @@ import { analyzeNew, analysisChecks, FLAG_TEXT } from '../lib/analyze/event.mjs'
 import { runOfficial, officialResultPath, officialKey, officialSummaryText, kstDate, monthsBefore, OFFICIAL_MAX_PER_RUN } from './official.mjs';
 import { runListRead, listReadSummaryText, runAiRead, aiSummaryText, aiOverview, AI_MAX_PER_RUN, runFreeRead, freeSummaryText, runPlanListCheck, planListSummaryText, runFeeConditionCheck, feeCheckSummaryText } from './ai-read.mjs';
 import { runReuse, reuseSummaryText } from './ai-reuse.mjs';
-import { runWaitPlans, waitSummaryText } from './waitplans.mjs';
 import { runKtmPlans, ktmSummaryText } from './ktm-plans.mjs';
 import { runPlanPages, planPagesSummaryText } from './plan-pages.mjs';
 
@@ -94,7 +93,7 @@ export function pickTargets(entries, state, { max, nowMs }) {
   return due.slice(0, max);
 }
 
-export async function runCollect({ appDir, archiveDir, url = null, max = 30, gapMs = 3000, official = true, discover = true, officialMax = OFFICIAL_MAX_PER_RUN, imageGapMs = 1500, fetchImpl, now = () => new Date(), log = console.log, aiKey = null, aiMax = AI_MAX_PER_RUN, aiModel, aiImpl, waitPlans = true, ktmPlans = true, ktmListImpl }) {
+export async function runCollect({ appDir, archiveDir, url = null, max = 30, gapMs = 3000, official = true, discover = true, officialMax = OFFICIAL_MAX_PER_RUN, imageGapMs = 1500, fetchImpl, now = () => new Date(), log = console.log, aiKey = null, aiMax = AI_MAX_PER_RUN, aiModel, aiImpl, ktmPlans = true, ktmListImpl }) {
   const statePath = join(archiveDir, 'state', 'ssalmuk.json');
   const state = readJson(statePath, { version: 1, events: {}, sitemap: null });
   const report = { sitemap: null, picked: 0, created: [], updated: [], unchanged: [], failed: [], privacy: [], official: null };
@@ -256,11 +255,6 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
     if (!prev || strip(prev) !== strip(discovered)) writeIfChanged(dp, JSON.stringify(discovered, null, 1) + '\n');
   }
 
-  // 대기 요금제(쌀먹과 별개): 알뜰폰허브 청구 100원 이하 요금제, 하루 1번. 실패해도 수집은 계속
-  if (waitPlans && !url) {
-    try { report.wait = await runWaitPlans({ outPath: join(dataDir, 'waitplans.json'), fetchImpl, now, gapMs: Math.min(gapMs, 1500) }); } catch (e) { report.wait = { ok: false, error: String(e?.message ?? e).slice(0, 160) }; }
-  }
-
   // 수집 상태(앱 상단 경고용): 사이트 개편 등으로 조용히 0건이 되는 것을 알림. 수집 시각은 앱이 '수집 멈춤'을 알아채는 데 씀
   report.health = buildHealth(report, { now: now(), url });
   writeIfChanged(join(dataDir, 'health.json'), JSON.stringify(report.health, null, 1) + '\n');
@@ -296,8 +290,6 @@ export function buildHealth(r, { now = new Date(), url = null } = {}) {
   if (st?.incomplete.length) add('warn', `판독 불완전 ${st.incomplete.length}건: 요금제 요금·현금성 금액이 모두 비어 있음 — 수집기가 금액을 놓쳤을 수 있음(공식 페이지 확인) — ${st.incomplete.map((x) => `${x.key} ${x.title}`).join(' / ')}`);
   if (r.aiStateError) add('warn', `판독 상태 집계 오류: ${r.aiStateError}`);
   if (r.aiError) add('warn', `서버 판독 오류: ${r.aiError}`);
-  if (r.wait && !r.wait.ok) add('warn', `대기 요금제(알뜰폰허브) 받기 실패 — ${r.wait.error} — 지난 목록을 보여 줌`);
-  else if (r.wait?.warn) add('warn', `대기 요금제(알뜰폰허브) ${r.wait.warn}`);
   // ③ 분석 점검(12-20): 화면 숫자가 틀어질 수 있는 것은 warn, 사람이 한 번 볼 것은 info
   if (r.analysisError) add('warn', `분석 오류: ${r.analysisError}`);
   const af = r.analysis?.flags ?? {};
@@ -337,7 +329,6 @@ export function summaryText(r) {
   if (r.feeCheck && feeCheckSummaryText(r.feeCheck)) lines.push(feeCheckSummaryText(r.feeCheck));
   if (r.feeCheckError) lines.push(`- 판독 요금 조건 맞추기 오류: ${r.feeCheckError}`);
   if (r.aiError) lines.push(`- 서버 판독 오류: ${r.aiError}`);
-  if (r.wait) lines.push(waitSummaryText(r.wait));
   if (r.ktm) lines.push(ktmSummaryText(r.ktm));
   if (r.planPages) lines.push(planPagesSummaryText(r.planPages));
   if (r.health?.warnings.length) lines.push('', '### 확인 필요', ...r.health.warnings.map((x) => `- ${x.level === 'warn' ? '⚠️' : 'ℹ️'} ${x.text}`));
