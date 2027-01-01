@@ -75,6 +75,21 @@ test('runDiscover: 쌀먹에 없는 진행 중 행사만, 한쪽 실패해도 �
   assert.doesNotMatch(readFileSync(join(dir, 'state', 'discovered.json'), 'utf8'), /01[016789]-?\d{3,4}-?\d{4}/);
 });
 
+test('한 번 올린 행사는 시작 30일이 지나도 끝나는 날까지 남김(01-02 헬로 8012), 처음 보는 오래된 행사·몇 년짜리 상시 안내는 뺌', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'disckeep-'));
+  const list = JSON.stringify({ list: [
+    { idxOfEvent: 8012, title: '매월 1.5만원 Npay', sDate: '2026.12.01', eDate: '2027.01.04' },
+    { idxOfEvent: 5784, title: '셀프개통 상시 안내', sDate: '2026.12.01', eDate: '2030.12.31' },
+  ] });
+  const withOld = JSON.stringify({ list: [...JSON.parse(list).list, { idxOfEvent: 4000, title: '처음 보는 오래된 행사', sDate: '2026.10.01', eDate: '2027.03.31' }] });
+  const run = (body, day) => runDiscover({ archiveDir: dir, records: [], today: day, fetchImpl: async (url) => (url.includes('lghellovision') ? res(body, 'application/json') : url.includes('sk7mobile') ? res(SK7, 'text/html') : res(UPLUS, 'text/html')), now: () => new Date(`${day}T10:00:00Z`), gapMs: 0, renderImpl: { ktmmobile: async () => [] } });
+  const hello = (r) => r.items.filter((x) => x.slug === 'hellomobile').map((x) => x.extId);
+  assert.deepEqual(hello(await run(list, '2026-12-10')).sort(), ['5784', '8012']);
+  assert.deepEqual(hello(await run(withOld, '2027-01-02')), ['8012']);
+  assert.deepEqual(hello(await run(withOld, '2027-01-04')), ['8012'], '끝나는 날까지');
+  assert.deepEqual(hello(await run(withOld, '2027-01-05')), [], '끝나면 뺌');
+});
+
 test('목록이 0건이면 경고(사이트 개편 의심)', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'disc0-'));
   const empty = async (url) => (url.includes('lghellovision') ? res('{"list":[]}', 'application/json') : url.includes('sk7mobile') ? res(SK7, 'text/html') : res(UPLUS, 'text/html'));

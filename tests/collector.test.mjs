@@ -111,6 +111,13 @@ test('수집 흐름: sitemap 실패·상세 실패는 기록만 하고 앱 데�
   await assert.rejects(runCollect({ appDir: app, archiveDir: arc, url: 'https://example.com/x', fetchImpl: fakeFetch({}), gapMs: 0, log }));
 });
 
+test('순서(01-02 하니 님): 수집 → 판독 → 분석 → 화면 — 요금제 목록은 판독보다 먼저, 이어 쓰기는 Gemini보다 먼저', () => {
+  const src = readFileSync(new URL('../collector/collect.mjs', import.meta.url), 'utf8');
+  const at = (s) => { const i = src.indexOf(s); assert.ok(i > 0, s); return i; };
+  const order = ['await runDiscover(', 'await runOfficial(', 'await runPlanPages(', 'runFreeRead(archiveDir', 'runReuse(archiveDir', 'await runAiRead(', 'runPlanListCheck(archiveDir', 'analyzeNew('].map(at);
+  assert.deepEqual(order, [...order].sort((a, b) => a - b));
+});
+
 test('요금제 목록 화면 원문 보관: robots.txt 제외 경로는 안 받음, 같은 원문은 다시 저장 안 함, 20시간 안엔 건너뜀', async () => {
   const { runPlanPages, robotsDisallows } = await import('../collector/plan-pages.mjs');
   assert.equal(robotsDisallows('User-agent: *\nDisallow: /prod/', '/prod/data/x.do'), true);

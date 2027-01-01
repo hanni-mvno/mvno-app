@@ -36,6 +36,16 @@ export const DISCOVER_SOURCES = {
 
 /** 공식 목록에는 몇 달째 계속되는 상시 안내(~2035년)가 섞여 있어, 최근 이 기간 안에 시작한 행사만 '새 행사'로 본다 */
 export const NEW_WINDOW_DAYS = 30;
+/**
+ * 한 번 목록에 올린 행사는 시작한 지 30일이 지나도 끝나는 날까지 남긴다(01-02 하니 님).
+ * 헬로 8012(12-01~01-04, 총 36만원)가 진행 중인데 1월 1일에 목록에서 사라졌던 문제.
+ * 기간이 이보다 긴 것(~2035년 같은 상시 안내)과 끝나는 날을 모르는 것은 지금처럼 30일 뒤 뺀다.
+ */
+export const KEEP_MAX_SPAN_DAYS = 400;
+export function keepUntilEnd(e, seenBefore) {
+  if (!seenBefore || !e.startDate || !e.endDate) return false;
+  return (Date.parse(e.endDate) - Date.parse(e.startDate)) / 864e5 <= KEEP_MAX_SPAN_DAYS;
+}
 const daysBefore = (ymdStr, n) => new Date(Date.parse(`${ymdStr}T00:00:00Z`) - n * 864e5).toISOString().slice(0, 10);
 const ID_RE = /^[0-9]{1,8}$/;
 const HEX_ID_RE = /^[0-9a-f]{32}$/;
@@ -129,6 +139,7 @@ export async function renderKtmEventList({ modulePath = process.env.PLAYWRIGHT_M
 }
 
 const PARSERS = { hellomobile: parseHelloList, sk7mobile: parseSk7List, umobile: parseUplusList };
+const seenKey = (slug, e) => `${slug}/${e.extId}/${e.startDate ?? ''}`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const readJson = (p, fb) => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : fb);
 const overlaps = (aS, aE, bS, bE) => !aS || !bS || (aS <= (bE ?? '9999') && bS <= (aE ?? '9999'));
@@ -165,7 +176,7 @@ export async function runDiscover({ archiveDir, records, today, fetchImpl, now =
         listed = PARSERS[slug](got.body.toString('utf8'));
       }
       const since = daysBefore(today, NEW_WINDOW_DAYS);
-      const fresh = pickNotInSsalmuk(listed, records, slug).filter((e) => (!e.endDate || e.endDate >= today) && (!e.startDate || e.startDate >= since));
+      const fresh = pickNotInSsalmuk(listed, records, slug).filter((e) => (!e.endDate || e.endDate >= today) && (!e.startDate || e.startDate >= since || keepUntilEnd(e, state.firstSeen[seenKey(slug, e)])));
       state.last[slug] = fresh.map((e) => ({ ...e }));
       // 목록이 0건이면 사이트 개편으로 읽기가 조용히 망가졌을 수 있음 → 경고(앱 상단·수집 요약)
       sources.push({ slug, carrier: src.carrier, ok: true, listed: listed.length, notInSsalmuk: fresh.length, windowDays: NEW_WINDOW_DAYS, at: now().toISOString(), ...(listed.length ? {} : { warn: '0건 — 사이트 구조가 바뀌었을 수 있음' }) });
@@ -176,7 +187,7 @@ export async function runDiscover({ archiveDir, records, today, fetchImpl, now =
       sources.push({ slug, carrier: src.carrier, ok: false, error: why.slice(0, 160), at: now().toISOString() });
     }
     for (const e of state.last[slug] ?? []) {
-      const k = `${slug}/${e.extId}/${e.startDate ?? ''}`;
+      const k = seenKey(slug, e);
       state.firstSeen[k] ??= now().toISOString();
       items.push({ slug, carrier: src.carrier, extId: e.extId, title: e.title, startDate: e.startDate, endDate: e.endDate, url: src.page(e.extId), firstSeen: state.firstSeen[k] });
     }

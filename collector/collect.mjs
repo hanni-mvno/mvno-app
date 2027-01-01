@@ -16,6 +16,7 @@ import { runDiscover, discoverSummaryText, enrichDiscovered } from './discover.m
 import { analyzeNew, analysisChecks, FLAG_TEXT } from '../lib/analyze/event.mjs';
 import { runOfficial, officialResultPath, officialKey, officialSummaryText, kstDate, monthsBefore, OFFICIAL_MAX_PER_RUN } from './official.mjs';
 import { runAiRead, aiSummaryText, aiOverview, AI_MAX_PER_RUN, runFreeRead, freeSummaryText, runPlanListCheck, planListSummaryText, runFeeConditionCheck, feeCheckSummaryText } from './ai-read.mjs';
+import { runReuse, reuseSummaryText } from './ai-reuse.mjs';
 import { runWaitPlans, waitSummaryText } from './waitplans.mjs';
 import { runKtmPlans, ktmSummaryText } from './ktm-plans.mjs';
 import { runPlanPages, planPagesSummaryText } from './plan-pages.mjs';
@@ -177,9 +178,21 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
     report.official = await runOfficial({ archiveDir, records: [...records, ...extra], forced: touchedIds, max: officialMax, gapMs, imageGapMs, fetchImpl, now, log: () => {} });
   }
 
+  // 통신사 요금제 목록 화면 원문(판독 재료, 비공개 저장소만): 하루 1번. 실패해도 수집은 계속
+  // 순서는 수집 → 판독 → 분석 → 화면(01-02 하니 님): 판독이 이 목록으로 빈 요금을 채우므로 판독보다 먼저 받는다(전에는 맨 뒤라 지난번 목록을 썼음)
+  if (official && !url) {
+    try { report.planPages = await runPlanPages({ archiveDir, fetchImpl, now, gapMs: Math.min(gapMs, 1500) }); } catch (e) { report.planPages = { saved: [], same: [], skipped: [], failed: [String(e?.message ?? e).slice(0, 160)] }; }
+  }
+
+  // ── 여기부터 판독 ──
   // 무료 판독(12-12~): 글자만으로 읽히는 행사(KT M·유모바일 HTML형·SK세븐)는 규칙으로 먼저 읽어 Gemini를 건너뜀. 키 불필요
   if (official) {
     try { report.free = runFreeRead(archiveDir, { today: kstDate(now()), now }); } catch (e) { report.freeError = String(e?.message ?? e).slice(0, 160); }
+  }
+
+  // 지난 판독 이어 쓰기(01-02): 기간만 바뀌고 글자·그림이 같은 회차는 Gemini를 다시 부르지 않음. 키 불필요
+  if (official) {
+    try { report.reuse = runReuse(archiveDir, { today: kstDate(now()), now, ...(aiModel ? { model: aiModel } : {}) }); } catch (e) { report.reuseError = String(e?.message ?? e).slice(0, 160); }
   }
 
   // 서버 판독: 보관된 공식 글자·이미지를 AI로 읽음(키가 있을 때만, 실행당 상한). 실패해도 수집은 계속
@@ -242,11 +255,6 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
   // KT M 요금제 가입 혜택(행사 게시판 밖): 하루 1번, 목록 화면은 헤드리스 브라우저. 실패해도 수집은 계속
   if (ktmPlans && !url) {
     try { report.ktm = await runKtmPlans({ outPath: join(dataDir, 'ktmplans.json'), fetchImpl, now, gapMs: Math.min(gapMs, 1500), ...(ktmListImpl ? { listImpl: ktmListImpl } : {}) }); } catch (e) { report.ktm = { ok: false, error: String(e?.message ?? e).slice(0, 160) }; }
-  }
-
-  // 통신사 요금제 목록 화면 원문(판독 재료, 비공개 저장소만): 하루 1번. 실패해도 수집은 계속
-  if (official && !url) {
-    try { report.planPages = await runPlanPages({ archiveDir, fetchImpl, now, gapMs: Math.min(gapMs, 1500) }); } catch (e) { report.planPages = { saved: [], same: [], skipped: [], failed: [String(e?.message ?? e).slice(0, 160)] }; }
   }
 
   // 수집 상태(앱 상단 경고용): 사이트 개편 등으로 조용히 0건이 되는 것을 알림. 수집 시각은 앱이 '수집 멈춤'을 알아채는 데 씀
@@ -315,6 +323,8 @@ export function summaryText(r) {
   if (r.official) lines.push(officialSummaryText(r.official));
   if (r.free) lines.push(freeSummaryText(r.free));
   if (r.freeError) lines.push(`- 무료 판독 오류: ${r.freeError}`);
+  if (r.reuseError) lines.push(`- 지난 판독 이어 쓰기 오류: ${r.reuseError}`);
+  if (r.reuse && reuseSummaryText(r.reuse)) lines.push(reuseSummaryText(r.reuse));
   if (r.ai) lines.push(aiSummaryText(r.ai));
   if (r.planCheck && planListSummaryText(r.planCheck)) lines.push(planListSummaryText(r.planCheck));
   if (r.planCheckError) lines.push(`- 헬로 요금제 목록 대조 오류: ${r.planCheckError}`);

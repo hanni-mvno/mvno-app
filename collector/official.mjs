@@ -153,7 +153,20 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
       continue;
     }
     const format = plan.requests.find((r) => r.url === usedUrl).format;
-    const contentSha = sha256(got.body);
+    let extracted = null;
+    let read = null;
+    let readError = null;
+    try {
+      extracted = extractOfficial(t.slug, got.body.toString('utf8'), usedUrl);
+      read = readOfficial(extracted);
+    } catch (e) {
+      if (!(e instanceof OfficialReadError)) throw e;
+      extracted = null;
+      readError = e;
+    }
+    // '바뀜'은 행사 내용(제목·기간·글자·이미지·카드)으로 판단한다(01-02). 페이지에는 조회수처럼 볼 때마다 달라지는 값이 있어,
+    // 파일 전체로 비교하면 매번 '바뀜'이 되고 원문도 매번 새로 쌓였다. 내용이 같으면 원문을 새로 두지 않고 contentSha도 보관해 둔 원문 것을 그대로 쓴다.
+    const contentSha = sameAsStored(archiveDir, t, prev, extracted) ? prev.contentSha : sha256(got.body);
     const changed = prev.contentSha !== contentSha;
     if (changed) {
       const stamp = triedAt.replace(/[-:.]/g, '');
@@ -161,19 +174,14 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
       mkdirSync(dirname(snap), { recursive: true });
       writeFileSync(snap, gzipSync(got.body, { level: 9 }));
     }
-    let extracted = null;
-    let read = null;
     let entry;
-    try {
-      extracted = extractOfficial(t.slug, got.body.toString('utf8'), usedUrl);
-      read = readOfficial(extracted);
+    if (extracted) {
       entry = { status: 'ok', lastStatus: 'ok', triedAt, fetchedAt: triedAt, url: usedUrl, contentSha, moduleVersion: OFFICIAL_MODULE_VERSION, start: extracted.start, end: extracted.end, title: extracted.title, images: prev.contentSha === contentSha ? (prev.images ?? []).filter((i) => i.sha) : [] }; // 실패한 이미지는 다음 확인 때 다시
       report.ok.push(t.key);
       if (changed) report.changed.push(`${t.key} ${extracted.title}`);
-    } catch (e) {
-      if (!(e instanceof OfficialReadError)) throw e;
-      entry = { ...prev, status: 'read_fail', lastStatus: 'read_fail', triedAt, fetchedAt: triedAt, url: usedUrl, contentSha, moduleVersion: OFFICIAL_MODULE_VERSION, lastError: e.message, images: [] };
-      report.readFail.push(`${t.key} — ${e.message}`);
+    } else {
+      entry = { ...prev, status: 'read_fail', lastStatus: 'read_fail', triedAt, fetchedAt: triedAt, url: usedUrl, contentSha, moduleVersion: OFFICIAL_MODULE_VERSION, lastError: readError.message, images: [] };
+      report.readFail.push(`${t.key} — ${readError.message}`);
     }
     // 이미지: 진행 중(또는 기간 미상) 회차만, 아직 안 받은 것만
     const today = kstDate(now());
@@ -334,6 +342,16 @@ export function contentKey(ex) {
   return sha256(Buffer.from(JSON.stringify({ title, lines, imgs: (ex?.images ?? []).map((i) => i?.url ?? i), codes }))).slice(0, 16);
 }
 
+/** 방금 읽은 것이 보관해 둔 최신 회차와 같은 행사 내용인지(같은 읽기 규칙으로 읽은 것끼리만 비교, 모르면 false) */
+function sameAsStored(archiveDir, t, prev, extracted) {
+  if (!extracted || !prev.contentSha) return false;
+  const old = migrateResult(readJson(officialResultPath(archiveDir, t.slug, t.extId), null));
+  const ed = old?.editions?.[old.latest];
+  if (!ed?.extracted || ed.contentSha !== prev.contentSha) return false;
+  const a = ed.extracted;
+  return (a.moduleVersion ?? null) === (extracted.moduleVersion ?? null) && (a.start ?? null) === (extracted.start ?? null) && (a.end ?? null) === (extracted.end ?? null) && contentKey(a) === contentKey(extracted);
+}
+
 /** 보관 원문(snapshots/official/…/<시각>_<해시8>.*.gz)을 지금 규칙으로 다시 읽기. 없거나 실패하면 null */
 export function reextractSnapshot(archiveDir, slug, extId, contentSha, url = '') {
   if (!contentSha) return null;
@@ -387,7 +405,7 @@ function writeResult(archiveDir, t, plan, entry, fresh, { images = null } = {}) 
     latest = key;
     editions[key] = {
       extracted: fresh.extracted, read: fresh.read,
-      readAt: prevEd?.contentSha === entry.contentSha ? prevEd.readAt : entry.fetchedAt,
+      readAt: entry.fetchedAt, // 화면의 '읽은 시각' — 내용이 같아도 오늘 읽었으면 오늘(01-02: 같은 내용이면 contentSha가 그대로라 시각이 멈추지 않게). 처음 본 때는 since·firstSeenAt
       firstSeenAt: prevEd?.firstSeenAt ?? prevEd?.readAt ?? entry.fetchedAt,
       since: prevEd ? (prevEd.since ?? prevEd.firstSeenAt ?? prevEd.readAt ?? entry.fetchedAt) : entry.fetchedAt,
       lastSeenAt: entry.fetchedAt, contentSha: entry.contentSha,

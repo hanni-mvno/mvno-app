@@ -304,8 +304,28 @@ test('수집: 같은 회차를 다시 읽어 HTML이 조금 바뀌어도 서버 
   writeFileSync(p, JSON.stringify(d));
   await runOfficial({ archiveDir: arc, records: recs, gapMs: 0, imageGapMs: 0, imageBudget: 0, fetchImpl: fakeFetch({ [SK_ING]: { body: ACTIVE_SK7 + '<!-- 2 -->', type: 'text/html' } }, []), now: () => new Date('2026-12-05T10:00:00Z') });
   const d2 = JSON.parse(readFileSync(p, 'utf8'));
-  assert.notEqual(d2.contentSha, d.contentSha);
+  assert.equal(d2.contentSha, d.contentSha, '행사 내용이 같으면 보관해 둔 원문을 그대로 가리킴(01-02)');
+  assert.equal(d2.editions[d2.latest].readAt, '2026-12-05T10:00:00.000Z', '읽은 시각은 새로');
   assert.deepEqual(d2.editions[d2.latest].ai, ai);
+});
+
+test("'바뀜'은 행사 내용으로(01-02): 조회수·배너만 달라지면 원문을 새로 쌓지 않음, 글자가 바뀌거나 읽기 실패면 보관", async () => {
+  const { readdirSync } = await import('node:fs');
+  const arc = mkdtempSync(join(tmpdir(), 'arc-'));
+  const recs = [{ slug: 'sk7mobile', extId: 'abc', startDate: '2026-12-01', endDate: '2026-12-31' }];
+  const html = SK7_HTML.replace('2026-11-06 ~ 2026-11-10', '2026-12-01 ~ 2026-12-31');
+  const run = (body, at) => runOfficial({ archiveDir: arc, records: recs, gapMs: 0, imageBudget: 0, forced: new Set(['sk7mobile/abc']), fetchImpl: fakeFetch({ [SK_ING]: { body, type: 'text/html' } }, []), now: () => new Date(at) });
+  const snaps = () => readdirSync(join(arc, 'snapshots', 'official', 'sk7mobile', 'abc')).length;
+  assert.equal((await run(html, '2026-12-03T10:00:00Z')).changed.length, 1);
+  const r2 = await run(html + '<!-- 조회 1,764,650 -->', '2026-12-04T10:00:00Z');
+  assert.deepEqual([r2.ok.length, r2.changed.length, snaps()], [1, 0, 1]);
+  const r3 = await run(html.replace('18만원', '12만원') + '<!-- 조회 1,764,999 -->', '2026-12-05T10:00:00Z');
+  assert.deepEqual([r3.changed.length, snaps()], [1, 2]);
+  const r4 = await run('<html>개편</html>', '2026-12-06T10:00:00Z');
+  assert.deepEqual([r4.readFail.length, snaps()], [1, 3], '읽기 실패한 원문은 나중에 볼 수 있게 보관');
+  // 기간만 바뀌어도(글자에 날짜가 없더라도) 바뀐 것
+  const r5 = await run(html.replace('18만원', '12만원').replace('2026-12-31', '2027-01-15'), '2026-12-07T10:00:00Z');
+  assert.equal(r5.changed.length, 1);
 });
 
 test('수집: 형식 없는 이미지는 파일 앞부분으로 확인, 실패한 이미지는 다음 확인 때 다시', async () => {

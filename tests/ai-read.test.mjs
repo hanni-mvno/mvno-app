@@ -24,11 +24,17 @@ function fixture() {
 const ANSWER = JSON.stringify({ plans: [{ name: '유심 9GB', fee: 16900, feeNote: '월 통신비 16,900원' }], benefits: [{ name: '네이버페이', medium: '네이버페이', perMonth: 35000, months: 6, plans: 'all', condition: 'none', when: '매월 23일' }], notes: [] });
 const fakePrepare = () => ({ mode: 'sliced', parts: [{ mime: 'image/jpeg', data: Buffer.from('x') }], cleanup: () => {} });
 
-test('판독 대상: 끝난 행사 빼고, 새로 발견된 행사 먼저', () => {
+test('판독 대상: 끝난 행사 빼고, 빨리 끝나는 행사 먼저(01-02), 끝나는 날이 같으면 통신사 순', () => {
   const dir = fixture();
-  // 통신사 순(헬로 → 유모바일)이 먼저, 같은 통신사 안에서는 새로 발견된 행사 먼저
-  const t = pickAiTargets(dir, { today: '2026-12-05', priorityKeys: new Set(['umobile/12713']) });
-  assert.deepEqual(t.map((x) => x.key), ['hellomobile/9151', 'umobile/12713']);
+  // 유모바일 12-08 종료가 헬로 12-10 종료보다 먼저(전에는 통신사 순이 먼저라 마감 전에 못 읽는 일이 생김)
+  const t = pickAiTargets(dir, { today: '2026-12-05' });
+  assert.deepEqual(t.map((x) => x.key), ['umobile/12713', 'hellomobile/9151']);
+  const p = join(dir, 'official/umobile/12713.json');
+  const d = JSON.parse(readFileSync(p, 'utf8')); d.editions['2026-12-01'].extracted.end = '2026-12-10'; writeFileSync(p, JSON.stringify(d));
+  assert.deepEqual(pickAiTargets(dir, { today: '2026-12-05', priorityKeys: new Set(['umobile/12713']) }).map((x) => x.key), ['hellomobile/9151', 'umobile/12713']);
+  // 사은품과 무관해 보이는 제목은 빨리 끝나도 맨 뒤
+  d.editions['2026-12-01'].extracted.end = '2026-12-06'; d.editions['2026-12-01'].extracted.title = '중고폰 구매 이벤트'; writeFileSync(p, JSON.stringify(d));
+  assert.deepEqual(pickAiTargets(dir, { today: '2026-12-05' }).map((x) => x.key), ['hellomobile/9151', 'umobile/12713']);
   assert.deepEqual(allLines({ sections: [{ lines: ['  a  b ', 'x', ''] }] }), ['a b']);
 });
 
@@ -54,6 +60,74 @@ test('판독 결과는 회차의 ai 칸에 저장, 같은 입력이면 다시 �
   assert.equal(s.ai.plans[0].name, '유심 9GB');
   assert.equal(s.ai.benefits[0].condition, 'none');
   assert.match(aiSummaryText(r), /2건 완료/);
+});
+
+test('구글 서버가 바쁘면 그 행사를 맨 뒤로(01-02): 다른 행사를 먼저 읽고, 요청이 남을 때만 한 번 더', async () => {
+  const busy = () => Object.assign(new Error('Google 서버 바쁨(503)'), { status: 503, kind: 'http' });
+  const ok = ({ models }) => ({ text: ANSWER, model: models[0], raw: {} });
+  const nameOf = (parts) => (parts[0].text.includes('2026-12-01') ? 'umobile' : 'hello');
+  // 첫 행사(유모바일)가 한 번 바쁨 → 헬로 먼저 → 유모바일 다시 성공
+  let order = [];
+  let dir = fixture();
+  let r = await runAiRead({ archiveDir: dir, key: 'k', today: '2026-12-05', gapMs: 0, prepare: fakePrepare, generateImpl: async (q) => { order.push(nameOf(q.parts)); if (order.length === 1) throw busy(); return ok(q); } });
+  assert.deepEqual(order, ['umobile', 'hello', 'umobile']);
+  assert.deepEqual([r.read.length, r.failed.length, r.waiting, r.requests], [2, 0, 0, 3]);
+  // 요청 수(max)를 넘기지 않음: 다시 보낼 몫이 없으면 실패로 남기고 다음 수집에서
+  order = []; dir = fixture();
+  r = await runAiRead({ archiveDir: dir, key: 'k', today: '2026-12-05', max: 2, gapMs: 0, prepare: fakePrepare, generateImpl: async (q) => { order.push(nameOf(q.parts)); if (order.length === 1) throw busy(); return ok(q); } });
+  assert.deepEqual(order, ['umobile', 'hello']);
+  assert.deepEqual([r.read, r.failed.map((f) => f.key), r.requests], [['hellomobile/9151'], ['umobile/12713'], 2]);
+  assert.deepEqual(pickAiTargets(dir, { today: '2026-12-05' }).map((x) => [x.key, x.retry]), [['umobile/12713', true]]);
+  // 바쁨은 행사 탓이 아니라 요청 6번까지, 답이 이상한 실패는 3번까지
+  dir = fixture(); let calls = 0;
+  for (let i = 0; i < 6; i++) await runAiRead({ archiveDir: dir, key: 'k', today: '2026-12-05', gapMs: 0, prepare: fakePrepare, generateImpl: async () => { calls++; throw busy(); } });
+  assert.equal(calls, 12);
+  dir = fixture(); calls = 0;
+  for (let i = 0; i < 6; i++) await runAiRead({ archiveDir: dir, key: 'k', today: '2026-12-05', gapMs: 0, prepare: fakePrepare, generateImpl: async ({ models }) => { calls++; return { text: '모르겠음', model: models[0], raw: {} }; } });
+  assert.equal(calls, 6);
+});
+
+test('지난 판독 이어 쓰기(01-02): 기간만 바뀌면 그대로, 조건 문구만 바뀌면 경고와 함께, 금액·그림이 바뀌거나 애매하면 안 함', async () => {
+  const { runReuse, reuseSummaryText } = await import('../collector/ai-reuse.mjs');
+  const today = '2026-12-12';
+  const make = async (edit = () => {}, editOld = () => {}) => {
+    const dir = fixture();
+    const p = join(dir, 'official/hellomobile/9151.json');
+    const d0 = JSON.parse(readFileSync(p, 'utf8'));
+    d0.editions['2026-12-03'].extracted.sections[0].lines.push('12월 6일 일요일은 지급하지 않습니다.', '3개월 내 해지 이력이 있을 경우 혜택이 제공되지 않습니다.');
+    writeFileSync(p, JSON.stringify(d0));
+    await runAiRead({ archiveDir: dir, key: 'k', today: '2026-12-05', gapMs: 0, prepare: fakePrepare, generateImpl: async ({ models }) => ({ text: ANSWER, model: models[0], raw: {} }) });
+    const d = JSON.parse(readFileSync(p, 'utf8'));
+    const { ai, ...rest } = structuredClone(d.editions['2026-12-03']);
+    const ed = { ...rest, extracted: { ...rest.extracted, start: '2026-12-11', end: '2026-12-20' } };
+    edit(ed); editOld(d.editions['2026-12-03']);
+    d.editions['2026-12-11'] = ed; d.latest = '2026-12-11';
+    writeFileSync(p, JSON.stringify(d));
+    const r = runReuse(dir, { today, now: () => new Date('2026-12-12T00:00:00Z') });
+    return { dir, r, ai: JSON.parse(readFileSync(p, 'utf8')).editions['2026-12-11'].ai };
+  };
+  const lines = (ed) => ed.extracted.sections[0].lines;
+  let x = await make();
+  assert.deepEqual(x.r, { same: ['hellomobile/9151'], near: [] });
+  assert.equal(x.ai.read.plans[0].fee, 16900);
+  assert.equal(x.ai.reused.edition, '2026-12-03');
+  assert.match(x.ai.read.notes.at(-1), /2026-12-03 시작.*똑같음/);
+  assert.equal(pickAiTargets(x.dir, { today }).length, 0, 'Gemini 대상에서 빠짐');
+  assert.match(reuseSummaryText(x.r), /1건 · 내용 똑같음 1/);
+  // 날짜만 바뀐 줄은 경고 없이, 해지 조건은 경고로
+  x = await make((ed) => { lines(ed)[2] = '12월 13일 일요일은 지급하지 않습니다.'; lines(ed)[3] = '90일 이내 해지 이력이 있을 경우 혜택이 제공되지 않습니다.'; });
+  assert.deepEqual(x.r.near, ['hellomobile/9151']);
+  assert.deepEqual(x.ai.read.warnings.filter((w) => /달라진 문구/.test(w)), ['지난 기간과 달라진 문구: 90일 이내 해지 이력이 있을 경우 혜택이 제공되지 않습니다.']);
+  // 금액 / 지급 수단 / 그림이 바뀌면 안 함
+  for (const edit of [(ed) => { lines(ed)[0] = '네이버페이 3만원 6개월'; }, (ed) => { lines(ed)[0] = '상품권 3.5만원 6개월'; }, (ed) => { ed.images[0].sha = 'bb'; }, (ed) => { lines(ed).push('추가로 유심 무료'); }]) {
+    x = await make(edit);
+    assert.deepEqual([x.r.same.length + x.r.near.length, x.ai], [0, undefined]);
+  }
+  // 지난 판독이 불완전하거나, 다시 쓴 판독이거나, 없어진 날짜를 말하면 안 함
+  for (const old of [(e) => { e.ai.read.plans[0].fee = null; e.ai.read.benefits = []; }, (e) => { e.ai.reused = { kind: 'same' }; }, (e) => { e.ai.read.benefits[0].when = '12월 31일 지급'; }]) {
+    x = await make(() => {}, old);
+    assert.equal(x.r.same.length + x.r.near.length, 0);
+  }
 });
 
 test('한도 초과(429)면 그 자리에서 멈춤, 기록·시도 횟수는 그대로라 몇 번을 막혀도 다음 실행에서 다시 시도', async () => {
@@ -366,6 +440,31 @@ test('무료 판독기 유모바일 글자 카드형(12-18, 12740 연말결산):
   assert.equal(freeReadUmobile(bad2).status, 'defer');
   // alt 카드가 있으면 글자 카드는 보지 않음(기존 HTML형 그대로), 글자 카드 없는 기획전은 넘김
   assert.equal(parseTextCards(['혜택형 요금제 N페이 기획전', 'LTE 스페셜 [혜택형](월 49,000원) 기준']).cards.length, 0);
+});
+
+test('무료 판독기 유모바일 상품 카드형(01-02, 10314·12711·12740): 요금·N페이·이마트24·지급 시기, 카드 안 숫자가 어긋나거나 처음 보는 줄이면 넘김', async () => {
+  const { freeReadUmobile } = await import('../lib/interpret/free-read.mjs');
+  const card = (net, name, before, fee, per, n, felt, more = []) => [net, name, '무제한', '통화 기본 제공·문자 기본 제공', `정상가 ${before}원`, `프로모션가 ${fee}원`, `${n}개월간 Npay 적용 시 체감가`, `프로모션가 × ${n}개월`, '140,000원', 'Npay 총 혜택', '−160,000원', '0원',
+    `※ Npay 반영 체감가이며, 실제 월 청구액 ${fee}원`, `월${felt}원`, `N pay월 ${per.toLocaleString('en-US')}원 × ${n}개월`, `총 혜택${(per * n).toLocaleString('en-US')}원`, ...more, '요금제 가입하기'];
+  const lines = ['새해 절약 다짐', '8개월간 Npay 최대 16만원', 'Npay 혜택을 받으려면 가입 신청 시 이벤트코드 입력과 마케팅 수신 동의가 필수예요.', '요금제',
+    ...card('LTE', '데이터플러스 (7GB+/통화기본)', '41,400', '17,500', 20000, 8, '0', ['데이터월 +10GB 추가 제공 × 24개월', '결합랜덤결합 시 월 +5GB 제공 × 24개월자세히 보기']),
+    ...card('LTE', 'LTE (15GB+/통화기본)', '48,400', '20,900', 20000, 8, '900', ['emart24편의점 혜택', '24개월간월 5,000원']), '참여 방법'];
+  const ex = { sections: [{ heading: '본문(글자)', lines }, { heading: '이벤트코드 혜택 유의사항', lines: ['이벤트코드 : 새로고침', '- 사은품 지급일 : 가입월 기준 M+2개월 후부터 매월 20일경 지급됩니다.'] }] };
+  const r = freeReadUmobile(ex);
+  assert.equal(r.status, 'accept', r.reasons.join());
+  assert.deepEqual(r.read.plans, [{ name: '데이터플러스 (7GB+/통화기본)', fee: 17500 }, { name: 'LTE (15GB+/통화기본)', fee: 20900 }]);
+  const np = r.read.benefits.filter((b) => b.medium === '네이버페이');
+  assert.deepEqual(np.map((b) => [b.plans, b.perMonth, b.months, b.total]), [[['데이터플러스 (7GB+/통화기본)'], 20000, 8, 160000], [['LTE (15GB+/통화기본)'], 20000, 8, 160000]]);
+  assert.match(np[0].when, /M\+2개월 후부터 매월 20일경/);
+  assert.match(np[0].note, /이벤트코드\(새로고침\).*마케팅/);
+  assert.deepEqual(r.read.benefits.filter((b) => b.medium !== '네이버페이').map((b) => [b.medium, b.total, b.condition, b.plans[0]]), [['현물', null, 'none', '데이터플러스 (7GB+/통화기본)'], ['현물', null, 'bundle', '데이터플러스 (7GB+/통화기본)'], ['쿠폰', 120000, 'none', 'LTE (15GB+/통화기본)']]);
+  const bad = (from, to) => { const x = structuredClone(ex); const i = x.sections[0].lines.indexOf(from); assert.ok(i >= 0, from); x.sections[0].lines[i] = to; return freeReadUmobile(x); };
+  assert.equal(bad('총 혜택160,000원', '총 혜택180,000원').status, 'defer');
+  assert.equal(bad('월900원', '월0원').status, 'defer');
+  assert.equal(bad('프로모션가 20,900원', '프로모션가 21,900원').status, 'defer');
+  assert.equal(bad('emart24편의점 혜택', '올리브영 혜택').status, 'defer', '처음 보는 혜택은 Gemini에게');
+  assert.equal(bad('LTE (15GB+/통화기본)', '아주 좋은 상품').status, 'defer', '카드 수가 안 맞으면 넘김');
+  assert.equal(bad('8개월간 Npay 최대 16만원', '8개월간 Npay 최대 24만원').status, 'defer');
 });
 
 test('다시 읽기 목록(REREAD, 12-20): 지정한 날짜 전 Gemini 판독만 한 번 더, 실패해도 기존 판독 유지·시도 횟수 제한', async () => {

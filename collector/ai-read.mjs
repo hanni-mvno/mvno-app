@@ -16,8 +16,17 @@ import { freeRead, FREE_MODEL, parseSk7PlanList, parseHelloPlanList, feeConditio
 import { gunzipSync } from 'node:zlib';
 
 export const AI_MODEL = 'gemini-3.8-flash';
-export const AI_MAX_PER_RUN = 15; // 무료 하루 약 20건: 저녁 수집(17시 초기화 뒤)이 15건, 아침 수집이 남은 몫
+export const AI_MAX_PER_RUN = 15; // 한 번 실행에 Gemini에 보내는 '요청' 수(다시 보낸 것도 셈, 01-02). 무료 하루 약 20건: 저녁 수집(17시 초기화 뒤)이 15건, 아침 수집이 남은 몫
 export const AI_MAX_TRIES = 3;
+/**
+ * 구글 서버 바쁨(503)·시간 초과·연결 실패는 행사 탓이 아니므로 더 여러 번(요청 6번) 시도한다.
+ * 전에는 실패 1번 = 요청 2번(바로 다시)이라 3번이면 6번이었음 — 01-02부터 바로 다시 보내지 않으므로 요청 수를 맞춤.
+ */
+export const AI_MAX_BUSY_TRIES = 6;
+const isBusyError = (e) => e?.status === 503 || e?.kind === 'timeout' || e?.kind === 'network';
+const isBusyRecord = (ai) => ai?.errorKind === 'timeout' || ai?.errorKind === 'network' || /서버 바쁨\(503\)/.test(ai?.error ?? '');
+/** 같은 입력으로 이만큼 실패하면 더 읽지 않음 */
+export const triesExhausted = (ai) => (ai?.tries ?? 0) >= (isBusyRecord(ai) ? AI_MAX_BUSY_TRIES : AI_MAX_TRIES);
 const MIN_BYTES = 15000;
 const RAW_FALLBACK = 6;
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -52,7 +61,7 @@ const wantsReread = (key, ai) => Boolean(REREAD[key] && ai?.read && ai.model !==
 
 /**
  * 판독할 회차 고르기: 각 공식 기록의 최신 회차 중 끝나지 않았고, 같은 판·모델·입력으로 아직 못 읽은 것.
- * 순서: 사은품 무관해 보이는 제목은 맨 뒤 → 통신사(KT M·헬로·유모바일·SK7…) → 새로 발견된 행사 → 빨리 끝나는 행사.
+ * 순서(01-02 하니 님): 사은품 무관해 보이는 제목은 맨 뒤 → 빨리 끝나는 행사 → 지난번에 실패한 것은 뒤로 → 통신사(KT M·헬로·유모바일·SK7…) → 새로 발견된 행사.
  */
 export function pickAiTargets(archiveDir, { today, model = AI_MODEL, priorityKeys = new Set() }) {
   const dir = join(archiveDir, 'official');
@@ -80,15 +89,16 @@ export function pickAiTargets(archiveDir, { today, model = AI_MODEL, priorityKey
       const same = ai && ai.version === READ_VERSION && (ai.model === model || ai.model === FREE_MODEL) && ai.inputHash === hash;
       const extId = f.replace(/\.json$/, '');
       const reread = wantsReread(`${slug}/${extId}`, ai);
-      if (same && !reread && (ai.read || (ai.tries ?? 0) >= AI_MAX_TRIES)) continue;
+      if (same && !reread && (ai.read || triesExhausted(ai))) continue;
       out.push({ slug, extId, edKey, path, hash, start: ex.start ?? '', end: ex.end ?? '9999-12-31', key: `${slug}/${extId}`, retry: Boolean(same && ai.error), reread, low: LOW_VALUE.test(ex.title ?? '') });
     }
   }
-  // 무료 하루 한도(약 20건)가 빠듯해 순서가 중요: 사은품과 무관해 보이는 행사는 맨 뒤 → 통신사 순(KT M·헬로·유모바일 먼저) → 새로 발견된 행사 먼저
+  // 무료 하루 한도(약 20건)가 빠듯해 순서가 중요: 사은품과 무관해 보이는 행사는 맨 뒤, 나머지는 빨리 끝나는 행사부터.
+  // 전에는 통신사 순서가 먼저라 1월 6일에 끝나는 유모바일이 15일에 끝나는 KT M 뒤에서 기다렸음(01-02)
   // 다시 읽기 목록(REREAD)은 화면 숫자를 바로잡는 몇 건이라 맨 앞(12-20: KT M 새 행사가 한도를 먼저 쓰지 않게)
-  const pri = (t) => (t.reread ? -1000 : 0) + (t.low ? 1000 : 0) + (PRIORITY.indexOf(t.slug) >= 0 ? PRIORITY.indexOf(t.slug) : 50) * 10 + (priorityKeys.has(t.key) ? 0 : 1);
-  // 같은 무리 안에서는 빨리 끝나는 행사부터(마감 전에 읽도록)
-  return out.sort((a, b) => pri(a) - pri(b) || (a.retry - b.retry) || a.end.localeCompare(b.end) || b.start.localeCompare(a.start));
+  const group = (t) => (t.reread ? 0 : t.low ? 2 : 1);
+  const pri = (t) => (PRIORITY.indexOf(t.slug) >= 0 ? PRIORITY.indexOf(t.slug) : 50) * 10 + (priorityKeys.has(t.key) ? 0 : 1);
+  return out.sort((a, b) => group(a) - group(b) || a.end.localeCompare(b.end) || (a.retry - b.retry) || pri(a) - pri(b) || b.start.localeCompare(a.start));
 }
 
 /** 이미지 자르기(Python Pillow). 안 되면 원본 앞 6장 그대로 */
@@ -293,8 +303,8 @@ export const isInconsistency = (reason) => /(≠|다름|서로 다른|카드에 
  * - 넘기면(defer) 그대로 Gemini 차례. 사유가 '페이지 안 불일치'면 freeCheck에 남겨 Gemini 판독 경고로 붙임.
  * 키·네트워크 불필요. 정답지 16건: Gemini만 75.8 → 무료 우선 91.7(scripts/hybrid-score.mjs, 12-11).
  */
-/** 무료 규칙 판(바뀌면 넘겼던 회차도 한 번 다시 봄). 2 = 유모바일 글자 카드형(12-18), 3 = 이어지는 지급 after(12-19) */
-const FREE_RULES = 3;
+/** 무료 규칙 판(바뀌면 넘겼던 회차도 한 번 다시 봄). 2 = 유모바일 글자 카드형(12-18), 3 = 이어지는 지급 after(12-19), 4 = 유모바일 상품 카드형(01-02) */
+const FREE_RULES = 4;
 export function runFreeRead(archiveDir, { today, now = () => new Date(), log = () => {} } = {}) {
   const report = { read: [], deferred: 0, filled: 0, flagged: [], listFilled: 0 };
   const dir = join(archiveDir, 'official');
@@ -364,14 +374,19 @@ export function freeSummaryText(r) {
 
 /**
  * 서버 판독 실행. 회차의 `ai` 칸에 결과(또는 오류)를 적는다.
+ * max는 이번 실행에서 Gemini에 보낼 요청 수. 구글 서버가 바쁘면(503·시간 초과·연결 실패) 그 행사를 맨 뒤로 보내고 다음 행사를 먼저 읽는다.
+ * 다른 행사를 다 읽고 요청이 남으면 한 번 더, 안 남으면 다음 수집에서(01-02: 바로 다시 보내느라 하루 한도의 절반쯤을 실패에 쓰던 문제).
  * @returns {{read: string[], failed: {key, error}[], waiting: number, stopped: string|null, tokens: {in: number, out: number}}}
  */
 export async function runAiRead({ archiveDir, key, model = AI_MODEL, max = AI_MAX_PER_RUN, today, priorityKeys, now = () => new Date(), generateImpl = generate, prepare = prepareImages, gapMs = 4000, log = () => {} }) {
-  const report = { model, read: [], failed: [], waiting: 0, stopped: null, tokens: { in: 0, out: 0 } };
+  const report = { model, read: [], failed: [], waiting: 0, stopped: null, tokens: { in: 0, out: 0 }, requests: 0 };
   if (!key) { report.stopped = '키 없음(GEMINI_API_KEY)'; return report; }
   const targets = pickAiTargets(archiveDir, { today, model, priorityKeys });
   // 대기 = 이번 실행에서 손대지 못한 건(한 번에 읽는 수를 넘은 것 + 한도·키 문제로 중간에 멈춰 못 읽은 것). 실패는 따로(failed)
-  for (const t of targets.slice(0, max)) {
+  const queue = targets.map((t) => ({ ...t, attempt: 1 }));
+  while (queue.length && report.requests < max) {
+    const t = queue.shift();
+    if (t.attempt === 2 && gapMs) await new Promise((res) => setTimeout(res, 30000)); // 남은 것이 바빴던 행사뿐이면 잠깐 쉬고
     const d = JSON.parse(readFileSync(t.path, 'utf8'));
     const ed = d.editions[t.edKey];
     const ex = ed.extracted;
@@ -382,13 +397,8 @@ export async function runAiRead({ archiveDir, key, model = AI_MODEL, max = AI_MA
     const base = { version: READ_VERSION, inputHash: t.hash, at: now().toISOString(), input: { lines: lines.length, images: prep.parts.length, mode: prep.mode, kb: Math.round(prep.parts.reduce((a, p) => a + p.data.length, 0) / 1024) }, state: 'ai' };
     const t0 = Date.now(); // 걸린 시간(시간 초과 원인 살피기용: 조각 수·용량과 함께 봄)
     try {
-      let r;
-      try { r = await generateImpl({ key, models: [model], parts, maxTokens: 8192, json: true, timeoutMs: 180000 }); } catch (e1) {
-        // 구글 서버 바쁨(503)·시간 초과는 잠깐 뒤 한 번 더
-        if (!(e1?.status === 503 || e1?.kind === 'timeout' || e1?.kind === 'network')) throw e1;
-        await new Promise((res) => setTimeout(res, gapMs ? 30000 : 0));
-        r = await generateImpl({ key, models: [model], parts, maxTokens: 8192, json: true, timeoutMs: 180000 });
-      }
+      report.requests++;
+      const r = await generateImpl({ key, models: [model], parts, maxTokens: 8192, json: true, timeoutMs: 180000 });
       const read = parseReadResponse(r.text);
       // 무료 판독기가 찾은 '페이지 안 불일치'(카드≠유의사항 등)는 Gemini도 알려 주지 않으니 경고로 붙임
       if (ed.freeCheck?.inputHash === t.hash) for (const w of ed.freeCheck.reasons) read.warnings.push(`페이지 안 불일치(무료 판독 확인): ${w}`);
@@ -396,6 +406,7 @@ export async function runAiRead({ archiveDir, key, model = AI_MODEL, max = AI_MA
       report.tokens.in += u.promptTokenCount ?? 0; report.tokens.out += u.candidatesTokenCount ?? 0;
       ed.ai = { ...base, model: r.model ?? model, read, tokens: { in: u.promptTokenCount ?? null, out: u.candidatesTokenCount ?? null }, sec: Math.round((Date.now() - t0) / 1000) };
       report.read.push(t.key);
+      report.failed = report.failed.filter((f) => f.key !== t.key); // 처음엔 바빴지만 뒤에서 읽힘
       log(`판독 ${t.key}: 요금제 ${read.plans.length} · 사은품 ${read.benefits.length}`);
     } catch (e) {
       // 한도 초과·키 문제·모델 없음은 이 행사 탓이 아니고 다음 행사도 똑같이 실패 → 기록을 건드리지 않고(시도 횟수에도 안 셈) 이번 실행만 중단
@@ -403,8 +414,10 @@ export async function runAiRead({ archiveDir, key, model = AI_MODEL, max = AI_MA
         report.stopped = `${e.kind}: ${String(e?.message ?? e).slice(0, 200)}`;
         break; // finally에서 이미지 정리
       }
-      if (t.reread && ed.ai?.read) { // 다시 읽기 실패: 기존 판독은 그대로 두고 시도 횟수만
-        ed.ai.rereadTries = (ed.ai.rereadTries ?? 0) + 1;
+      report.failed = report.failed.filter((f) => f.key !== t.key); // 두 번째 시도면 앞의 실패를 이번 것으로 바꿈
+      if (isBusyError(e) && t.attempt === 1) queue.push({ ...t, attempt: 2 }); // 바쁘면 맨 뒤로
+      if (t.reread && ed.ai?.read) { // 다시 읽기 실패: 기존 판독은 그대로 두고 시도 횟수만(한 실행에 한 번만 셈)
+        if (t.attempt === 1) ed.ai.rereadTries = (ed.ai.rereadTries ?? 0) + 1;
         ed.ai.rereadError = String(e?.message ?? e).slice(0, 200);
         report.failed.push({ key: t.key, error: `다시 읽기 실패(기존 판독 유지): ${ed.ai.rereadError}`, sec: Math.round((Date.now() - t0) / 1000) });
       } else {
@@ -425,7 +438,7 @@ export async function runAiRead({ archiveDir, key, model = AI_MODEL, max = AI_MA
 /**
  * 판독 상태 한눈에(수집 상태 경고용). 진행 중 회차만 본다. Gemini를 부르지 않음(키 없어도 됨).
  * - pending: 다음 수집에서 읽을 건(아직 안 읽음 + 실패했지만 시도 횟수가 남은 것) — pickAiTargets와 같은 기준
- * - givenUp: 같은 입력으로 AI_MAX_TRIES번 실패해 더는 안 읽는 건
+ * - givenUp: 같은 입력으로 AI_MAX_TRIES번(서버 바쁨은 AI_MAX_BUSY_TRIES번) 실패해 더는 안 읽는 건
  * - incomplete: 판독은 됐는데 요금제 요금도 현금성 금액도 하나도 없는 건(수집기가 금액을 놓쳤을 수 있음, 12-08 유모바일 HTML형).
  *   사은품과 무관해 보이는 제목(LOW_VALUE: 중고폰·가전 등)은 원래 금액이 없을 수 있어 뺀다.
  */
@@ -447,7 +460,7 @@ export function aiOverview(archiveDir, { today, model = AI_MODEL }) {
       const title = String(ex.title ?? '').slice(0, 40);
       const hash = inputHash(allLines(ex), usableImages(archiveDir, ed));
       const same = ed.ai.version === READ_VERSION && (ed.ai.model === model || ed.ai.model === FREE_MODEL) && ed.ai.inputHash === hash;
-      if (same && !ed.ai.read && (ed.ai.tries ?? 0) >= AI_MAX_TRIES) out.givenUp.push({ key, title, error: String(ed.ai.error ?? '').slice(0, 60) });
+      if (same && !ed.ai.read && triesExhausted(ed.ai)) out.givenUp.push({ key, title, error: String(ed.ai.error ?? '').slice(0, 60) });
       if (ed.ai.read && readIncomplete(ed.ai.read) && !LOW_VALUE.test(ex.title ?? '')) out.incomplete.push({ key, title });
     }
   }
@@ -457,5 +470,5 @@ export function aiOverview(archiveDir, { today, model = AI_MODEL }) {
 export function aiSummaryText(r) {
   if (!r) return '';
   if (r.stopped && !r.read.length && !r.failed.length) return `- 서버 판독: 건너뜀(${r.stopped})`;
-  return `- 서버 판독(${r.model}): ${r.read.length}건 완료${r.failed.length ? `, 실패 ${r.failed.length}(${r.failed.map((f) => `${f.key} — ${String(f.error ?? '').slice(0, 40)}${f.sec != null ? ` ${f.sec}초` : ''}`).join(', ')})` : ''}${r.waiting ? `, 다음 실행 대기 ${r.waiting}` : ''}${r.stopped ? `, 중단: ${r.stopped}` : ''} · 토큰 ${r.tokens.in}+${r.tokens.out}`;
+  return `- 서버 판독(${r.model}): ${r.read.length}건 완료${r.failed.length ? `, 실패 ${r.failed.length}(${r.failed.map((f) => `${f.key} — ${String(f.error ?? '').slice(0, 40)}${f.sec != null ? ` ${f.sec}초` : ''}`).join(', ')})` : ''}${r.waiting ? `, 다음 실행 대기 ${r.waiting}` : ''}${r.stopped ? `, 중단: ${r.stopped}` : ''}${r.requests ? ` · 보낸 요청 ${r.requests}` : ''} · 토큰 ${r.tokens.in}+${r.tokens.out}`;
 }
