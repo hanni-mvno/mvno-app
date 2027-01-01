@@ -11,6 +11,7 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, statSy
 import { join, dirname } from 'node:path';
 const HERE = dirname(fileURLToPath(import.meta.url));
 import { getOnce, FetchError } from './http.mjs';
+import { openWooriwon } from './wooriwon.mjs';
 import { officialRequests, extractOfficial, hasOfficialModule, OfficialReadError, MAX_IMAGES, OFFICIAL_MODULE_VERSION } from '../lib/official/carriers.mjs';
 import { readOfficial, editionSince } from '../lib/official/read.mjs';
 
@@ -95,11 +96,11 @@ function extOf(type, url) {
  * @param {{archiveDir: string, records: object[], forced?: Set<string>, max?: number, gapMs?: number, imageGapMs?: number,
  *          imageBudget?: number, fetchImpl?: typeof fetch, now?: () => Date, log?: Function}} opt
  */
-export async function runOfficial({ archiveDir, records, forced = new Set(), max = OFFICIAL_MAX_PER_RUN, gapMs = 3000, retryGapMs = 15000, imageGapMs = 1500, imageBudget = IMAGE_RUN_BUDGET, fetchImpl, now = () => new Date(), log = () => {} }) {
+export async function runOfficial({ archiveDir, records, forced = new Set(), max = OFFICIAL_MAX_PER_RUN, gapMs = 3000, retryGapMs = 15000, imageGapMs = 1500, imageBudget = IMAGE_RUN_BUDGET, renderOpen = openWooriwon, fetchImpl, now = () => new Date(), log = () => {} }) {
   const statePath = join(archiveDir, 'state', 'official.json');
   const state = readJson(statePath, { version: 1, ids: {}, images: {} });
   state.images ??= {};
-  const report = { picked: 0, ok: [], changed: [], readFail: [], fetchFail: [], imageOnly: [], images: { saved: 0, bytes: 0, skipped: 0, failed: 0 }, cards: { made: 0, failed: 0, error: null } };
+  const report = { picked: 0, ok: [], changed: [], readFail: [], fetchFail: [], maintenance: [], imageOnly: [], images: { saved: 0, bytes: 0, skipped: 0, failed: 0 }, cards: { made: 0, failed: 0, error: null } };
   const targets = pickOfficialTargets(records, state, { forced, max, nowMs: now().getTime() });
   report.picked = targets.length;
   let budget = imageBudget;
@@ -108,7 +109,16 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
 
   const ctx = { archiveDir, state, report, fetchImpl, wait: (ms) => wait(ms), imageGapMs, now, budget: () => budget, spend: (n) => { budget -= n; } };
 
+  let browser = null; // 화면을 그려야 하는 곳(우리WON)만 처음 쓸 때 한 번 엶
+  const render = async (t) => {
+    try { browser ??= await renderOpen(); } catch (e) { throw e instanceof FetchError ? e : new FetchError('browser', `브라우저를 열지 못함: ${String(e?.message ?? e).slice(0, 100)}`); }
+    try { return await browser.detail(t.extId); } catch (e) { throw e instanceof FetchError ? e : new FetchError('network', `화면 읽기 실패: ${String(e?.message ?? e).split('\n')[0].slice(0, 120)}`); }
+  };
+  const closed = new Set(); // 이번 실행에서 점검 중인 통신사
+
+  try {
   for (const t of targets) {
+    if (closed.has(t.slug)) { report.maintenance.push(t.key); continue; }
     const plan = officialRequests(t.slug, t.extId);
     const prev = state.ids[t.key] ?? {};
     const triedAt = now().toISOString();
@@ -121,16 +131,19 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
       for (let attempt = 1; attempt <= 2 && !got; attempt++) {
         if (attempt === 2) await sleep(retryGapMs);
         try {
-          got = await getOnce(rq.url, { accept: rq.accept, method: rq.method, form: rq.form ?? null, fetchImpl });
+          got = rq.render ? await render(t) : await getOnce(rq.url, { accept: rq.accept, method: rq.method, form: rq.form ?? null, fetchImpl });
           usedUrl = rq.url;
         } catch (e) {
           if (!(e instanceof FetchError)) throw e;
+          if (e.kind === 'maintenance') { closed.add(t.slug); break; }
           errors.push(`${e.kind}: ${e.message}${attempt === 2 ? '(다시 시도)' : ''}`);
           if (!['network', 'timeout'].includes(e.kind)) break;
         }
       }
-      if (got) break;
+      if (got || closed.has(t.slug)) break;
     }
+    // 점검 중: 고장이 아니므로 시도한 것으로 적지 않음(지난 기록 그대로, 다음 수집 때 다시)
+    if (closed.has(t.slug)) { report.maintenance.push(t.key); continue; }
     if (!got) {
       state.ids[t.key] = { ...prev, triedAt, lastError: errors.join(' / '), lastStatus: 'fetch_fail' };
       if (!prev.status) state.ids[t.key].status = 'fetch_fail';
@@ -186,7 +199,7 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
     // 이미지: 진행 중(또는 기간 미상) 회차만, 아직 안 받은 것만
     const today = kstDate(now());
     if (extracted && (!extracted.end || extracted.end >= today)) {
-      entry.images = await fetchImages(t, extracted.images.slice(0, MAX_IMAGES), entry.images || [], ctx);
+      entry.images = await fetchImages(t, extracted.images.slice(0, MAX_IMAGES), entry.images || [], { ...ctx, given: got.images });
       // 요금제 카드 잘라 두기(좌표가 있는 카드만, 헬로 image map) — 판독 입력엔 안 넣음, 판독 쪽이 쓸지 정함
       if (extracted.cards?.some((c) => c.coords)) {
         const cc = cropCards(archiveDir, t.slug, extracted.cards, entry.images);
@@ -200,6 +213,7 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
     writeResult(archiveDir, t, plan, entry, extracted ? { extracted, read } : null);
     delete entry.cardCrops; // 카드 목록은 회차 기록에만(상태 파일은 가볍게)
   }
+  } finally { await browser?.close?.().catch(() => {}); }
   state.lastRunAt = now().toISOString();
   writeJson(statePath, state);
   Object.assign(report, retentionReport(archiveDir, records, kstDate(now())));
@@ -213,7 +227,7 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
  * - 실패한 것은 3번까지 다시(예전 형식 검사로 실패한 헬로 이미지 등)
  */
 const IMAGE_TRIES = 3;
-async function fetchImages(t, urls, prevImages, { archiveDir, state, report, fetchImpl, wait, imageGapMs, now, budget, spend }) {
+async function fetchImages(t, urls, prevImages, { archiveDir, state, report, fetchImpl, wait, imageGapMs, now, budget, spend, given }) {
   const want = new Set(urls);
   const prevFail = new Map(prevImages.filter((i) => !i.sha).map((i) => [i.url, i.tries ?? 1]));
   const out = prevImages.filter((i) => want.has(i.url) && (i.sha || (prevFail.get(i.url) ?? 1) >= IMAGE_TRIES));
@@ -224,10 +238,11 @@ async function fetchImages(t, urls, prevImages, { archiveDir, state, report, fet
     const known = state.images[url];
     if (known?.sha) { out.push({ url, sha: known.sha, bytes: known.bytes, file: known.file }); continue; }
     if (budget() <= 0) { report.images.skipped++; continue; }
-    await wait(imageGapMs);
+    if (!given?.has(url)) await wait(imageGapMs);
     try {
       // 헬로 CDN은 형식(content-type)을 안 보내는 경우가 있어 비어 있으면 파일 앞부분으로 확인
-      const img = await getOnce(url, { accept: /^(image\/|$)/i, maxBytes: Math.min(IMAGE_MAX_BYTES, budget()), fetchImpl });
+      // 화면과 함께 온 그림(given, 우리WON)은 따로 받지 않음
+      const img = given?.get(url) ?? await getOnce(url, { accept: /^(image\/|$)/i, maxBytes: Math.min(IMAGE_MAX_BYTES, budget()), fetchImpl });
       const sniffed = sniffImage(img.body);
       if (!sniffed) throw new FetchError('type', `이미지가 아님(${img.type || '형식 없음'})`);
       if (!img.type) img.type = sniffed;
@@ -430,6 +445,7 @@ function writeResult(archiveDir, t, plan, entry, fresh, { images = null } = {}) 
 
 export function officialSummaryText(r) {
   const lines = ['', '## 공식 페이지', '', `- 이번에 확인: ${r.picked}건 · 읽기 성공 ${r.ok.length}(내용 바뀜 ${r.changed.length}) · 읽기 실패 ${r.readFail.length} · 접속 실패 ${r.fetchFail.length}${r.imageOnly?.length ? `(그중 이미지만 다시 받음 ${r.imageOnly.length})` : ''}`,
+    ...(r.maintenance?.length ? [`- 사이트 점검 중이라 다음에 확인: ${r.maintenance.join(', ')}`] : []),
     `- 이미지: 새로 보관 ${r.images.saved}장(${(r.images.bytes / 1048576).toFixed(1)}MB) · 실패 ${r.images.failed} · 용량 상한으로 건너뜀 ${r.images.skipped}`];
   const sec = (title, list) => (list.length ? ['', `### ${title}`, ...list.map((x) => `- ${x}`)] : []);
   if (r.cards && (r.cards.made || r.cards.failed)) lines.push(`- 요금제 카드 잘라 두기: ${r.cards.made}장${r.cards.failed ? ` · 못 만듦 ${r.cards.failed}` : ''}${r.cards.error ? ` (${r.cards.error})` : ''}`);

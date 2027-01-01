@@ -274,7 +274,8 @@ export function buildHealth(r, { now = new Date(), url = null } = {}) {
   }
   if (r.picked > 0 && r.failed.length === r.picked) add('warn', `쌀먹 행사 ${r.picked}건을 모두 못 읽음 — 쌀먹 페이지 구조가 바뀌었을 수 있음`);
   for (const s of r.discover?.sources ?? []) {
-    if (!s.ok) add('warn', `${s.carrier} 공식 목록 확인 실패(${s.error}) — 지난번 목록을 보여 줌`);
+    if (s.maintenance) add('info', `${s.carrier} 사이트 점검 중 — 지난번 목록을 보여 줌(다음 수집 때 다시)`);
+    else if (!s.ok) add('warn', `${s.carrier} 공식 목록 확인 실패(${s.error}) — 지난번 목록을 보여 줌`);
     else if (s.warn) add('warn', `${s.carrier} 공식 목록 ${s.warn}`);
   }
   if (r.discoverError) add('warn', `새 행사 찾기 실패: ${r.discoverError}`);

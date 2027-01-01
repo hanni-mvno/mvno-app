@@ -234,8 +234,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b4
 /* 갈아탈 시점 목록 */
 .switchlist .s span { margin-right: .3rem; }
 /* 대기 요금제 */
-.waitlist .waitrow{display:block;padding:.7rem .9rem;color:var(--ink);text-decoration:none}
-.waitlist .waitrow:hover{background:var(--soft)}
+.waitlist .waitrow{display:block;padding:.7rem .9rem;color:var(--ink)}
+.waitgain{color:var(--ok)}
+.waitgo a{display:inline-block;padding:.5rem .9rem .5rem 0}
 #waitFilters .lbl{margin-top:.6rem}
 #waitFilters .wq{margin-top:.7rem;width:100%}
 .todolist button{padding:.6rem .9rem}

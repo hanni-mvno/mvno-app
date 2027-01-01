@@ -55,7 +55,7 @@ test('HTML 도구: 엔티티·줄 나누기·태그 가운데에서 자르기', 
   assert.deepEqual(parsePeriod('2026.11.17~2026.11.30'), { start: '2026-11-17', end: '2026-11-30' });
 });
 
-test('§9-1 공식 주소: 4개 통신사 규칙, 우리WON은 모듈 없음, 이상한 번호 거부', () => {
+test('§9-1 공식 주소: 통신사별 규칙, 우리WON은 화면을 그려 읽음, 이상한 번호 거부', () => {
   assert.equal(officialRequests('ktmmobile', '1818').requests[0].url, 'https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1818');
   const sk = officialRequests('sk7mobile', 'abc123');
   assert.deepEqual(sk.requests.map((r) => r.url.match(/event(\w+)\.do/)[1]), ['IngView', 'EndView']);
@@ -64,8 +64,9 @@ test('§9-1 공식 주소: 4개 통신사 규칙, 우리WON은 모듈 없음, �
   assert.deepEqual(h.requests[0].form, { idxOfEvent: '586', newPage: '', eventGubun: '00', status: 'Y' });
   assert.match(h.page, /viewEventDetailGuest\.do\?idxOfEvent=586$/);
   assert.equal(officialRequests('umobile', '12713').requests[0].url, 'https://www.uplusumobile.com/event-benefit/event/ongoing/12713');
-  assert.equal(officialRequests('wooriwon', 'EVT1'), null);
-  assert.equal(hasOfficialModule('wooriwon'), false);
+  assert.equal(officialRequests('wooriwon', '1818'), null);
+  assert.equal(officialRequests('wooriwon', 'EVT0015606').requests[0].render, true);
+  assert.equal(hasOfficialModule('wooriwon'), true);
   assert.equal(officialRequests('ktmmobile', '../x'), null);
 });
 
@@ -172,7 +173,7 @@ test('공개 요지: 번호 모양 가리기, 모듈 없음·아직 안 읽음 �
   assert.equal(sum.periodMatch, 'same');
   assert.equal(JSON.stringify(sum).includes(phone), false);
   assert.ok(JSON.stringify(sum).includes('[번호 가림]'));
-  assert.equal(officialSummary({ ...SS, slug: 'wooriwon' }, null).status, 'none');
+  assert.equal(officialSummary({ ...SS, slug: 'skylife' }, null).status, 'none');
   assert.equal(officialSummary(SS, null).status, 'pending');
   const idx = buildIndex([{ ...SS, officialRead: { ...sum, currentEnd: '2026-12-31' } }], new Set(), { today: '2026-12-03' });
   assert.equal(idx.events[0].officialActive, true);
@@ -233,7 +234,7 @@ test('대상 고르기: 새 것·바뀐 것 먼저, 20시간 안 지난 것은 �
   const recs = [
     { slug: 'sk7mobile', extId: 'a', startDate: '2026-11-01', endDate: '2026-11-10' },
     { slug: 'ktmmobile', extId: 'b', startDate: '2026-12-01', endDate: '2026-12-10' },
-    { slug: 'wooriwon', extId: 'c', startDate: '2026-12-01', endDate: '2026-12-10' },
+    { slug: 'skylife', extId: 'c', startDate: '2026-12-01', endDate: '2026-12-10' },
     { slug: 'umobile', extId: 'd', startDate: '2026-10-01', endDate: '2026-10-10' },
   ];
   const state = { ids: { 'ktmmobile/b': { triedAt: '2026-12-03T00:00:00Z' }, 'umobile/d': { triedAt: '2026-12-01T00:00:00Z', end: '2026-10-10' } } };

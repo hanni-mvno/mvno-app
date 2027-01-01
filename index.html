@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#1f3a5f">
   <title>알뜰폰 행사</title>
@@ -264,8 +264,8 @@
   <main id="waitPanes" class="panes stack" hidden>
     <section class="pane pl" aria-label="대기 요금제 고르기">
       <div class="card">
-        <h3>대기 요금제 (청구 100원 이하)</h3>
-        <p class="hint">쌀먹 행사가 없을 때 몇 달 머무는 요금제입니다. 쌀먹 행사와 따로 봅니다. 페이백으로 만든 '체감 0원'은 넣지 않았습니다.</p>
+        <h3>대기 요금제</h3>
+        <p class="hint">쌀먹 행사가 없을 때 몇 달 머무는 0원대 요금제입니다. 월 1,000원 이하이거나, 네이버페이를 빼면 그만큼인 것을 모았습니다.</p>
         <div id="waitFilters"></div>
       </div>
     </section>

@@ -2,13 +2,16 @@
 // 쌀먹에 아직 없는 행사(쌀먹이 늦거나 안 올리는 경우)를 앱 목록에 따로 보여 주기 위한 것.
 // 대상: 헬로모바일(목록 JSON, 요청 1건) · 유모바일(목록 HTML, 요청 1건) · SK세븐(진행 목록 HTML, 요청 1건 — 12-05 추가)
 //   · KT M(12-20 추가): 목록 HTML은 빈 칸이고 페이지 스크립트가 채움 → 헤드리스로 화면을 그려 읽음(내부 주소 직접 호출 안 함, robots.txt 'Allow: /').
-//     탭 중 프로모션(01)·요금제(02)만 — 제휴(03)·결합(04)과 바깥 사이트로 가는 항목은 뺌.
+//   · 우리WON(2027-01-02 추가): 같은 방식(collector/wooriwon.mjs). 점검 시간이면 '점검 중' — 실패로 세지 않고 지난 목록을 그대로 둠
+//     KT M은 탭 중 프로모션(01)·요금제(02)만 — 제휴(03)·결합(04)과 바깥 사이트로 가는 항목은 뺌.
 // 원칙: 요청 최소(통신사당 1건), 재시도 없음, 실패는 기록만, 개인정보 없음. 공개 저장소에는 목록에 나온 공개 정보(번호·제목·기간·주소)만 둔다.
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { getOnce, FetchError } from './http.mjs';
 import { decodeEntities } from '../lib/official/html.mjs';
 import { pickEdition } from '../lib/official/read.mjs';
+import { WOORI_ID_RE } from '../lib/official/carriers.mjs';
+import { renderWooriList, WOORI_LIST, wooriPage } from './wooriwon.mjs';
 import { pathToFileURL } from 'node:url';
 
 export const DISCOVER_SOURCES = {
@@ -32,6 +35,7 @@ export const DISCOVER_SOURCES = {
     request: { url: 'https://www.uplusumobile.com/event-benefit/event/ongoing', method: 'GET', accept: /^text\/html/i },
     page: (id) => `https://www.uplusumobile.com/event-benefit/event/ongoing/${id}`,
   },
+  wooriwon: { carrier: '우리WON모바일', request: { url: WOORI_LIST, render: true }, page: wooriPage },
 };
 
 /** 공식 목록에는 몇 달째 계속되는 상시 안내(~2035년)가 섞여 있어, 최근 이 기간 안에 시작한 행사만 '새 행사'로 본다 */
@@ -138,7 +142,18 @@ export async function renderKtmEventList({ modulePath = process.env.PLAYWRIGHT_M
   } finally { await b.close(); }
 }
 
-const PARSERS = { hellomobile: parseHelloList, sk7mobile: parseSk7List, umobile: parseUplusList };
+/** 우리WON 목록 화면이 받은 자료 → 행사. 진행 중(prgrsStat 01)만 */
+export function parseWooriList(json) {
+  const list = json?.data?.list;
+  if (!Array.isArray(list)) throw new Error('우리WON: 목록 list 칸이 없음');
+  const day = (s) => { const m = /^(20\d{2})(\d{2})(\d{2})$/.exec(String(s ?? '')); return m ? `${m[1]}-${m[2]}-${m[3]}` : null; };
+  const out = list.filter((e) => WOORI_ID_RE.test(e?.eventId ?? '') && (e.prgrsStat ?? '01') === '01')
+    .map((e) => ({ extId: e.eventId, title: cleanTitle(e.title), startDate: day(e.eventStrtDt), endDate: day(e.eventEndDt) }));
+  if (list.length && !out.length) throw new Error('우리WON: 목록 항목에서 행사 번호를 못 읽음');
+  return out;
+}
+
+const PARSERS = { hellomobile: parseHelloList, sk7mobile: parseSk7List, umobile: parseUplusList, ktmmobile: parseKtmList, wooriwon: parseWooriList };
 const seenKey = (slug, e) => `${slug}/${e.extId}/${e.startDate ?? ''}`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const readJson = (p, fb) => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : fb);
@@ -156,7 +171,7 @@ export function pickNotInSsalmuk(listed, records, slug) {
 /**
  * @returns {Promise<{checkedAt: string, sources: object[], items: object[]}>} 그대로 data/discovered.json 이 된다
  */
-export async function runDiscover({ archiveDir, records, today, fetchImpl, now = () => new Date(), gapMs = 3000, renderImpl = { ktmmobile: renderKtmEventList } }) {
+export async function runDiscover({ archiveDir, records, today, fetchImpl, now = () => new Date(), gapMs = 3000, renderImpl = { ktmmobile: renderKtmEventList, wooriwon: renderWooriList } }) {
   const statePath = join(archiveDir, 'state', 'discovered.json');
   const state = readJson(statePath, { version: 1, firstSeen: {}, last: {} });
   const sources = [];
@@ -170,7 +185,7 @@ export async function runDiscover({ archiveDir, records, today, fetchImpl, now =
       let listed;
       if (rq.render) {
         if (!renderImpl?.[slug]) throw new Error('헤드리스 화면 읽기 없음');
-        listed = parseKtmList(await renderImpl[slug]());
+        listed = PARSERS[slug](await renderImpl[slug]());
       } else {
         const got = await getOnce(rq.url, { accept: rq.accept, method: rq.method, form: rq.form ?? null, fetchImpl });
         listed = PARSERS[slug](got.body.toString('utf8'));
@@ -184,7 +199,8 @@ export async function runDiscover({ archiveDir, records, today, fetchImpl, now =
       const why = e instanceof FetchError ? e.message : String(e?.message ?? e);
       // 실패하면 지난번 성공 때 목록을 그대로 두되(종료일 지난 것은 뺌) 실패 사실을 표시한다
       state.last[slug] = (state.last[slug] ?? []).filter((x) => !x.endDate || x.endDate >= today);
-      sources.push({ slug, carrier: src.carrier, ok: false, error: why.slice(0, 160), at: now().toISOString() });
+      if (e?.kind === 'maintenance') sources.push({ slug, carrier: src.carrier, ok: true, maintenance: true, at: now().toISOString() });
+      else sources.push({ slug, carrier: src.carrier, ok: false, error: why.slice(0, 160), at: now().toISOString() });
     }
     for (const e of state.last[slug] ?? []) {
       const k = seenKey(slug, e);
@@ -199,7 +215,7 @@ export async function runDiscover({ archiveDir, records, today, fetchImpl, now =
 }
 
 export function discoverSummaryText(r) {
-  const s = r.sources.map((x) => `${x.carrier} ${x.ok ? `목록 ${x.listed}건 중 쌀먹에 없음 ${x.notInSsalmuk}건${x.warn ? ` ⚠ ${x.warn}` : ''}` : `확인 실패(${x.error})`}`).join(' · ');
+  const s = r.sources.map((x) => `${x.carrier} ${x.maintenance ? '점검 중(지난 목록 그대로)' : x.ok ? `목록 ${x.listed}건 중 쌀먹에 없음 ${x.notInSsalmuk}건${x.warn ? ` ⚠ ${x.warn}` : ''}` : `확인 실패(${x.error})`}`).join(' · ');
   return `새 행사 찾기: ${s}`;
 }
 

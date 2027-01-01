@@ -52,13 +52,14 @@ test('SK세븐 진행 목록: 32자리 번호·제목·기간, 목록 칸이 없
   assert.throws(() => parseSk7List('<html>바뀐 페이지</html>'), /event-group/);
 });
 
+const NO_WOORI = { data: { list: [] } };
 const res = (body, type) => new Response(body, { status: 200, headers: { 'content-type': type } });
 test('runDiscover: 쌀먹에 없는 진행 중 행사만, 한쪽 실패해도 다른 쪽은 계속, 실패 때 지난 목록 유지', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'disc-'));
   const now = () => new Date('2026-12-03T10:00:00Z');
   const recs = [{ slug: 'umobile', extId: '12713', startDate: '2026-12-01', endDate: '2026-12-08' }];
   const ok = async (url) => (url.includes('lghellovision') ? res(HELLO, 'application/json') : url.includes('sk7mobile') ? res(SK7, 'text/html') : res(UPLUS, 'text/html; charset=utf-8'));
-  const a = await runDiscover({ archiveDir: dir, records: recs, today: '2026-12-03', fetchImpl: ok, now, gapMs: 0, renderImpl: { ktmmobile: async () => [] } });
+  const a = await runDiscover({ archiveDir: dir, records: recs, today: '2026-12-03', fetchImpl: ok, now, gapMs: 0, renderImpl: { ktmmobile: async () => [], wooriwon: async () => NO_WOORI } });
   // 11525(2025-06 시작 상시 안내)는 최근 30일 시작이 아니라 제외
   assert.deepEqual(a.items.map((x) => `${x.slug}/${x.extId}`).sort(), ['hellomobile/586', 'hellomobile/9151', 'sk7mobile/45a44b7fe87c60dc0dbbe82efb13e63b']);
   assert.ok(a.items.every((x) => x.url.startsWith('https://') && x.firstSeen));
@@ -82,7 +83,7 @@ test('한 번 올린 행사는 시작 30일이 지나도 끝나는 날까지 남
     { idxOfEvent: 5784, title: '셀프개통 상시 안내', sDate: '2026.12.01', eDate: '2030.12.31' },
   ] });
   const withOld = JSON.stringify({ list: [...JSON.parse(list).list, { idxOfEvent: 4000, title: '처음 보는 오래된 행사', sDate: '2026.10.01', eDate: '2027.03.31' }] });
-  const run = (body, day) => runDiscover({ archiveDir: dir, records: [], today: day, fetchImpl: async (url) => (url.includes('lghellovision') ? res(body, 'application/json') : url.includes('sk7mobile') ? res(SK7, 'text/html') : res(UPLUS, 'text/html')), now: () => new Date(`${day}T10:00:00Z`), gapMs: 0, renderImpl: { ktmmobile: async () => [] } });
+  const run = (body, day) => runDiscover({ archiveDir: dir, records: [], today: day, fetchImpl: async (url) => (url.includes('lghellovision') ? res(body, 'application/json') : url.includes('sk7mobile') ? res(SK7, 'text/html') : res(UPLUS, 'text/html')), now: () => new Date(`${day}T10:00:00Z`), gapMs: 0, renderImpl: { ktmmobile: async () => [], wooriwon: async () => NO_WOORI } });
   const hello = (r) => r.items.filter((x) => x.slug === 'hellomobile').map((x) => x.extId);
   assert.deepEqual(hello(await run(list, '2026-12-10')).sort(), ['5784', '8012']);
   assert.deepEqual(hello(await run(withOld, '2027-01-02')), ['8012']);
@@ -122,14 +123,14 @@ test('runDiscover + KT M(12-20): 쌀먹에 있는 1764·1828은 빼고, 최근 3
   const now = () => new Date('2026-12-20T00:00:00Z');
   const recs = [{ slug: 'ktmmobile', extId: '1764', startDate: '2026-12-18', endDate: '2026-12-31' }, { slug: 'ktmmobile', extId: '1828', startDate: '2026-12-16', endDate: '2026-12-31' }];
   const ok = async (url) => (url.includes('lghellovision') ? res(HELLO, 'application/json') : url.includes('sk7mobile') ? res(SK7, 'text/html') : res(UPLUS, 'text/html; charset=utf-8'));
-  const a = await runDiscover({ archiveDir: dir, records: recs, today: '2026-12-20', fetchImpl: ok, now, gapMs: 0, renderImpl: { ktmmobile: async () => KTM_ROWS } });
+  const a = await runDiscover({ archiveDir: dir, records: recs, today: '2026-12-20', fetchImpl: ok, now, gapMs: 0, renderImpl: { ktmmobile: async () => KTM_ROWS, wooriwon: async () => NO_WOORI } });
   const k = a.items.filter((x) => x.slug === 'ktmmobile');
   assert.deepEqual(k.map((x) => x.extId), ['1892']); // 1333은 09-01 시작 상시 안내라 제외
   assert.equal(k[0].url, 'https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1892');
   assert.equal(k[0].carrier, 'KT M모바일');
   const ks = a.sources.find((s) => s.slug === 'ktmmobile');
   assert.equal(ks.ok, true); assert.equal(ks.listed, 4); assert.equal(ks.notInSsalmuk, 1);
-  const b = await runDiscover({ archiveDir: dir, records: recs, today: '2026-12-20', fetchImpl: ok, now, gapMs: 0, renderImpl: { ktmmobile: async () => { throw new Error('page.goto: Timeout'); } } });
+  const b = await runDiscover({ archiveDir: dir, records: recs, today: '2026-12-20', fetchImpl: ok, now, gapMs: 0, renderImpl: { ktmmobile: async () => { throw new Error('page.goto: Timeout'); }, wooriwon: async () => NO_WOORI } });
   assert.equal(b.sources.find((s) => s.slug === 'ktmmobile').ok, false);
   assert.ok(b.sources.filter((s) => s.slug !== 'ktmmobile').every((s) => s.ok));
   assert.deepEqual(b.items.filter((x) => x.slug === 'ktmmobile').map((x) => x.extId), ['1892']); // 지난 목록 유지
