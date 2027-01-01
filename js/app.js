@@ -2,7 +2,7 @@
 // 화면에 넣는 값은 모두 textContent(el 도우미)로 넣는다.
 import { Store } from './store.mjs';
 import { $, el, toast, modal, banner, registerSW, checkUpdate, APP_VERSION } from './shell.mjs';
-import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions, usageDaysDefault, benefitKind, officialBadge, applyListView, ssBadges, ssOf, planNumbers, planSS, bestPlanIndex, discoveredView, signed, DEFAULT_THRESHOLD, mergeRows, statusLabel, ssEventStatus, newEventStatus, eventStatus } from './view.mjs';
+import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions, usageDaysDefault, benefitKind, officialBadge, applyListView, ssBadges, ssOf, planNumbers, planSS, bestPlanIndex, discoveredView, filterFresh, signed, DEFAULT_THRESHOLD, mergeRows, statusLabel, ssEventStatus, newEventStatus, eventStatus } from './view.mjs';
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { loadWait, renderWait } from './wait-ui.mjs';
 import { loadKtm, renderKtm, initKtm } from './ktm-ui.mjs';
@@ -458,37 +458,24 @@ function renderList() {
   if (picking) $('pickText').textContent = `📱 ${S.pickFor.label} 회선에 넣을 행사를 고르세요`;
   // 종료는 숨기지 않고 아래 '종료' 칸으로(12-19) — applyListView는 기준·네이버페이 거르기만
   const view = applyListView(found, { minOnly: minOnly && !picking, npayOnly: npayOnly && !picking, activeOnly: false, today: todayStr(), sort, threshold, keep: new Set(Object.keys(S.reviews)) });
-  // 공식 새 행사(쌀먹에 없음)도 같은 목록에: 판독 계산이 있으면 같은 기준으로 거름, 없으면 거르지 않음(쌀먹 숫자 없는 행사와 같게)
+  // 공식 새 행사(쌀먹에 없음)도 같은 목록에: 거르는 기준은 view.mjs filterFresh
   const dv = discoveredView(S.discovered, { today: todayStr(), slug: S.slug, q: S.q });
-  let hiddenLowNew = 0;
-  let hiddenNpayNew = 0;
-  let hiddenNoReadNew = 0;
-  let keptPending = 0;
-  const fresh = S.onlyMine ? [] : dv.items.map((item) => ({ item, calc: newCalc(item) })).filter((x) => {
-    if (picking) return true;
-    // 분류 필요·검토 필요가 있으면 숫자가 일부 빠진 값 → 기준 미만이어도 숨기지 않고 사유와 함께 남김(12-20 하니 님)
-    // 분류 필요: 모두 포함으로 쳐서 기준을 넘을 수 있을 때만. 검토 필요: 숫자를 믿기 어려우니 남김
-    const pending = (x.calc.unknownKinds.length > 0 && x.calc.upper !== null && x.calc.upper >= threshold) || x.calc.review.length > 0;
-    if (pending) { keptPending++; return true; }
-    if (minOnly && x.calc.calc && x.calc.calc.recommend.avg < threshold) { hiddenLowNew++; return false; }
-    // 판독 계산이 없으면 쌀먹인지 알 수 없음 — 제목에 네이버페이가 있는 것만 남김(유심·중고폰 보상 같은 행사가 쌀먹 목록에 섞이지 않게, 12-19)
-    // 판독이 있는데 셀 사은품이 없으면(휴대폰 구매 조건·할인쿠폰뿐 등) 숨김. 제목의 네이버페이는 판독 전·실패일 때만 남기는 근거
-    if (minOnly && !x.calc.calc && (x.calc.rd || !x.item.npayTitle)) { hiddenNoReadNew++; return false; }
-    const npay = x.item.npayTitle || (x.calc.rd?.result?.benefits ?? []).some((b) => b.medium === '네이버페이');
-    if (npayOnly && !npay) { hiddenNpayNew++; return false; }
-    return true;
-  }).map((x) => ({ ...x, avg: x.calc.calc?.recommend?.avg ?? null }));
+  const ff = filterFresh(S.onlyMine ? [] : dv.items.map((item) => ({ item, calc: newCalc(item) })), { minOnly: minOnly && !picking, npayOnly: npayOnly && !picking, threshold });
+  const fresh = ff.rows.map((x) => ({ ...x, avg: x.calc.calc?.recommend?.avg ?? null }));
   const { live, ended } = mergeRows({ ss: view.events, fresh, today: todayStr(), sort, splitEnded: S.prefs.activeOnly && !picking });
   const calcOf = new Map(fresh.map((x) => [x.item, x.calc]));
   const hidden = [
-    minOnly && view.hiddenLow + hiddenLowNew ? `기준 미만 ${view.hiddenLow + hiddenLowNew}` : null,
-    npayOnly && view.hiddenNpay + hiddenNpayNew ? `네이버페이 없음 ${view.hiddenNpay + hiddenNpayNew}` : null,
-    hiddenNoReadNew ? `쌀먹에 없음·셀 사은품 없음 ${hiddenNoReadNew}` : null,
+    view.hiddenLow + ff.n.low ? `기준 미만 ${view.hiddenLow + ff.n.low}` : null,
+    view.hiddenNpay + ff.n.noNpay ? `네이버페이 없음 ${view.hiddenNpay + ff.n.noNpay}` : null,
+    ff.n.npayUnknown ? `판독 전이라 네이버페이 모름 ${ff.n.npayUnknown}` : null,
+    ff.n.noGift ? `셀 사은품 없음 ${ff.n.noGift}` : null,
+    ff.n.offTopic ? `판독 전·가전·로밍·단말 등 ${ff.n.offTopic}` : null,
   ].filter(Boolean);
-  const pendNote = minOnly && keptPending ? ` · 분류·검토 필요 ${keptPending}건은 거르지 않고 표시` : '';
+  const pendNote = minOnly && ff.n.pending ? ` · 분류·검토 필요 ${ff.n.pending}건은 거르지 않고 표시` : '';
+  const unreadNote = minOnly && ff.n.unread ? ` · 판독 전 ${ff.n.unread}건은 쌀먹인지 아직 몰라 그대로 표시` : '';
   const noNum = minOnly && view.noNumber ? ` · 쌀먹 숫자 없는 ${view.noNumber}건은 거르지 않고 표시` : '';
   const failed = dv.sources.filter((x) => !x.ok).map((x) => ` · ⚠ ${x.carrier} 공식 목록 확인 실패(${x.error}) — 지난번 목록`).join('');
-  $('listInfo').textContent = `진행 ${live.length}건${ended.length ? ` · 종료 ${ended.length}건(아래)` : ''}${hidden.length ? ` (숨김: ${hidden.join(' · ')})` : ''}${pendNote}${noNum}${anyNumbers ? '' : ' · 쌀먹 숫자는 다음 수집 때 채워집니다'} · 목록 ${S.indexFrom}${S.indexAt ? ` (${fmtTime(S.indexAt)} 확인)` : ''}${failed}`;
+  $('listInfo').textContent = `진행 ${live.length}건${ended.length ? ` · 종료 ${ended.length}건(아래)` : ''}${hidden.length ? ` (숨김: ${hidden.join(' · ')})` : ''}${pendNote}${unreadNote}${noNum}${anyNumbers ? '' : ' · 쌀먹 숫자는 다음 수집 때 채워집니다'} · 목록 ${S.indexFrom}${S.indexAt ? ` (${fmtTime(S.indexAt)} 확인)` : ''}${failed}`;
   const now = Date.now();
   const ssRow = (r) => {
     const e = r.item;

@@ -341,3 +341,36 @@ test('한 목록(12-19): 쌀먹·쌀먹에 없음 섞어 최신 시작일 순, �
   assert.equal(all.ended.length, 0);
   assert.equal(all.live.find((r) => id(r) === 'b').st.state, 'ended');
 });
+
+test('filterFresh(01-02): 판독 전·실패는 숨기지 않고, 무관한 제목·판독했는데 셀 사은품 없음·기준 미만만 숨김', async () => {
+  const { filterFresh } = await import('../js/view.mjs');
+  const calc = (o = {}) => ({ rd: null, calc: null, unknownKinds: [], upper: null, review: [], ...o });
+  const read = (benefits = []) => ({ result: { plans: [], benefits } });
+  const avg = (n) => ({ recommend: { avg: n } });
+  const row = (title, c, npayTitle = false) => ({ item: { title, npayTitle }, calc: calc(c) });
+  const rows = [
+    row('[롱타임] 대용량 요금제 4종, 48만원 대용량 혜택!'),
+    row('LG전자 가전구독 정수기 무료!'),
+    row('후기 작성하고 최대 Npay 5만원', {}, true),
+    row('판독함 셀 것 없음', { rd: read() }),
+    row('기준 미만', { rd: read(), calc: avg(14999) }),
+    row('기준 이상', { rd: read([{ medium: '네이버페이' }]), calc: avg(15000) }),
+    row('분류 필요', { rd: read(), calc: avg(-5000), unknownKinds: ['?'], upper: 20000 }),
+    row('분류해도 미만', { rd: read(), calc: avg(-5000), unknownKinds: ['?'], upper: 100 }),
+  ];
+  const titles = (v) => v.rows.map((x) => x.item.title);
+  const v = filterFresh(rows, { minOnly: true, threshold: 15000 });
+  assert.deepEqual(titles(v), [rows[0], rows[2], rows[5], rows[6]].map((x) => x.item.title));
+  assert.deepEqual(v.n, { pending: 1, unread: 2, low: 2, noGift: 1, offTopic: 1, noNpay: 0, npayUnknown: 0 });
+  // 기준 거르기를 끄면 모두 보임
+  assert.equal(filterFresh(rows, { threshold: 15000 }).rows.length, rows.length);
+  // 네이버페이만: 판독 전은 '없음'이 아니라 '모름'으로 셈
+  const np = filterFresh(rows, { minOnly: true, npayOnly: true, threshold: 15000 });
+  assert.deepEqual([np.n.noNpay, np.n.npayUnknown], [0, 1]);
+});
+
+test('한 목록(01-02): 같은 날 시작한 행사는 월 이득을 아는 것이 판독 전보다 먼저', async () => {
+  const { mergeRows } = await import('../js/view.mjs');
+  const fresh = [{ item: { extId: 'u', startDate: '2027-01-01', endDate: '2027-01-15' }, avg: null }, { item: { extId: 'k', startDate: '2027-01-01', endDate: '2027-01-15' }, avg: 16000 }, { item: { extId: 'n', startDate: '2027-01-02', endDate: '2027-01-15' }, avg: null }];
+  assert.deepEqual(mergeRows({ fresh, today: '2027-01-02' }).live.map((r) => r.item.extId), ['n', 'k', 'u']);
+});

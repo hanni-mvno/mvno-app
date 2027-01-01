@@ -1,5 +1,6 @@
 // 화면용 순수 계산(브라우저·Node 공용). 화면(DOM)과 저장소를 모른다 — tests/view.test.mjs가 검사한다.
 // PC판(A5) 서버의 /match 계산과 app.js의 월별 보기를 옮겨 왔다.
+import { LOW_VALUE } from '../lib/interpret/reading.mjs';
 import { parseWon, clean } from '../lib/interpret/text.mjs';
 import { matchPlan } from '../lib/match.mjs';
 import { buildSchedule, windowDeadline } from '../lib/schedule.mjs';
@@ -298,6 +299,28 @@ export function discoveredView(data, { today, slug = '', q = '' } = {}) {
   return { items, sources: data?.sources ?? [], checkedAt: data?.checkedAt ?? null };
 }
 
+/**
+ * 공식 새 행사 거르기(목록 화면). rows: { item, calc } — calc는 app.js newCalc 결과({ rd, calc, unknownKinds, upper, review }).
+ * - 판독 전·실패(rd 없음)는 쌀먹인지 '모르는' 것이지 '아닌' 것이 아니므로 숨기지 않는다(01-02 하니 님. 12-19에는 제목에 네이버페이가 없으면 숨겼음).
+ *   단 제목이 가전·로밍·단말 등 유심 가입과 무관하면(LOW_VALUE) 빼고 개수를 따로 알린다.
+ * - 판독했는데 셀 사은품이 없으면(휴대폰 구매 조건·할인쿠폰뿐 등) 숨김.
+ * - 분류 필요·검토 필요는 숫자가 일부 빠진 값이라 기준 미만이어도 남김(12-20 하니 님). 분류 필요는 모두 포함으로 쳐서 기준을 넘을 수 있을 때만.
+ */
+export function filterFresh(rows, { minOnly = false, npayOnly = false, threshold = DEFAULT_THRESHOLD } = {}) {
+  const n = { pending: 0, unread: 0, low: 0, noGift: 0, offTopic: 0, noNpay: 0, npayUnknown: 0 };
+  const out = rows.filter(({ item, calc }) => {
+    if ((calc.unknownKinds.length > 0 && calc.upper !== null && calc.upper >= threshold) || calc.review.length > 0) { n.pending++; return true; }
+    if (minOnly && calc.calc && calc.calc.recommend.avg < threshold) { n.low++; return false; }
+    if (minOnly && calc.rd && !calc.calc) { n.noGift++; return false; }
+    if (minOnly && !calc.rd && !item.npayTitle && LOW_VALUE.test(item.title ?? '')) { n.offTopic++; return false; }
+    const npay = item.npayTitle || (calc.rd?.result?.benefits ?? []).some((b) => b.medium === '네이버페이');
+    if (npayOnly && !npay) { if (calc.rd) n.noNpay++; else n.npayUnknown++; return false; }
+    if (!calc.rd) n.unread++;
+    return true;
+  });
+  return { rows: out, n };
+}
+
 /** 쌀먹 1위 요금제가 record.plans 중 몇 번째인지(이름 일치). 없으면 null */
 export function bestPlanIndex(record) {
   const nums = planNumbers(record);
@@ -334,7 +357,8 @@ export function mergeRows({ ss = [], fresh = [], today, sort = 'date', splitEnde
     ...ss.map((item) => ({ kind: 'ss', item, st: ssEventStatus(item, today), start: item.startDate ?? '', avg: item.ss?.monthly ?? item.ss?.monthlyFull ?? null })),
     ...fresh.map((x) => ({ kind: 'new', item: x.item ?? x, st: newEventStatus(x.item ?? x, today), start: (x.item ?? x).startDate ?? '', avg: x.avg ?? null })),
   ].filter((r) => !(r.kind === 'new' && r.st.state === 'ended' && today && r.st.end && dayDiff(r.st.end, today) > graceDays));
-  const byDate = (a, b) => b.start.localeCompare(a.start);
+  // 같은 날 시작이면 월 이득을 아는 행사 먼저(01-02: 판독 전 행사가 그 사이에 끼지 않게)
+  const byDate = (a, b) => b.start.localeCompare(a.start) || (a.avg === null) - (b.avg === null);
   const byAvg = (a, b) => (b.avg ?? Number.NEGATIVE_INFINITY) - (a.avg ?? Number.NEGATIVE_INFINITY) || byDate(a, b);
   const live = rows.filter((r) => !splitEnded || r.st.state !== 'ended').sort(sort === 'avg' ? byAvg : byDate);
   const ended = splitEnded ? rows.filter((r) => r.st.state === 'ended').sort((a, b) => (b.st.end ?? '').localeCompare(a.st.end ?? '') || byDate(a, b)) : [];

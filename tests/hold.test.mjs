@@ -132,3 +132,16 @@ test('③ 분석(12-20): analyzeNew — 판 최신 여부·월 이득·점검, a
   assert.equal(c.live, 1);
   assert.equal(c.flags['huge-avg'].length, 1);
 });
+
+test('할인쿠폰팩(01-02): 이름에 토스미가 없어도 미포함 — 헬로 6691이 첫 달 15만원으로 잡히던 것, 진짜 쿠폰팩(매월 택1)은 그대로 포함', async () => {
+  const { holdAll } = await import('../lib/interpret/hold.mjs');
+  const { classifyBenefit } = await import('../lib/interpret/benefit-class.mjs');
+  const pack = { name: '최대 15만원 할인쿠폰팩 증정', medium: '쿠폰', perMonth: null, months: 1, total: 150000, plans: 'all', condition: 'none', note: '토스미 및 오픽미 멤버십·모의고사 할인쿠폰팩' };
+  assert.equal(classifyBenefit(pack).cls, 'exclude');
+  assert.equal(classifyBenefit({ ...pack, medium: '쿠폰팩', name: '할인 쿠폰 팩' }).cls, 'exclude');
+  for (const name of ['매월 5천원 쿠폰팩 증정', '쿠폰팩', '쿠폰팩 요금제 혜택']) assert.equal(classifyBenefit({ name, medium: '쿠폰', condition: 'none' }).cls, 'include', name);
+  const np = { name: '네이버페이 2만원', medium: '네이버페이', perMonth: 20000, months: 1, total: 20000, plans: 'all', condition: 'none', when: 'M+1' };
+  const withPack = holdAll({ plans: [{ name: 'x', fee: 10000 }], benefits: [np, pack] }, { joinDate: '2026-12-19', threshold: 15000 }).best;
+  const without = holdAll({ plans: [{ name: 'x', fee: 10000 }], benefits: [np] }, { joinDate: '2026-12-19', threshold: 15000 }).best;
+  assert.equal(withPack.recommend.avg, without.recommend.avg);
+});

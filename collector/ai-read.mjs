@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { generate } from '../js/ai.mjs';
-import { buildReadPrompt, parseReadResponse, readIncomplete, READ_VERSION } from '../lib/interpret/reading.mjs';
+import { buildReadPrompt, parseReadResponse, readIncomplete, READ_VERSION, LOW_VALUE } from '../lib/interpret/reading.mjs';
 import { freeRead, FREE_MODEL, parseSk7PlanList, parseHelloPlanList, feeConditionIssues } from '../lib/interpret/free-read.mjs';
 import { gunzipSync } from 'node:zlib';
 
@@ -21,8 +21,7 @@ export const AI_MAX_TRIES = 3;
 const MIN_BYTES = 15000;
 const RAW_FALLBACK = 6;
 const HERE = dirname(fileURLToPath(import.meta.url));
-/** 제목으로 보아 유심 가입 사은품과 무관한 안내(가전·로밍·후기·중고폰 등) — 판독은 하되 맨 뒤로 */
-export const LOW_VALUE = /(가전|정수기|로밍|후기|플친|카톡|중고폰|0원폰|바른폰|폰케어|단말|휴대폰 구매|인터넷 가입|당첨자)/;
+export { LOW_VALUE };
 // 쌀먹·우선 통신사(하니 님 12-05: KT M·헬로·유모바일 중심, 가끔 스카이라이프·세븐)
 const PRIORITY = ['ktmmobile', 'hellomobile', 'umobile', 'sk7mobile', 'skylife', 'wooriwon'];
 export const CARRIER_NAMES = { hellomobile: '헬로모바일', ktmmobile: 'KT M모바일', umobile: 'U+유모바일', sk7mobile: 'SK 7모바일', wooriwon: '우리WON모바일', skylife: '스카이라이프' };
