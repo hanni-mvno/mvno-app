@@ -1,6 +1,6 @@
 {
  "version": 1,
- "checkedAt": "2026-12-31T17:55:40.884Z",
+ "checkedAt": "2027-01-01T02:45:30.494Z",
  "sources": [
   {
    "slug": "hellomobile",
@@ -9,7 +9,7 @@
    "listed": 13,
    "notInSsalmuk": 9,
    "windowDays": 30,
-   "at": "2026-12-31T17:55:18.716Z"
+   "at": "2027-01-01T02:45:08.641Z"
   },
   {
    "slug": "sk7mobile",
@@ -18,7 +18,7 @@
    "listed": 18,
    "notInSsalmuk": 18,
    "windowDays": 30,
-   "at": "2026-12-31T17:55:23.792Z"
+   "at": "2027-01-01T02:45:13.739Z"
   },
   {
    "slug": "ktmmobile",
@@ -27,7 +27,7 @@
    "listed": 33,
    "notInSsalmuk": 33,
    "windowDays": 30,
-   "at": "2026-12-31T17:55:36.589Z"
+   "at": "2027-01-01T02:45:26.199Z"
   },
   {
    "slug": "umobile",
@@ -36,7 +36,7 @@
    "listed": 29,
    "notInSsalmuk": 9,
    "windowDays": 30,
-   "at": "2026-12-31T17:55:40.882Z"
+   "at": "2027-01-01T02:45:30.493Z"
   }
  ],
  "items": [
@@ -55,16 +55,16 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1892",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1892",
-    "triedAt": "2026-12-31T02:46:37.822Z",
-    "readAt": "2026-12-31T02:46:37.822Z",
-    "editions": 1,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
-    "title": "[롱타임] 대용량 요금제 4종, 최대 50만원 대용량 혜택!",
-    "periodRaw": "2026.12.16~2026.12.31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "triedAt": "2027-01-01T02:50:48.508Z",
+    "readAt": "2027-01-01T02:50:48.508Z",
+    "editions": 2,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-15",
+    "title": "[롱타임] 대용량 요금제 4종, 48만원 대용량 혜택!",
+    "periodRaw": "2027.01.01~2027.01.15",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "periodMatch": "same",
     "conditions": [
      {
       "type": "code",
@@ -129,239 +129,33 @@
      }
     ],
     "images": {
-     "found": 20,
+     "found": 18,
      "saved": 12,
      "urls": [
-      "https://img.ktmmobile.com/resources/upload/editor/202612151538570579/20261215153857aa7b3becc3ca429aa9599abdde3c68d6.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612151538570632/20261215153857ab01e7aff06b4b98a117d94ffd9231a2.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612151538570589/20261215153857d7b5f6573f39480cb89843906cff9682.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612151538570601/202612151538573a0d9bd022e54c5bbb91f20d33fc0693.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612151538570617/202612151538574aeffc22c318471f9baffb8ba5d65828.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612151538570641/20261215153857c3bc0624929c47c6bb2a06a67699e3bc.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612151538570639/2026121515385752fda8cfb98145dca29b5403a5dcfb43.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612151538570592/20261215153857fea7193c0f06481cbc9b68a6aedcab45.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612151538570675/202612151538575e1927c10dde4c4eacc42dc8dc2a5756.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612151538570653/2026121515385762a726b7025840d588a5bd90297f51c6.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612151538570671/20261215153857e9f15399de524cbf8428a62a11a9561d.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612151538570486/20261215153857e74cc33e11f84c0084ca89f1ce6ffadb.png"
+      "https://img.ktmmobile.com/resources/upload/editor/202612311000430958/202612311000433634180bae1f4fdfa87e647f376f1758.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311000430742/20261231100043b6748c3f288e4bd4b655d09c39aba5bd.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311000430756/202612311000437f34de9aa29f4786b98e4708213a58ad.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311000430766/20261231100043899d968d08084b5f8cb13a87983fec10.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311000430767/20261231100043eeeead4c97ea4324b5671002c14d580a.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311000430827/202612311000436c4c39890ac54f62be3f00443a559c9a.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311000430766/202612311000438cb280dbe7fa42de9409b39ffa561f10.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311000430865/202612311000439c56e27404da41bbb8e3f44ac5bb1831.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311000430788/20261231100043ea211818e03d49768a555c2e984cd180.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311000430826/20261231100043a28094d91cf94dc6a8ea8ccd03c03889.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311000430802/20261231100043c5efc7b6817440d898e4a38ad013cb3d.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311000430872/20261231100043198e64399aa2487d9d0bf9e6e441e14b.png"
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "free",
-     "version": "read-3",
-     "model": "free-rules-1",
-     "at": "2026-12-19T22:45:02.239Z",
-     "input": {
-      "lines": 105,
-      "images": 0,
-      "mode": "free"
-     },
-     "plans": [
-      {
-       "name": "모두다 맘껏 11GB+(PAY쿠폰 5000P)",
-       "fee": 35600,
-       "feeNote": null
-      },
-      {
-       "name": "모두다 맘껏 100GB+(PAY쿠폰 5000P)",
-       "fee": 41700,
-       "feeNote": null
-      },
-      {
-       "name": "5G 모두다 맘껏 110GB+(PAY쿠폰 5000P)",
-       "fee": 43700,
-       "feeNote": null
-      },
-      {
-       "name": "5G 모두다 맘껏 200GB+(PAY쿠폰 5000P)",
-       "fee": 49900,
-       "feeNote": null
-      }
-     ],
-     "benefits": [
-      {
-       "name": "이벤트코드 M마켓 포인트",
-       "medium": "포인트",
-       "perMonth": 20000,
-       "months": 24,
-       "total": 480000,
-       "plans": [
-        "모두다 맘껏 11GB+(PAY쿠폰 5000P)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "바로배송/바로유심",
-       "medium": "상품권",
-       "perMonth": 20000,
-       "months": 1,
-       "total": 20000,
-       "plans": [
-        "모두다 맘껏 11GB+(PAY쿠폰 5000P)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "네이버페이 매월 5천원 쿠폰",
-       "medium": "네이버페이",
-       "perMonth": 5000,
-       "months": null,
-       "total": null,
-       "plans": [
-        "모두다 맘껏 11GB+(PAY쿠폰 5000P)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "이벤트코드 M마켓 포인트",
-       "medium": "포인트",
-       "perMonth": 20000,
-       "months": 24,
-       "total": 480000,
-       "plans": [
-        "모두다 맘껏 100GB+(PAY쿠폰 5000P)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "바로배송/바로유심",
-       "medium": "상품권",
-       "perMonth": 20000,
-       "months": 1,
-       "total": 20000,
-       "plans": [
-        "모두다 맘껏 100GB+(PAY쿠폰 5000P)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "네이버페이 매월 5천원 쿠폰",
-       "medium": "네이버페이",
-       "perMonth": 5000,
-       "months": null,
-       "total": null,
-       "plans": [
-        "모두다 맘껏 100GB+(PAY쿠폰 5000P)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "이벤트코드 M마켓 포인트",
-       "medium": "포인트",
-       "perMonth": 20000,
-       "months": 24,
-       "total": 480000,
-       "plans": [
-        "5G 모두다 맘껏 110GB+(PAY쿠폰 5000P)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "바로배송/바로유심",
-       "medium": "상품권",
-       "perMonth": 20000,
-       "months": 1,
-       "total": 20000,
-       "plans": [
-        "5G 모두다 맘껏 110GB+(PAY쿠폰 5000P)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "네이버페이 매월 5천원 쿠폰",
-       "medium": "네이버페이",
-       "perMonth": 5000,
-       "months": null,
-       "total": null,
-       "plans": [
-        "5G 모두다 맘껏 110GB+(PAY쿠폰 5000P)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "이벤트코드 M마켓 포인트",
-       "medium": "포인트",
-       "perMonth": 20000,
-       "months": 24,
-       "total": 480000,
-       "plans": [
-        "5G 모두다 맘껏 200GB+(PAY쿠폰 5000P)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "바로배송/바로유심",
-       "medium": "상품권",
-       "perMonth": 20000,
-       "months": 1,
-       "total": 20000,
-       "plans": [
-        "5G 모두다 맘껏 200GB+(PAY쿠폰 5000P)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "네이버페이 매월 5천원 쿠폰",
-       "medium": "네이버페이",
-       "perMonth": 5000,
-       "months": null,
-       "total": null,
-       "plans": [
-        "5G 모두다 맘껏 200GB+(PAY쿠폰 5000P)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      }
-     ],
-     "notes": [
-      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)"
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "이벤트코드: 롱타임",
     "기간 연장",
-    "24개월 장기간 드리는 혜택 최대 50만원",
+    "24개월 장기간 드리는 혜택 최대 48만원",
     "43,700원 월체감가 23,700원",
     "매달 받는 네이버페이 5천P 실 체감가 18,700원!",
-    "코드 + 유심 50만원",
+    "코드 + 유심 48만원",
     "월 35,600원",
     "월 체감가 15,600원*",
     "월 43,700원",
@@ -369,16 +163,12 @@
     "월 49,900원",
     "월 체감가 29,900원*",
     "※ 월 체감가 산정 기준 : 혜택 금액은 롱타임 코드 혜택 + 바로배송/바로유심 2만원 합산",
-    "24개월 간 오래 오래! 최대 50만원 증정",
+    "24개월 간 오래 오래! 최대 48만원 증정",
     "4종 요금제 셀프개통 시",
     "01 최대 48만원 (M마켓P)",
     "이벤트코드 ‘롱타임’ 입력 시",
     "48만원 M마켓 포인트쿠폰 / 2만원 X 24개월",
     "네이버페이, 쿠팡캐시, 배달의민족 상품권 등으로 교환 가능한 포인트",
-    "02 2만원",
-    "2만원 (3대마트 + 네이버페이)",
-    "해당 [롱타임] 이벤트코드 프로모션은 M모바일 다이렉트몰 내 운영 중인 타 가입 프로모션과 중복 수혜 불가합니다. (M코드/친구초대)",
-    "또한 '셀프개통'으로 가입 시 지급되며 상담사 개통 가입 고객은 [롱타임] 코드 혜택이 지급되지 않습니다.",
     "통신비 최대 2만원 자동차감!",
     "지급 시기 (최대혜택) 단위 (원)",
     "지급 월: 12월, 총 혜택: 20,000, 이벤트코드: 20,000",
@@ -390,12 +180,16 @@
     "지급 월: 27년 6월, 총 혜택: 30,000, 이벤트코드: 20,000, 유심 혜택: 10,000",
     "지급 월: 27년 7월, 총 혜택: 20,000, 이벤트코드: 20,000",
     "지급 월: 27년 8월~28년 11월, 총 혜택: 20,000, 이벤트코드: 20,000",
-    "최대 50만원 받는 요금제 4종",
+    "최대 48만원 받는 요금제 4종",
     "네이버페이 매월 5,000P",
     "M마켓 포인트 2만원 X 24개월",
     "바로배송/바로유심 2만원",
     "네이버페이 매월 5천원 쿠폰",
-    "35,600원 월 체감가 15,600원"
+    "35,600원 월 체감가 15,600원",
+    "41,700원 월 체감가 21,700원",
+    "43,700원 월 체감가 23,700원",
+    "49,900원 월 체감가 29,900원",
+    "2 이벤트 대상 4종 요금제 선택 후 [롱타임] 이벤트코드 입력"
    ],
    "analysis": {
     "v": "analyze-1",
@@ -407,26 +201,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "free-rules-1",
-    "best": {
-     "plan": "모두다 맘껏 11GB+(PAY쿠폰 5000P)",
-     "fee": 35600,
-     "avg": -13100,
-     "months": 2,
-     "untilYm": "2027-02",
-     "moveYm": "2027-03",
-     "meets": false
-    },
+    "reader": null,
+    "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -564,16 +352,16 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1108",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1108",
-    "triedAt": "2026-12-31T02:45:18.321Z",
-    "readAt": "2026-12-31T02:45:18.321Z",
-    "editions": 1,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
-    "title": "우리 아이 초저가 통신비에 최대 24만원 혜택까지!",
-    "periodRaw": "2026.12.16~2026.12.31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "triedAt": "2027-01-01T02:47:45.818Z",
+    "readAt": "2027-01-01T02:47:45.818Z",
+    "editions": 2,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-15",
+    "title": "우리 아이 초저가 통신비에 최대 22만원 혜택까지!",
+    "periodRaw": "2027.01.01~2027.01.15",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "periodMatch": "same",
     "conditions": [
      {
       "type": "usage",
@@ -611,21 +399,21 @@
      }
     ],
     "images": {
-     "found": 21,
+     "found": 20,
      "saved": 12,
      "urls": [
-      "https://img.ktmmobile.com/resources/upload/editor/202612031658420464/202612031658428c126a280ac142e59809e8d56d86111a.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301717220670/20261130171722b538fa38d0574f53812a72a00f15e77c.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301717210611/202611301717213581defdc7af443f93c288aa8af0d112.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301717210861/20261130171721f26dbd60118e48348b211af0335b3d6c.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301717210638/202611301717213c6a84fa5e6c4b3881d9b7b0f54832f1.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301717210913/2026113017172188ba81a356ea4f9fabacfa74f43b4abe.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301717210837/20261130171721618547fd5f81462dba586da4ccf8839f.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301717210679/20261130171721f0776a0156794c068540df093eaaf6f4.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301717220031/202611301717223882df8fd7594c908d85df84bb36236f.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301717220083/202611301717222eed5475fa4d4e7291319796cd841566.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301717220351/2026113017172284b4e76870ec4405a30fc5dfdd37feea.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301717220130/20261130171722b5d377cfff6745b19c23a0d6bcdcb0ae.png"
+      "https://img.ktmmobile.com/resources/upload/editor/202612310958090646/20261231095809b832001dd8634606bb813ce9ab56b6bf.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310958090422/202612310958093901df5d99a94b7ab7725bf0021df76f.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310958090442/202612310958097ef1241d59c943bdbab1f74fb03889bc.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310958090443/20261231095809a328d8d105c9435d8c14960d74a6ed4a.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310958090446/20261231095809860ee9c572194069872540426489b23a.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310958090487/20261231095809d1e6141324a74576bf2250cf77fff527.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310958090451/20261231095809ee3acdc4853c480d89d8036e93d41316.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310958090540/20261231095809131eedc112924924a2ece0804a1fbedc.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310958090540/20261231095809fb03732d28f64539bdaf2fa4110f80b1.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310958090563/202612310958096e2e994e045442bab53abbda225ed4c1.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310958090563/202612310958092b5d1e4d206b448cb273b3992629e58e.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310958090553/20261231095809d0219e298e454163a04fd89321d7f0e8.png"
      ]
     },
     "version": "official-read-1",
@@ -633,12 +421,12 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-21T01:21:08.720Z",
+     "at": "2027-01-01T02:54:46.459Z",
      "input": {
-      "lines": 67,
+      "lines": 61,
       "images": 10,
       "mode": "sliced",
-      "kb": 475
+      "kb": 504
      },
      "plans": [
       {
@@ -659,7 +447,7 @@
      ],
      "benefits": [
       {
-       "name": "추가 데이터 10GB 1회 즉시 증정",
+       "name": "추가 데이터 10GB",
        "medium": "현물",
        "perMonth": null,
        "months": 1,
@@ -671,11 +459,11 @@
        ],
        "friend": false,
        "condition": "none",
-       "when": "즉시 증정",
+       "when": "가입 일 기준 1회 즉시 증정",
        "note": "가입 일 기준 3개월 간 사용 가능"
       },
       {
-       "name": "네이버페이 2.5만원 x 6개월",
+       "name": "네이버페이 2.5만원",
        "medium": "네이버페이",
        "perMonth": 25000,
        "months": 6,
@@ -686,10 +474,10 @@
        "friend": false,
        "condition": "none",
        "when": null,
-       "note": "이벤트 코드 M 입력 시 (키즈 안심 8GB+/10GB+ 요금제 가입 시)"
+       "note": "이벤트 코드 M 입력 시"
       },
       {
-       "name": "네이버페이 2만원 x 2개월",
+       "name": "네이버페이 2만원",
        "medium": "네이버페이",
        "perMonth": 20000,
        "months": 2,
@@ -700,11 +488,11 @@
        "friend": false,
        "condition": "none",
        "when": null,
-       "note": "이벤트 코드 M 입력 시 (키즈 안심 8GB+/10GB+ 요금제 가입 시)",
-       "after": "네이버페이 2.5만원 x 6개월"
+       "note": "이벤트 코드 M 입력 시",
+       "after": "네이버페이 2.5만원"
       },
       {
-       "name": "M마켓 포인트 5천원 x 6개월",
+       "name": "M마켓 포인트",
        "medium": "포인트",
        "perMonth": 5000,
        "months": 6,
@@ -718,21 +506,7 @@
        "note": "친구초대 추천인 ID 입력 시"
       },
       {
-       "name": "3대 마트 + 네이버페이 포인트",
-       "medium": "네이버페이",
-       "perMonth": 20000,
-       "months": 1,
-       "total": 20000,
-       "plans": [
-        "키즈 안심 8GB+"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "바로배송유심 / 바로유심 가입 시"
-      },
-      {
-       "name": "M쇼핑할인으로 매월 2만원 자동 차감",
+       "name": "M쇼핑할인",
        "medium": "요금할인",
        "perMonth": 20000,
        "months": null,
@@ -740,12 +514,13 @@
        "plans": "all",
        "friend": false,
        "condition": "other",
-       "when": "가입 후 매월",
-       "note": "M쇼핑할인 실 청구금액 차감 할인"
+       "when": "매월",
+       "note": "M쇼핑할인 경유 쇼핑 캐시 적립 후 자동 차감 (최대 통신비 할인)"
       }
      ],
      "notes": [
-      "공식 글자에 '키즈 안심 10GB+' 요금제가 언급되나 요금 세부 정보가 없어 plans 목록에는 표기된 요금제만 포함함"
+      "키즈 요금제는 만 4세 ~ 만 12세 고객만 가입 가능합니다.",
+      "이벤트 혜택 설명에 키즈 안심 10GB+ 요금제가 언급되나 요금제 목록 상세에는 표시되지 않았습니다."
      ],
      "warnings": []
     }
@@ -756,13 +531,12 @@
     "키즈 요금제 가입하면 부모, 아이 모두 걱정 끝~",
     "키즈 요금제 가입하면 추가 데이터 10GB 1회 즉시 증정!",
     "※ 추가 데이터 10GB는 가입 일 기준 3개월 간 사용 가능",
-    "실속 요금제 가입하면 추가 데이터 10GB 1회 즉시 증정!",
     "5,900원",
     "6,900원",
     "10,900원",
     "키즈 안심 요금제",
     "*키즈 요금제는 만 4세 ~ 만 12세 고객만 가입 가능합니다.",
-    "최대 24만원 증정",
+    "최대 21만원 증정",
     "키즈 안심 8GB+/10GB+ 요금제 가입 시",
     "이벤트 코드 M 입력",
     "네이버페이 2.5만원 x 6개월 + 2만원 x 2개월",
@@ -772,8 +546,6 @@
     "M마켓 포인트 5천원 x 6개월",
     "+3만원 누적 22만원",
     "Tip | 추천인 ID란에 정확하게 입력해야 지급돼요",
-    "3대 마트 + 네이버페이 포인트",
-    "+2만원 누적 24만원",
     "M쇼핑할인으로 매월 2만원 자동 차감",
     "- 2만원 (최대 통신비 할인)",
     "잠깐! 우리 부모님 요금제 고민이라면?",
@@ -790,15 +562,15 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
     "reader": "gemini-3.8-flash",
     "best": {
      "plan": "키즈 안심 8GB+",
      "fee": 10900,
-     "avg": 11600,
+     "avg": 1600,
      "months": 2,
      "untilYm": "2027-02",
      "moveYm": "2027-03",
@@ -984,16 +756,16 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1786",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1786",
-    "triedAt": "2026-12-31T02:46:08.224Z",
-    "readAt": "2026-12-31T02:46:08.224Z",
-    "editions": 1,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:50:06.040Z",
+    "readAt": "2027-01-01T02:50:06.040Z",
+    "editions": 2,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-15",
     "title": "[체감가 0원] M모바일만의 취향 맞춤 5G요금제!",
-    "periodRaw": "2026.12.16~2026.12.31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027.01.01~2027.01.15",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "periodMatch": "same",
     "conditions": [],
     "payouts": [],
     "targets": [],
@@ -1015,87 +787,7 @@
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-19T22:56:24.007Z",
-     "input": {
-      "lines": 41,
-      "images": 8,
-      "mode": "sliced",
-      "kb": 350
-     },
-     "plans": [
-      {
-       "name": "5G 통화 맘껏 3GB",
-       "fee": 6400,
-       "feeNote": "월 체감가 0원"
-      },
-      {
-       "name": "5G 데이터 충분 10GB/200분",
-       "fee": 9400,
-       "feeNote": "월 체감가 0원"
-      },
-      {
-       "name": "5G 데이터 충분 30GB/200분",
-       "fee": 16400,
-       "feeNote": "월 체감가 0원"
-      }
-     ],
-     "benefits": [
-      {
-       "name": "M코드 혜택",
-       "medium": "기타",
-       "perMonth": 15000,
-       "months": null,
-       "total": null,
-       "plans": [
-        "5G 통화 맘껏 3GB",
-        "5G 데이터 충분 10GB/200분"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "월 15,000원"
-      },
-      {
-       "name": "M코드 혜택",
-       "medium": "기타",
-       "perMonth": 25000,
-       "months": null,
-       "total": null,
-       "plans": [
-        "5G 데이터 충분 30GB/200분"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "월 25,000원"
-      },
-      {
-       "name": "추천인 ID 혜택",
-       "medium": "기타",
-       "perMonth": 5000,
-       "months": null,
-       "total": null,
-       "plans": [
-        "5G 통화 맘껏 3GB",
-        "5G 데이터 충분 10GB/200분",
-        "5G 데이터 충분 30GB/200분"
-       ],
-       "friend": true,
-       "condition": "friend",
-       "when": null,
-       "note": "월 5,000원"
-      }
-     ],
-     "notes": [
-      "상단 배너에 '8개월 간 체감가 0원/무료'로 안내되어 있으나, M코드 혜택 및 추천인 ID 혜택의 구체적인 지급 기간(개월 수)과 지급 매체(상품권, 포인트 등)는 상세히 표기되지 않음",
-      "공식 텍스트 일부에는 30GB 요금제의 M코드 혜택이 15,000원으로 기재되어 있으나, 이미지 상에는 월 25,000원으로 표기됨"
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "5G 가성비 요금제 8개월 간 체감가 0원 찬스!",
@@ -1121,20 +813,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
+    "reader": null,
     "best": null,
-    "upper": 1100,
+    "upper": null,
     "conditional": 0,
     "extras": [],
-    "unknown": [
-     "M코드 혜택"
-    ],
+    "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -1143,7 +835,7 @@
    "extId": "937",
    "title": "[체감가 0원] 초과금 걱정없이 모두다맘껏안심!",
    "startDate": "2027-01-01",
-   "endDate": "2027-01-31",
+   "endDate": "2027-01-15",
    "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=937",
    "firstSeen": "2026-12-31T17:55:36.589Z",
    "official": {
@@ -1152,16 +844,16 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=937",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=937",
-    "triedAt": "2026-12-31T02:46:52.441Z",
-    "readAt": "2026-12-31T02:46:52.441Z",
-    "editions": 1,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:51:42.491Z",
+    "readAt": "2027-01-01T02:51:42.491Z",
+    "editions": 2,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-15",
     "title": "[체감가 0원] 초과금 걱정없이 모두다맘껏안심!",
-    "periodRaw": "2026.12.16~2026.12.31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027.01.01~2027.01.15",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "periodMatch": "same",
     "conditions": [],
     "payouts": [],
     "targets": [],
@@ -1179,87 +871,7 @@
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-20T15:59:24.287Z",
-     "input": {
-      "lines": 27,
-      "images": 5,
-      "mode": "sliced",
-      "kb": 321
-     },
-     "plans": [
-      {
-       "name": "모두다 맘껏 안심 2.5GB+",
-       "fee": 6400,
-       "feeNote": "월 6,400원"
-      },
-      {
-       "name": "모두다 맘껏 안심 4.5GB+",
-       "fee": 7400,
-       "feeNote": "월 7,400원"
-      },
-      {
-       "name": "모두다 맘껏 안심 30GB+",
-       "fee": 20400,
-       "feeNote": "월 20,400원"
-      }
-     ],
-     "benefits": [
-      {
-       "name": "M코드 혜택",
-       "medium": "기타",
-       "perMonth": 15000,
-       "months": null,
-       "total": null,
-       "plans": [
-        "모두다 맘껏 안심 2.5GB+",
-        "모두다 맘껏 안심 4.5GB+"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "M코드 혜택",
-       "medium": "기타",
-       "perMonth": 25000,
-       "months": null,
-       "total": null,
-       "plans": [
-        "모두다 맘껏 안심 30GB+"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "추천인 ID 혜택",
-       "medium": "기타",
-       "perMonth": 5000,
-       "months": null,
-       "total": null,
-       "plans": [
-        "모두다 맘껏 안심 2.5GB+",
-        "모두다 맘껏 안심 4.5GB+",
-        "모두다 맘껏 안심 30GB+"
-       ],
-       "friend": true,
-       "condition": "friend",
-       "when": null,
-       "note": null
-      }
-     ],
-     "notes": [
-      "M코드 혜택과 추천인 ID 혜택의 구체적인 지급 수단(상품권, 포인트 등) 및 지급 기간(개월 수)이 명시되어 있지 않음",
-      "'6개월 간 무료 사용!' 배너가 있으나 구체적인 적용 조건 미기재"
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "초과금 없는 초저가 요금제!",
@@ -1273,24 +885,24 @@
     "threshold": 15000,
     "status": {
      "state": "active",
-     "end": "2027-01-31",
+     "end": "2027-01-15",
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
+    "reader": null,
     "best": null,
-    "upper": 1100,
+    "upper": null,
     "conditional": 0,
     "extras": [],
-    "unknown": [
-     "M코드 혜택"
-    ],
+    "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -1616,16 +1228,16 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=934",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=934",
-    "triedAt": "2026-12-31T02:46:47.552Z",
-    "readAt": "2026-12-31T02:46:47.552Z",
-    "editions": 1,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:51:34.812Z",
+    "readAt": "2027-01-01T02:51:34.812Z",
+    "editions": 2,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-15",
     "title": "통신비 다이어트 끝판왕! 초절약 초저가 특가전",
-    "periodRaw": "2026.12.16~2026.12.31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027.01.01~2027.01.15",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "periodMatch": "same",
     "conditions": [],
     "payouts": [],
     "targets": [],
@@ -1642,31 +1254,18 @@
      "found": 8,
      "saved": 8,
      "urls": [
-      "https://img.ktmmobile.com/resources/upload/editor/202612151531260455/202612151531266f6dee64f13941ba8f5bfb4f54e471c4.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311013390907/2026123110133941b17271be3542d28eae5c0a85ca6221.png",
       "https://img.ktmmobile.com/resources/upload/editor/202609301334560898/202609301334563442f5b1e8014a559b56ada11665fe38.png",
       "https://img.ktmmobile.com/resources/upload/editor/202609301334560864/202609301334562ebfafc075f8469b9a4dd47146228f34.png",
       "https://img.ktmmobile.com/resources/upload/editor/202609301334560892/202609301334564be46e8edd8e40fb81de38df49dc4fa7.png",
       "https://img.ktmmobile.com/resources/upload/editor/202609301334560882/2026093013345695e0610b923445149ebd3cebebfb2fee.png",
       "https://img.ktmmobile.com/resources/upload/editor/202609301334570247/20260930133457df95f44333024ac3985525ef0af23c68.png",
       "https://img.ktmmobile.com/resources/upload/editor/202609301334570147/202609301334571c529a296c4c4ee584dc1040d96a3eef.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202609301334560910/2026093013345631f9f042251f4eeb9041c6966ba89fbb.png"
+      "https://img.ktmmobile.com/resources/upload/editor/202612311013390907/20261231101339518802e586264be39e6a7cd44e63f40c.png"
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-23T02:25:37.773Z",
-     "input": {
-      "lines": 22,
-      "images": 5,
-      "mode": "sliced",
-      "kb": 190
-     },
-     "error": "시간 초과(180초) — 구글이 이미지를 받는 데 오래 걸림",
-     "tries": 3
-    }
+    "ai": null
    },
    "readLines": [
     "월 2천원대 요금제",
@@ -1687,18 +1286,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
+    "reader": null,
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -1915,16 +1516,16 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1435",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1435",
-    "triedAt": "2026-12-31T02:45:33.405Z",
-    "readAt": "2026-12-31T02:45:33.405Z",
-    "editions": 1,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:48:55.346Z",
+    "readAt": "2027-01-01T02:48:55.346Z",
+    "editions": 2,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-15",
     "title": "M모바일 BEST! 매월 밀리의 서재 무료 이용 요금제",
-    "periodRaw": "2026.12.16~2026.12.31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027.01.01~2027.01.15",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "periodMatch": "same",
     "conditions": [],
     "payouts": [],
     "targets": [],
@@ -1951,8 +1552,8 @@
       "https://img.ktmmobile.com/resources/upload/editor/202608311640390679/20260831164039ce547d74355e4b03a5bd81913d96faf1.png",
       "https://img.ktmmobile.com/resources/upload/editor/202611010807210048/202611010807211c173196a4d047f6bd3d31cc5619f0a0.png",
       "https://img.ktmmobile.com/resources/upload/editor/202608311640400352/202608311640407e63d4367d1c4f75a46b8aeb9415a0fb.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611161423120481/2026111614231287cb8d72024d47558a3186e543e36720.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611161423120460/202611161423125e6e775a3a9b46e699c3d6fcdfa558de.png"
+      "https://img.ktmmobile.com/resources/upload/editor/202612311008180880/2026123110081843fe8651277f422fa1f8286c540d96d9.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311008180839/20261231100818ce97eaa94d2a45b48244a65cb56e2872.png"
      ]
     },
     "version": "official-read-1",
@@ -1960,132 +1561,15 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-22T03:25:01.545Z",
+     "at": "2027-01-01T02:59:39.508Z",
      "input": {
       "lines": 76,
       "images": 8,
       "mode": "sliced",
-      "kb": 296
+      "kb": 290
      },
-     "plans": [
-      {
-       "name": "모두다 맘껏 7GB+(밀리의 서재 FREE)",
-       "fee": 16300,
-       "feeNote": "16,300원 (월 체감가 0원)"
-      },
-      {
-       "name": "최대 30GB 무제한 (10GB+최대1Mbps)",
-       "fee": 19000,
-       "feeNote": "19,000원"
-      },
-      {
-       "name": "최대 35GB 무제한 (15GB+최대1Mbps)",
-       "fee": 21500,
-       "feeNote": "21,500원"
-      }
-     ],
-     "benefits": [
-      {
-       "name": "밀리의 서재 평생 구독 0원",
-       "medium": "기타",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "밀리의 서재 제휴구독 무료 이용"
-      },
-      {
-       "name": "데이터 추가제공 10GB(24개월)",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "매월 10GB 추가 제공"
-      },
-      {
-       "name": "아무나SOLO결합 데이터 추가제공 5GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "모두다 맘껏 7GB+(밀리의 서재 FREE)"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "아무나SOLO결합 시 매월 5GB 추가제공"
-      },
-      {
-       "name": "아무나SOLO결합 데이터 추가제공 10GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "최대 30GB 무제한 (10GB+최대1Mbps)",
-        "최대 35GB 무제한 (15GB+최대1Mbps)"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "아무나SOLO결합 시 매월 10GB 추가제공"
-      },
-      {
-       "name": "M코드 프로모션 혜택",
-       "medium": "기타",
-       "perMonth": 25000,
-       "months": 8,
-       "total": 200000,
-       "plans": [
-        "모두다 맘껏 7GB+(밀리의 서재 FREE)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "월 -25,000원(8개월)"
-      },
-      {
-       "name": "친구초대 ID 입력 시 혜택",
-       "medium": "기타",
-       "perMonth": 5000,
-       "months": 6,
-       "total": 30000,
-       "plans": [
-        "모두다 맘껏 7GB+(밀리의 서재 FREE)"
-       ],
-       "friend": true,
-       "condition": "friend",
-       "when": null,
-       "note": "친구초대 ID 입력 시 월 -5,000원(6개월)"
-      },
-      {
-       "name": "바로배송유심/바로유심 가입 혜택",
-       "medium": "기타",
-       "perMonth": 20000,
-       "months": 1,
-       "total": 20000,
-       "plans": [
-        "모두다 맘껏 7GB+(밀리의 서재 FREE)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "바로배송유심/바로유심 가입 시 2만원"
-      }
-     ],
-     "notes": [
-      "일부 요금제 카드의 정식 명칭이 노출되지 않아 데이터 스펙 표기명으로 기재했습니다.",
-      "M코드, 친구초대, 바로유심 혜택의 구체적인 지급 수단(상품권, 포인트 등)이 명시되지 않아 '기타'로 기재했습니다."
-     ],
-     "warnings": []
+     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+     "tries": 1
     }
    },
    "readLines": [
@@ -2117,19 +1601,16 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
     "reader": "gemini-3.8-flash",
     "best": null,
-    "upper": -3800,
+    "upper": null,
     "conditional": 0,
     "extras": [],
-    "unknown": [
-     "밀리의 서재 평생 구독 0원",
-     "M코드 프로모션 혜택"
-    ],
+    "unknown": [],
     "review": [],
     "flags": []
    }
@@ -2149,16 +1630,16 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1012",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1012",
-    "triedAt": "2026-12-31T02:45:12.823Z",
-    "readAt": "2026-12-31T02:45:12.823Z",
-    "editions": 1,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:47:41.280Z",
+    "readAt": "2027-01-01T02:47:41.280Z",
+    "editions": 2,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-15",
     "title": "매월 N페이 포인트 5,000원 제공 요금제!",
-    "periodRaw": "2026.12.16~2026.12.31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027.01.01~2027.01.15",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "periodMatch": "same",
     "conditions": [],
     "payouts": [
      {
@@ -2204,7 +1685,7 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-19T22:45:02.609Z",
+     "at": "2027-01-01T02:51:58.795Z",
      "input": {
       "lines": 29,
       "images": 7,
@@ -2213,17 +1694,17 @@
      },
      "plans": [
       {
-       "name": "네이버페이 매월 3,000P 최대 22GB 무제한",
+       "name": "최대 22GB 무제한 (17,600원)",
        "fee": 17600,
-       "feeNote": "17,600원"
+       "feeNote": "기존 요금 월 17,600원, 혜택 적용 시 0원"
       },
       {
-       "name": "네이버페이 매월 5,000P 최대 22GB 무제한",
+       "name": "최대 22GB 무제한 (18,500원)",
        "fee": 18500,
        "feeNote": "18,500원"
       },
       {
-       "name": "네이버페이 매월 5,000P 최대 91GB 무제한",
+       "name": "최대 91GB 무제한",
        "fee": 35600,
        "feeNote": "35,600원"
       }
@@ -2236,12 +1717,12 @@
        "months": null,
        "total": null,
        "plans": [
-        "네이버페이 매월 3,000P 최대 22GB 무제한"
+        "최대 22GB 무제한 (17,600원)"
        ],
        "friend": false,
        "condition": "none",
-       "when": "요금제 가입 후 30일 충족 시 익일 (MMS)",
-       "note": "사용일수 30일 기준 1회 발송, 수신일로부터 30일 이내 등록 필요"
+       "when": "요금제 가입 후 30일 충족 시 익일",
+       "note": "사용일수 30일 기준 MMS 쿠폰 1회 발송, 수신일로부터 30일 이내 등록 필요"
       },
       {
        "name": "네이버페이 매월 5,000P",
@@ -2250,61 +1731,62 @@
        "months": null,
        "total": null,
        "plans": [
-        "네이버페이 매월 5,000P 최대 22GB 무제한",
-        "네이버페이 매월 5,000P 최대 91GB 무제한"
+        "최대 22GB 무제한 (18,500원)",
+        "최대 91GB 무제한"
        ],
        "friend": false,
        "condition": "none",
-       "when": "요금제 가입 후 30일 충족 시 익일 네이버페이 5000P 쿠폰이 제공됩니다. (MMS)",
-       "note": "사용일수 30일 기준으로 쿠폰 1회 발송되므로 매월 달라 질 수 있음, 수신일로부터 30일 이내 등록 필요"
+       "when": "요금제 가입 후 30일 충족 시 익일",
+       "note": "사용일수 30일 기준 MMS 쿠폰 1회 발송, 수신일로부터 30일 이내 등록 필요"
       },
       {
-       "name": "데이터 추가제공 10GB(24개월)",
+       "name": "데이터 추가제공 10GB",
        "medium": "현물",
        "perMonth": null,
        "months": 24,
        "total": null,
        "plans": [
-        "네이버페이 매월 3,000P 최대 22GB 무제한",
-        "네이버페이 매월 5,000P 최대 22GB 무제한"
+        "최대 22GB 무제한 (17,600원)",
+        "최대 22GB 무제한 (18,500원)"
        ],
        "friend": false,
        "condition": "none",
        "when": null,
-       "note": null
+       "note": "24개월간 제공"
       },
       {
-       "name": "5GB(아무나SOLO결합)",
+       "name": "아무나SOLO결합 5GB",
        "medium": "현물",
        "perMonth": null,
        "months": null,
        "total": null,
        "plans": [
-        "네이버페이 매월 3,000P 최대 22GB 무제한",
-        "네이버페이 매월 5,000P 최대 22GB 무제한"
+        "최대 22GB 무제한 (17,600원)",
+        "최대 22GB 무제한 (18,500원)"
        ],
        "friend": false,
        "condition": "bundle",
        "when": null,
-       "note": "아무나SOLO결합 시 추가 제공"
+       "note": "아무나SOLO결합 시 제공"
       },
       {
-       "name": "20GB(아무나SOLO결합)",
+       "name": "아무나SOLO결합 20GB",
        "medium": "현물",
        "perMonth": null,
        "months": null,
        "total": null,
        "plans": [
-        "네이버페이 매월 5,000P 최대 91GB 무제한"
+        "최대 91GB 무제한"
        ],
        "friend": false,
        "condition": "bundle",
        "when": null,
-       "note": "아무나SOLO결합 시 추가 제공"
+       "note": "아무나SOLO결합 시 제공"
       }
      ],
      "notes": [
-      "네이버페이 포인트의 총 지급 개월 수와 총액은 명시되어 있지 않고 '매월'로만 기재되어 있습니다."
+      "이미지에 요금제명이 '최대 22GB 무제한'으로 동일한 요금제가 17,600원과 18,500원으로 각각 존재하여 월 요금을 병기하여 구분함",
+      "네이버페이 포인트 지급 개월 수는 명시되지 않아 null로 표기함"
      ],
      "warnings": []
     }
@@ -2334,13 +1816,13 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
     "reader": "gemini-3.8-flash",
     "best": {
-     "plan": "네이버페이 매월 5,000P 최대 22GB 무제한",
+     "plan": "최대 22GB 무제한 (18,500원)",
      "fee": 18500,
      "avg": -16000,
      "months": 2,
@@ -2371,16 +1853,16 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1556",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1556",
-    "triedAt": "2026-12-31T02:45:43.423Z",
-    "readAt": "2026-12-31T02:45:43.423Z",
-    "editions": 1,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:49:26.256Z",
+    "readAt": "2027-01-01T02:49:26.256Z",
+    "editions": 2,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-15",
     "title": "엠모햇씨유? 매월 CU할인 쿠폰 받으씨유!",
-    "periodRaw": "2026.12.16~2026.12.31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027.01.01~2027.01.15",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "periodMatch": "same",
     "conditions": [
      {
       "type": "other",
@@ -2437,151 +1919,7 @@
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-19T22:53:12.266Z",
-     "input": {
-      "lines": 156,
-      "images": 4,
-      "mode": "sliced",
-      "kb": 161
-     },
-     "plans": [
-      {
-       "name": "모두다 맘껏 7GB+(CU 20%할인)",
-       "fee": 16700,
-       "feeNote": "월 16,700원 (월 체감가 0원)"
-      },
-      {
-       "name": "최대 91GB 무제한",
-       "fee": 33000,
-       "feeNote": "33,000원"
-      },
-      {
-       "name": "최대 120GB 무제한",
-       "fee": 38200,
-       "feeNote": "38,200원"
-      }
-     ],
-     "benefits": [
-      {
-       "name": "CU 결제 시 20% 할인",
-       "medium": "쿠폰",
-       "perMonth": 5000,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "오프라인 점포 결제 시, 1인당 월 할인한도 5천원"
-      },
-      {
-       "name": "특별 CU 쿠폰 증정 (간편식 30% 할인권 또는 GET커피 아이스아메리카노 50% 할인권 2매 택1)",
-       "medium": "쿠폰팩",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": "매월 1회 발급",
-       "note": "CU 요금제 7종 가입 시 택1"
-      },
-      {
-       "name": "M코드 프로모션 혜택 월 -15,000원",
-       "medium": "요금할인",
-       "perMonth": 15000,
-       "months": 12,
-       "total": 180000,
-       "plans": [
-        "모두다 맘껏 7GB+(CU 20%할인)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "12개월간 월 -15,000원 할인"
-      },
-      {
-       "name": "친구초대 ID 입력 시 월 -5,000원",
-       "medium": "요금할인",
-       "perMonth": 5000,
-       "months": 6,
-       "total": 30000,
-       "plans": [
-        "모두다 맘껏 7GB+(CU 20%할인)"
-       ],
-       "friend": true,
-       "condition": "friend",
-       "when": null,
-       "note": "친구초대 ID 입력 시 6개월간 월 -5,000원 할인"
-      },
-      {
-       "name": "바로배송유심/바로유심으로 가입 시 2만원",
-       "medium": "상품권",
-       "perMonth": 20000,
-       "months": 1,
-       "total": 20000,
-       "plans": [
-        "모두다 맘껏 7GB+(CU 20%할인)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "바로배송유심/바로유심으로 가입 시"
-      },
-      {
-       "name": "데이터 추가제공 10GB(24개월)",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": [
-        "모두다 맘껏 7GB+(CU 20%할인)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "24개월간 데이터 10GB 추가 제공"
-      },
-      {
-       "name": "아무나SOLO결합 +5GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "모두다 맘껏 7GB+(CU 20%할인)"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "아무나 SOLO 결합 시 +5GB 제공"
-      },
-      {
-       "name": "아무나SOLO결합 +20GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "최대 91GB 무제한",
-        "최대 120GB 무제한"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "아무나 SOLO 결합 시 +20GB 제공"
-      }
-     ],
-     "notes": [
-      "이미지 2번째, 3번째 요금제는 공식 명칭 대신 '최대 91GB 무제한', '최대 120GB 무제한'으로만 표기되어 있어 해당 텍스트를 이름으로 기재함",
-      "바로배송유심/바로유심 2만원 혜택의 구체적인 지급 형태(상품권/N페이 등)가 텍스트에 명시되지 않아 상품권으로 분류함"
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "매월 CU 5천원 할인받고 통신비 반값하씨유!",
@@ -2635,30 +1973,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
-    "best": {
-     "plan": "모두다 맘껏 7GB+(CU 20%할인)",
-     "fee": 16700,
-     "avg": -6700,
-     "months": 2,
-     "untilYm": "2027-02",
-     "moveYm": "2027-03",
-     "meets": false
-    },
-    "upper": -4200,
+    "reader": null,
+    "best": null,
+    "upper": null,
     "conditional": 0,
-    "extras": [
-     "특별 CU 쿠폰 증정 (간편식 30% 할인권 또는 GET커피 아이스아메리카노 50% 할인권 2매 택1)"
-    ],
-    "unknown": [
-     "CU 결제 시 20% 할인"
-    ],
+    "extras": [],
+    "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -2676,16 +2004,16 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1768",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1768",
-    "triedAt": "2026-12-31T02:46:03.265Z",
-    "readAt": "2026-12-31T02:46:03.265Z",
-    "editions": 1,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:49:47.346Z",
+    "readAt": "2027-01-01T02:49:47.346Z",
+    "editions": 2,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-15",
     "title": "5G의 빠른 속도로 동영상/게임 모두다 맘껏!",
-    "periodRaw": "2026.12.16~2026.12.31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027.01.01~2027.01.15",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "periodMatch": "same",
     "conditions": [],
     "payouts": [],
     "targets": [],
@@ -2694,6 +2022,7 @@
      {
       "heading": "본문",
       "brands": [
+       "네이버페이",
        "올리브영"
       ]
      }
@@ -2702,165 +2031,30 @@
      "found": 9,
      "saved": 9,
      "urls": [
-      "https://img.ktmmobile.com/resources/upload/editor/202611161350320473/20261116135032e4299c0a89a14b55a924cd777f490ca9.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611161350320066/2026111613503213e00322fc054fc3b7bc4e790f12ba48.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611161350320103/202611161350320f74a1bc5d7045b38970b57c708e976d.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611161350320409/202611161350320300b7d8c1f249c3b82544c55c4e7807.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611161350320095/20261116135032a516492917d342e1ad19dab11112c4c3.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611161350320099/20261116135032bdd36d854b7d41648af82294cbd03d30.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611161350320089/20261116135032f01e7b1901d94d6c96245a05dcd9d343.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611161350320121/20261116135032918d078bf11346d5ab23e73fa298e451.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611161350320450/2026111613503228427abd37964d18a431cb9876260cb3.png"
+      "https://img.ktmmobile.com/resources/upload/editor/202612310953060363/2026123109530675dd7686ea3640a0a8be72fbf9b6b1b2.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310953060278/20261231095306e9557a910f4a4dea84926331b6a9308b.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310953060366/20261231095306efe59efcdeff43cdbd39cdbe849a23b7.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310953060368/2026123109530668e78e4bb15141abae07e1c836f961ed.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310953060375/20261231095306c3ad8470576743338ac6399f5cbf8580.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310953060295/2026123109530653c70308ef84454f813aacc93c962d67.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310953060434/202612310953061351bcacfbde432291947477f27d0cfa.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310953060305/202612310953063d96538ca32a42329ba0dd4a131f0a2d.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310953060439/20261231095306074e55fe247a47548d6dd9943fc0ed1f.png"
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-19T22:55:41.828Z",
-     "input": {
-      "lines": 42,
-      "images": 8,
-      "mode": "sliced",
-      "kb": 376
-     },
-     "plans": [
-      {
-       "name": "5G 모두다 맘껏 110GB+(밀리의 서재 FREE)",
-       "fee": 41500,
-       "feeNote": "월 체감가 11,500원"
-      },
-      {
-       "name": "5G 모두다 맘껏 70GB+(Pay쿠폰 5000P)",
-       "fee": 40900,
-       "feeNote": "월 체감가 10,900원"
-      },
-      {
-       "name": "5G 모두다 맘껏 70GB+(올리브영 5000P)",
-       "fee": 40900,
-       "feeNote": "월 체감가 10,900원"
-      }
-     ],
-     "benefits": [
-      {
-       "name": "M코드 혜택",
-       "medium": "기타",
-       "perMonth": 25000,
-       "months": null,
-       "total": null,
-       "plans": [
-        "5G 모두다 맘껏 110GB+(밀리의 서재 FREE)",
-        "5G 모두다 맘껏 70GB+(Pay쿠폰 5000P)",
-        "5G 모두다 맘껏 70GB+(올리브영 5000P)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "월 25,000원 할인/지급 형태 미표기"
-      },
-      {
-       "name": "추천인 ID 혜택",
-       "medium": "기타",
-       "perMonth": 5000,
-       "months": null,
-       "total": null,
-       "plans": [
-        "5G 모두다 맘껏 110GB+(밀리의 서재 FREE)",
-        "5G 모두다 맘껏 70GB+(Pay쿠폰 5000P)",
-        "5G 모두다 맘껏 70GB+(올리브영 5000P)"
-       ],
-       "friend": true,
-       "condition": "friend",
-       "when": null,
-       "note": "월 5,000원 할인/지급 형태 미표기"
-      },
-      {
-       "name": "평생 밀리의 서재 무료",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "5G 모두다 맘껏 110GB+(밀리의 서재 FREE)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "5G SOLO결합 (데이터 20GB 추가)",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "5G 모두다 맘껏 110GB+(밀리의 서재 FREE)"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "110GB+20GB(5G SOLO결합)"
-      },
-      {
-       "name": "SOLO결합 (데이터 10GB 추가)",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "5G 모두다 맘껏 70GB+(Pay쿠폰 5000P)",
-        "5G 모두다 맘껏 70GB+(올리브영 5000P)"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "70GB+10GB(SOLO결합)"
-      },
-      {
-       "name": "Pay쿠폰 5000P",
-       "medium": "쿠폰",
-       "perMonth": 5000,
-       "months": null,
-       "total": null,
-       "plans": [
-        "5G 모두다 맘껏 70GB+(Pay쿠폰 5000P)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "올리브영 5000P",
-       "medium": "쿠폰",
-       "perMonth": 5000,
-       "months": null,
-       "total": null,
-       "plans": [
-        "5G 모두다 맘껏 70GB+(올리브영 5000P)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      }
-     ],
-     "notes": [
-      "M코드 혜택 및 추천인 ID 혜택의 지급 개월 수와 매체(상품권/포인트 등)가 구체적으로 기재되어 있지 않음"
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
-    "5G 130GB+ 체감가 6개월 간 1만원대",
-    "41,500원",
-    "M코드 혜택 월 25,000원",
-    "추천인 ID 혜택 월 5,000원",
-    "월 체감가 11,500원으로 가입하기",
+    "부담 없이 6개월 1만원대!",
+    "5G 130GB+ 요금제",
+    "네이버페이 매월 5,000P",
     "40,900원",
-    "월 체감가 10,900원으로 가입하기"
+    "올리브영 상품권 매월 5,000P",
+    "최대 19만원 + 5만원",
+    "월 41,500원",
+    "M코드 혜택 -20,000원",
+    "추천인ID 혜택 -5,000원"
    ],
    "analysis": {
     "v": "analyze-1",
@@ -2872,22 +2066,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
+    "reader": null,
     "best": null,
-    "upper": -25900,
+    "upper": null,
     "conditional": 0,
     "extras": [],
-    "unknown": [
-     "M코드 혜택",
-     "Pay쿠폰 5000P",
-     "올리브영 5000P"
-    ],
+    "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -2905,16 +2097,16 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1830",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1830",
-    "triedAt": "2026-12-31T02:46:18.006Z",
-    "readAt": "2026-12-31T02:46:18.006Z",
-    "editions": 1,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:50:14.781Z",
+    "readAt": "2027-01-01T02:50:14.781Z",
+    "editions": 2,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-15",
     "title": "무한 쿠팡! 매월 쿠팡캐시 5천원 지급 요금제 확인!",
-    "periodRaw": "2026.12.16~2026.12.31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027.01.01~2027.01.15",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "periodMatch": "same",
     "conditions": [],
     "payouts": [
      {
@@ -2937,7 +2129,7 @@
      "found": 10,
      "saved": 10,
      "urls": [
-      "https://img.ktmmobile.com/resources/upload/editor/202611301728500711/202611301728506c879580d4bb4095be296772c614afeb.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311027380052/20261231102738250f301c10f644ea8669bb455ad3d838.png",
       "https://img.ktmmobile.com/resources/upload/editor/202607311536440047/20260731153644a9b227f033ab48729a1985c58c171a39.png",
       "https://img.ktmmobile.com/resources/upload/editor/202607311536440054/202607311536445fec5027ff844913a31ecb9fe0b1dbd2.png",
       "https://img.ktmmobile.com/resources/upload/editor/202607311536440062/20260731153644426292c72e0c4971a56b6d4c66daf681.png",
@@ -2950,107 +2142,7 @@
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-19T22:57:03.804Z",
-     "input": {
-      "lines": 43,
-      "images": 7,
-      "mode": "sliced",
-      "kb": 379
-     },
-     "plans": [
-      {
-       "name": "최대 22GB 무제한",
-       "fee": 18500,
-       "feeNote": "18,500원"
-      },
-      {
-       "name": "최대 30GB 무제한",
-       "fee": 21200,
-       "feeNote": "21,200원"
-      },
-      {
-       "name": "최대 35GB 무제한",
-       "fee": 23700,
-       "feeNote": "23,700원"
-      }
-     ],
-     "benefits": [
-      {
-       "name": "쿠팡캐시 모바일상품권 5,000원",
-       "medium": "상품권",
-       "perMonth": 5000,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": "쿠팡 요금제 가입일(신규/변경 가입일)부터 사용일수 30일 충족 시 해당 요금제를 31일차까지 유지할 경우",
-       "note": "매월 증정 평생 혜택. MMS로 1회 제공되며 쿠폰 발행일로부터 30일 이내 쿠팡APP 등록 필요"
-      },
-      {
-       "name": "데이터 추가제공 10GB(24개월)",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "24개월간 매월 데이터 10GB 추가 제공"
-      },
-      {
-       "name": "아무나SOLO결합 5GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "최대 22GB 무제한"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "아무나SOLO결합 시 제공"
-      },
-      {
-       "name": "아무나SOLO결합 10GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "최대 30GB 무제한",
-        "최대 35GB 무제한"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "아무나SOLO결합 시 제공"
-      },
-      {
-       "name": "가입 혜택 최대 금액",
-       "medium": "기타",
-       "perMonth": null,
-       "months": null,
-       "total": 250000,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "이미지에는 '12월 최대 250,000원(1만 6천원 이상 요금제)', 글자에는 '8월 최대 310,000원(1만 8천원 이상 요금제)'로 표기됨. 상세 지급 내역 미표기"
-      }
-     ],
-     "notes": [
-      "이미지에는 '12월 가입 혜택 최대 250,000원(1만 6천원 이상 요금제)', '13개월간'으로 표기되어 있으나, 제공된 공식 글자에는 '8월 최대 310,000원(1만 8천원 이상 요금제)', '15개월간'으로 적혀 있어 월 및 금액 표기에 불일치가 있습니다.",
-      "가입 혜택(최대 25만~31만원)의 상세 사은품 구성 및 지급 시기는 이미지와 제공 텍스트에 기재되어 있지 않습니다."
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "매월 쿠팡캐시 5천원 제공",
@@ -3088,28 +2180,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
-    "best": {
-     "plan": "최대 22GB 무제한",
-     "fee": 18500,
-     "avg": -16000,
-     "months": 2,
-     "untilYm": "2027-02",
-     "moveYm": "2027-03",
-     "meets": false
-    },
-    "upper": -16000,
+    "reader": null,
+    "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
-    "unknown": [
-     "가입 혜택 최대 금액"
-    ],
+    "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -3327,18 +2411,22 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=908",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=908",
-    "triedAt": "2026-12-31T02:46:42.687Z",
-    "readAt": "2026-12-31T02:46:42.687Z",
-    "editions": 1,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:51:11.832Z",
+    "readAt": "2027-01-01T02:51:11.832Z",
+    "editions": 2,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-15",
     "title": "다이렉트몰 이용후기 작성 시 N페이 20만원 기회!",
-    "periodRaw": "2026.12.16~2026.12.31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027.01.01~2027.01.15",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "periodMatch": "same",
     "conditions": [],
     "payouts": [
+     {
+      "raw": "혜택 : 2027년 2월 말 지급",
+      "heading": "본문"
+     },
      {
       "raw": "※ 혜택은 27년 2월 말 지급",
       "heading": "본문"
@@ -3355,192 +2443,44 @@
      }
     ],
     "images": {
-     "found": 47,
+     "found": 46,
      "saved": 12,
      "urls": [
-      "https://img.ktmmobile.com/resources/upload/editor/202611301806120063/2026113018061209478827ff5d49ceacf9d76b8f8a261d.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301806120067/20261130180612ca9dead2dd17425292fe6c619c056952.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301806120126/20261130180612e7126f7a15d0420a93e48d23feeef6f6.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301806120361/2026113018061213a841e0508d41c2886e3559a291c806.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301806120128/20261130180612f632fc23bac84e3a95dcabb5b0520c53.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301806120258/20261130180612adb119762cb24b3cae0afba80b9656d7.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301806120383/20261130180612c6f1b55358504c6bb862fbccf11f6462.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301806120473/20261130180612e7047a9e6c1145c6928e912fae15ad5f.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301806120410/20261130180612829f6d2704fd4284947794fc4389713c.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301806120625/202611301806129f1ed19b92614e9589ccf33fb19f03aa.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301806120373/20261130180612217fe1d403a54c94812a67f73df15f86.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301806120552/2026113018061254701f90525e4790bbc383896996d62a.png"
+      "https://img.ktmmobile.com/resources/upload/editor/202612311001430406/20261231100143868a89d111864646842e9d23ea8a8556.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311001430192/2026123110014314844ae9f7924a4abd182394700adeb4.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311001430221/202612311001434c051ee037994eeaa4094b7f8da119ee.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311001430355/202612311001435b74554665b1430ab04583ee5ca21f14.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311001430361/202612311001436e70f94fe83146ceb2585d21eb045045.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311001430362/20261231100143be49e5befc494a029b9ac3e0a07d8f7a.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311001430374/20261231100143fe76fe19b9164812b9ac93614e78213c.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311001430374/202612311001436c59bb69bcac4beebc519359af3e9c98.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311001430641/202612311001434767f49095e2469ea6bc95f542606230.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311001430426/202612311001435fb46d6826df448fb8d24691d5ee24df.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311001430434/20261231100143a01526be55fa4081b2d0fe3a9ebb4d22.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311001430572/20261231100143d48b741290794389b8aaae0d16eeb478.png"
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-22T17:40:27.414Z",
-     "input": {
-      "lines": 84,
-      "images": 9,
-      "mode": "sliced",
-      "kb": 474
-     },
-     "plans": [
-      {
-       "name": "22GB 무제한",
-       "fee": null,
-       "feeNote": "16,300원~"
-      },
-      {
-       "name": "91GB 무제한",
-       "fee": null,
-       "feeNote": "33,100원~"
-      },
-      {
-       "name": "120GB 무제한",
-       "fee": null,
-       "feeNote": "38,300원~"
-      },
-      {
-       "name": "2.5GB~4.5GB",
-       "fee": null,
-       "feeNote": "5,400원~"
-      },
-      {
-       "name": "6GB~10GB",
-       "fee": null,
-       "feeNote": "8,400원~"
-      },
-      {
-       "name": "3GB~10GB",
-       "fee": null,
-       "feeNote": "5,400원~"
-      },
-      {
-       "name": "15GB~20GB",
-       "fee": null,
-       "feeNote": "12,400원~"
-      },
-      {
-       "name": "30GB~200GB 무제한",
-       "fee": null,
-       "feeNote": "36,700원~"
-      },
-      {
-       "name": "키즈",
-       "fee": null,
-       "feeNote": "5,900원~"
-      },
-      {
-       "name": "시니어",
-       "fee": null,
-       "feeNote": "5,900원~"
-      }
-     ],
-     "benefits": [
-      {
-       "name": "1등(1명) 20만원 네이버페이 포인트 쿠폰",
-       "medium": "네이버페이",
-       "perMonth": 200000,
-       "months": 1,
-       "total": 200000,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
-       "when": "2027년 2월 말 지급",
-       "note": "12월 가입 고객 중 다이렉트몰 리뷰 & SNS 후기 링크 작성자 중 1명 선정"
-      },
-      {
-       "name": "2등(3명) 10만원 네이버페이 포인트 쿠폰",
-       "medium": "네이버페이",
-       "perMonth": 100000,
-       "months": 1,
-       "total": 100000,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
-       "when": "2027년 2월 말 지급",
-       "note": "12월 가입 고객 중 다이렉트몰 리뷰 & SNS 후기 링크 작성자 중 3명 선정"
-      },
-      {
-       "name": "3등(10명) 1만원 네이버페이 포인트 쿠폰",
-       "medium": "네이버페이",
-       "perMonth": 10000,
-       "months": 1,
-       "total": 10000,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
-       "when": "2027년 2월 말 지급",
-       "note": "12월 가입 고객 중 다이렉트몰 리뷰 & SNS 후기 링크 작성자 중 10명 선정"
-      },
-      {
-       "name": "1,000원 네이버페이 포인트 쿠폰",
-       "medium": "네이버페이",
-       "perMonth": 1000,
-       "months": 1,
-       "total": 1000,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
-       "when": "2027년 2월 말 지급",
-       "note": "12월 가입 및 후기 작성 고객 100% 지급 (BEST 혜택과 중복 불가)"
-      },
-      {
-       "name": "CU 간편식 50% 할인권 1매 증정 (최대 5,000원)",
-       "medium": "쿠폰",
-       "perMonth": null,
-       "months": 1,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
-       "when": null,
-       "note": "12월에 리뷰 작성 고객 전원 (기존 및 신규 가입 고객 모두 참여 가능)"
-      },
-      {
-       "name": "CU 간편식 50% 할인권 1매 추가 증정",
-       "medium": "쿠폰",
-       "perMonth": null,
-       "months": 1,
-       "total": null,
-       "plans": [
-        "CU 요금제"
-       ],
-       "friend": false,
-       "condition": "other",
-       "when": null,
-       "note": "리뷰 작성 시점 기준 CU 요금제 이용 중인 경우 1매 추가 증정"
-      }
-     ],
-     "notes": [
-      "공식 텍스트 일부에 10월 자급제 등록 관련 내용이 혼재되어 있으나, 첨부 이미지 및 본문 메인은 12월 다이렉트몰 개편/이용 후기 이벤트(혜택 지급 2027년 2월 말) 기준입니다.",
-      "요금제 항목들은 개별 요금제 상세명이 아닌 데이터 구간 및 시작 가격 표기(~원) 형태로만 기재되어 있어 fee는 null로 표기하였습니다."
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
-    "1등 상품 네이버페이",
-    "20만원",
-    "참여 대상",
-    "10월 1일~10월 31일 가입자 한정 대상 갤럭시/아이폰 자급제 등록한 고객",
-    "리뷰 작성 기간",
-    "갤럭시&아이폰 대상 자급제 개통 + 자급제 등록 후기",
-    "1등 네이버페이 20만원 (1명)",
-    "2등 네이버페이 10만원 (3명)",
-    "3등 네이버페이 1만원 (10명)",
+    "다이렉트몰 개편 후기 남기면 1등 상품 N pay 20만원",
+    "내가 원하는 요금제를 한번에 찾았어요",
+    "BEST 리뷰 14명 최대 20만원",
+    "참여 고객 100% 1,000원",
+    "대상 : 26.12.1 ~ 27.1.31 가입 신청 완료 고객 (신규·번호이동)",
+    "기간 : 26.12.1(화) ~ 27.1.31(일) 자정까지",
+    "혜택 : 2027년 2월 말 지급",
     "요금제 필터 사용하기 OR 새로워진 홈페이지 둘러보기",
-    "12월 가입 고객 중 이벤트 기간 내 다이렉트몰에 리뷰 & SNS 후기 링크를 남겨주신 고객 中 선정하여",
-    "1등(1명) 20만원 네이버페이 포인트 쿠폰",
-    "2등(3명) 10만원 네이버페이 포인트 쿠폰",
-    "3등(10명) 1만원 네이버페이 포인트 쿠폰",
-    "※ 혜택은 27년 2월 말 지급",
-    "1,000원 네이버페이 포인트 쿠폰",
-    "※ 단, 1천원 혜택과 BEST 혜택은 중복 지급되지 않습니다.",
+    "26년 12월 ~ 27년 1월 가입 고객 중 이벤트 기간 내 다이렉트몰에 리뷰 & SNS 후기 링크를 남겨주신 고객 中 선정하여",
     "BEST 리뷰 혜택 지급",
-    "네이버페이 1천원 지급 (100%)",
-    "CU 간편식 50% 할인권 1매 증정 (최대 5,000원)",
-    "+ CU 요금제 이용 중이라면 1매 더! (작성 시점기준)",
+    "1등(1명) N pay 20만원",
+    "2등(3명) N pay 10만원",
+    "3등(10명) N pay 1만원",
+    "※ 혜택은 27년 2월 말 지급",
+    "네이버페이 1천원 (100%)",
+    "네이버페이 포인트 쿠폰 1,000원 N pay",
+    "※ 단, 1천원 혜택과 BEST 혜택은 중복 지급되지 않습니다.",
     "요금제 필터 이용 소감",
     "M모바일 BEST 인기 요금제",
     "16,300원~",
@@ -3564,18 +2504,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
+    "reader": null,
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -3810,16 +2752,16 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1686",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1686",
-    "triedAt": "2026-12-31T02:45:53.324Z",
-    "readAt": "2026-12-31T02:45:53.324Z",
-    "editions": 1,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:49:36.691Z",
+    "readAt": "2027-01-01T02:49:36.691Z",
+    "editions": 2,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-15",
     "title": "지금 캐치콜 플러스 가입하면 N페이 혜택!",
-    "periodRaw": "2026.12.16~2026.12.31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027.01.01~2027.01.15",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "periodMatch": "same",
     "conditions": [],
     "payouts": [
      {
@@ -3841,7 +2783,7 @@
      "found": 13,
      "saved": 12,
      "urls": [
-      "https://img.ktmmobile.com/resources/upload/editor/202611301747320477/20261130174732ea5517940b0b47168381fa6e73d72194.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311004080028/20261231100408700e1a4e75ea4bf0a88e6195f674107a.png",
       "https://img.ktmmobile.com/resources/upload/editor/202608311604040187/20260831160404192636c7286d434dbc2581adfcd05b39.png",
       "https://img.ktmmobile.com/resources/upload/editor/202608311604020946/20260831160402221c31cf1073470493a34772d2b0e7ea.png",
       "https://img.ktmmobile.com/resources/upload/editor/202608311604020969/202608311604029c856e3364fc4a25aa6102fcbdafb039.png",
@@ -3856,50 +2798,7 @@
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-19T22:55:06.974Z",
-     "input": {
-      "lines": 42,
-      "images": 8,
-      "mode": "sliced",
-      "kb": 485
-     },
-     "plans": [],
-     "benefits": [
-      {
-       "name": "네이버페이 포인트 쿠폰 3천원권",
-       "medium": "네이버페이",
-       "perMonth": 3000,
-       "months": 1,
-       "total": 3000,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
-       "when": "부가서비스 가입 후 익월 말까지 유지 시 익익월 말",
-       "note": "캐치콜플러스(월 880원) 부가서비스 가입 및 익월 말까지 유지 시 증정"
-      },
-      {
-       "name": "메가커피 커피 쿠폰",
-       "medium": "쿠폰",
-       "perMonth": null,
-       "months": 1,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
-       "when": "부가서비스 가입 후 익월 말까지 유지 시 익익월 말",
-       "note": "링투유(월 990원) 부가서비스 가입 및 익월 말까지 유지 시 증정"
-      }
-     ],
-     "notes": [
-      "본 프로모션은 특정 요금제가 아닌 부가서비스(캐치콜플러스, 링투유) 가입 행사로, 가입 요금제와 무관하게 신규 및 기존 가입 고객 모두 참여 가능함",
-      "공식 텍스트에는 '5월 한정 혜택' 문구가 포함되어 있으나 이미지에는 '12월'로 표기되어 있음"
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "월 1,000원 이하로 누리는 통화 편의",
@@ -3926,18 +2825,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
+    "reader": null,
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -3955,16 +2856,16 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1810",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1810",
-    "triedAt": "2026-12-31T02:46:13.137Z",
-    "readAt": "2026-12-31T02:46:13.137Z",
-    "editions": 1,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:50:10.403Z",
+    "readAt": "2027-01-01T02:50:10.403Z",
+    "editions": 2,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-15",
     "title": "밀리의 서재+안심 직거래 더블 패키지 요금제!",
-    "periodRaw": "2026.12.16~2026.12.31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027.01.01~2027.01.15",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "periodMatch": "same",
     "conditions": [],
     "payouts": [],
     "targets": [],
@@ -3996,104 +2897,7 @@
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-19T22:56:42.390Z",
-     "input": {
-      "lines": 76,
-      "images": 10,
-      "mode": "sliced",
-      "kb": 352
-     },
-     "plans": [
-      {
-       "name": "최대 22GB 무제한 (7GB+최대1Mbps)",
-       "fee": 17000,
-       "feeNote": "17,000원"
-      },
-      {
-       "name": "최대 30GB 무제한 (10GB+최대1Mbps)",
-       "fee": 19700,
-       "feeNote": "19,700원"
-      },
-      {
-       "name": "최대 35GB 무제한 (15GB+최대1Mbps)",
-       "fee": 22200,
-       "feeNote": "22,200원"
-      }
-     ],
-     "benefits": [
-      {
-       "name": "밀리의 서재 평생 구독 0원",
-       "medium": "쿠폰",
-       "perMonth": 11900,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": "가입일(신규/변경 가입일)부터 제공",
-       "note": "요금제 정지/해지/변경 시 제공 중단"
-      },
-      {
-       "name": "후후 보이스피싱 예방 솔루션 및 보장보험 제공",
-       "medium": "기타",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": "가입일(신규/변경 가입일)부터 제공",
-       "note": "보이스피싱 예방 솔루션, 앱 광고 제거, 피해 보장보험(메리츠화재) 무료 제공 / iOS는 보이스피싱 차단 솔루션 이용 불가"
-      },
-      {
-       "name": "데이터 추가제공 10GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "24개월간 매월 데이터 10GB 추가 제공"
-      },
-      {
-       "name": "아무나SOLO결합 5GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "최대 22GB 무제한 (7GB+최대1Mbps)"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "아무나SOLO결합 시 제공"
-      },
-      {
-       "name": "아무나SOLO결합 10GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "최대 30GB 무제한 (10GB+최대1Mbps)",
-        "최대 35GB 무제한 (15GB+최대1Mbps)"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "아무나SOLO결합 시 제공"
-      }
-     ],
-     "notes": [],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "요금제 하나로 혜택은 2배",
@@ -4127,21 +2931,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
+    "reader": null,
     "best": null,
-    "upper": -11050,
+    "upper": null,
     "conditional": 0,
     "extras": [],
-    "unknown": [
-     "밀리의 서재 평생 구독 0원",
-     "후후 보이스피싱 예방 솔루션 및 보장보험 제공"
-    ],
+    "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -4159,16 +2962,16 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1840",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1840",
-    "triedAt": "2026-12-31T02:46:23.241Z",
-    "readAt": "2026-12-31T02:46:23.241Z",
-    "editions": 1,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:50:21.295Z",
+    "readAt": "2027-01-01T02:50:21.295Z",
+    "editions": 2,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-15",
     "title": "데이터 맘껏, 웨이브 맘껏! 웨이브 무료 요금제!",
-    "periodRaw": "2026.12.16~2026.12.31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027.01.01~2027.01.15",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "periodMatch": "same",
     "conditions": [],
     "payouts": [],
     "targets": [],
@@ -4200,94 +3003,7 @@
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-19T22:57:26.392Z",
-     "input": {
-      "lines": 76,
-      "images": 12,
-      "mode": "sliced",
-      "kb": 433
-     },
-     "plans": [
-      {
-       "name": "최대 22GB 무제한",
-       "fee": 18000,
-       "feeNote": "18,000원"
-      },
-      {
-       "name": "최대 30GB 무제한",
-       "fee": 20700,
-       "feeNote": "20,700원"
-      },
-      {
-       "name": "최대 35GB 무제한",
-       "fee": 23200,
-       "feeNote": "23,200원"
-      }
-     ],
-     "benefits": [
-      {
-       "name": "웨이브 광고형 이용권",
-       "medium": "쿠폰",
-       "perMonth": 5500,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "매월 웨이브 광고형 이용권 제공(평생, 월 5,500원 상당)"
-      },
-      {
-       "name": "데이터 추가제공 10GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "24개월 동안 데이터 10GB 추가 제공"
-      },
-      {
-       "name": "아무나SOLO결합 5GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "최대 22GB 무제한"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "아무나SOLO결합 시 데이터 +5GB"
-      },
-      {
-       "name": "아무나SOLO결합 10GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "최대 30GB 무제한",
-        "최대 35GB 무제한"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "아무나SOLO결합 시 데이터 +10GB"
-      }
-     ],
-     "notes": [
-      "일부 이미지는 배경 또는 가이드 단계별 화면 캡처로 텍스트 확인이 제한적입니다."
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "7GB+최대1Mbps +5GB(아무나SOLO결합) +데이터 추가제공 10GB(24개월)",
@@ -4315,20 +3031,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
+    "reader": null,
     "best": null,
-    "upper": -15250,
+    "upper": null,
     "conditional": 0,
     "extras": [],
-    "unknown": [
-     "웨이브 광고형 이용권"
-    ],
+    "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -4346,16 +3062,16 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1734",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1734",
-    "triedAt": "2026-12-31T02:45:58.231Z",
-    "readAt": "2026-12-31T02:45:58.231Z",
-    "editions": 1,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:49:42.831Z",
+    "readAt": "2027-01-01T02:49:42.831Z",
+    "editions": 2,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-15",
     "title": "월 3만원대로 데이터도, 매거진도 맘껏!",
-    "periodRaw": "2026.12.16~2026.12.31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027.01.01~2027.01.15",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "periodMatch": "same",
     "conditions": [],
     "payouts": [],
     "targets": [],
@@ -4387,92 +3103,7 @@
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-19T22:55:20.190Z",
-     "input": {
-      "lines": 130,
-      "images": 7,
-      "mode": "sliced",
-      "kb": 240
-     },
-     "plans": [
-      {
-       "name": "최대 22GB 무제한",
-       "fee": 16200,
-       "feeNote": "16,200원"
-      },
-      {
-       "name": "최대 30GB 무제한",
-       "fee": 18900,
-       "feeNote": "18,900원"
-      },
-      {
-       "name": "최대 35GB 무제한",
-       "fee": 21400,
-       "feeNote": "21,400원"
-      }
-     ],
-     "benefits": [
-      {
-       "name": "모아진 매거진 구독 무료",
-       "medium": "기타",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "모아진 국내외 매거진 구독 서비스 무료(25년 12월 31일까지 가입고객 한정 해외 매거진 무료 제공)"
-      },
-      {
-       "name": "데이터 추가제공 10GB(24개월)",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "24개월 동안 매월 10GB 추가 제공"
-      },
-      {
-       "name": "아무나SOLO결합 데이터 +5GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "최대 22GB 무제한"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "아무나SOLO결합 시 제공"
-      },
-      {
-       "name": "아무나SOLO결합 데이터 +10GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "최대 30GB 무제한",
-        "최대 35GB 무제한"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "아무나SOLO결합 시 제공"
-      }
-     ],
-     "notes": [],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "M모바일 요금제 쓰면, 모아진 구독이 무료!",
@@ -4500,20 +3131,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
+    "reader": null,
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
-    "unknown": [
-     "모아진 매거진 구독 무료"
-    ],
+    "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -4630,16 +3261,16 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1866",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1866",
-    "triedAt": "2026-12-31T02:46:32.956Z",
-    "readAt": "2026-12-31T02:46:32.956Z",
-    "editions": 1,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:50:25.792Z",
+    "readAt": "2027-01-01T02:50:25.792Z",
+    "editions": 2,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-15",
     "title": "🍔쯔양 구독자를 위한 kt M모바일의 최대 가입 혜택",
-    "periodRaw": "2026.12.16~2026.12.31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027.01.01~2027.01.15",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "periodMatch": "same",
     "conditions": [
      {
       "type": "code",
@@ -4671,161 +3302,28 @@
      }
     ],
     "images": {
-     "found": 13,
+     "found": 12,
      "saved": 12,
      "urls": [
-      "https://img.ktmmobile.com/resources/upload/editor/202612151532300413/202612151532309f8074316e0f4e218c454d03c3c38c09.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611161348440858/20261116134844e15b5260b7064afe8f634472fa872e3c.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611161348450076/2026111613484505dbcbc6360742d4a625944bc8ac7f7a.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611161348450177/20261116134845941b4f494f8149eb87c19df456d37076.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611161348450069/2026111613484546365c0dc78d4b89ac8feb9189d10771.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611161348450105/2026111613484587203a8f5f33452b8abad726c266962c.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611161348450124/20261116134845f8cdd9c369264dfab39f6aa25e93df0f.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611161348440884/2026111613484472a5b554bdb8488daa62549a9caa19cd.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611161348440864/202611161348444227905c677a4861bcd4dc06eba06549.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611161348440884/2026111613484424c77c763eaf4c4388df4ce141c16551.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611161348440862/2026111613484445d65dd1643844029ddf34cebdaa2edc.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611161348450243/20261116134845bf968e88f28c43bea733eb21dedaf929.png"
+      "https://img.ktmmobile.com/resources/upload/editor/202612311003020602/20261231100302541567dde11c4a82b838f3802d5a629a.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311003020410/202612311003022900ea07461948169f3c71b9cb6b34cb.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311003020381/20261231100302f0786aa3e8c341c2befecafc86ef3f08.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311003020401/202612311003024c31cc89709e4b53bb99a28533948e44.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311003020449/20261231100302a3bab122eb924bf4b67dfee7083924ee.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311003020403/202612311003022eb5be7b589948c8948309c189a97131.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311003020422/20261231100302b32c55ee87fc486388182a59adfb386b.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311003020477/20261231100302da532221b21347fba7725988cfd40176.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311003020483/2026123110030273684bb3282f45709fbd619df91e5f18.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311003020454/20261231100302e713795cde6f470abaf3afebd66b7092.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311003020484/2026123110030216116170abd149a6a633f2f5899ee68f.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311003020559/20261231100302d8e3639c343b4d8fa5e3bc22c0130ede.png"
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-21T19:59:34.934Z",
-     "input": {
-      "lines": 41,
-      "images": 11,
-      "mode": "sliced",
-      "kb": 507
-     },
-     "plans": [
-      {
-       "name": "모두다 맘껏 7GB+(밀리의 서재 FREE)",
-       "fee": 16300,
-       "feeNote": "월 16,300원 (월 체감가 0원으로 가입하기)"
-      },
-      {
-       "name": "모두다 맘껏 10GB+(CU 20%할인)",
-       "fee": 19400,
-       "feeNote": "월 19,400원 (월 체감가 0원으로 가입하기)"
-      }
-     ],
-     "benefits": [
-      {
-       "name": "M마켓 포인트 20만원",
-       "medium": "포인트",
-       "perMonth": 25000,
-       "months": 8,
-       "total": 200000,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "이벤트코드에 '쯔양' 입력하고 16,000원 이상 요금제 가입 시 (2.5만원x8개월)"
-      },
-      {
-       "name": "M마켓 포인트 3만원",
-       "medium": "포인트",
-       "perMonth": null,
-       "months": null,
-       "total": 30000,
-       "plans": "all",
-       "friend": true,
-       "condition": "friend",
-       "when": null,
-       "note": "추천인ID 입력 시"
-      },
-      {
-       "name": "3대마트+네이버페이 2만원",
-       "medium": "네이버페이",
-       "perMonth": null,
-       "months": null,
-       "total": 20000,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "바로배송유심(퀵)/편의점 바로유심으로 가입(개통) 시 (3대 마트 쿠폰 + 네이버페이 포인트)"
-      },
-      {
-       "name": "키즈/시니어 요금제 가입 혜택",
-       "medium": "포인트",
-       "perMonth": null,
-       "months": null,
-       "total": 20000,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
-       "when": null,
-       "note": "키즈/시니어 요금제 가입 시 +2만원"
-      },
-      {
-       "name": "KT인터넷 가입 혜택",
-       "medium": "포인트",
-       "perMonth": null,
-       "months": null,
-       "total": 50000,
-       "plans": "all",
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "KT인터넷 가입 시 +5만원"
-      },
-      {
-       "name": "데이터 추가 제공 (10GB)",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": [
-        "모두다 맘껏 7GB+(밀리의 서재 FREE)",
-        "모두다 맘껏 10GB+(CU 20%할인)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "10GB(24개월)"
-      },
-      {
-       "name": "SOLO결합 데이터 추가 제공",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "모두다 맘껏 7GB+(밀리의 서재 FREE)"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "+5GB(SOLO결합)"
-      },
-      {
-       "name": "SOLO결합 데이터 추가 제공",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "모두다 맘껏 10GB+(CU 20%할인)"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "+10GB(SOLO결합)"
-      }
-     ],
-     "notes": [
-      "상세 유의사항 내용 및 하단 대상 요금제 목록이 일부 잘려 있어 표시된 요금제 카드 2종을 우선 기재함",
-      "공식 텍스트의 행사 기간(2026.11.17~2026.11.30)과 이미지 배너 표기(2026.12.16~2026.12.31)에 차이가 있음"
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
-    "쯔양 구독자를 위한 최대 25만원 가입 프로모션",
+    "쯔양 구독자를 위한 최대 23만원 가입 프로모션",
     "이벤트코드에 쯔양 입력하고 가입하면 100% 혜택 지급!",
     "M마켓 포인트 20만원 (2.5만원x8개월)",
     "이벤트코드에 '쯔양' 입력하고 16,000원 이상 요금제 가입 시",
@@ -4833,20 +3331,18 @@
     "M마켓 포인트 3만원",
     "+2만원 키즈/시니어 요금제 가입 시",
     "+5만원 KT인터넷 가입 시",
-    "3대마트+네이버페이 2만원",
-    "2만원 (3대마트 + 네이버페이)",
     "※ M마켓 포인트란? 네이버페이, 쿠팡캐시, 배달의민족 상품권 등으로 교환 가능한 포인트",
     "가입 신청서 내 이벤트코드에 쯔양만 입력하면 가입 혜택 증정!",
     "이벤트 코드: 쯔양",
     "※ 요금제 구간 별 혜택 상이",
     "M모바일 BEST 요금제",
-    "월 16,300원",
+    "최대 22GB + 1Mbps / 16,300원",
     "7GB+5GB(SOLO결합)+10GB(24개월) | 통화 기본제공 | 문자 기본제공",
-    "M코드 혜택 월 25,000원",
+    "쯔양 코드 혜택 월 25,000원",
     "추천인 ID 혜택 월 5,000원",
     "월 체감가 0원으로 가입하기",
     "※ 본 페이지에 표기된 체감가는 6/9개월로 분할할 경우를 계산한 금액으로 청구서 상 실제 납부 금액과 상이할 수 있습니다.",
-    "월 19,400원",
+    "최대 30GB + 1Mbps / 19,400원",
     "10GB+10GB(SOLO결합)+10GB(24개월) | 통화 기본제공 | 문자 기본제공",
     "※ 본 페이지에 표기된 체감가는 6/8개월로 분할할 경우를 계산한 금액으로 청구서 상 실제 납부 금액과 상이할 수 있습니다.",
     "[쯔양] 코드 혜택 받는"
@@ -4861,29 +3357,19 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
-    "best": {
-     "plan": "모두다 맘껏 7GB+(밀리의 서재 FREE)",
-     "fee": 16300,
-     "avg": -3800,
-     "months": 2,
-     "untilYm": "2027-02",
-     "moveYm": "2027-03",
-     "meets": false
-    },
+    "reader": null,
+    "best": null,
     "upper": null,
-    "conditional": 70000,
+    "conditional": 0,
     "extras": [],
     "unknown": [],
-    "review": [
-     "3대마트+네이버페이 2만원: 총액 20,000원만 있고 몇 번에 나눠 주는지 모름 — 계산에서 뺌"
-    ],
+    "review": [],
     "flags": [
-     "review"
+     "no-read"
     ]
    }
   },
@@ -4902,16 +3388,16 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1387",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1387",
-    "triedAt": "2026-12-31T02:45:28.357Z",
-    "readAt": "2026-12-31T02:45:28.357Z",
-    "editions": 1,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:48:32.029Z",
+    "readAt": "2027-01-01T02:48:32.029Z",
+    "editions": 2,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-15",
     "title": "LTE/5G 데이터 쿠폰 20GB X 3회 무료 제공",
-    "periodRaw": "2026.12.16~2026.12.31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027.01.01~2027.01.15",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "periodMatch": "same",
     "conditions": [],
     "payouts": [],
     "targets": [],
@@ -4929,18 +3415,18 @@
      "found": 35,
      "saved": 12,
      "urls": [
-      "https://img.ktmmobile.com/resources/upload/editor/202611301707370248/20261130170737679a61fce3424650963c9eb61fa1936b.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301707370000/2026113017073711e277eb7bc949f982602eb9013d1cca.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301707360459/202611301707365c98f77b73d54a4fa039edcb0c949b1d.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301707360617/20261130170736e771cb9add7d439ca6663819882f6645.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301707360596/20261130170736999734c2634546ca8fec4cb8dea9555b.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301707350955/20261130170735b970b9bab68449ee8a6807db36491372.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301707350924/20261130170735703cfd826c364d9682ce9bad7b8c4a1d.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301707360130/202611301707360fb3bfb31ef0497fb910d0b2577a9fa2.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301707350918/2026113017073568287846105d4b8082ceb3ef24aea73d.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301707360089/2026113017073669b7f4d93c7a41e9a2b120bf5d60695b.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301707360002/202611301707365954b4c400d34f288e3cd021994f7429.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301707350980/20261130170735a168f14fb18940069a5819671fc5bfc1.png"
+      "https://img.ktmmobile.com/resources/upload/editor/202612310959250395/202612310959252c94b9480d324fa79ffbc446abe32e1d.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310959250375/202612310959258541fc5bdc9c424689e4325df7f6986b.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310959240992/2026123109592414d4f49db69c417f9cd34a434c385ca3.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310959240972/2026123109592484a8bcf8258a4a63b4aa98f12a35d7b2.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310959240973/20261231095924ec19a17a56994556a43696b62947a17a.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310959240974/2026123109592488351c15adf14ce18fe550538ac806a9.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310959240978/20261231095924ca8da01d10e64f229bc2edd601aa25d7.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310959250051/202612310959250eeef6a3cfe1499583be7f9c87247783.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310959240979/20261231095924287a355433c048c3837f7a199a053db6.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310959250077/202612310959253ddc0afc598a47cdb6f0953ac27378cf.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310959250062/2026123109592596a422c18f1b40948c8484d199d3ff9d.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310959250088/20261231095925d8b1dbb830164d4aabda999d3ba2addd.png"
      ]
     },
     "version": "official-read-1",
@@ -4948,148 +3434,15 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-19T22:50:13.359Z",
+     "at": "2027-01-01T02:57:56.756Z",
      "input": {
       "lines": 68,
-      "images": 7,
+      "images": 8,
       "mode": "sliced",
-      "kb": 307
+      "kb": 338
      },
-     "plans": [
-      {
-       "name": "최대 22GB 무제한",
-       "fee": 16300,
-       "feeNote": null
-      },
-      {
-       "name": "최대 91GB 무제한",
-       "fee": 33000,
-       "feeNote": null
-      },
-      {
-       "name": "최대 130GB 무제한",
-       "fee": 43700,
-       "feeNote": null
-      }
-     ],
-     "benefits": [
-      {
-       "name": "데이터 쿠폰 20GBx3회",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 3,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "인기 요금제 18종, LTE 2만원 이상, 5G 3만원 이상 요금제 가입 고객"
-      },
-      {
-       "name": "데이터쿠폰 2회 추가 증정",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 2,
-       "total": null,
-       "plans": [
-        "최대 130GB 무제한"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "8월 19일~31일만, 100GB 요금제 가입 완료 시"
-      },
-      {
-       "name": "밀리의서재 평생구독 0원",
-       "medium": "기타",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "최대 22GB 무제한"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "데이터 추가제공 10GB(24개월)",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": [
-        "최대 22GB 무제한"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "아무나SOLO결합 5GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "최대 22GB 무제한"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "아무나SOLO결합 시 제공"
-      },
-      {
-       "name": "CU 결제 시 20% 할인",
-       "medium": "기타",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "최대 91GB 무제한"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "아무나 SOLO 결합 20GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "최대 91GB 무제한",
-        "최대 130GB 무제한"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "아무나 SOLO 결합 시 제공"
-      },
-      {
-       "name": "네이버페이 매월 5,000P",
-       "medium": "네이버페이",
-       "perMonth": 5000,
-       "months": null,
-       "total": null,
-       "plans": [
-        "최대 130GB 무제한"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      }
-     ],
-     "notes": [
-      "각 요금제의 정식 요금제명은 이미지 카드 상단에 별도 표기되어 있지 않아 '최대 OO GB 무제한'으로 기재함",
-      "LTE 2만원 이상/5G 3만원 이상 요금제 대상 혜택이나 16,300원 요금제의 데이터 쿠폰 대상 포함 여부는 인기 요금제 18종 해당 여부에 따름"
-     ],
-     "warnings": []
+     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+     "tries": 1
     }
    },
    "readLines": [
@@ -5125,27 +3478,16 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
     "reader": "gemini-3.8-flash",
-    "best": {
-     "plan": "최대 130GB 무제한",
-     "fee": 43700,
-     "avg": -41200,
-     "months": 2,
-     "untilYm": "2027-02",
-     "moveYm": "2027-03",
-     "meets": false
-    },
-    "upper": -41200,
+    "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
-    "unknown": [
-     "밀리의서재 평생구독 0원",
-     "CU 결제 시 20% 할인"
-    ],
+    "unknown": [],
     "review": [],
     "flags": []
    }
@@ -5165,16 +3507,16 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1675",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1675",
-    "triedAt": "2026-12-31T02:45:48.458Z",
-    "readAt": "2026-12-31T02:45:48.458Z",
-    "editions": 1,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:49:30.773Z",
+    "readAt": "2027-01-01T02:49:30.773Z",
+    "editions": 2,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-15",
     "title": "매월 데이터 10GB 추가 증정 요금제",
-    "periodRaw": "2026.12.16~2026.12.31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027.01.01~2027.01.15",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "periodMatch": "same",
     "conditions": [],
     "payouts": [],
     "targets": [],
@@ -5184,7 +3526,7 @@
      "found": 11,
      "saved": 11,
      "urls": [
-      "https://img.ktmmobile.com/resources/upload/editor/202611301745550656/2026113017455567a6208c1d9446a7b04c497162e8d852.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311023260513/20261231102326347ba069572d4a3d81216edaba4d65ce.png",
       "https://img.ktmmobile.com/resources/upload/editor/202609141850090892/20260914185009730520dacdb044888af9bed028852646.png",
       "https://img.ktmmobile.com/resources/upload/editor/202609141850090891/202609141850096422ac6dd1f747da991108a82ab83c5a.png",
       "https://img.ktmmobile.com/resources/upload/editor/202609141850100069/2026091418501032df6fabf3cb4f98abbe4f595591739d.png",
@@ -5198,94 +3540,7 @@
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-19T22:54:12.272Z",
-     "input": {
-      "lines": 25,
-      "images": 4,
-      "mode": "sliced",
-      "kb": 235
-     },
-     "plans": [
-      {
-       "name": "22GB 맘껏",
-       "fee": 16300,
-       "feeNote": "16,300원"
-      },
-      {
-       "name": "30GB 맘껏",
-       "fee": 19000,
-       "feeNote": "19,000원"
-      },
-      {
-       "name": "35GB 맘껏",
-       "fee": 21500,
-       "feeNote": "21,500원"
-      }
-     ],
-     "benefits": [
-      {
-       "name": "밀리의서재 평생구독 0원",
-       "medium": "기타",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "11,900원 상당 밀리의 서재 무료 이용"
-      },
-      {
-       "name": "데이터 추가제공 10GB(24개월)",
-       "medium": "현물",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "매월 데이터 10GB 24개월간 추가 제공"
-      },
-      {
-       "name": "아무나 SOLO 5GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "22GB 맘껏"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "아무나SOLO결합 시 5GB 추가"
-      },
-      {
-       "name": "아무나 SOLO 10GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": [
-        "30GB 맘껏",
-        "35GB 맘껏"
-       ],
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "아무나SOLO결합 시 10GB 추가"
-      }
-     ],
-     "notes": [
-      "공식 안내 글자에는 '4월 한정'으로 기재되어 있으나 배너 이미지에는 '12월 한정'으로 표기되어 있습니다."
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "22GB 완전 맘껏 16,300원",
@@ -5309,20 +3564,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
+    "reader": null,
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
-    "unknown": [
-     "밀리의서재 평생구독 0원"
-    ],
+    "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -5461,16 +3716,16 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1293",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1293",
-    "triedAt": "2026-12-31T02:45:23.173Z",
-    "readAt": "2026-12-31T02:45:23.173Z",
-    "editions": 1,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:48:08.959Z",
+    "readAt": "2027-01-01T02:48:08.959Z",
+    "editions": 2,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-15",
     "title": "쉽고 싸고 빠른 kt M모바일 eSIM 가입!",
-    "periodRaw": "2026.12.16~2026.12.31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027.01.01~2027.01.15",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "periodMatch": "same",
     "conditions": [
      {
       "type": "code",
@@ -5498,18 +3753,18 @@
      "found": 56,
      "saved": 12,
      "urls": [
-      "https://img.ktmmobile.com/resources/upload/editor/202611301716160576/2026113017161668414fdac1c64d13ae31e080810debf1.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301716160524/20261130171616fae8fe5547e44af9818799a8414d99c4.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301716160550/20261130171616d22432c5e1104b1a8355141d257c2639.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301716160709/20261130171616b4ebb025cc194491b76898d7a685cf4e.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301716160528/20261130171616b0fb1a084d9647deaf99eea777ae80c1.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301716160512/20261130171616b9f8671be69644d4b2b0fbe0f261b5f6.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301716160537/202611301716163915dc16bd6a4b22a50ff1df06e20457.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301716160778/202611301716162101580fcf4c484fb1c7e9a289c6ca0e.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301716160826/2026113017161630cf6adb449745908db0dc1e3ecf9090.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301716160822/202611301716161233297401be4651ab5e2743f32b9f1a.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301716160900/2026113017161611a2b65af43e47c89f18420d63582cb3.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202611301716160981/202611301716161664117f938343baacc0d02917cb6236.png"
+      "https://img.ktmmobile.com/resources/upload/editor/202612310956440422/20261231095644c4532125a447456d82caed83acd7a0a5.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310956440411/2026123109564480ffd82e38ce479696ae47ce816d04d3.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310956440414/202612310956442f2e1fb4338d4f9580b5f8bb02b4f8ad.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310956440471/20261231095644fd6cb0ff7fb14ea6b267ba513e5a486b.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310956440471/20261231095644d153a05f6592424e95ceae4d8d6c9072.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310956440451/20261231095644df0ef1edbc804e6aaf608552a0da277f.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310956440415/20261231095644485df70c9fed499b9a4f4c692ff38750.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310956440414/2026123109564410dea59bcc3f4ea2add1968623c0c401.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310956440475/20261231095644f3967c9b0abd495582a664a068eca708.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310956440509/202612310956443fd4815760554af5b6cf33d82584a749.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310956440512/20261231095644e15e6e7254e9490fb5634eb3193429d2.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612310956440477/20261231095644d8271280b6ba41a9bc8595f11647ae7e.png"
      ]
     },
     "version": "official-read-1",
@@ -5517,7 +3772,7 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2026-12-19T22:47:36.676Z",
+     "at": "2027-01-01T02:56:31.294Z",
      "input": {
       "lines": 92,
       "images": 5,
@@ -5528,22 +3783,22 @@
       {
        "name": "5G 모두다 맘껏 안심 30GB+",
        "fee": 22900,
-       "feeNote": null
+       "feeNote": "22,900원"
       },
       {
        "name": "5G 통화 맘껏 30GB",
        "fee": 17400,
-       "feeNote": null
+       "feeNote": "17,400원"
       },
       {
        "name": "5G 데이터 충분 30GB/200분",
        "fee": 16400,
-       "feeNote": null
+       "feeNote": "16,400원"
       }
      ],
      "benefits": [
       {
-       "name": "100% 페이백 20만원",
+       "name": "100% 페이백 M마켓P",
        "medium": "포인트",
        "perMonth": 25000,
        "months": 8,
@@ -5556,26 +3811,24 @@
        "friend": false,
        "condition": "none",
        "when": null,
-       "note": "1.6만원 이상 요금제 가입 및 이벤트 코드 'M' 입력 시 M마켓P 2.5만원X8개월 지급"
+       "note": "1.6만원 이상 요금제 가입 및 이벤트 코드 'M' 입력 시"
       },
       {
-       "name": "친구초대 3만원",
+       "name": "친구초대 M마켓P",
        "medium": "포인트",
        "perMonth": 5000,
        "months": 6,
        "total": 30000,
-       "plans": [
-        "5G 모두다 맘껏 안심 30GB+",
-        "5G 통화 맘껏 30GB",
-        "5G 데이터 충분 30GB/200분"
-       ],
+       "plans": "all",
        "friend": true,
        "condition": "friend",
        "when": null,
-       "note": "5천원 이상 요금제 가입 및 친구초대 ID 입력 시 M마켓P 5천원X6개월 지급"
+       "note": "5천원 이상 요금제 가입 및 친구초대 ID 가입 시"
       }
      ],
-     "notes": [],
+     "notes": [
+      "추천 요금제 항목(22GB 무제한 등)은 구체적인 요금제명 대신 최저가(범위)로만 기재되어 있어 목록에서 제외함"
+     ],
      "warnings": []
     }
    },
@@ -5622,18 +3875,24 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
     "reader": "gemini-3.8-flash",
-    "best": null,
-    "upper": -3900,
+    "best": {
+     "plan": "5G 데이터 충분 30GB/200분",
+     "fee": 16400,
+     "avg": -3900,
+     "months": 2,
+     "untilYm": "2027-02",
+     "moveYm": "2027-03",
+     "meets": false
+    },
+    "upper": null,
     "conditional": 0,
     "extras": [],
-    "unknown": [
-     "100% 페이백 20만원"
-    ],
+    "unknown": [],
     "review": [],
     "flags": []
    }
@@ -5991,16 +4250,16 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1486",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1486",
-    "triedAt": "2026-12-31T02:45:38.267Z",
-    "readAt": "2026-12-31T02:45:38.267Z",
-    "editions": 1,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:49:03.045Z",
+    "readAt": "2027-01-01T02:49:03.045Z",
+    "editions": 2,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-15",
     "title": "M모바일 혜택 모음ZIP",
-    "periodRaw": "2026.12.16~2026.12.31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027.01.01~2027.01.15",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "periodMatch": "same",
     "conditions": [
      {
       "type": "retention",
@@ -6042,128 +4301,25 @@
      }
     ],
     "images": {
-     "found": 96,
+     "found": 95,
      "saved": 12,
      "urls": [
-      "https://img.ktmmobile.com/resources/upload/editor/202612181801270198/202612181801270976049e637449b6af5d30805d2abfce.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612181801270184/20261218180127fb0f17087c514578bfe9a4a795499dda.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612181801270181/20261218180127983223b5e7944f7e88e9f02e984c6e8a.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612181801270182/2026121818012711975ee6269e4777b2f3275f7e642605.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612181801270184/202612181801279d1dfe927bc143e1bcc3827f53ddffb2.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612181801270199/20261218180127df931ae4949945e7bc091cd22a9286c7.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612181801270246/202612181801271330b47e73224bf89fe631e393cd803d.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612181801270247/20261218180127c419aff53def4bed98aa898bfeca1a44.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612181801260505/2026121818012640e12ed8d91d4ba28654f1dc9cca11f2.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612181801260426/20261218180126913c27e226e24aa3893fa38d02858fce.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612181801260445/20261218180126a2c46932ed034f168db1f2c0fff8b46c.png",
-      "https://img.ktmmobile.com/resources/upload/editor/202612181801260447/20261218180126c52db959b14d4783b5d2fb8517457de1.png"
+      "https://img.ktmmobile.com/resources/upload/editor/202612311007310709/20261231100731260ea4b09cb74e1e952be931fa5128d2.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311007310631/20261231100731b7ee9bdc3791415c9f96a109e96fc0ee.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311007310686/20261231100731360013cb94124dfab4a71409cb66c3bc.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311007310671/20261231100731699b068f4b464ca9beffb63241206277.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311007310605/20261231100731ee0d81440fc5472aaa5ee51b74416718.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311007310671/20261231100731053fbd114d764e8c8034b91537019a31.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311007310621/202612311007316faa820793fd4ccea02e858416ae1a93.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311007310686/20261231100731cf75029dc20a4248b1dfbdedaec1841c.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311007310719/202612311007318b914007ec4f476ba4ef6229876949a9.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311007310726/2026123110073100e20f39fb4d43f4ba8b924fa90ad554.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311007310740/202612311007315c933dc08a444d8c8018dbd1b45f662f.png",
+      "https://img.ktmmobile.com/resources/upload/editor/202612311007310744/20261231100731c760eec5564b487391aaa7aa2c91b217.png"
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-19T22:52:03.017Z",
-     "input": {
-      "lines": 95,
-      "images": 3,
-      "mode": "sliced",
-      "kb": 233
-     },
-     "plans": [],
-     "benefits": [
-      {
-       "name": "데이터 착붙 아무나 SOLO 결합 (평생 월 최대 20GB 데이터 추가)",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
-       "when": null,
-       "note": "아무나 SOLO 결합 시 제공"
-      },
-      {
-       "name": "20GB 데이터 쿠폰X5회",
-       "medium": "쿠폰",
-       "perMonth": null,
-       "months": 5,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
-       "when": "3개월 단위로 지급",
-       "note": "인기 요금제/2만원 이상 요금제 가입 고객 대상"
-      },
-      {
-       "name": "데이터 쉐어링 무료",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
-       "when": null,
-       "note": "맘껏 요금제 기본 제공 데이터 태블릿/스마트기기와 공유, 모회선당 1회선 가입/결합"
-      },
-      {
-       "name": "데이터 함께쓰기 매월 2GB",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
-       "when": "결합 당월 한정 주기 회선 데이터 차감 없이 2GB 무료",
-       "note": "매월 2GB 데이터 자동 주고받기 결합 서비스"
-      },
-      {
-       "name": "무료 KT Wi-Fi",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": "요금제 가입 시 자동 신청",
-       "note": "KT WiFi Zone GiGA WiFi 무료 이용 (일부 요금제 제외)"
-      },
-      {
-       "name": "KT인터넷 트리플할인",
-       "medium": "요금할인",
-       "perMonth": 5500,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "bundle",
-       "when": "KT인터넷 상담 신청 및 가입 후 익월 말까지 M모바일 개통 시",
-       "note": "KT인터넷 신규 가입 고객이 M모바일 신규 가입 시 매달 최대 5,500원 요금할인"
-      },
-      {
-       "name": "제휴카드 청구할인",
-       "medium": "요금할인",
-       "perMonth": 25000,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "bundle",
-       "when": null,
-       "note": "제휴카드 이용 시 최대 25,000원 청구할인"
-      }
-     ],
-     "notes": [
-      "해당 페이지는 M모바일의 전체 혜택 안내 페이지로 개별 요금제의 기본 요금 정보는 기재되어 있지 않음",
-      "라이프/뮤직/플레이 혜택(제휴 요금제 전용 서비스) 및 가입혜택 사은품 상세 조건은 세부 페이지로 분리되어 있어 본문에 세부 내역이 완전히 표기되지 않음"
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "아래 화살표를 눌러 원하는 헤택을 바로 확인하세요",
@@ -6199,18 +4355,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16",
-     "latest": "2026-12-16",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
+    "reader": null,
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -6629,7 +4787,7 @@
      ],
      "notes": [
       "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-      "월 요금 7개는 SK세븐 요금제 목록 화면(2026-12-30)에서 — 행사 글자·이미지에는 없음"
+      "월 요금 7개는 SK세븐 요금제 목록 화면(2026-12-31)에서 — 행사 글자·이미지에는 없음"
      ],
      "warnings": []
     }
@@ -6929,16 +5087,16 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=e0e499cc8b86355378cba3d9f2b2ddf5",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=e0e499cc8b86355378cba3d9f2b2ddf5",
-    "triedAt": "2026-12-31T02:43:19.192Z",
-    "readAt": "2026-12-31T02:43:19.192Z",
-    "editions": 3,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:45:57.602Z",
+    "readAt": "2027-01-01T02:45:57.602Z",
+    "editions": 4,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-07",
     "title": "가입의 시작부터 알뜰하게! 유심 0원 혜택",
-    "periodRaw": "2026-12-16 ~ 2026-12-31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027-01-01 ~ 2027-01-07",
+    "start": "2027-01-01",
+    "end": "2027-01-07",
+    "periodMatch": "same",
     "conditions": [
      {
       "type": "usage",
@@ -6996,7 +5154,7 @@
        },
        {
         "raw": "가입신청서 작성 시 약관동의 페이지의 '[필수] 고객 혜택 제공을 위한 정보수집 및 이용동의', '[필수] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해야만 사은품 혜택이 제공됩니다.",
-        "heading": "[12월 2차] 누구나 유심 0원 이벤트 유의사항"
+        "heading": "[1월 1차] 누구나 유심 0원 이벤트 유의사항"
        }
       ]
      },
@@ -7033,7 +5191,12 @@
       ]
      }
     ],
-    "payouts": [],
+    "payouts": [
+     {
+      "raw": "신규 회선 개통 후 90일 이내에 동일 명의의 기존 회선에 따른 지급 제외 정책은 신규·기존 회선 모두 2027년 1월 1일 이후에 개통한 경우에 적용됩니다.",
+      "heading": "이벤트 공통 유의 사항"
+     }
+    ],
     "targets": [],
     "expiries": [
      {
@@ -7047,48 +5210,12 @@
      "found": 2,
      "saved": 2,
      "urls": [
-      "https://www.sk7mobile.com/telink/upload/event/1003823/261215_usim_01.jpg",
+      "https://www.sk7mobile.com/telink/upload/event/1003823/261231_usim_01.jpg",
       "https://www.sk7mobile.com/telink/upload/event/1003823/260211_usim_02.jpg"
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-30T17:46:31.973Z",
-     "input": {
-      "lines": 43,
-      "images": 4,
-      "mode": "sliced",
-      "kb": 501
-     },
-     "plans": [
-      {
-       "name": "[셀프] LTE 유심 (10GB+)",
-       "fee": 18900,
-       "feeNote": "월 예상 납부금액 18,900원(부가세포함)"
-      }
-     ],
-     "benefits": [
-      {
-       "name": "일반유심 무상 제공 및 무료 배송",
-       "medium": "현물",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "NFC 유심 제외, 우체국 택배 발송, 셀프개통 접수 한정"
-      }
-     ],
-     "notes": [
-      "신청 화면 예시로 등장하는 [셀프] LTE 유심 (10GB+) 외에 별도 요금제 목록이나 사은품권 등의 구체적인 명칭·금액은 본문에 명시되지 않았습니다."
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "이벤트별 진행 기간 및 사은품 발송일이 다르므로 각 이벤트별 유의사항을 확인해 주세요.",
@@ -7102,7 +5229,11 @@
     "개통 후부터 사은품 지급까지 해지, 명의변경 또는 이벤트 대상 외 요금제로 변경한 이력이 1회라도 있는 경우 사은품이 지급되지 않습니다.",
     "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
     "동일 명의로 반복적인 해지 후 재가입 등 기타 변칙적이거나 부정한 방법으로 가입한 경우 당사 규정에 따라 혜택 지급 대상에서 제외될 수 있습니다.",
-    "신규 회선 개통 후 90일 이내에 동일 명의의 기존 회선을 해지하는 경우에도 사은품이 지급되지 않습니다. (신규 회선과 기존 회선 모두 2027년 1월 1일 이후 개통한 경우에 한함)",
+    "기존 회선 해지 후 90일 이내 신규 회선을 개통하거나, 신규 회선 개통 후 90일 이내 동일 명의의 기존 회선을 해지하는 경우 사은품이 지급되지 않습니다.",
+    "신규 회선 개통 후 90일 이내에 동일 명의의 기존 회선에 따른 지급 제외 정책은 신규·기존 회선 모두 2027년 1월 1일 이후에 개통한 경우에 적용됩니다.",
+    "정지 기간은 90일 산정에서 제외하며, 정지 일수만큼 기간이 연장됩니다.",
+    "A회선을 해지한 후 30일 뒤 B회선을 신규 개통한 경우, B회선의 사은품은 지급되지 않습니다.",
+    "사은품을 수령 중인 A회선을 유지하면서 B회선을 추가 개통한 후, 90일 이내 A회선을 해지하면 B회선의 남은 사은품은 지급되지 않습니다. (A·B회선 모두 2027년 1월 1일 이후 개통한 경우)",
     "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용 시 사은품 혜택이 지급됩니다.",
     "단, M+1회차 사은품은 사용량과 관계없이 지급됩니다.",
     "개통일로부터 90일이 지난 시점까지 사용량 조건을 충족하지 못한 경우 남은 회차는 모두 지급되지 않습니다.",
@@ -7118,7 +5249,7 @@
     "사은품 금액이 5만원을 초과할 경우 제세공과금이 발생합니다. 제세공과금은 SK텔링크에서 부담하며, 세금 신고를 위해 가입 시 제공받은 개인정보를 수집·이용할 예정입니다.",
     "개통 후라면 [MY > 나의 가입정보 > 회원정보변경]을 통해 동의 여부를 확인 후 수신동의로 변경해 주세요.",
     "개인 정보 수집 동의한 고객 중 가입 후 3개월이 초과된 당첨자의 경우 O/B를 통해 주민번호수집 절차를 진행할 수도 있습니다. 부재로 인한 주민번호 수집불가 시, 당첨자에서 제외됩니다.",
-    "이벤트 기간 및 대상: 12/16(수)~12/31(목)에 누구나 유심 0원 이벤트 페이지를 통해 가입신청서를 작성한 고객",
+    "이벤트 기간 및 대상: 1/1(금)~1/7(목)에 누구나 유심 0원 이벤트 페이지를 통해 가입신청서를 작성한 고객",
     "가입신청서 작성 시 약관동의 페이지의 '[필수] 고객 혜택 제공을 위한 정보수집 및 이용동의', '[필수] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해야만 사은품 혜택이 제공됩니다.",
     "본 유심 0원 이벤트는 셀프개통 접수만 가능합니다."
    ],
@@ -7132,18 +5263,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16@20261230T0243",
-     "latest": "2026-12-16@20261230T0243",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
+    "reader": null,
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -7827,16 +5960,16 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b0a5ffa8438f0fa0506a9994350063db",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b0a5ffa8438f0fa0506a9994350063db",
-    "triedAt": "2026-12-31T02:43:10.907Z",
-    "readAt": "2026-12-31T02:43:10.907Z",
-    "editions": 4,
-    "currentStart": "2026-12-16",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:45:30.498Z",
+    "readAt": "2027-01-01T02:45:30.498Z",
+    "editions": 5,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-31",
     "title": "후기 작성하고 최대 Npay 5만원 선물 받자!",
-    "periodRaw": "2026-12-16 ~ 2026-12-31",
-    "start": "2026-12-16",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027-01-01 ~ 2027-01-31",
+    "start": "2027-01-01",
+    "end": "2027-01-31",
+    "periodMatch": "same",
     "conditions": [
      {
       "type": "usage",
@@ -7894,7 +6027,7 @@
        },
        {
         "raw": "가입신청서 작성 시 약관동의 페이지의 '[선택] 고객 혜택 제공을 위한 정보수집 및 이용동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해야만 사은품 혜택이 제공됩니다.",
-        "heading": "[12월] 구매후기 이벤트 유의사항"
+        "heading": "[1월] 구매후기 이벤트 유의사항"
        }
       ]
      },
@@ -7933,8 +6066,12 @@
     ],
     "payouts": [
      {
-      "raw": "당첨자 발표 및 사은품 발송일: 2027년 1월 셋째주 중 발송",
-      "heading": "[12월] 구매후기 이벤트 유의사항"
+      "raw": "신규 회선 개통 후 90일 이내에 동일 명의의 기존 회선에 따른 지급 제외 정책은 신규·기존 회선 모두 2027년 1월 1일 이후에 개통한 경우에 적용됩니다.",
+      "heading": "이벤트 공통 유의 사항"
+     },
+     {
+      "raw": "당첨자 발표 및 사은품 발송일: 2027년 2월 셋째주 중 발송",
+      "heading": "[1월] 구매후기 이벤트 유의사항"
      }
     ],
     "targets": [],
@@ -7947,7 +6084,7 @@
     ],
     "sectionBrands": [
      {
-      "heading": "[12월] 구매후기 이벤트 유의사항",
+      "heading": "[1월] 구매후기 이벤트 유의사항",
       "brands": [
        "GS25"
       ]
@@ -7957,67 +6094,12 @@
      "found": 2,
      "saved": 2,
      "urls": [
-      "https://www.sk7mobile.com/telink/upload/event/1000151/261215_review_01.jpg",
+      "https://www.sk7mobile.com/telink/upload/event/1000151/261231_review_01.jpg",
       "https://www.sk7mobile.com/telink/upload/event/1000151/260407_review_02.jpg"
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-30T17:54:33.100Z",
-     "input": {
-      "lines": 66,
-      "images": 5,
-      "mode": "sliced",
-      "kb": 676
-     },
-     "plans": [],
-     "benefits": [
-      {
-       "name": "우수후기 1등 네이버 페이 5만원",
-       "medium": "네이버페이",
-       "perMonth": 50000,
-       "months": 1,
-       "total": 50000,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
-       "when": "2027년 1월 셋째주 중 발송",
-       "note": "구매 후기 작성 고객 중 우수후기 1등(1명) 선정"
-      },
-      {
-       "name": "우수후기 2등 네이버 페이 1만원",
-       "medium": "네이버페이",
-       "perMonth": 10000,
-       "months": 1,
-       "total": 10000,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
-       "when": "2027년 1월 셋째주 중 발송",
-       "note": "구매 후기 작성 고객 중 우수후기 2등(3명) 선정"
-      },
-      {
-       "name": "GS25 2,000원",
-       "medium": "쿠폰",
-       "perMonth": 2000,
-       "months": 1,
-       "total": 2000,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
-       "when": "2027년 1월 셋째주 중 발송",
-       "note": "후기 300byte 이상 작성 시 100% 증정"
-      }
-     ],
-     "notes": [
-      "이미지 및 공식 안내문에 개별 요금제 명칭 및 요금 정보가 기재되어 있지 않음",
-      "구매후기 작성 프로모션으로 개통 후 후기 작성 조건 필요"
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "이벤트별 진행 기간 및 사은품 발송일이 다르므로 각 이벤트별 유의사항을 확인해 주세요.",
@@ -8031,7 +6113,11 @@
     "개통 후부터 사은품 지급까지 해지, 명의변경 또는 이벤트 대상 외 요금제로 변경한 이력이 1회라도 있는 경우 사은품이 지급되지 않습니다.",
     "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
     "동일 명의로 반복적인 해지 후 재가입 등 기타 변칙적이거나 부정한 방법으로 가입한 경우 당사 규정에 따라 혜택 지급 대상에서 제외될 수 있습니다.",
-    "신규 회선 개통 후 90일 이내에 동일 명의의 기존 회선을 해지하는 경우에도 사은품이 지급되지 않습니다. (신규 회선과 기존 회선 모두 2027년 1월 1일 이후 개통한 경우에 한함)",
+    "기존 회선 해지 후 90일 이내 신규 회선을 개통하거나, 신규 회선 개통 후 90일 이내 동일 명의의 기존 회선을 해지하는 경우 사은품이 지급되지 않습니다.",
+    "신규 회선 개통 후 90일 이내에 동일 명의의 기존 회선에 따른 지급 제외 정책은 신규·기존 회선 모두 2027년 1월 1일 이후에 개통한 경우에 적용됩니다.",
+    "정지 기간은 90일 산정에서 제외하며, 정지 일수만큼 기간이 연장됩니다.",
+    "A회선을 해지한 후 30일 뒤 B회선을 신규 개통한 경우, B회선의 사은품은 지급되지 않습니다.",
+    "사은품을 수령 중인 A회선을 유지하면서 B회선을 추가 개통한 후, 90일 이내 A회선을 해지하면 B회선의 남은 사은품은 지급되지 않습니다. (A·B회선 모두 2027년 1월 1일 이후 개통한 경우)",
     "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용 시 사은품 혜택이 지급됩니다.",
     "단, M+1회차 사은품은 사용량과 관계없이 지급됩니다.",
     "개통일로부터 90일이 지난 시점까지 사용량 조건을 충족하지 못한 경우 남은 회차는 모두 지급되지 않습니다.",
@@ -8047,10 +6133,10 @@
     "사은품 금액이 5만원을 초과할 경우 제세공과금이 발생합니다. 제세공과금은 SK텔링크에서 부담하며, 세금 신고를 위해 가입 시 제공받은 개인정보를 수집·이용할 예정입니다.",
     "개통 후라면 [MY > 나의 가입정보 > 회원정보변경]을 통해 동의 여부를 확인 후 수신동의로 변경해 주세요.",
     "개인 정보 수집 동의한 고객 중 가입 후 3개월이 초과된 당첨자의 경우 O/B를 통해 주민번호수집 절차를 진행할 수도 있습니다. 부재로 인한 주민번호 수집불가 시, 당첨자에서 제외됩니다.",
-    "이벤트 기간 및 대상: 2026년 12월 1일(화)~12월 31일(목)에 구매 후기 작성한 고객",
+    "이벤트 기간 및 대상: 2027년 1월 1일(금)~1월 31일(일)에 구매 후기 작성한 고객",
     "우수후기: 1등 5만원(1명), 2등 1만원(3명)",
     "300byte 이상 작성 시: GS25 2천원권",
-    "당첨자 발표 및 사은품 발송일: 2027년 1월 셋째주 중 발송",
+    "당첨자 발표 및 사은품 발송일: 2027년 2월 셋째주 중 발송",
     "300byte 미만으로 작성된 경우, 조건 미충족으로 간주되어 사은품 지급 대상에서 제외됩니다",
     "아래에 해당할 경우 이벤트 당첨자 대상에서 제외되며, 일부 게시하신 글은 조건에 따라 예고없이 삭제될 수 있습니다.",
     "이전 구매후기 이벤트에서 당첨되어 사은품을 증정받은 후기",
@@ -8066,18 +6152,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-16@20261230T0243",
-     "latest": "2026-12-16@20261230T0243",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
+    "reader": null,
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -8941,16 +7029,16 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=efd6a777ba2cbf33705fd1213b6e825c",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=efd6a777ba2cbf33705fd1213b6e825c",
-    "triedAt": "2026-12-31T02:43:22.599Z",
-    "readAt": "2026-12-31T02:43:22.599Z",
-    "editions": 4,
-    "currentStart": "2026-12-29",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:46:03.969Z",
+    "readAt": "2027-01-01T02:46:03.969Z",
+    "editions": 5,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-07",
     "title": "안심 케어로 걱정 없는 폰케어팩 요금제",
-    "periodRaw": "2026-12-29 ~ 2026-12-31",
-    "start": "2026-12-29",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027-01-01 ~ 2027-01-07",
+    "start": "2027-01-01",
+    "end": "2027-01-07",
+    "periodMatch": "same",
     "conditions": [
      {
       "type": "usage",
@@ -9045,7 +7133,12 @@
       ]
      }
     ],
-    "payouts": [],
+    "payouts": [
+     {
+      "raw": "신규 회선 개통 후 90일 이내에 동일 명의의 기존 회선에 따른 지급 제외 정책은 신규·기존 회선 모두 2027년 1월 1일 이후에 개통한 경우에 적용됩니다.",
+      "heading": "이벤트 공통 유의 사항"
+     }
+    ],
     "targets": [],
     "expiries": [
      {
@@ -9081,82 +7174,7 @@
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-30T17:52:10.779Z",
-     "input": {
-      "lines": 103,
-      "images": 13,
-      "mode": "sliced",
-      "kb": 1233
-     },
-     "plans": [
-      {
-       "name": "폰케어팩(7GB+/통화맘껏)",
-       "fee": 18000,
-       "feeNote": "18,000원"
-      },
-      {
-       "name": "폰케어팩(10GB+/통화맘껏)",
-       "fee": 20000,
-       "feeNote": "20,000원"
-      },
-      {
-       "name": "폰케어팩(11GB+/통화맘껏)",
-       "fee": 34100,
-       "feeNote": "34,100원"
-      },
-      {
-       "name": "폰케어팩(100GB+/통화맘껏)",
-       "fee": 42000,
-       "feeNote": "42,000원"
-      }
-     ],
-     "benefits": [
-      {
-       "name": "휴대폰 파손 보상",
-       "medium": "기타",
-       "perMonth": null,
-       "months": null,
-       "total": 100000,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": "서비스 가입 92일 이후부터 보상 신청 가능",
-       "note": "사고당 최대 10만원, 연 최대 10만원 보상 (자기부담금 사고당 3만원, 최대 수령 가능액 7만원, 최대 24개월 제공)"
-      },
-      {
-       "name": "본인 인증 발생 알림 서비스",
-       "medium": "기타",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "본인 명의 인증 발생 시 SMS로 알림 제공 (최대 24개월 제공)"
-      },
-      {
-       "name": "본인 인증 내역 조회 및 분석",
-       "medium": "기타",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": "최근 1년간 본인 명의 인증 내역 조회 및 분석 (최대 24개월 제공)"
-      }
-     ],
-     "notes": [
-      "유의사항에 모바일 상품권 및 사은품 관련 규정이 있으나, 구체적인 사은품 품목명이나 금액은 이미지와 본문에 표기되어 있지 않음"
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "폰케어팩 요금제는 내국인 성인만 가입 가능합니다. (외국인, 미성년자, 법인 고객 가입 불가)",
@@ -9183,7 +7201,11 @@
     "개통 후부터 사은품 지급까지 해지, 명의변경 또는 이벤트 대상 외 요금제로 변경한 이력이 1회라도 있는 경우 사은품이 지급되지 않습니다.",
     "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
     "동일 명의로 반복적인 해지 후 재가입 등 기타 변칙적이거나 부정한 방법으로 가입한 경우 당사 규정에 따라 혜택 지급 대상에서 제외될 수 있습니다.",
-    "신규 회선 개통 후 90일 이내에 동일 명의의 기존 회선을 해지하는 경우에도 사은품이 지급되지 않습니다. (신규 회선과 기존 회선 모두 2027년 1월 1일 이후 개통한 경우에 한함)",
+    "기존 회선 해지 후 90일 이내 신규 회선을 개통하거나, 신규 회선 개통 후 90일 이내 동일 명의의 기존 회선을 해지하는 경우 사은품이 지급되지 않습니다.",
+    "신규 회선 개통 후 90일 이내에 동일 명의의 기존 회선에 따른 지급 제외 정책은 신규·기존 회선 모두 2027년 1월 1일 이후에 개통한 경우에 적용됩니다.",
+    "정지 기간은 90일 산정에서 제외하며, 정지 일수만큼 기간이 연장됩니다.",
+    "A회선을 해지한 후 30일 뒤 B회선을 신규 개통한 경우, B회선의 사은품은 지급되지 않습니다.",
+    "사은품을 수령 중인 A회선을 유지하면서 B회선을 추가 개통한 후, 90일 이내 A회선을 해지하면 B회선의 남은 사은품은 지급되지 않습니다. (A·B회선 모두 2027년 1월 1일 이후 개통한 경우)",
     "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용 시 사은품 혜택이 지급됩니다.",
     "단, M+1회차 사은품은 사용량과 관계없이 지급됩니다.",
     "개통일로부터 90일이 지난 시점까지 사용량 조건을 충족하지 못한 경우 남은 회차는 모두 지급되지 않습니다.",
@@ -9194,11 +7216,7 @@
     "사은품 지급을 위해 신청서 작성 시 '[선택] 고객 혜택 제공을 위한 정보 수집 및 이용 동의', '[선택] 회선 가입 고객 혜택 정보 및 광고 수신 동의'에 동의해 주세요.",
     "사은품 증정 및 발송을 위해 고객님의 정보를 수집하여 협력업체에 위탁하고 있습니다.",
     "개인정보 보관기간은 사은품 최종 지급일로부터 3개월이며, 이후 즉시 폐기합니다.",
-    "개인정보 수집·이용 및 위탁에 동의하지 않을 수 있으나, 이 경우 사은품 지급 대상에서 제외됩니다.",
-    "사은품 지급 대상자 선정 시점까지 미동의한 경우, 지급 대상에서 제외됩니다. 동의하러 가기",
-    "사은품 금액이 5만원을 초과할 경우 제세공과금이 발생합니다. 제세공과금은 SK텔링크에서 부담하며, 세금 신고를 위해 가입 시 제공받은 개인정보를 수집·이용할 예정입니다.",
-    "개통 후라면 [MY > 나의 가입정보 > 회원정보변경]을 통해 동의 여부를 확인 후 수신동의로 변경해 주세요.",
-    "개인 정보 수집 동의한 고객 중 가입 후 3개월이 초과된 당첨자의 경우 O/B를 통해 주민번호수집 절차를 진행할 수도 있습니다. 부재로 인한 주민번호 수집불가 시, 당첨자에서 제외됩니다."
+    "개인정보 수집·이용 및 위탁에 동의하지 않을 수 있으나, 이 경우 사은품 지급 대상에서 제외됩니다."
    ],
    "analysis": {
     "v": "analyze-1",
@@ -9210,22 +7228,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-29@20261230T0243",
-     "latest": "2026-12-29@20261230T0243",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
+    "reader": null,
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
-    "unknown": [
-     "휴대폰 파손 보상",
-     "본인 인증 발생 알림 서비스",
-     "본인 인증 내역 조회 및 분석"
-    ],
+    "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -10371,16 +8387,16 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=c7b48737f0b188987778bb555dfa5ca3",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=c7b48737f0b188987778bb555dfa5ca3",
-    "triedAt": "2026-12-31T02:43:12.360Z",
-    "readAt": "2026-12-31T02:43:12.360Z",
-    "editions": 3,
-    "currentStart": "2026-12-01",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:45:50.880Z",
+    "readAt": "2027-01-01T02:45:50.880Z",
+    "editions": 4,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-31",
     "title": "집에서 유심 받고 간편하게 개통까지! 유심 배송 안내",
-    "periodRaw": "2026-12-01 ~ 2026-12-31",
-    "start": "2026-12-01",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027-01-01 ~ 2027-01-31",
+    "start": "2027-01-01",
+    "end": "2027-01-31",
+    "periodMatch": "same",
     "conditions": [
      {
       "type": "usage",
@@ -10471,7 +8487,12 @@
       ]
      }
     ],
-    "payouts": [],
+    "payouts": [
+     {
+      "raw": "신규 회선 개통 후 90일 이내에 동일 명의의 기존 회선에 따른 지급 제외 정책은 신규·기존 회선 모두 2027년 1월 1일 이후에 개통한 경우에 적용됩니다.",
+      "heading": "이벤트 공통 유의 사항"
+     }
+    ],
     "targets": [],
     "expiries": [
      {
@@ -10497,55 +8518,7 @@
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-31T02:53:32.140Z",
-     "input": {
-      "lines": 46,
-      "images": 14,
-      "mode": "sliced",
-      "kb": 1342
-     },
-     "plans": [
-      {
-       "name": "[셀프]LTE 유심(100GB+/통화맘껏)",
-       "fee": 40900,
-       "feeNote": "40,900원/월"
-      }
-     ],
-     "benefits": [
-      {
-       "name": "간편당일배송 배송비 무료",
-       "medium": "기타",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
-       "when": null,
-       "note": "12/16~12/31 기간 내 간편당일배송으로 일반유심 구매 시"
-      },
-      {
-       "name": "간편퀵배송 배송비 2,000원",
-       "medium": "기타",
-       "perMonth": null,
-       "months": null,
-       "total": null,
-       "plans": "all",
-       "friend": false,
-       "condition": "other",
-       "when": null,
-       "note": "12/16~12/31 기간 내 간편퀵배송으로 일반유심 구매 시"
-      }
-     ],
-     "notes": [
-      "유의사항에 모바일 상품권 및 사용량 관련 조건이 기재되어 있으나 본문에 구체적인 상품권 권종 및 금액은 노출되어 있지 않음"
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "이벤트별 진행 기간 및 사은품 발송일이 다르므로 각 이벤트별 유의사항을 확인해 주세요.",
@@ -10559,7 +8532,11 @@
     "개통 후부터 사은품 지급까지 해지, 명의변경 또는 이벤트 대상 외 요금제로 변경한 이력이 1회라도 있는 경우 사은품이 지급되지 않습니다.",
     "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
     "동일 명의로 반복적인 해지 후 재가입 등 기타 변칙적이거나 부정한 방법으로 가입한 경우 당사 규정에 따라 혜택 지급 대상에서 제외될 수 있습니다.",
-    "신규 회선 개통 후 90일 이내에 동일 명의의 기존 회선을 해지하는 경우에도 사은품이 지급되지 않습니다. (신규 회선과 기존 회선 모두 2027년 1월 1일 이후 개통한 경우에 한함)",
+    "기존 회선 해지 후 90일 이내 신규 회선을 개통하거나, 신규 회선 개통 후 90일 이내 동일 명의의 기존 회선을 해지하는 경우 사은품이 지급되지 않습니다.",
+    "신규 회선 개통 후 90일 이내에 동일 명의의 기존 회선에 따른 지급 제외 정책은 신규·기존 회선 모두 2027년 1월 1일 이후에 개통한 경우에 적용됩니다.",
+    "정지 기간은 90일 산정에서 제외하며, 정지 일수만큼 기간이 연장됩니다.",
+    "A회선을 해지한 후 30일 뒤 B회선을 신규 개통한 경우, B회선의 사은품은 지급되지 않습니다.",
+    "사은품을 수령 중인 A회선을 유지하면서 B회선을 추가 개통한 후, 90일 이내 A회선을 해지하면 B회선의 남은 사은품은 지급되지 않습니다. (A·B회선 모두 2027년 1월 1일 이후 개통한 경우)",
     "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용 시 사은품 혜택이 지급됩니다.",
     "단, M+1회차 사은품은 사용량과 관계없이 지급됩니다.",
     "개통일로부터 90일이 지난 시점까지 사용량 조건을 충족하지 못한 경우 남은 회차는 모두 지급되지 않습니다.",
@@ -10575,7 +8552,7 @@
     "사은품 금액이 5만원을 초과할 경우 제세공과금이 발생합니다. 제세공과금은 SK텔링크에서 부담하며, 세금 신고를 위해 가입 시 제공받은 개인정보를 수집·이용할 예정입니다.",
     "개통 후라면 [MY > 나의 가입정보 > 회원정보변경]을 통해 동의 여부를 확인 후 수신동의로 변경해 주세요.",
     "개인 정보 수집 동의한 고객 중 가입 후 3개월이 초과된 당첨자의 경우 O/B를 통해 주민번호수집 절차를 진행할 수도 있습니다. 부재로 인한 주민번호 수집불가 시, 당첨자에서 제외됩니다.",
-    "이벤트 기간 및 대상: 12/16(수)~12/31(목) 기간 내 간편당일배송/간편퀵배송으로 일반유심을 구매한 고객",
+    "이벤트 기간 및 대상: 1/1(금)~1/7(목) 기간 내 간편당일배송/간편퀵배송으로 일반유심을 구매한 고객",
     "혜택: 간편당일배송 배송비 무료 / 간편퀵배송 배송비 2,000원",
     "상품권 제공/사용 외 SK 7mobile 요금 조회 및 변경 등 이용에 관한 문의는 아래 고객센터로 연락 주시기 바랍니다.",
     "기존 고객의 요금제 변경 상담/이용 문의 : 114(무료) 또는 1599-0999(유료), 평일 09:00~18:00(점심시간 12:30~13:30)"
@@ -10590,18 +8567,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-01@20261230T0243",
-     "latest": "2026-12-01@20261230T0243",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
+    "reader": null,
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -10619,16 +8598,16 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=d7b5d1770bab211ef30d73974df3a9b4",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=d7b5d1770bab211ef30d73974df3a9b4",
-    "triedAt": "2026-12-31T02:43:15.777Z",
-    "readAt": "2026-12-31T02:43:15.777Z",
-    "editions": 4,
-    "currentStart": "2026-12-29",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:45:54.240Z",
+    "readAt": "2027-01-01T02:45:54.240Z",
+    "editions": 5,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-07",
     "title": "무제한 데이터로 무제한으로 음악 듣는 FLO 요금제",
-    "periodRaw": "2026-12-29 ~ 2026-12-31",
-    "start": "2026-12-29",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027-01-01 ~ 2027-01-07",
+    "start": "2027-01-01",
+    "end": "2027-01-07",
+    "periodMatch": "same",
     "conditions": [
      {
       "type": "usage",
@@ -10723,6 +8702,10 @@
      {
       "raw": "개통익일 오전 10시에 FLO 이용권이 발송되며, 이후 기준 요금제를 유지하고 있는 고객에 한해 매월 말일 오후 10시에 한달 이용권이 정기발송됩니다.",
       "heading": "FLO 이용권 제공/사용 안내"
+     },
+     {
+      "raw": "신규 회선 개통 후 90일 이내에 동일 명의의 기존 회선에 따른 지급 제외 정책은 신규·기존 회선 모두 2027년 1월 1일 이후에 개통한 경우에 적용됩니다.",
+      "heading": "이벤트 공통 유의 사항"
      }
     ],
     "targets": [],
@@ -10749,43 +8732,7 @@
      ]
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "ai",
-     "version": "read-3",
-     "model": "gemini-3.8-flash",
-     "at": "2026-12-30T02:48:00.561Z",
-     "input": {
-      "lines": 67,
-      "images": 2,
-      "mode": "sliced",
-      "kb": 288
-     },
-     "plans": [
-      {
-       "name": "FLO 유심 (11GB+/통화맘껏)",
-       "fee": 39300,
-       "feeNote": "39,300원"
-      }
-     ],
-     "benefits": [
-      {
-       "name": "FLO 모바일 무제한 듣기 이용권",
-       "medium": "쿠폰",
-       "perMonth": null,
-       "months": 24,
-       "total": null,
-       "plans": [
-        "FLO 유심 (11GB+/통화맘껏)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": "개통익일 오전 10시 발송, 이후 매월 말일 오후 10시 정기발송",
-       "note": "가입 후 최대 24개월까지 제공, 매월 신규 이용권 등록 필요"
-      }
-     ],
-     "notes": [],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
     "본 요금제 프로모션 할인 이벤트는 개통일 기준입니다",
@@ -10806,7 +8753,11 @@
     "개통 후부터 사은품 지급까지 해지, 명의변경 또는 이벤트 대상 외 요금제로 변경한 이력이 1회라도 있는 경우 사은품이 지급되지 않습니다.",
     "사은품 지급 대상자는 실제 발송일 이전에 별도로 선정됩니다. 대상자 선정 시점에 일시정지, 마케팅 수신 미동의 등 지급 조건을 충족하지 않을 경우 사은품 지급 대상에서 제외되며, 선정 이후 변경된 사항은 해당 회차 사은품 지급 여부에 반영되지 않습니다.",
     "동일 명의로 반복적인 해지 후 재가입 등 기타 변칙적이거나 부정한 방법으로 가입한 경우 당사 규정에 따라 혜택 지급 대상에서 제외될 수 있습니다.",
-    "신규 회선 개통 후 90일 이내에 동일 명의의 기존 회선을 해지하는 경우에도 사은품이 지급되지 않습니다. (신규 회선과 기존 회선 모두 2027년 1월 1일 이후 개통한 경우에 한함)",
+    "기존 회선 해지 후 90일 이내 신규 회선을 개통하거나, 신규 회선 개통 후 90일 이내 동일 명의의 기존 회선을 해지하는 경우 사은품이 지급되지 않습니다.",
+    "신규 회선 개통 후 90일 이내에 동일 명의의 기존 회선에 따른 지급 제외 정책은 신규·기존 회선 모두 2027년 1월 1일 이후에 개통한 경우에 적용됩니다.",
+    "정지 기간은 90일 산정에서 제외하며, 정지 일수만큼 기간이 연장됩니다.",
+    "A회선을 해지한 후 30일 뒤 B회선을 신규 개통한 경우, B회선의 사은품은 지급되지 않습니다.",
+    "사은품을 수령 중인 A회선을 유지하면서 B회선을 추가 개통한 후, 90일 이내 A회선을 해지하면 B회선의 남은 사은품은 지급되지 않습니다. (A·B회선 모두 2027년 1월 1일 이후 개통한 경우)",
     "개통일 기준 M+2회차 사은품부터 음성 15분 또는 데이터 100MB 이상 사용 시 사은품 혜택이 지급됩니다.",
     "단, M+1회차 사은품은 사용량과 관계없이 지급됩니다.",
     "개통일로부터 90일이 지난 시점까지 사용량 조건을 충족하지 못한 경우 남은 회차는 모두 지급되지 않습니다.",
@@ -10823,11 +8774,7 @@
     "개통 후라면 [MY > 나의 가입정보 > 회원정보변경]을 통해 동의 여부를 확인 후 수신동의로 변경해 주세요.",
     "개인 정보 수집 동의한 고객 중 가입 후 3개월이 초과된 당첨자의 경우 O/B를 통해 주민번호수집 절차를 진행할 수도 있습니다. 부재로 인한 주민번호 수집불가 시, 당첨자에서 제외됩니다.",
     "본 이벤트의 요금제 프로모션 할인금액은 당사 사정에 따라 사전 고지 없이 변경될 수 있습니다.",
-    "요금제 프로모션 할인 금액은 개통일 기준으로 적용됩니다.",
-    "유심 요금제로 변경 원하시는 기존 SK 세븐모바일 고객님의 경우, [나의 서비스> 이용 중 서비스조회/변경 > 요금제조회/변경]에서 요금제 변경 가능합니다.",
-    "단, 선불, 복지, 청소년 요금제 이용 고객님의 경우, 고객센터를 통해서만 변경 가능하며, 요금제 변경에 따라 이전에 사용하던 요금제에서 위약금이 발생할 수 있습니다.",
-    "할인 혜택은 해지 전까지 평생 적용되며, 가입 및 요금제 변경 첫 달은 이용한 날짜를 기준으로 계산됩니다.",
-    "이용 중 해지, 정지, 명의변경, 요금제 변경 시 사용 기간만큼 프로모션 할인 금액이 적용됩니다."
+    "요금제 프로모션 할인 금액은 개통일 기준으로 적용됩니다."
    ],
    "analysis": {
     "v": "analyze-1",
@@ -10839,20 +8786,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-29@20261230T0243",
-     "latest": "2026-12-29@20261230T0243",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "gemini-3.8-flash",
+    "reader": null,
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
-    "unknown": [
-     "FLO 모바일 무제한 듣기 이용권"
-    ],
+    "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -10870,16 +8817,16 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
-    "triedAt": "2026-12-31T02:43:36.830Z",
-    "readAt": "2026-12-31T02:43:36.830Z",
-    "editions": 6,
-    "currentStart": "2026-12-29",
-    "currentEnd": "2026-12-31",
+    "triedAt": "2027-01-01T02:46:12.362Z",
+    "readAt": "2027-01-01T02:46:12.362Z",
+    "editions": 7,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-06",
     "title": "잘 고른 요금제, 알뜰한 2년의 시작",
-    "periodRaw": "2026-12-29 ~ 2026-12-31",
-    "start": "2026-12-29",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "periodRaw": "2027-01-01 ~ 2027-01-06",
+    "start": "2027-01-01",
+    "end": "2027-01-06",
+    "periodMatch": "same",
     "conditions": [
      {
       "type": "consent",
@@ -10887,16 +8834,12 @@
        "kind": "marketing",
        "required": true
       },
-      "raw": "※ 혜택 안내를 위한 마케팅 수신 동의 (선택항목)에 미동의 시 사은품 및 경품 혜택을 받을 수 없습니다. (25년 8월 13일 이후 개통 고객부터 적용됩니다. 홈페이지 가입 하시는 경우 가입신청서와 동일하게 마케팅 수신 동의를 하셔야 적용됩니다. )",
+      "raw": "※ 혜택 안내를 위한 마케팅 수신 동의 (선택항목)에 미동의 시 사은품 및 경품 혜택을 받을 수 없습니다. (25년 8월 13일 이후 개통 고객부터 적용됩니다. 홈페이지 회원가입 하시는 경우 가입신청서와 동일하게 마케팅 수신 동의를 하셔야 적용됩니다. ) 사은품 발송일로부터 7일 전까지 회원정보 '광고 수신 동의' 미동의한 경우, 지급 대상에서 제외됩니다.",
       "heading": "이벤트 공통 유의사항",
       "related": [
        {
-        "raw": "매달 돌려받는 N페이. 요금은 그대로 내고, 24개월간 돌려받아요. 이벤트 코드 입력시 24개월간 분할 지급 | M+1개월부터 매월 20일경. 이벤트 코드 : 혜택형. * 이벤트 코드 입력 + 마케팅 수신 동의 필수",
-        "heading": "본문(이미지 설명)"
-       },
-       {
-        "raw": "혜택 받는 법. 코드만 붙여 넣으면 매달 N페이 받아요. 이벤트 코드 : 혜택형. STEP 1 대상 요금제 고르기 - 혜택형 요금제 선택. STEP 2 신청서 코드 붙여넣기 - 이벤트 코드 입력란에 붙여넣기. STEP 3 마케팅 수신 동의하기 - N페이 지급일 7일전까지 동의 필수. STEP 4 N페이 지급 - 가입 익월부터 매월 20일경, 24개월간",
-        "heading": "본문(이미지 설명)"
+        "raw": "Npay 혜택을 받으려면 가입 신청 시 이벤트코드 입력과 마케팅 수신 동의가 필수예요.",
+        "heading": "본문(글자)"
        },
        {
         "raw": "※ 혜택 안내를 위한 마케팅 수신 동의 (선택항목)에 미동의 시 사은품 및 경품 혜택을 받을 수 없습니다. 홈페이지 회원가입 하시는 경우 가입신청서와 동일하게 마케팅 수신 동의를 하셔야 적용됩니다. 사은품 발송일로부터 7일 전까지 회원정보 '광고 수신 동의' 미동의한 경우, 지급 대상에서 제외됩니다.",
@@ -10933,10 +8876,6 @@
     ],
     "payouts": [
      {
-      "raw": "LTE 91GB+ 실 체감가 월 12,990원!, N pay 48만원. 91GB 무제한 요금제를 월 1만원대에! 24개월간 매달 2만원씩 돌려드려요. * 혜택형 요금제 대상, 24개월간 매월 N페이 지급. * 무제한 : 데이터 소진 후 속도제어로 무제한 사용",
-      "heading": "본문(이미지 설명)"
-     },
-     {
       "raw": "사은품은 개통일 기준으로 지급되며, 사은품은 당사 사정에 의해 예고 없이 변경될 수 있습니다.",
       "heading": "이벤트 공통 유의사항"
      },
@@ -10968,7 +8907,7 @@
     ],
     "sectionBrands": [
      {
-      "heading": "본문(이미지 설명)",
+      "heading": "본문(글자)",
       "brands": [
        "네이버페이",
        "추가 데이터"
@@ -10987,160 +8926,49 @@
      "urls": []
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "free",
-     "version": "read-3",
-     "model": "free-rules-1",
-     "at": "2026-12-31T02:46:57.588Z",
-     "input": {
-      "lines": 54,
-      "images": 0,
-      "mode": "free"
-     },
-     "plans": [
-      {
-       "name": "LTE 스페셜 [혜택형]",
-       "fee": 32990,
-       "feeNote": null
-      },
-      {
-       "name": "5G (95GB+/통화기본) [혜택형]",
-       "fee": 40900,
-       "feeNote": null
-      },
-      {
-       "name": "5G (125GB+/통화기본) [혜택형]",
-       "fee": 42100,
-       "feeNote": null
-      },
-      {
-       "name": "5G 스페셜 [혜택형]",
-       "fee": 47300,
-       "feeNote": null
-      },
-      {
-       "name": "LTE 스페셜 플러스 [혜택형]",
-       "fee": 38200,
-       "feeNote": null
-      }
-     ],
-     "benefits": [
-      {
-       "name": "N페이 2만원 X 24개월",
-       "medium": "네이버페이",
-       "perMonth": 20000,
-       "months": 24,
-       "total": 480000,
-       "plans": [
-        "LTE 스페셜 [혜택형]"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "N페이 2만원 X 24개월",
-       "medium": "네이버페이",
-       "perMonth": 20000,
-       "months": 24,
-       "total": 480000,
-       "plans": [
-        "5G (95GB+/통화기본) [혜택형]"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "N페이 2만원 X 24개월",
-       "medium": "네이버페이",
-       "perMonth": 20000,
-       "months": 24,
-       "total": 480000,
-       "plans": [
-        "5G (125GB+/통화기본) [혜택형]"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "N페이 2만원 X 24개월",
-       "medium": "네이버페이",
-       "perMonth": 20000,
-       "months": 24,
-       "total": 480000,
-       "plans": [
-        "5G 스페셜 [혜택형]"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "N페이 2만원 X 24개월",
-       "medium": "네이버페이",
-       "perMonth": 20000,
-       "months": 24,
-       "total": 480000,
-       "plans": [
-        "LTE 스페셜 플러스 [혜택형]"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      }
-     ],
-     "notes": [
-      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)"
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
-    "LTE 91GB+ 실 체감가 월 12,990원!, N pay 48만원. 91GB 무제한 요금제를 월 1만원대에! 24개월간 매달 2만원씩 돌려드려요. * 혜택형 요금제 대상, 24개월간 매월 N페이 지급. * 무제한 : 데이터 소진 후 속도제어로 무제한 사용",
-    "매달 돌려받는 N페이. 요금은 그대로 내고, 24개월간 돌려받아요. 이벤트 코드 입력시 24개월간 분할 지급 | M+1개월부터 매월 20일경. 이벤트 코드 : 혜택형. * 이벤트 코드 입력 + 마케팅 수신 동의 필수",
-    "추가 혜택. 추천인 넣으면 데이터 최대 20GB 더. 신청서에 추천인 입력시 매달 데이터 20GB 추가. 요금제별 10GB / 20GB, 24개월 제공",
-    "추천 요금제 실속있는 LTE 요금제 쓰고 싶은 분께 추천 LTE 스페셜 [혜택형] 통화 기본제공, 문자 기본제공. 매달 최대 91GB+ 무제한 기본 11GB+ 일 2GB + 추천인 입력 20GB + 소진 후 3Mbps. 월 42,890원에서 월 32,990원, N페이 적용 체감가 월 12,990원. N페이 2만원 X 24개월",
-    "5G를 부담 없이 시작하고 싶은 분께 추천 5G (95GB+/통화기본) [혜택형] 통화 기본제공, 문자 기본제공. 매달 최대 105GB+ 무제한 기본 95GB + 추천인 입력 10GB + 소진 후 3Mbps. 월 50,800원에서 월 40,900원, N페이 적용 체감가 월 20,900원. N페이 2만원 X 24개월",
-    "매일 영상·OTT 넉넉하게 보는 분께 추천 5G (125GB+/통화기본) [혜택형] 통화 기본제공, 문자 기본제공. 매달 최대 145GB+ 무제한 기본 125GB + 추천인 입력 20GB + 소진 후 5Mbps. 월 52,000원에서 월 42,100원, N페이 적용 체감가 월 22,100원. N페이 2만원 X 24개월",
-    "데이터 걱정 없이 마음껏 쓰는 분께 추천 5G 스페셜 [혜택형] 통화 기본제공, 문자 기본제공. 매달 최대 170GB+ 무제한 기본 150GB + 추천인 입력 20GB + 소진 후 5Mbps. 월 57,200원에서 월 47,300원, N페이 적용 체감가 월 27,300원. N페이 2만원 X 24개월",
-    "데이터 넉넉한 LTE 요금제 쓰고싶은 분께 추천 LTE 스페셜 플러스 [혜택형] 통화 기본제공, 문자 기본제공. 매달 최대 120GB+ 무제한 기본 100GB + 추천인 입력 20GB + 소진 후 5Mbps. 월 48,100원에서 월 38,200원, N페이 적용 체감가 월 18,200원. N페이 2만원 X 24개월",
-    "혜택 받는 법. 코드만 붙여 넣으면 매달 N페이 받아요. 이벤트 코드 : 혜택형. STEP 1 대상 요금제 고르기 - 혜택형 요금제 선택. STEP 2 신청서 코드 붙여넣기 - 이벤트 코드 입력란에 붙여넣기. STEP 3 마케팅 수신 동의하기 - N페이 지급일 7일전까지 동의 필수. STEP 4 N페이 지급 - 가입 익월부터 매월 20일경, 24개월간",
-    "알뜰폰이 처음이라면. 알뜰폰, 정말 괜찮을까? LG U+와 같은 망, 같은 품질 - 통화·데이터 품질 그대로, 요금만 가볍게. 랜덤결합, 혼자 신청해도 OK - 추천인 없이도 매월 최대 20GB 추가. 통신3사 수준 고객센터 - 셀프 서비스 32개로 상담 대기 없이 해결. 알뜰폰 유일 U포인트 제도 - 기본료·할부금 납부, 상품권 구매까지",
-    "[유심/eSIM 요금제 할인 이벤트]",
-    "당사의 사정에 따라 조기 종료, 변경될 수 있으며, 가입 후 명의변경/ 해지/ 요금제 변경 시 할인 종료됩니다.",
-    "[모바일 상품권 증정 공통사항]",
-    "모바일 상품권은 U+유모바일 공식 대행사인 (주)GS엠비즈가 대행합니다.",
-    "- 모바일 상품권 발송을 위해서는 개인정보(전화번호)가 대행사에 제공됩니다.",
-    "- 모바일 상품권 관련 문의 : 1544-1151(미수령, 재발송 등)",
-    "모바일 상품권은 최초 가입한 번호로 발송됩니다. (가입 후 번호 변경 시 반드시 고객센터를 통해 정보 수정을 요청해 주시기 바랍니다.)",
-    "- 이벤트 상에서 제시된 상품권 이미지와 실제 발송되는 모바일 상품권은 다를 수 있으며, 당사 사정에 의해 상품권이 변경될 수 있습니다.",
-    "모바일 상품권 유효기간은 발송 일부터 60일이며 유효기간 연장은 불가합니다.",
-    "- 유효기간 만료 후에는 상품권 사용이 불가하며, 재발송도 불가합니다.",
-    "요금제를 신규 가입/ 번호 이동으로 가입한 고객님 대상으로 조건에 따라 증정됩니다. (휴대폰 요금제/ 선불 요금제 개통 건 제외)",
-    "사은품 지급일의 경우 하단 각 프로모션마다 상이합니다. 각각의 유의사항을 참고해 주세요",
-    "가입한 요금제를 변경(개통 시점의 요금제에서 다른 요금제로 변경 시), 해지, 일시정지, 부정가입 방지를 위한 회선정지, 명의변경 시 상품권 증정 대상에서 제외됩니다.",
-    "사은품은 개통일 기준으로 지급되며, 사은품은 당사 사정에 의해 예고 없이 변경될 수 있습니다.",
-    "추첨 혜택은 다이렉트몰 및 다른 제휴처 대상자를 포함하여 추첨을 진행합니다.",
-    "5만 원 초과의 경품은 제세공과금 신고를 위해 당첨자 서류 수취가 필요하며, 서류 미제출 시 자동으로 당첨이 취소됩니다.",
-    "5만 원 초과의 경품은 제세공과금 신고를 위해 당첨자가 미성년자일 경우 가족관계증명서 확인 후 수령 가능합니다.",
-    "※ 혜택 안내를 위한 마케팅 수신 동의 (선택항목)에 미동의 시 사은품 및 경품 혜택을 받을 수 없습니다. (25년 8월 13일 이후 개통 고객부터 적용됩니다. 홈페이지 가입 하시는 경우 가입신청서와 동일하게 마케팅 수신 동의를 하셔야 적용됩니다. )",
-    "※ S Plus 요금제는 사은품 대상에서 제외됩니다.",
-    "※ 가입일 이후 사은품 지급 시점 이전에 일시정지 / 부정가입 방지를 위한 회선정지 1회 발생 시 사은품 대상에서 제외됩니다.",
-    "개통 후 요금제 변경 시 N페이 혜택이 지급되지 않습니다. (혜택형 요금제 내 변경 시에도 동일 적용)",
-    "N페이 혜택은 가입 익월부터 매달 20일경 지급됩니다.",
-    "※ 혜택 안내를 위한 마케팅 수신 동의 (선택항목)에 미동의 시 사은품 및 경품 혜택을 받을 수 없습니다. 홈페이지 회원가입 하시는 경우 가입신청서와 동일하게 마케팅 수신 동의를 하셔야 적용됩니다. 사은품 발송일로부터 7일 전까지 회원정보 '광고 수신 동의' 미동의한 경우, 지급 대상에서 제외됩니다.",
-    "본 프로모션은 이벤트 기간 내 대상 이벤트코드 입력 후 대상요금제 개통 시 사은품 지급하는 이벤트입니다.",
-    "이벤트코드 : 혜택형",
-    "- 이벤트 기간 : 12월 29일 ~ 12월 31일까지 (※ 당사 사정으로 인해 조기종료될 수 있습니다.)",
-    "- 사은품 지급일 : 가입월 기준 M+1개월 후부터 매월 20일경 지급됩니다.",
-    "※ 이벤트코드 프로모션끼리는 중복 적용이 불가능합니다."
+    "잘 고른 요금제, 알뜰한 2년의 시작",
+    "2027 혜택형 요금제 가입 혜택",
+    "잘 고른 요금제,",
+    "24개월간 매월 Npay 2만원",
+    "총 48만원 혜택!",
+    "대상 요금제 가입 및 Npay 지급 조건 충족 시",
+    "N pay",
+    "24개월간 총 혜택",
+    "48만원",
+    "N pay월 2만원× 24개월",
+    "달라지는 24개월",
+    "한 번 좋은 요금제를 선택하면",
+    "월 체감가 12,990원부터",
+    "24개월간 지급되는 Npay를 반영한",
+    "이벤트코드 입력하고 Npay 혜택 받기",
+    "Npay 혜택을 받으려면 가입 신청 시 이벤트코드 입력과 마케팅 수신 동의가 필수예요.",
+    "코드 복사",
+    "넉넉한 데이터, 24개월의 혜택",
+    "혜택형 요금제 5종 모두 매월 Npay 2만원을",
+    "24개월간 지급합니다.",
+    "정상가 42,890원",
+    "프로모션가 32,990원",
+    "24개월간 Npay 적용 시 체감가",
+    "24개월 체감가 계산",
+    "프로모션가 × 24개월",
+    "791,760원",
+    "Npay 총 혜택",
+    "−480,000원",
+    "311,760원",
+    "24개월 평균 월 체감가",
+    "12,990원",
+    "※ Npay 반영 체감가이며, 실제 월 청구액 32,990원",
+    "월12,990원",
+    "N pay월 20,000원 × 24개월",
+    "총 혜택480,000원",
+    "결합랜덤결합 시 월 +20GB 제공 × 24개월자세히 보기",
+    "요금제 가입하기",
+    "정상가 50,800원",
+    "프로모션가 40,900원",
+    "981,600원"
    ],
    "analysis": {
     "v": "analyze-1",
@@ -11152,26 +8980,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-29@20261231T0243",
-     "latest": "2026-12-29@20261231T0243",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "free-rules-1",
-    "best": {
-     "plan": "LTE 스페셜 [혜택형]",
-     "fee": 32990,
-     "avg": -22990,
-     "months": 2,
-     "untilYm": "2027-02",
-     "moveYm": "2027-03",
-     "meets": false
-    },
+    "reader": null,
+    "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -11503,16 +9325,16 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/10314",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/10314",
-    "triedAt": "2026-12-31T02:43:26.017Z",
-    "readAt": "2026-12-31T02:43:26.017Z",
-    "editions": 4,
-    "currentStart": "2026-12-17",
-    "currentEnd": "2026-12-31",
-    "title": "✨ 무제한 요금제 월 체감가 0원!",
-    "periodRaw": "2026-12-17 ~ 2026-12-31",
-    "start": "2026-12-17",
-    "end": "2026-12-31",
-    "periodMatch": "different",
+    "triedAt": "2027-01-01T02:46:07.333Z",
+    "readAt": "2027-01-01T02:46:07.333Z",
+    "editions": 5,
+    "currentStart": "2027-01-01",
+    "currentEnd": "2027-01-06",
+    "title": "새해 절약 다짐, 통신비부터 시작!",
+    "periodRaw": "2027-01-01 ~ 2027-01-06",
+    "start": "2027-01-01",
+    "end": "2027-01-06",
+    "periodMatch": "same",
     "conditions": [
      {
       "type": "consent",
@@ -11524,12 +9346,8 @@
       "heading": "이벤트 공통 유의사항",
       "related": [
        {
-        "raw": "혜택 한눈에 보기. 이달 한정 24만원 혜택. 이벤트 코드 입력시 N페이 24만원 (2만원 X 12개월 | M+2개월부터 매월 20일경 지급). 이벤트 코드 : 무제한. * 이벤트 코드 입력 + 마케팅 수신 동의 필수. 추천인 입력 또는 랜덤결합 시 데이터 최대 20GB (요금제별 매월 5~20GB X 24개월)",
-        "heading": "본문(이미지 설명)"
-       },
-       {
-        "raw": "혜택 받는 법. 코드만 붙여 넣으면 N페이 24만원 받아요. 이벤트 코드 : 무제한. STEP 1 대상 요금제 고르기 - 이마트24 혜택은 가입시 자동 적용. STEP 2 신청서에 코드 붙여넣기 - 이벤트 코드 입력란에 붙여넣기. STEP 3 마케팅 수신 동의하기 - 사은품 지급일 7일전까지 동의 필수. STEP 4 N페이 지급 - M+2개월부터 매월 20일경",
-        "heading": "본문(이미지 설명)"
+        "raw": "Npay 혜택을 받으려면 가입 신청 시 이벤트코드 입력과 마케팅 수신 동의가 필수예요.",
+        "heading": "본문(글자)"
        }
       ]
      },
@@ -11552,10 +9370,6 @@
        {
         "raw": "※ 가입일 이후 사은품 지급 시점 이전에 일시정지 / 부정가입 방지를 위한 회선정지 1회 발생 시 사은품 대상에서 제외됩니다.",
         "heading": "이벤트 공통 유의사항"
-       },
-       {
-        "raw": "- 요금제 혜택은 요금제 정지/해지/변경/명의 변경 시 지급이 중단됩니다.",
-        "heading": "이마트24 5천원 쿠폰 혜택 유의사항"
        }
       ]
      }
@@ -11564,10 +9378,6 @@
      {
       "raw": "사은품은 개통일 기준으로 지급되며, 사은품은 당사 사정에 의해 예고 없이 변경될 수 있습니다.",
       "heading": "이벤트 공통 유의사항"
-     },
-     {
-      "raw": "※ 14세 미만은 이마트24 앱 가입이 불가하여, 쿠폰을 가입한 일자 기준으로 익월 초 (영업일 +1일)에 문자메시지를 통해 발송드립니다.",
-      "heading": "이마트24 5천원 쿠폰 혜택 유의사항"
      },
      {
       "raw": "- 사은품 지급일 : 가입월 기준 M+2개월 후부터 매월 20일경 지급됩니다.",
@@ -11593,17 +9403,11 @@
     ],
     "sectionBrands": [
      {
-      "heading": "본문(이미지 설명)",
+      "heading": "본문(글자)",
       "brands": [
        "네이버페이",
        "이마트24",
        "추가 데이터"
-      ]
-     },
-     {
-      "heading": "이마트24 5천원 쿠폰 혜택 유의사항",
-      "brands": [
-       "이마트24"
       ]
      }
     ],
@@ -11613,138 +9417,49 @@
      "urls": []
     },
     "version": "official-read-1",
-    "ai": {
-     "state": "free",
-     "version": "read-3",
-     "model": "free-rules-1",
-     "at": "2026-12-19T04:13:04.286Z",
-     "input": {
-      "lines": 72,
-      "images": 0,
-      "mode": "free"
-     },
-     "plans": [
-      {
-       "name": "데이터플러스 (7GB+/통화기본)",
-       "fee": 17500,
-       "feeNote": null
-      },
-      {
-       "name": "데이터플러스 (15GB+/통화기본)",
-       "fee": 21900,
-       "feeNote": null
-      },
-      {
-       "name": "LTE (15GB+/통화기본)",
-       "fee": 20900,
-       "feeNote": null
-      }
-     ],
-     "benefits": [
-      {
-       "name": "N페이 2만원 X 12개월",
-       "medium": "네이버페이",
-       "perMonth": 20000,
-       "months": 12,
-       "total": 240000,
-       "plans": [
-        "데이터플러스 (7GB+/통화기본)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "N페이 2만원 X 12개월",
-       "medium": "네이버페이",
-       "perMonth": 20000,
-       "months": 12,
-       "total": 240000,
-       "plans": [
-        "데이터플러스 (15GB+/통화기본)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "N페이 2만원 X 12개월",
-       "medium": "네이버페이",
-       "perMonth": 20000,
-       "months": 12,
-       "total": 240000,
-       "plans": [
-        "LTE (15GB+/통화기본)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      },
-      {
-       "name": "이마트24 5천원 X 24개월",
-       "medium": "쿠폰",
-       "perMonth": 5000,
-       "months": 24,
-       "total": 120000,
-       "plans": [
-        "LTE (15GB+/통화기본)"
-       ],
-       "friend": false,
-       "condition": "none",
-       "when": null,
-       "note": null
-      }
-     ],
-     "notes": [
-      "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)"
-     ],
-     "warnings": []
-    }
+    "ai": null
    },
    "readLines": [
-    "22GB+ 0원 BEST. 데이터 걱정없이 쓰고싶다면 22GB+무제한, 12개월간 체감 0원. N페이 24만원 혜택. *체감가 : N페이 혜택 적용 시 기준 *무제한 : 데이터 소진 후 속도제어로 무제한 사용",
-    "혜택 한눈에 보기. 이달 한정 24만원 혜택. 이벤트 코드 입력시 N페이 24만원 (2만원 X 12개월 | M+2개월부터 매월 20일경 지급). 이벤트 코드 : 무제한. * 이벤트 코드 입력 + 마케팅 수신 동의 필수. 추천인 입력 또는 랜덤결합 시 데이터 최대 20GB (요금제별 매월 5~20GB X 24개월)",
-    "실 체감가 월 0원부터. N페이·이마트24 혜택 적용 기준. 대상 요금제 한정·가입시 자동 이마트24 5천원 X 24개월. 하단 대상 요금제·코드입력 N페이 24만원",
-    "추천 요금제. 출퇴근길 유튜브·영상 넉넉하게 보는 분께 추천. 데이터플러스 (7GB+/통화기본). 통화 무제한·문자 무제한. 매달 최대 22GB+ 무제한 (기본 (7+10)GB + 추천인 입력 5GB + 소진 후 1Mbps). 월 41,400원에서 월 17,500원, 혜택 적용 12개월 체감가 월 0원. N페이 2만원 X 12개월, 추가데이터 10GB X ",
-    "와이파이 없이도 영상 자주 보는 분께 추천. 데이터플러스 (15GB+/통화기본). 통화 무제한·문자 무제한. 매달 최대 35GB+ 무제한 (기본 (15+10)GB + 추천인 입력 10GB + 소진 후 1Mbps). 월 50,000원에서 월 21,900원, 혜택 적용 12개월 체감가 월 1,900원. N페이 2만원 X 12개월, 추가데이터 10GB X 24개",
-    "매일 OTT·게임 즐기는 분께 추천. LTE (15GB+/통화기본). 통화 무제한·문자 무제한. 매달 최대 25GB+ 무제한 (기본 15GB + 추천인 입력 10GB + 소진 후 1Mbps). 월 48,400원에서 월 20,900원, 혜택 적용 12개월 체감가 월 0원. N페이 2만원 X 12개월, 이마트 24 5천원 혜택 X 24개월",
-    "혜택 받는 법. 코드만 붙여 넣으면 N페이 24만원 받아요. 이벤트 코드 : 무제한. STEP 1 대상 요금제 고르기 - 이마트24 혜택은 가입시 자동 적용. STEP 2 신청서에 코드 붙여넣기 - 이벤트 코드 입력란에 붙여넣기. STEP 3 마케팅 수신 동의하기 - 사은품 지급일 7일전까지 동의 필수. STEP 4 N페이 지급 - M+2개월부터 매월 20",
-    "알뜰폰이 처음이라면. 알뜰폰, 정말 괜찮을까? LG U+와 같은 망, 같은 품질 - 통화·데이터 품질 그대로, 요금만 가볍게. 랜덤결합, 혼자 신청해도 OK - 추천인 없이도 매월 최대 20GB 추가. 통신3사 수준 고객센터 - 셀프 서비스 32개로 상담 대기 없이 해결. 알뜰폰 유일 U포인트 제도 - 기본료·할부금 납부, 상품권 구매까지",
-    "쓰던 폰 추가보상. 유모바일 가입 고객님은 쓰던 폰도 더 받고 파세요! N페이 최대 5만원. 갤럭시 S25울트라 예상 판매가 최대 650,000원, 유모바일 추가보상 50,000원, 최대 보상가 700,000원. 갤럭시 Z폴드5 예상 판매가 최대 410,000원, 유모바일 추가보상 50,000원, 최대 보상가 460,000원. 아이폰 13프로 예상 판매가 ",
-    "[유심/eSIM 요금제 할인 이벤트]",
-    "당사의 사정에 따라 조기 종료, 변경될 수 있으며, 가입 후 명의변경/ 해지/ 요금제 변경 시 할인 종료됩니다.",
-    "[모바일 상품권 증정 공통사항]",
-    "모바일 상품권은 U+유모바일 공식 대행사인 (주)GS엠비즈가 대행합니다.",
-    "- 모바일 상품권 발송을 위해서는 개인정보(전화번호)가 대행사에 제공됩니다.",
-    "- 모바일 상품권 관련 문의 : 유모바일 고객센터 (114(자사 휴대폰 무료) 1644-5353(유료))",
-    "모바일 상품권은 최초 가입한 번호로 발송됩니다. (가입 후 번호 변경 시 반드시 고객센터를 통해 정보 수정을 요청해 주시기 바랍니다.)",
-    "- 이벤트 상에서 제시된 상품권 이미지와 실제 발송되는 모바일 상품권은 다를 수 있으며, 당사 사정에 의해 상품권이 변경될 수 있습니다.",
-    "모바일 상품권 유효기간은 발송 일부터 60일이며 유효기간 연장은 불가합니다.",
-    "- 유효기간 만료 후에는 상품권 사용이 불가하며, 재발송도 불가합니다.",
-    "요금제를 신규 가입/ 번호 이동으로 가입한 고객님 대상으로 조건에 따라 증정됩니다. (휴대폰 요금제/ 선불 요금제 개통 건 제외)",
-    "사은품 지급일의 경우 하단 각 프로모션마다 상이합니다. 각각의 유의사항을 참고해 주세요",
-    "가입한 요금제를 변경(개통 시점의 요금제에서 다른 요금제로 변경 시), 해지, 일시정지, 부정가입 방지를 위한 회선정지, 명의변경 시 상품권 증정 대상에서 제외됩니다.",
-    "사은품은 개통일 기준으로 지급되며, 사은품은 당사 사정에 의해 예고 없이 변경될 수 있습니다.",
-    "추첨 혜택은 다이렉트몰 및 다른 제휴처 대상자를 포함하여 추첨을 진행합니다.",
-    "5만 원 초과의 경품은 제세공과금 신고를 위해 당첨자 서류 수취가 필요하며, 서류 미제출 시 자동으로 당첨이 취소됩니다.",
-    "5만 원 초과의 경품은 제세공과금 신고를 위해 당첨자가 미성년자일 경우 가족관계증명서 확인 후 수령 가능합니다.",
-    "※ 혜택 안내를 위한 마케팅 수신 동의 (선택항목)에 미동의 시 사은품 및 경품 혜택을 받을 수 없습니다. (25년 8월 13일 이후 개통 고객부터 적용됩니다. 홈페이지 회원가입 하시는 경우 가입신청서와 동일하게 마케팅 수신 동의를 하셔야 적용됩니다. ) 사은품 발송일로부터 7일 전까지 회원정보 '광고 수신 동의' 미동의한 경우, 지급 대상에서 제외됩니다.",
-    "※ S Plus 요금제는 사은품 대상에서 제외됩니다.",
-    "※ 가입일 이후 사은품 지급 시점 이전에 일시정지 / 부정가입 방지를 위한 회선정지 1회 발생 시 사은품 대상에서 제외됩니다.",
-    "※ 매월 이마트24 5천원 쿠폰 혜택 제공 (24개월간 월 1회)",
-    "- 이마트24 2천원 금액권 + 1만원 이상 2천원 할인권 + 5천원 이상 1천원 할인권 지급",
-    "- 쿠폰 다운로드 기간 : 요금제 가입 익월 1일~말일까지 이마트24 앱에서 다운로드 가능",
-    "- 쿠폰 유효기간 : 쿠폰 다운로드 월의 말일까지",
-    "- 대상 요금제 : LTE 스페셜 플러스, LTE 스페셜, LTE (15GB+/통화기본), LTE (10GB+/통화기본), LTE (7GB+/통화기본), LTE (1GB+/통화기본)",
-    "- 25년 4월 1일부터 유모바일 다이렉트몰에서 위 대상 요금제로 가입한 신규 고객에게 한해 제공됩니다.",
-    "- 요금제 혜택은 요금제 정지/해지/변경/명의 변경 시 지급이 중단됩니다.",
-    "※ 요금제 정지 시 혜택 지급이 중단되지만, 정지 기간이 24개월에 포함됩니다.",
-    "※ 이마트24 혜택 대상 요금제 내에서 요금제 변경 시 혜택 지급은 유지됩니다. (ex. LTE (1GB+/통화기본)에서 LTE 스페셜로 변경 시 혜택 유지)",
-    "※ 이마트24 혜택은 대상 요금제로 최초 개통한 회선에만 제공됩니다. (1인 1회선)",
-    "- 쿠폰은 유효기간 이후 자동 소멸되며, 소멸된 쿠폰은 재발행되지 않습니다."
+    "8개월간 Npay 최대 16만원",
+    "대상 요금제 가입 및 Npay 지급 조건 충족 시",
+    "혜택8개월간 Npay",
+    "Npay 적용 시 월 체감가",
+    "0원부터",
+    "총 최대 혜택160,000원",
+    "통화 중심 요금제부터 데이터 무제한까지,",
+    "대상 요금제 5종 매월 10GB",
+    "대상 요금제는 기본 제공량에",
+    "월 체감가 0원부터",
+    "8개월간 제공되는 Npay 혜택으로",
+    "이벤트코드 입력하고 Npay 혜택 받기",
+    "Npay 혜택을 받으려면 가입 신청 시 이벤트코드 입력과 마케팅 수신 동의가 필수예요.",
+    "코드 복사",
+    "내 사용량에 딱 맞는 실속 요금제",
+    "무제한부터 데이터 차단까지. 필요한 데이터와 Npay 혜택을 함께 비교해 보세요.",
+    "정상가 41,400원",
+    "프로모션가 17,500원",
+    "8개월간 Npay 적용 시 체감가",
+    "8개월 체감가 계산",
+    "프로모션가 × 8개월",
+    "140,000원",
+    "Npay 총 혜택",
+    "−160,000원",
+    "8개월 평균 월 체감가",
+    "※ Npay 혜택이 요금보다 크면 체감가 0원으로 표기",
+    "※ Npay 반영 체감가이며, 실제 월 청구액 17,500원",
+    "N pay월 20,000원 × 8개월",
+    "총 혜택160,000원",
+    "데이터월 +10GB 추가 제공 × 24개월",
+    "결합랜덤결합 시 월 +5GB 제공 × 24개월자세히 보기",
+    "요금제 가입하기",
+    "정상가 48,400원",
+    "프로모션가 20,900원",
+    "167,200원",
+    "7,200원",
+    "900원",
+    "※ Npay 반영 체감가이며, 실제 월 청구액 20,900원",
+    "월900원",
+    "24개월간월 5,000원"
    ],
    "analysis": {
     "v": "analyze-1",
@@ -11756,28 +9471,20 @@
      "early": false
     },
     "edition": {
-     "shown": "2026-12-17",
-     "latest": "2026-12-17",
+     "shown": "2027-01-01",
+     "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": "free-rules-1",
-    "best": {
-     "plan": "데이터플러스 (7GB+/통화기본)",
-     "fee": 17500,
-     "avg": -7500,
-     "months": 2,
-     "untilYm": "2027-02",
-     "moveYm": "2027-03",
-     "meets": false
-    },
-    "upper": -7500,
+    "reader": null,
+    "best": null,
+    "upper": null,
     "conditional": 0,
     "extras": [],
-    "unknown": [
-     "이마트24 5천원 X 24개월"
-    ],
+    "unknown": [],
     "review": [],
-    "flags": []
+    "flags": [
+     "no-read"
+    ]
    }
   },
   {
@@ -12637,8 +10344,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8954",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-31T02:44:35.179Z",
-    "readAt": "2026-12-31T02:44:35.179Z",
+    "triedAt": "2027-01-01T02:47:07.852Z",
+    "readAt": "2027-01-01T02:47:07.852Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -13024,8 +10731,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=6691",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-31T02:43:56.498Z",
-    "readAt": "2026-12-31T02:43:56.498Z",
+    "triedAt": "2027-01-01T02:46:30.018Z",
+    "readAt": "2027-01-01T02:46:30.018Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -13509,7 +11216,7 @@
       "헬로인터넷 결합 시 3년간 매월 2,200원 추가 할인 혜택은 인터넷 결합 안내로 분리되어 있습니다."
      ],
      "warnings": [
-      "헬로 요금제 목록(2026-12-30)에는 '쿠폰팩 유심 11GB' 월 35,730원 — 판독 35,720원(이미지 확인 필요)"
+      "헬로 요금제 목록(2026-12-31)에는 '쿠폰팩 유심 11GB' 월 35,730원 — 판독 35,720원(이미지 확인 필요)"
      ]
     }
    },
@@ -13604,8 +11311,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8515",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-31T02:44:30.445Z",
-    "readAt": "2026-12-31T02:44:30.445Z",
+    "triedAt": "2027-01-01T02:47:03.497Z",
+    "readAt": "2027-01-01T02:47:03.497Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -14113,8 +11820,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=7711",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-31T02:44:26.399Z",
-    "readAt": "2026-12-31T02:44:26.399Z",
+    "triedAt": "2027-01-01T02:46:59.790Z",
+    "readAt": "2027-01-01T02:46:59.790Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -15020,8 +12727,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=2193",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-31T02:43:42.103Z",
-    "readAt": "2026-12-31T02:43:42.103Z",
+    "triedAt": "2027-01-01T02:46:17.315Z",
+    "readAt": "2027-01-01T02:46:17.315Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -15344,8 +13051,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4071",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-31T02:43:46.835Z",
-    "readAt": "2026-12-31T02:43:46.835Z",
+    "triedAt": "2027-01-01T02:46:21.609Z",
+    "readAt": "2027-01-01T02:46:21.609Z",
     "editions": 6,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -15899,8 +13606,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4631",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-31T02:43:51.558Z",
-    "readAt": "2026-12-31T02:43:51.558Z",
+    "triedAt": "2027-01-01T02:46:25.801Z",
+    "readAt": "2027-01-01T02:46:25.801Z",
     "editions": 2,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -16318,8 +14025,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=926",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2026-12-31T02:45:09.064Z",
-    "readAt": "2026-12-31T02:45:09.064Z",
+    "triedAt": "2027-01-01T02:47:37.529Z",
+    "readAt": "2027-01-01T02:47:37.529Z",
     "editions": 1,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",

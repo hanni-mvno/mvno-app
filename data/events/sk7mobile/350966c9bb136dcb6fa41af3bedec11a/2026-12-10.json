@@ -237,9 +237,9 @@
   "lastError": null,
   "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=350966c9bb136dcb6fa41af3bedec11a",
   "url": "https://www.sk7mobile.com/bnef/event/eventEndView.do?cntId=350966c9bb136dcb6fa41af3bedec11a",
-  "triedAt": "2026-12-28T20:54:39.510Z",
-  "readAt": "2026-12-28T20:54:39.510Z",
-  "editions": 1,
+  "triedAt": "2027-01-01T02:51:46.956Z",
+  "readAt": "2027-01-01T02:51:46.956Z",
+  "editions": 2,
   "currentStart": "2026-12-10",
   "currentEnd": "2026-12-14",
   "title": "[혜택 증가] 월 2천원 요금제 가입하고 월 2.5만원 혜택받자!",
@@ -335,7 +335,7 @@
       "heading": "이벤트 공통 유의 사항"
      },
      {
-      "raw": "3개월 내 해지 이력이 있을 경우 프로모션 혜택이 제공되지 않습니다.",
+      "raw": "90일 이내 해지 이력이 있을 경우 프로모션 혜택이 제공되지 않습니다.",
       "heading": "이벤트 공통 유의 사항"
      }
     ]
@@ -371,74 +371,6 @@
    ]
   },
   "version": "official-read-1",
-  "ai": {
-   "state": "free",
-   "version": "read-3",
-   "model": "free-rules-1",
-   "at": "2026-12-12T23:13:57.058Z",
-   "input": {
-    "lines": 51,
-    "images": 0,
-    "mode": "free"
-   },
-   "plans": [
-    {
-     "name": "LTE 유심 (1GB/100분)",
-     "fee": 3900,
-     "feeNote": "SK세븐 요금제 목록(2026-12-13)"
-    },
-    {
-     "name": "LTE 유심 (1GB/200분)",
-     "fee": 4510,
-     "feeNote": "SK세븐 요금제 목록(2026-12-13)"
-    },
-    {
-     "name": "LTE 유심 (1GB/50분)",
-     "fee": 3300,
-     "feeNote": "SK세븐 요금제 목록(2026-12-13)"
-    },
-    {
-     "name": "LTE 유심 (3GB/100분)",
-     "fee": 4900,
-     "feeNote": "SK세븐 요금제 목록(2026-12-13)"
-    },
-    {
-     "name": "LTE 유심 (500MB/100분)",
-     "fee": 2900,
-     "feeNote": "SK세븐 요금제 목록(2026-12-13)"
-    },
-    {
-     "name": "LTE 유심 (500MB/60분)",
-     "fee": 1900,
-     "feeNote": "SK세븐 요금제 목록(2026-12-13)"
-    }
-   ],
-   "benefits": [
-    {
-     "name": "신세계 상품권 10만원 (2.5만원 X 4개월)",
-     "medium": "상품권",
-     "perMonth": 25000,
-     "months": 4,
-     "total": 100000,
-     "plans": [
-      "LTE 유심 (1GB/100분)",
-      "LTE 유심 (1GB/200분)",
-      "LTE 유심 (1GB/50분)",
-      "LTE 유심 (3GB/100분)",
-      "LTE 유심 (500MB/100분)",
-      "LTE 유심 (500MB/60분)"
-     ],
-     "friend": false,
-     "condition": "none",
-     "when": null,
-     "note": null
-    }
-   ],
-   "notes": [
-    "무료 규칙 판독: 공식 페이지 글자에서 직접 읽음(Gemini 안 씀)",
-    "월 요금 6개는 SK세븐 요금제 목록 화면(2026-12-13)에서 — 행사 글자·이미지에는 없음"
-   ],
-   "warnings": []
-  }
+  "ai": null
  }
 }
