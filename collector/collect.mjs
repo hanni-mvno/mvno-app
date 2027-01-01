@@ -12,10 +12,10 @@ import { pathToFileURL } from 'node:url';
 import { parseEventPage, validateEventUrl, ParseError, PARSER_VERSION } from '../lib/parse-ssalmuk.mjs';
 import { parseSitemap } from './sitemap.mjs';
 import { buildRecord, buildIndex, officialSummary } from './record.mjs';
-import { runDiscover, discoverSummaryText, enrichDiscovered } from './discover.mjs';
+import { runDiscover, discoverSummaryText, enrichDiscovered, addSsalmukLive, dropUnreadSs } from './discover.mjs';
 import { analyzeNew, analysisChecks, FLAG_TEXT } from '../lib/analyze/event.mjs';
 import { runOfficial, officialResultPath, officialKey, officialSummaryText, kstDate, monthsBefore, OFFICIAL_MAX_PER_RUN } from './official.mjs';
-import { runAiRead, aiSummaryText, aiOverview, AI_MAX_PER_RUN, runFreeRead, freeSummaryText, runPlanListCheck, planListSummaryText, runFeeConditionCheck, feeCheckSummaryText } from './ai-read.mjs';
+import { runListRead, listReadSummaryText, runAiRead, aiSummaryText, aiOverview, AI_MAX_PER_RUN, runFreeRead, freeSummaryText, runPlanListCheck, planListSummaryText, runFeeConditionCheck, feeCheckSummaryText } from './ai-read.mjs';
 import { runReuse, reuseSummaryText } from './ai-reuse.mjs';
 import { runWaitPlans, waitSummaryText } from './waitplans.mjs';
 import { runKtmPlans, ktmSummaryText } from './ktm-plans.mjs';
@@ -184,7 +184,16 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
     try { report.planPages = await runPlanPages({ archiveDir, fetchImpl, now, gapMs: Math.min(gapMs, 1500) }); } catch (e) { report.planPages = { saved: [], same: [], skipped: [], failed: [String(e?.message ?? e).slice(0, 160)] }; }
   }
 
+  // KT M 요금제 가입 혜택(행사 게시판 밖): 하루 1번, 목록 화면은 헤드리스 브라우저. 실패해도 수집은 계속. 판독이 이 목록을 쓰므로 판독보다 먼저(01-02)
+  if (ktmPlans && !url) {
+    try { report.ktm = await runKtmPlans({ outPath: join(appDir, 'data', 'ktmplans.json'), fetchImpl, now, gapMs: Math.min(gapMs, 1500), ...(ktmListImpl ? { listImpl: ktmListImpl } : {}) }); } catch (e) { report.ktm = { ok: false, error: String(e?.message ?? e).slice(0, 160) }; }
+  }
+
   // ── 여기부터 판독 ──
+  // 헬로·KT M은 공식 요금제 목록과 함께 규칙으로(01-02). 키 불필요
+  if (official) {
+    try { report.listRead = runListRead(archiveDir, { today: kstDate(now()), now, ktmItems: readJson(join(appDir, 'data', 'ktmplans.json'), null)?.items ?? [] }); } catch (e) { report.listReadError = String(e?.message ?? e).slice(0, 160); }
+  }
   // 무료 판독(12-12~): 글자만으로 읽히는 행사(KT M·유모바일 HTML형·SK세븐)는 규칙으로 먼저 읽어 Gemini를 건너뜀. 키 불필요
   if (official) {
     try { report.free = runFreeRead(archiveDir, { today: kstDate(now()), now }); } catch (e) { report.freeError = String(e?.message ?? e).slice(0, 160); }
@@ -234,7 +243,7 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
   // 새 행사 목록(공개 정보만). 내용이 같으면 파일을 건드리지 않아 불필요한 커밋을 막는다
   if (discovered) {
     const resOf = (slug, extId) => readJson(officialResultPath(archiveDir, slug, extId), null);
-    discovered = enrichDiscovered(discovered, officialSummary, resOf);
+    discovered = dropUnreadSs(enrichDiscovered(addSsalmukLive(discovered, records, kstDate(now())), officialSummary, resOf));
     // ③ 분석(12-20): 행사마다 보여 줄 판·진행 상태·월 이득·혜택 분류·점검을 붙임(폰과 같은 계산 코드). 실패해도 수집은 계속
     try {
       const today = kstDate(now());
@@ -250,11 +259,6 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
   // 대기 요금제(쌀먹과 별개): 알뜰폰허브 청구 100원 이하 요금제, 하루 1번. 실패해도 수집은 계속
   if (waitPlans && !url) {
     try { report.wait = await runWaitPlans({ outPath: join(dataDir, 'waitplans.json'), fetchImpl, now, gapMs: Math.min(gapMs, 1500) }); } catch (e) { report.wait = { ok: false, error: String(e?.message ?? e).slice(0, 160) }; }
-  }
-
-  // KT M 요금제 가입 혜택(행사 게시판 밖): 하루 1번, 목록 화면은 헤드리스 브라우저. 실패해도 수집은 계속
-  if (ktmPlans && !url) {
-    try { report.ktm = await runKtmPlans({ outPath: join(dataDir, 'ktmplans.json'), fetchImpl, now, gapMs: Math.min(gapMs, 1500), ...(ktmListImpl ? { listImpl: ktmListImpl } : {}) }); } catch (e) { report.ktm = { ok: false, error: String(e?.message ?? e).slice(0, 160) }; }
   }
 
   // 수집 상태(앱 상단 경고용): 사이트 개편 등으로 조용히 0건이 되는 것을 알림. 수집 시각은 앱이 '수집 멈춤'을 알아채는 데 씀
@@ -321,6 +325,8 @@ export function summaryText(r) {
   if (r.analysisError) lines.push(`- ③ 분석 오류: ${r.analysisError}`);
   if (r.discoverError) lines.push(`- 새 행사 찾기 실패: ${r.discoverError}`);
   if (r.official) lines.push(officialSummaryText(r.official));
+  if (r.listRead) lines.push(listReadSummaryText(r.listRead));
+  if (r.listReadError) lines.push(`- 헬로·KT M 규칙 판독 오류: ${r.listReadError}`);
   if (r.free) lines.push(freeSummaryText(r.free));
   if (r.freeError) lines.push(`- 무료 판독 오류: ${r.freeError}`);
   if (r.reuseError) lines.push(`- 지난 판독 이어 쓰기 오류: ${r.reuseError}`);

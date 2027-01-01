@@ -38,12 +38,12 @@
         <div id="carrierChips" class="chips" role="group" aria-label="통신사"></div>
         <label class="check"><input id="onlyMine" type="checkbox"> 내가 검토·확정한 행사만</label>
         <label class="check"><input id="activeOnly" type="checkbox"> 끝난 행사는 맨 아래 "종료" 칸에 모으기</label>
-        <label class="check"><input id="minOnly" type="checkbox"> <span id="minOnlyText">월 평균 15,000원 이상만</span></label>
+        <label class="check"><input id="minOnly" type="checkbox"> <span id="minOnlyText">월 평균 10,000원 이상만</span></label>
         <label class="check"><input id="npayOnly" type="checkbox"> 네이버페이 주는 행사만</label>
         <label class="f" for="sortSel">정렬</label>
         <select id="sortSel" aria-label="정렬">
           <option value="date">최신 행사 순</option>
-          <option value="avg">월 평균 높은 순(친구초대 제외)</option>
+          <option value="avg">월 평균 높은 순</option>
         </select>
       </div>
       <div id="healthBox" class="card healthbox" hidden role="status"></div>
@@ -99,7 +99,7 @@
         </div>
         <div class="card">
           <button type="button" id="subFromNewBtn" class="btn ghost block">이 행사로 가입 기록 만들기(회선 탭)</button>
-          <p class="hint">판독한 요금제 중 월 평균이 가장 높은 요금제로 혜택 줄을 만듭니다. 할인쿠폰·현물·친구추천·휴대폰 구매 조건 혜택은 넣지 않습니다.</p>
+          <p class="hint">판독한 요금제 중 월 평균이 가장 높은 요금제로 혜택 줄을 만듭니다. 위에서 켜 둔 혜택만 넣습니다.</p>
         </div>
         <details class="card">
           <summary>공식 페이지 글자(사은품·요금제·지급 줄)</summary>

@@ -754,7 +754,7 @@ export function renderSummary() {
 // ── 탭 ──
 let switchHook = () => {};
 let regenHook = async () => { throw new Error('준비 안 됨'); };
-let thresholdOf = () => 15000;
+let thresholdOf = () => 10000;
 /** 쌀먹 행사 가입: 지금 개통일·요금제·행사 검토로 혜택 줄을 다시 만든다(받은 표시는 같은 혜택·같은 달이면 유지) */
 async function regenSub(sub) {
   let fresh;

@@ -174,7 +174,7 @@ const EVS = [
 ];
 
 test('거르기: 기준은 친구초대 제외 월 평균 이상(경계 15,000 포함), 숫자 없는 행사는 판단 불가라 숨기지 않고 개수를 알림', () => {
-  const v = applyListView(EVS, { minOnly: true });
+  const v = applyListView(EVS, { minOnly: true, threshold: 15000 });
   assert.deepEqual(v.events.map((e) => e.key), ['a', 'c', 'd', 'e', 'f']);
   assert.equal(v.hiddenLow, 1);
   assert.equal(v.noNumber, 1);

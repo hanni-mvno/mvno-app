@@ -6,6 +6,7 @@ import { matchPlan } from '../lib/match.mjs';
 import { buildSchedule, windowDeadline } from '../lib/schedule.mjs';
 import { suggestKind } from '../lib/official/read.mjs';
 import { indexSummary, interpretSummary, isNaverPay } from '../lib/interpret/profit.mjs';
+import { SSALMEOK_THRESHOLD } from '../lib/interpret/benefit-class.mjs';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -226,8 +227,8 @@ export function officialBadge(record, fmtTime = (x) => x) {
 }
 
 // ── 쌀먹 숫자(F-1): 월 평균 표시·거르기·정렬 ──
-/** 하니 님 기준(12-03): 월 평균 15,000원 이상이 쌀먹. 설정에서 바꿈 */
-export const DEFAULT_THRESHOLD = 15000;
+/** 하니 님 기준(2027-01-02): 월 평균 10,000원 이상이 쌀먹. 설정에서 바꿈 */
+export const DEFAULT_THRESHOLD = SSALMEOK_THRESHOLD;
 export const signed = (n) => (n === null || n === undefined ? '' : `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toLocaleString('ko-KR')}`);
 
 /** 목록 항목의 쌀먹 숫자: 목록(index.json)의 ss 우선, 없으면 행사 기록(summary)에서 계산 */

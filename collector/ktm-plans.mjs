@@ -11,7 +11,7 @@ import { getOnce } from './http.mjs';
 export const KTM_LIST = 'https://www.ktmmobile.com/rate/rateList.do';
 export const KTM_DETAIL = (seq, cd) => `https://www.ktmmobile.com/rate/rateProductDetail.do?rateAdsvcGdncSeq=${encodeURIComponent(seq)}&rateAdsvcCd=${encodeURIComponent(cd)}`;
 const EVERY_HOURS = 20;
-const MAX_DETAILS = 150;
+const MAX_DETAILS = 220; // 01-02: 혜택 있는 요금제가 174개인데 150개에서 끊겨 24개가 빠졌음
 const readJson = (p, d) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return d; } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const num = (t) => { const n = Number(String(t ?? '').replace(/[^\d]/g, '')); return Number.isFinite(n) && String(t ?? '').match(/\d/) ? n : null; };

@@ -21,6 +21,7 @@ a{color:var(--accent)}
 .iconbtn{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:.6rem;min-width:2.6rem;min-height:2.4rem;font-size:1.1rem}
 
 .banners{max-width:72rem;margin:0 auto;padding:0 1rem}
+.banner,.card{overflow-wrap:anywhere}
 .banner{margin:.6rem 0 0;padding:.6rem .8rem;border-radius:.6rem;background:var(--unkbg);color:#7a4a0f;font-size:.85rem}
 .banner.ok{background:var(--soft);color:var(--accent-d)}
 
@@ -352,3 +353,18 @@ details.more>summary{font-size:.85rem;color:var(--accent);cursor:pointer;margin-
 .unkrow .t{font-size:.86rem;margin-bottom:.3rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .badge.extra{background:#e8f4ea;color:#2e6b3a}
 .extraline{margin:.35rem 0;padding:.4rem .6rem;border-radius:.5rem;background:#eef7ef;color:#2e6b3a;font-size:.86rem}
+
+/* 혜택 고르기(켜고 끄기) */
+.pickbox h4{margin:.9rem 0 .1rem}
+.picksum{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem;margin:.6rem 0 0;padding:.65rem .8rem;border-radius:.6rem;background:var(--soft)}
+.picksum b{font-size:1.25rem}
+.picksum span{font-size:.85rem;color:var(--sub)}
+.pickrow{display:grid;grid-template-columns:1.4rem minmax(0,1fr) auto;gap:.5rem;align-items:start;padding:.55rem .1rem;border-top:1px solid var(--line)}
+.pickrow input{width:1.2rem;height:1.2rem;margin:.15rem 0 0}
+.pickrow .nobox{text-align:center;color:var(--sub)}
+.pickrow .pt b{display:block;font-size:.9rem;font-weight:600;overflow-wrap:anywhere}
+.pickrow small{display:block;font-size:.76rem;color:var(--sub)}
+.pickrow .pa{text-align:right;white-space:nowrap}
+.pickrow .pa b{font-size:.85rem;font-variant-numeric:tabular-nums}
+.pickrow .pa small{color:var(--ok);font-weight:650}
+.pickrow:not(.on) .pt b,.pickrow:not(.on) .pa b{color:var(--sub)}

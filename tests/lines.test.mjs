@@ -36,7 +36,7 @@ test('쌀먹 검토 결과 → 지급 건: 체크한 혜택만, 달·회차·원
   assert.match(p[2].whenRaw, /매월 계속\(종료 미정\)/);
 });
 
-test('판독 결과 → 지급 건: 요금제 대상·친구초대·현물 제외, 지급 시작 달, 모르면 달 비움', () => {
+test('판독 결과 → 지급 건: 요금제 대상·현물 제외, 친구추천은 넣음(2027-01-02), 지급 시작 달, 모르면 달 비움', () => {
   const result = { plans: [{ name: 'A' }, { name: 'B' }], benefits: [
     { name: 'Npay', medium: '네이버페이', perMonth: 35000, months: 6, total: 210000, plans: 'all', friend: false, when: '27년 1월부터 매월' },
     { name: 'B전용', medium: '상품권', perMonth: 10000, months: 1, total: 10000, plans: ['B'], friend: false, when: 'M+2' },
@@ -46,7 +46,8 @@ test('판독 결과 → 지급 건: 요금제 대상·친구초대·현물 제�
   ] };
   const a = payoutsFromRead(result, 'A', '2026-12-03');
   assert.deepEqual(a.filter((x) => x.label === 'Npay').map((x) => x.ym), ['2027-01', '2027-02', '2027-03', '2027-04', '2027-05', '2027-06']);
-  assert.ok(!a.some((x) => ['B전용', '친구', '데이터'].includes(x.label)));
+  assert.ok(!a.some((x) => ['B전용', '데이터'].includes(x.label)));
+  assert.equal(a.find((x) => x.label === '친구').ym, '2027-01');
   const unknown = a.filter((x) => x.label === '시기모름');
   assert.deepEqual(unknown.map((x) => [x.ym, x.rel, x.amount]), [[null, '1회차', 10000], [null, '2회차', 10000]]);
   assert.equal(payoutsFromRead(result, 'B', '2026-12-03').find((x) => x.label === 'B전용').ym, '2027-02');

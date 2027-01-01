@@ -33,7 +33,9 @@ test('헬로 9151 실제 값: 가입 12/3 일할, 1~6월 3.5만, 요금제별 �
     plans: [{ name: '10GB', fee: 18500, feeNote: '월 통신비 18,500원' }, { name: '300MB', fee: 14900, feeNote: null }],
     benefits: [np(35000, 6, '27년 1월부터 매월'), { name: '친구추천', medium: '네이버페이', perMonth: 10000, months: 1, total: 10000, friend: true, plans: 'all', when: null }],
   };
-  const a = holdAll(result, { joinDate: '2026-12-03' });
+  // 친구추천까지 세면(기본, 2027-01-02) 첫 달에 1만원이 더해짐
+  assert.ok(holdAll(result, { joinDate: '2026-12-03' }).plans[0].recommend.avg > 11779);
+  const a = holdAll({ ...result, benefits: result.benefits.map((b) => (b.friend ? { ...b, pick: false } : b)) }, { joinDate: '2026-12-03', threshold: 15000 }); // 친구추천을 끔
   const p10 = a.plans[0];
   assert.equal(p10.rows[0].fee, Math.round(18500 * 29 / 31)); // 가입월 일할
   assert.equal(p10.recommend.untilYm, '2027-06');
@@ -42,7 +44,7 @@ test('헬로 9151 실제 값: 가입 12/3 일할, 1~6월 3.5만, 요금제별 �
   assert.equal(a.best.name, '300MB');
   assert.equal(a.best.recommend.avg, 15379);
   assert.equal(a.best.recommend.meets, true);
-  assert.deepEqual(p10.warnings, []); // 친구초대는 조용히 뺌
+  assert.deepEqual(p10.warnings, []); // 끈 혜택은 조용히 뺌
 });
 
 test('모르는 값: 요금 모름·금액 모름·지급 시작 모름·도중 요금 변경 표기', () => {
@@ -87,7 +89,7 @@ test('검토 필요(12-19): 총액만 있고 1회 금액·횟수를 모르는 �
     { name: '쿠폰팩 요금제 혜택', medium: '쿠폰팩', perMonth: null, months: null, total: 120000, plans: 'all', condition: 'none' },
   ] };
   const p = holdAll(r, { joinDate: '2026-12-19', threshold: 15000 }).plans[0];
-  assert.equal(p.review.length, 2);
+  assert.equal(p.review.length, 2, '기본 가입혜택과 쿠폰팩 — 둘 다 횟수를 모름');
   assert.ok(Math.max(...p.rows.map((x) => x.gift)) <= 20000, '한 달에 22만원 몰아 세지 않음');
   assert.equal(p.recommend.meets, false);
 });
@@ -133,13 +135,16 @@ test('③ 분석(12-20): analyzeNew — 판 최신 여부·월 이득·점검, a
   assert.equal(c.flags['huge-avg'].length, 1);
 });
 
-test('할인쿠폰팩(01-02): 이름에 토스미가 없어도 미포함 — 헬로 6691이 첫 달 15만원으로 잡히던 것, 진짜 쿠폰팩(매월 택1)은 그대로 포함', async () => {
+test('할인쿠폰팩(01-02): 이름에 토스미가 없어도 미포함 — 헬로 6691이 첫 달 15만원으로 잡히던 것, 진짜 쿠폰팩(매월 택1)은 넣기이고 끄면 빠짐(2027-01-02)', async () => {
   const { holdAll } = await import('../lib/interpret/hold.mjs');
   const { classifyBenefit } = await import('../lib/interpret/benefit-class.mjs');
   const pack = { name: '최대 15만원 할인쿠폰팩 증정', medium: '쿠폰', perMonth: null, months: 1, total: 150000, plans: 'all', condition: 'none', note: '토스미 및 오픽미 멤버십·모의고사 할인쿠폰팩' };
   assert.equal(classifyBenefit(pack).cls, 'exclude');
   assert.equal(classifyBenefit({ ...pack, medium: '쿠폰팩', name: '할인 쿠폰 팩' }).cls, 'exclude');
-  for (const name of ['매월 5천원 쿠폰팩 증정', '쿠폰팩', '쿠폰팩 요금제 혜택']) assert.equal(classifyBenefit({ name, medium: '쿠폰', condition: 'none' }).cls, 'include', name);
+  for (const name of ['매월 5천원 쿠폰팩 증정', '쿠폰팩', '쿠폰팩 요금제 혜택']) {
+    assert.deepEqual([classifyBenefit({ name, medium: '쿠폰', condition: 'none' }).cls, classifyBenefit({ name, medium: '쿠폰', condition: 'none' }).rule], ['include', 'coupon-pack'], name);
+    assert.equal(classifyBenefit({ name, medium: '쿠폰', condition: 'none', pick: false }).cls, 'exclude', name);
+  }
   const np = { name: '네이버페이 2만원', medium: '네이버페이', perMonth: 20000, months: 1, total: 20000, plans: 'all', condition: 'none', when: 'M+1' };
   const withPack = holdAll({ plans: [{ name: 'x', fee: 10000 }], benefits: [np, pack] }, { joinDate: '2026-12-19', threshold: 15000 }).best;
   const without = holdAll({ plans: [{ name: 'x', fee: 10000 }], benefits: [np] }, { joinDate: '2026-12-19', threshold: 15000 }).best;

@@ -114,7 +114,7 @@ test('수집 흐름: sitemap 실패·상세 실패는 기록만 하고 앱 데�
 test('순서(01-02 하니 님): 수집 → 판독 → 분석 → 화면 — 요금제 목록은 판독보다 먼저, 이어 쓰기는 Gemini보다 먼저', () => {
   const src = readFileSync(new URL('../collector/collect.mjs', import.meta.url), 'utf8');
   const at = (s) => { const i = src.indexOf(s); assert.ok(i > 0, s); return i; };
-  const order = ['await runDiscover(', 'await runOfficial(', 'await runPlanPages(', 'runFreeRead(archiveDir', 'runReuse(archiveDir', 'await runAiRead(', 'runPlanListCheck(archiveDir', 'analyzeNew('].map(at);
+  const order = ['await runDiscover(', 'await runOfficial(', 'await runPlanPages(', 'await runKtmPlans(', 'runListRead(archiveDir', 'runFreeRead(archiveDir', 'runReuse(archiveDir', 'await runAiRead(', 'runPlanListCheck(archiveDir', 'analyzeNew('].map(at);
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
 });
 

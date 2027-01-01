@@ -39,10 +39,10 @@ test('판독 답 검사: 코드 울타리 제거, 금액 숫자화, 총액 채�
   assert.equal(odd.warnings.length, 2);
 });
 
-test('요금제별 합계: 친구초대·현물 제외, 네이버페이 따로, 처음 보는 종류(기타)는 합계에서 빼고 분류 요청(12-19)', () => {
+test('요금제별 합계: 친구추천 포함(2027-01-02)·현물 제외, 네이버페이 따로, 처음 보는 종류(기타)는 합계에서 빼고 분류 요청(12-19)', () => {
   const t = planTotals(parseReadResponse(ANSWER));
   assert.equal(t[0].name, '보편 안심 유심 10GB 100분');
-  assert.equal(t[0].total, 210000);
+  assert.equal(t[0].total, 220000);
   assert.deepEqual(t[0].unknownKinds, ['이상한 금액']);
   assert.equal(t[0].naverPay, 210000);
   assert.equal(t[0].friend, 10000);
@@ -88,7 +88,7 @@ test('판독용 공식 글자: 금액·요금제 줄만, 전화번호 가림, 40
   assert.deepEqual(officialLines({ status: 'pending' }), []);
 });
 
-test('read-2 + 하니 님 분류(12-19): 쿠폰·휴대폰 구매 조건은 미포함, 결합은 조건부로 따로 셈', () => {
+test('read-2 + 하니 님 분류(12-19): 쿠폰·휴대폰 구매 조건은 미포함, 인터넷 결합도 빼기, 친구추천은 넣기(2027-01-02 22종 표)', () => {
   const r = parseReadResponse(JSON.stringify({
     plans: [{ name: 'A', fee: 10000 }],
     benefits: [
@@ -103,14 +103,15 @@ test('read-2 + 하니 님 분류(12-19): 쿠폰·휴대폰 구매 조건은 미�
   assert.equal(r.benefits[1].condition, 'phone');
   assert.equal(r.benefits[3].friend, true);
   const t = planTotals(r)[0];
-  assert.equal(t.total, 210000);
-  assert.equal(t.conditional, 50000);
+  assert.equal(t.total, 220000);
+  assert.equal(t.conditional, 0);
+  assert.ok(t.excluded.includes('인터넷 결합 상품권'));
   assert.ok(t.excluded.includes('휴대폰 교체 지원금') && t.excluded.includes('hy 할인쿠폰'));
   assert.equal(t.friend, 10000);
   assert.equal(t.coupon, 20000);
 });
 
-test('쿠폰팩: 판독이 쿠폰·네이버페이로 적어도 이름이 쿠폰팩이면 쿠폰팩, 현금성 합계에 들어감 / 토스미 할인쿠폰팩은 그대로', async () => {
+test('쿠폰팩: 판독이 쿠폰·네이버페이로 적어도 이름이 쿠폰팩이면 쿠폰팩, 기본은 합계에 들어가고 끄면 빠짐(2027-01-02) / 토스미 할인쿠폰팩은 그대로', async () => {
   const { mediumOf, normalizeRead, planTotals, parseReadResponse } = await import('../lib/interpret/reading.mjs');
   assert.equal(mediumOf({ name: '쿠폰팩 (매월 5천원)', medium: '쿠폰' }), '쿠폰팩');
   assert.equal(mediumOf({ name: '쿠폰팩 요금제 혜택', medium: '네이버페이' }), '쿠폰팩');
@@ -123,6 +124,7 @@ test('쿠폰팩: 판독이 쿠폰·네이버페이로 적어도 이름이 쿠폰
   ] };
   const t = planTotals(r)[0];
   assert.equal(t.total, 300000);
+  assert.equal(planTotals({ ...r, benefits: [{ ...r.benefits[0], pick: false }, r.benefits[1]] })[0].total, 180000);
   assert.equal(t.naverPay, 180000);
   assert.equal(t.coupon, 0);
   assert.equal(normalizeRead(r).benefits[0].medium, '쿠폰팩');

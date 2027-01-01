@@ -6,9 +6,10 @@ import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { loadWait, renderWait } from './wait-ui.mjs';
 import { loadKtm, renderKtm, initKtm } from './ktm-ui.mjs';
-import { classifyBenefit, CLASS_LABEL } from '../lib/interpret/benefit-class.mjs';
+import { classifyBenefit, CLASS_LABEL, withPicks, benefitId, isAgePlan } from '../lib/interpret/benefit-class.mjs';
 import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES, normalizeRead, COUPON_PACK_NOTE, readIncomplete } from '../lib/interpret/reading.mjs';
 import { holdAll } from '../lib/interpret/hold.mjs';
+import { NEED_LABEL } from '../lib/interpret/hello-read.mjs';
 import { crossCheck } from '../lib/interpret/read-eval.mjs';
 import { loadLines, renderLines, renderSummary, initLines, openLineById, mergeLinesFrom, linesCount, startSubFromEvent, showLineDetail, lineDetailOpen, linesBackup, restoreLines } from './lines-ui.mjs';
 import { payoutsFromMatch, payoutsFromRead } from '../lib/lines.mjs';
@@ -20,9 +21,11 @@ const S = {
   reviews: {}, pasted: {},
   // 새 행사 판독 결과(F-3): { '통신사/번호/시작일': {at, model, images[], result, confirmedAt} } — 폰에만
   reads: {}, newKey: null,
+  // 행사마다 혜택을 켜고 끈 것(2027-01-02): { '통신사/번호/시작일': { '혜택 이름|종류|금액': true|false } } — 폰에만
+  picks: {},
   records: new Map(),
   q: '', slug: '', onlyMine: false,
-  // 행사 찾기 기준(F-1): 월 평균 15,000원 이상(친구초대 제외) 기본 켬. 폰 안(Store 'prefs')에 저장
+  // 행사 찾기 기준(F-1): 월 평균 10,000원 이상 기본 켬. 폰 안(Store 'prefs')에 저장
   prefs: { minOnly: true, npayOnly: false, activeOnly: true, sort: 'date', threshold: DEFAULT_THRESHOLD, benefitClass: {} },
   key: null, record: null, match: null,
 };
@@ -33,6 +36,7 @@ const fmtTime = (iso) => (iso ? new Date(iso).toLocaleString('ko-KR', { month: '
 
 // ── 저장 ──
 const saveReads = () => Store.set('reads', S.reads).catch(() => toast('저장 실패 — 저장 공간을 확인하세요'));
+const savePicks = () => Store.set('picks', S.picks).catch(() => toast('저장 실패 — 저장 공간을 확인하세요'));
 const saveReviews = () => Store.set('reviews', S.reviews).catch(() => toast('저장 실패 — 저장 공간을 확인하세요'));
 const savePasted = () => Store.set('pasted', S.pasted).catch(() => toast('저장 실패 — 저장 공간을 확인하세요'));
 const savePrefs = () => Store.set('prefs', S.prefs).catch(() => toast('저장 실패 — 저장 공간을 확인하세요'));
@@ -127,12 +131,16 @@ const ovr = () => S.prefs.benefitClass ?? {};
 function unknownKindsOf(result) {
   return [...new Set((result?.benefits ?? []).filter((b) => classifyBenefit(b, ovr()).cls === 'unknown').map((b) => b.name))];
 }
-/** 처음 보는 혜택 종류 고르기(표 위): 이름 한 줄 + 포함·조건부·미포함 */
+/** 계산에 쓸 판독: 이 행사에서 켜고 끈 혜택을 붙인 것 */
+const pickedOf = (rd) => withPicks(rd.result, S.picks[rd.key]);
+/** 키즈·시니어를 뺀 요금제 합계 */
+const shownTotals = (result) => planTotals(result, ovr()).filter((t) => !isAgePlan(t.name));
+/** 처음 보는 혜택 종류 고르기(표 위): 이름 한 줄 + 넣기·따로·빼기 */
 function unknownBox(r) {
   const seen = new Set();
   const rows = (r?.benefits ?? []).map((b) => ({ b, c: classifyBenefit(b, ovr()) })).filter(({ c }) => c.cls === 'unknown' && !seen.has(c.kind) && seen.add(c.kind));
   if (!rows.length) return null;
-  const pick = (kind, cls) => () => { S.prefs.benefitClass = { ...ovr(), [kind]: cls }; savePrefs(); renderNew(); renderList(); toast(`이 종류는 앞으로 '${CLASS_LABEL[cls]}'으로 계산합니다`); };
+  const pick = (kind, cls) => () => { S.prefs.benefitClass = { ...ovr(), [kind]: cls }; savePrefs(); renderNew(); renderList(); toast(`이 종류는 앞으로 '${CLASS_LABEL[cls]}'로 계산합니다`); };
   return el('div', { class: 'unkbox' },
     el('h4', { text: `⚠ 처음 보는 혜택 종류 ${rows.length}개 — 계산에 넣을지 골라 주세요` }),
     el('p', { class: 'hint', text: '고르기 전에는 숫자에서 뺍니다. 한 번 고르면 같은 종류는 다른 행사에서도 자동으로 분류됩니다.' }),
@@ -157,18 +165,19 @@ function extrasBadge(extras) {
 /** 공식 새 행사(쌀먹에 없음)의 판독·계산 — 목록 배지·월 평균 정렬·기준 거르기에 같이 씀 */
 function newCalc(e) {
   const rd = readOf(e);
-  const tot = rd ? planTotals(rd.result, ovr()) : null;
-  const best = tot ? Math.max(...tot.map((t) => t.total)) : 0;
+  const res = rd ? pickedOf(rd) : null;
+  const tot = rd ? shownTotals(res) : null;
+  const best = tot?.length ? Math.max(...tot.map((t) => t.total)) : 0;
   const st = readState(e, rd);
   let calc = null;
-  try { calc = rd && st.kind !== 'incomplete' ? holdAll(rd.result, { joinDate: rd.joinDate || todayStr(), threshold: S.prefs.threshold, overrides: ovr() }).best : null; } catch { calc = null; }
-  const unknownKinds = rd ? unknownKindsOf(rd.result) : [];
+  try { calc = rd && st.kind !== 'incomplete' ? holdAll(res, { joinDate: rd.joinDate || todayStr(), threshold: S.prefs.threshold, overrides: ovr() }).best : null; } catch { calc = null; }
+  const unknownKinds = rd ? unknownKindsOf(res) : [];
   // 분류 필요 혜택을 모두 '포함'으로 쳤을 때의 최고 월 이득(12-20): 이래도 기준 미만이면 어떻게 분류해도 쌀먹이 아님
   let upper = null;
   if (rd && unknownKinds.length && st.kind !== 'incomplete') {
     const all = { ...ovr() };
-    for (const b of rd.result.benefits ?? []) { const c = classifyBenefit(b, ovr()); if (c.cls === 'unknown') all[c.kind] = 'include'; }
-    try { upper = holdAll(rd.result, { joinDate: rd.joinDate || todayStr(), threshold: S.prefs.threshold, overrides: all }).best?.recommend?.avg ?? null; } catch { upper = null; }
+    for (const b of res.benefits ?? []) { const c = classifyBenefit(b, ovr()); if (c.cls === 'unknown') all[c.kind] = 'include'; }
+    try { upper = holdAll(res, { joinDate: rd.joinDate || todayStr(), threshold: S.prefs.threshold, overrides: all }).best?.recommend?.avg ?? null; } catch { upper = null; }
   }
   const review = calc?.review ?? [];
   // 기타 혜택: 셈한 요금제(없으면 첫 요금제)의 금액 없는 포함 혜택
@@ -195,16 +204,20 @@ function endBand(box, st) {
   box.hidden = st.state !== 'ended';
   box.textContent = st.state === 'ended' ? `행사 종료 — ${st.end ?? '?'}${st.early ? '(공식 페이지 기준 조기 종료)' : ''}. 새로 가입할 수 없습니다. 이미 가입한 회선 등록·기록용으로만 보세요.` : '';
 }
+/** 어디서 온 행사인지: 쌀먹에도 있지만 우리 공식 판독으로 셈 / 쌀먹에 없음 */
+const srcBadge = (e) => (e.alsoSs
+  ? el('span', { class: 'badge src-ss', text: '쌀먹에도 있음', title: '쌀먹에도 있는 행사 — 금액은 공식 페이지를 직접 읽어 내가 고른 기준으로 계산' })
+  : el('span', { class: 'badge src-new', text: '쌀먹에 없음', title: '쌀먹에 아직 없는 공식 목록 행사 — 금액은 공식 페이지 자동 판독' }));
 function newRow(r) {
   const e = r.item;
   const { rd, best, st, calc, unknownKinds, review } = r.calc;
   return rowLi(r.st, newKeyOf(e) === S.newKey, () => openNew(e, true), e.title || `행사 ${e.extId}`, [
-    el('span', { class: 'badge src-new', text: '쌀먹에 없음', title: '쌀먹에 아직 없는 공식 목록 행사 — 금액은 공식 페이지 자동 판독' }),
+    srcBadge(e),
     el('span', { class: 'badge', text: e.carrier }),
     el('span', { class: `badge ${st.cls}`, text: st.kind === 'confirmed' ? `${st.label}${best ? ` · 사은품 ${won(best)}원` : ''}` : st.kind === 'ai' ? `${st.label}${best ? ` · 사은품 ${won(best)}원` : ''}` : st.label }),
     review.length ? el('span', { class: 'badge warnb', text: '⚠ 검토 필요', title: review.join(' / ') }) : null,
-    unknownKinds.length ? el('span', { class: 'badge warnb', text: `⚠ 분류 필요 ${unknownKinds.length}`, title: `처음 보는 혜택 종류(숫자에서 뺌): ${unknownKinds.join(', ')} — 행사를 열어 포함·조건부·미포함을 골라 주세요` }) : null,
-    calc ? el('span', { class: `badge ${calc.recommend.avg >= S.prefs.threshold ? 'okb' : 'gray'}`, text: `월 ${signed(calc.recommend.avg)}원 · ${calc.recommend.months}개월`, title: `판독 값으로 계산(포함 혜택만, 가입월 일할). ${calc.name}, ${calc.recommend.untilYm}까지 유지 → ${calc.recommend.moveYm} 번호이동` }) : null,
+    unknownKinds.length ? el('span', { class: 'badge warnb', text: `⚠ 분류 필요 ${unknownKinds.length}`, title: `처음 보는 혜택 종류(숫자에서 뺌): ${unknownKinds.join(', ')} — 행사를 열어 넣기·따로·빼기를 골라 주세요` }) : null,
+    calc ? el('span', { class: `badge ${calc.recommend.avg >= S.prefs.threshold ? 'okb' : 'gray'}`, text: `월 ${signed(calc.recommend.avg)}원 · ${calc.recommend.months}개월`, title: `판독 값으로 계산(넣기로 켜진 혜택만, 가입월 일할). ${calc.name}, ${calc.recommend.untilYm}까지 유지 → ${calc.recommend.moveYm} 번호이동` }) : null,
     extrasBadge(r.calc.extras),
     statusBadge(r.st, true),
     e.npayTitle ? el('span', { class: 'badge okb', text: '제목에 네이버페이', title: '제목 글자 기준 — 금액·조건은 공식 페이지에서 확인' }) : null,
@@ -263,12 +276,12 @@ async function renderNew() {
   if (!e) { $('newDetail').hidden = true; $('emptyDetail').hidden = false; return; }
   const today = todayStr();
   const nst = newEventStatus(e, today);
-  $('ndBadges').replaceChildren(el('span', { class: 'badge', text: e.carrier }), el('span', { class: 'badge src-new', text: '쌀먹에 없음' }), statusBadge(nst, true));
+  $('ndBadges').replaceChildren(el('span', { class: 'badge', text: e.carrier }), srcBadge(e), statusBadge(nst, true));
   endBand($('ndEnded'), nst);
   $('subFromNewBtn').textContent = nst.state === 'ended' ? '지난 가입 등록(회선 탭) — 이미 가입한 회선만' : '이 행사로 가입 기록 만들기(회선 탭)';
   $('ndTitle').textContent = e.title || `행사 ${e.extId}`;
   $('ndMeta').textContent = `기간 ${e.startDate ?? '?'} ~ ${e.endDate ?? '?'} · 공식 행사 번호 ${e.extId} · 처음 발견 ${fmtTime(e.firstSeen)}`;
-  $('ndLinks').replaceChildren(el('a', { href: e.url, target: '_blank', rel: 'noopener noreferrer', text: '공식 페이지 열기 ↗' }));
+  $('ndLinks').replaceChildren(el('a', { href: e.url, target: '_blank', rel: 'noopener noreferrer', text: '공식 페이지 열기 ↗' }), ...(e.ssUrl ? [el('a', { href: e.ssUrl, target: '_blank', rel: 'noopener noreferrer', text: '쌀먹에서 보기 ↗' })] : []));
   const imgs = newImages(e);
   const found = e.official?.images?.found ?? imgs.length;
   $('ndImages').replaceChildren(...imgs.map((u, i) => el('a', { href: u, target: '_blank', rel: 'noopener noreferrer', text: `이미지 ${i + 1} ↗` })));
@@ -282,7 +295,7 @@ async function renderNew() {
   $('ndReadHint').textContent = st.kind === 'incomplete'
     ? `서버(GitHub)에서 Gemini가 읽었지만 요금제 월 요금과 현금성 사은품 금액을 하나도 찾지 못했습니다(공식 글자·이미지에 숫자가 없거나 못 읽음). 계산할 수 없으니 '공식 페이지 열기'로 직접 확인하고, 필요하면 '값 수정'으로 금액을 넣어 주세요 — 금액을 넣으면 '맞음(확인)'이 다시 보입니다.`
     : rd?.source === 'server'
-    ? `수집 때 서버(GitHub)에서 ${rd.model === 'free-rules-1' ? '공식 페이지 글자를 규칙으로' : `Gemini가 공식 글자 전부와 이미지 ${rd.images.length}조각을`} 읽은 결과입니다. 확인하지 않아도 됩니다 — 금액은 하니 님 분류(포함·조건부·미포함)대로 계산하고, 처음 보는 혜택 종류만 아래에서 골라 달라고 표시합니다. 틀린 값이 보이면 '값 수정'.`
+    ? `수집 때 서버(GitHub)에서 ${rd.model === 'free-rules-1' ? '공식 페이지 글자를 규칙으로' : `Gemini가 공식 글자 전부와 이미지 ${rd.images.length}조각을`} 읽은 결과입니다. 확인하지 않아도 됩니다 — 금액은 하니 님이 고른 기준(넣기·따로·빼기)대로 계산하고, 이 행사만 다르게 하려면 아래에서 켜고 끄면 됩니다. 틀린 값이 보이면 '값 수정'.`
     : rd ? '이 폰에서 읽은 결과입니다.'
     : srvErr ? `서버 판독에 실패했습니다(${srvErr}) — 다음 수집(하루 두 번) 때 정해진 횟수까지 다시 읽습니다. 그동안은 공식 페이지를 직접 확인해 주세요.`
     : '아직 판독 전입니다 — 다음 수집(하루 두 번) 때 서버에서 자동으로 읽습니다.';
@@ -339,14 +352,15 @@ function holdSection(rd) {
   const join = rd.joinDate || todayStr();
   const thr = S.prefs.threshold;
   let calc;
-  try { calc = holdAll(rd.result, { joinDate: join, threshold: thr, overrides: ovr() }); } catch (err) { return el('p', { class: 'warn', text: `계산 실패: ${err.message}` }); }
+  try { calc = holdAll(pickedOf(rd), { joinDate: join, threshold: thr, overrides: ovr() }); } catch (err) { return el('p', { class: 'warn', text: `계산 실패: ${err.message}` }); }
   const dateIn = el('input', { type: 'date', value: join, 'aria-label': '가입(개통) 예정일', onchange: (ev) => { const v = ev.target.value; if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return; rd.joinDate = v === todayStr() ? null : v; keepRead(rd); renderReadResult(rd); renderList(); } });
   const th = (t) => el('th', { text: t });
   const td = (t, cls = '') => el('td', { text: t ?? '', class: cls });
   const ymK = (s) => `${Number(s.slice(2, 4))}년 ${Number(s.slice(5))}월`;
-  const sum = el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
+  const ordered = [...calc.plans].sort((a, b) => (b.recommend?.avg ?? -Infinity) - (a.recommend?.avg ?? -Infinity));
+  const planTable = (list) => el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
     el('thead', {}, el('tr', {}, th('요금제'), th('추천 유지'), th('월 평균'), th('누적 이득'), th('쌀먹식(평균 최대)'))),
-    el('tbody', {}, ...calc.plans.map((p) => p.ok
+    el('tbody', {}, ...list.map((p) => p.ok
       ? el('tr', { class: calc.best && p.name === calc.best.name ? 'sel' : '' },
         td(`${calc.best && p.name === calc.best.name ? '★ ' : ''}${p.name}`),
         td(`${ymK(p.recommend.untilYm)}까지 ${p.recommend.months}개월 → ${ymK(p.recommend.moveYm)} 이동`),
@@ -354,6 +368,8 @@ function holdSection(rd) {
         td(`${signed(p.recommend.cum)}원`),
         td(p.ssalmukStyle.k === p.recommend.k ? '같음' : `${p.ssalmukStyle.months}개월 · ${signed(p.ssalmukStyle.avg)}원`))
       : el('tr', {}, td(p.name), td(`계산 불가: ${p.reason}`), td(''), td(''), td(''))))));
+  // 이득이 큰 요금제 5개만 먼저, 나머지는 접어 둠
+  const sum = el('div', {}, planTable(ordered.slice(0, 5)), ordered.length > 5 ? el('details', {}, el('summary', { text: `다른 요금제 ${ordered.length - 5}개` }), planTable(ordered.slice(5))) : null);
   const b = calc.best;
   const monthly = b ? el('details', {}, el('summary', { text: `월별 혜택 보기(${b.name})` }), el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
     el('thead', {}, el('tr', {}, th('달'), th('요금'), th('사은품'), th('해당 월 이득'), th('누적'), th('월 평균'))),
@@ -365,23 +381,78 @@ function holdSection(rd) {
   return el('div', { class: 'holdbox' },
     el('h4', { text: '유지 기간·월 평균(판독 값으로 계산)' }),
     el('label', { class: 'f' }, '가입(개통) 예정일 ', dateIn),
-    el('p', { class: 'hint', text: `해당 월 받는 사은품 − 해당 월 요금이 기준(${won(thr)}원) 이상인 동안 유지하고, 기준 밑으로 떨어지기 전에 번호이동하는 것으로 계산합니다. 가입월 요금은 일할, 사은품은 지급되는 달에 셉니다(지급일에 회선 유지 필요). 사은품은 '포함' 혜택만 셉니다(조건부·미포함·분류 필요는 뺌).` }),
+    el('p', { class: 'hint', text: `해당 월 받는 사은품 − 해당 월 요금이 기준(${won(thr)}원) 이상인 동안 유지하고, 기준 밑으로 떨어지기 전에 번호이동하는 것으로 계산합니다. 가입월 요금은 일할, 사은품은 지급되는 달에 셉니다(지급일에 회선 유지 필요). 위에서 켜진 혜택만 셉니다.${calc.hidden ? ` 키즈·시니어 요금제 ${calc.hidden}개는 숨겼습니다.` : ''}` }),
     sum, monthly,
     ...(() => { const ex = [...new Set(calc.plans.flatMap((p) => (p.extras ?? []).map((x) => `${x.name}${x.months ? ` ×${x.months}회` : ''}`)))]; return ex.length ? [el('p', { class: 'extraline', text: `🎁 기타 혜택(금액 환산 안 됨, 월 이득과 별도): ${ex.join(', ')}` })] : []; })(),
     ...reviews.map((w) => el('p', { class: 'warn', text: `⚠ 검토 필요: ${w} — 공식 페이지에서 지급 방식을 보고 '값 수정'으로 1회 금액·횟수를 넣으면 계산에 들어갑니다.` })),
     ...warns.map((w) => el('p', { class: 'warn', text: `⚠ ${w}` })));
 }
+/** 혜택 고르기(2027-01-02 하니 님: 조건을 하나씩 읽고 넣을지 뺄지 고르기). 켜면 이득에 더하고 끄면 뺌 — 누르면 바로 다시 계산 */
+function pickSection(rd) {
+  const r = pickedOf(rd);
+  const opt = { joinDate: rd.joinDate || todayStr(), threshold: S.prefs.threshold, overrides: ovr() };
+  const calc = (res) => { try { return holdAll(res, opt).best; } catch { return null; } };
+  const best = calc(r);
+  const picks = S.picks[rd.key] ?? {};
+  const shown = r.plans.filter((p) => !isAgePlan(p.name)).map((p) => p.name);
+  const seen = new Set();
+  const rows = r.benefits.map((b) => ({ b, id: benefitId(b), c: classifyBenefit(b, ovr()), base: classifyBenefit({ ...b, pick: undefined }, ovr()) }))
+    .filter((x) => !seen.has(x.id) && seen.add(x.id))
+    .filter(({ b }) => b.plans === 'all' || !r.plans.length || b.plans.some((n) => shown.includes(n)));
+  const plansOf = (id) => { const l = r.benefits.filter((b) => benefitId(b) === id); return l.some((b) => b.plans === 'all') ? 'all' : [...new Set(l.flatMap((b) => b.plans))].filter((n) => shown.includes(n)); };
+  const set = (x, on) => {
+    const p = { ...picks };
+    if (on === (x.base.cls === 'include')) delete p[x.id]; else p[x.id] = on;
+    if (Object.keys(p).length) S.picks[rd.key] = p; else delete S.picks[rd.key];
+    // 다시 그려도 펼쳐 둔 칸은 그대로
+    const open = [...document.querySelectorAll('#ndResult details')].map((d) => d.open);
+    savePicks(); renderReadResult(rd); renderList();
+    const now = [...document.querySelectorAll('#ndResult details')];
+    if (now.length === open.length) now.forEach((d, i) => { d.open = open[i]; });
+  };
+  const money = (b) => b.perMonth != null || b.total != null;
+  const amount = (b) => (b.perMonth != null && b.months ? `${won(b.perMonth)}원 × ${b.months}번` : b.total != null ? `${won(b.total)}원` : b.perMonth != null ? `${won(b.perMonth)}원` : '');
+  const sub = (x) => {
+    const pl = plansOf(x.id);
+    return [x.c.cls === 'include' && x.base.cls === 'include' ? '' : x.base.label, x.b.need?.length ? `조건: ${x.b.need.map((k) => NEED_LABEL[k] ?? k).join(', ')}` : '', pl === 'all' ? '모든 요금제' : pl.length <= 2 ? pl.join(', ') : `${pl[0]} 외 ${pl.length - 1}개`, x.b.after ? '앞 지급이 끝난 뒤' : x.b.when ?? ''].filter(Boolean).join(' · ');
+  };
+  /** 켜면 늘어나는 월 이득(가장 나은 요금제 기준) */
+  const gain = (x) => { const v = calc(withPicks(r, { [x.id]: true })); return v ? v.recommend.avg - (best?.recommend.avg ?? 0) : null; };
+  const row = (x) => {
+    const on = x.c.cls === 'include';
+    const can = money(x.b);
+    const g = !on && x.base.cls === 'conditional' && can ? gain(x) : null;
+    const box = can ? el('input', { type: 'checkbox', checked: on, onchange: (ev) => set(x, ev.target.checked) }) : el('span', { class: 'nobox', text: '·' });
+    return el(can ? 'label' : 'div', { class: `pickrow${on ? ' on' : ''}` }, box,
+      el('span', { class: 'pt' }, el('b', { text: x.b.name }), el('small', { text: sub(x) })),
+      el('span', { class: 'pa' }, el('b', { text: amount(x.b) || '금액 없음' }), g > 0 ? el('small', { text: `받으면 월 +${won(g)}원` }) : null));
+  };
+  const mine = (x) => !best || plansOf(x.id) === 'all' || plansOf(x.id).includes(best.name);
+  const of = (f) => rows.filter(f);
+  const inc = of((x) => x.base.cls === 'include');
+  const side = of((x) => x.base.cls === 'conditional');
+  const out = of((x) => x.base.cls === 'exclude');
+  const block = (title, hint, list) => (list.length ? [el('h4', { text: title }), hint ? el('p', { class: 'hint', text: hint }) : null, ...list.filter(mine).map(row),
+    list.some((x) => !mine(x)) ? el('details', { class: 'pickmore' }, el('summary', { text: `다른 요금제 혜택 ${list.filter((x) => !mine(x)).length}개` }), ...list.filter((x) => !mine(x)).map(row)) : null] : []);
+  return el('div', { class: 'pickbox' },
+    best ? el('p', { class: 'picksum' }, el('b', { class: best.recommend.avg >= opt.threshold ? 'pos' : 'neg', text: `월 ${signed(best.recommend.avg)}원` }), el('span', { text: `${best.name} · 월 요금 ${won(best.fee)}원 · ${best.recommend.months}개월 유지 · 모두 ${signed(best.recommend.cum)}원` }))
+      : el('p', { class: 'picksum' }, el('span', { text: '이득으로 셀 혜택이 없습니다.' })),
+    ...block('넣기 — 이득에 더하는 혜택', '받지 않을 것은 끄세요. 바로 다시 계산합니다.', inc),
+    ...block('따로 — 이것도 받으면', '이득에는 안 들어 있습니다. 쓸 것만 켜면 더해집니다.', side),
+    out.length ? el('details', { class: 'pickmore' }, el('summary', { text: `빼기 ${out.length}개 — 계산하지 않는 혜택` }), ...out.map(row)) : null,
+    Object.keys(picks).length ? el('button', { type: 'button', class: 'btn sm ghost', text: '처음 기준으로 되돌리기', onclick: () => { delete S.picks[rd.key]; savePicks(); renderReadResult(rd); renderList(); } }) : null);
+}
 const COND_LABEL = { friend: '(친구초대) ', phone: '(휴대폰 구매 시) ', bundle: '(결합 시) ', other: '(별도 조건) ' };
 function renderReadResult(rd) {
   const box = $('ndResult');
   if (!rd) { box.replaceChildren(); return; }
-  const r = rd.result;
+  const r = pickedOf(rd);
   const th = (t) => el('th', { text: t });
   const td = (t, cls = '') => el('td', { text: t ?? '', class: cls });
-  const tot = planTotals(r, ovr());
+  const tot = shownTotals(r);
   const planTab = el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
-    el('thead', {}, el('tr', {}, th('요금제'), th('월 요금'), th('포함 사은품 합'), th('네이버페이'), th('최대 지급 횟수'), th('친구초대'), th('조건부·할인쿠폰'))),
-    el('tbody', {}, ...tot.map((t) => el('tr', {}, td(t.name), td(t.fee === null ? '?' : `${won(t.fee)}원`), td(`${won(t.total)}원${t.unknown ? ` (+금액 모름 ${t.unknown})` : ''}${t.extras?.length ? ` + 기타 ${t.extras.length}` : ''}`), td(t.naverPay ? `${won(t.naverPay)}원` : '—'), td(t.maxMonths ? `${t.maxMonths}회` : '?'), td(t.friend ? `${won(t.friend)}원` : '—'), td([t.conditional ? `조건부 ${won(t.conditional)}원` : '', t.coupon ? `쿠폰 ${won(t.coupon)}원` : ''].filter(Boolean).join(' · ') || '—'))))));
+    el('thead', {}, el('tr', {}, th('요금제'), th('월 요금'), th('넣은 사은품 합'), th('네이버페이'), th('최대 지급 횟수'), th('친구초대'), th('따로·할인쿠폰'))),
+    el('tbody', {}, ...tot.map((t) => el('tr', {}, td(t.name), td(t.fee === null ? '?' : `${won(t.fee)}원`), td(`${won(t.total)}원${t.unknown ? ` (+금액 모름 ${t.unknown})` : ''}${t.extras?.length ? ` + 기타 ${t.extras.length}` : ''}`), td(t.naverPay ? `${won(t.naverPay)}원` : '—'), td(t.maxMonths ? `${t.maxMonths}회` : '?'), td(t.friend ? `${won(t.friend)}원` : '—'), td([t.conditional ? `따로 ${won(t.conditional)}원` : '', t.coupon ? `쿠폰 ${won(t.coupon)}원` : ''].filter(Boolean).join(' · ') || '—'))))));
   const fmtPlans = (p) => (p === 'all' ? '전체' : p.join(', '));
   const benTab = el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
     el('thead', {}, el('tr', {}, th('계산'), th('사은품'), th('종류'), th('1회'), th('횟수'), th('총액'), th('대상'), th('지급 시기'))),
@@ -390,13 +461,14 @@ function renderReadResult(rd) {
       return el('tr', { class: c.cls === 'include' ? '' : 'gray' }, el('td', {}, classCell(c)), td(`${COND_LABEL[b.friend ? 'friend' : b.condition] ?? ''}${b.name}`), td(mediumLabel(b.medium)), td(b.perMonth === null ? '?' : won(b.perMonth)), td(b.months === null ? '?' : `${b.months}`), td(b.total === null ? '?' : won(b.total)), td(fmtPlans(b.plans)), td(b.after ? `${b.after} 끝난 다음 달부터` : b.when ?? ''));
     }))));
   const feeNotes = r.plans.filter((p) => p.feeNote).map((p) => `${p.name}: ${p.feeNote}`);
-  box.replaceChildren(
-    el('p', { class: 'hint', text: `${fmtTime(rd.at)} · ${rd.model} · ${rd.source === 'server' ? '서버 판독' : '폰 판독'} · 이미지 ${rd.images.length}${rd.source === 'server' ? '조각' : '장'}. 사은품 합은 '포함' 혜택만(네이버페이·현금·범용 상품권·M마켓 포인트·쿠폰팩·야쿠르트 교환권). 결합 등은 조건부로 따로, 할인쿠폰·현물·친구추천·휴대폰 구매 조건은 뺌.` }),
-    unknownBox(r), planTab, benTab,
+  box.replaceChildren(...[
+    el('p', { class: 'hint', text: `${fmtTime(rd.at)} · ${rd.model} · ${rd.source === 'server' ? '서버 판독' : '폰 판독'} · 이미지 ${rd.images.length}${rd.source === 'server' ? '조각' : '장'}.` }),
+    unknownBox(r), pickSection(rd),
     holdSection(rd),
+    el('details', {}, el('summary', { text: '요금제별 합계·읽은 값 전체 표' }), planTab, benTab),
     ...feeNotes.map((t) => el('p', { class: 'hint', text: `요금 표기: ${t}` })),
     ...r.warnings.map((w) => el('p', { class: 'warn', text: `⚠ ${w}` })),
-    ...r.notes.map((n) => el('p', { class: 'hint', text: `AI 메모: ${n}` })));
+    ...r.notes.map((n) => el('p', { class: 'hint', text: `판독 메모: ${n}` }))].filter(Boolean)); // 빈 칸(null)이 'null' 글자로 찍히던 것 고침
 }
 
 async function loadRecord(key) {
@@ -446,7 +518,9 @@ function renderChips() {
   $('carrierChips').replaceChildren(chip('', '전체'), ...slugs.map(([s, c]) => chip(s, c)));
 }
 function renderList() {
-  const found = filterIndex(allEvents(), { q: S.q, slug: S.slug, onlyKeys: S.onlyMine ? new Set(Object.keys(S.reviews)) : null });
+  // 쌀먹에도 있는 진행 중 행사는 우리 공식 판독 줄로 보여 주고 쌀먹 줄은 숨김(검토·확정한 것은 그대로)
+  const ours = new Set(S.onlyMine ? [] : (S.discovered?.items ?? []).filter((e) => e.alsoSs && readOf(e) && (!e.endDate || e.endDate >= todayStr())).map((e) => `${e.slug}/${e.extId}/${e.startDate}`));
+  const found = filterIndex(allEvents().filter((e) => e.pasted || S.reviews[e.key] || !ours.has(e.key)), { q: S.q, slug: S.slug, onlyKeys: S.onlyMine ? new Set(Object.keys(S.reviews)) : null });
   // 목록 어디에도 쌀먹 숫자가 없으면(수집기가 아직 채우기 전) 거르지 않고 모두 보여 준다
   const anyNumbers = S.index.events.some((e) => e.ss);
   const { sort, threshold } = S.prefs;
@@ -538,12 +612,12 @@ function subFromNew() {
   const rd = e ? readOf(e) : null;
   if (!rd) { toast('아직 판독 전입니다(다음 수집 때 서버에서 읽음)'); return; }
   let best = null;
-  try { best = holdAll(rd.result, { joinDate: rd.joinDate || todayStr(), threshold: S.prefs.threshold, overrides: ovr() }).best; } catch { best = null; }
+  try { best = holdAll(pickedOf(rd), { joinDate: rd.joinDate || todayStr(), threshold: S.prefs.threshold, overrides: ovr() }).best; } catch { best = null; }
   const plan = best ? rd.result.plans.find((p) => p.name === best.name) : rd.result.plans[0];
   startSubFromEvent({
     source: 'official', eventKey: S.newKey, carrier: e.carrier, title: e.title, plan: plan?.name ?? '', fee: plan?.fee ?? null, code: '',
     activationDate: rd.joinDate || todayStr(), holdUntilYm: best?.recommend?.untilYm ?? null,
-    build: (date) => payoutsFromRead(rd.result, plan?.name ?? '', date, ovr()),
+    build: (date) => payoutsFromRead(pickedOf(rd), plan?.name ?? '', date, ovr()),
   });
 }
 
@@ -929,7 +1003,7 @@ function download(name, text) {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 function backupJson() {
-  return JSON.stringify({ app: 'mvno-app', kind: 'backup', version: 1, exportedAt: new Date().toISOString(), appVersion: APP_VERSION, reviews: S.reviews, pasted: S.pasted, reads: S.reads, ...linesBackup() }, null, 1);
+  return JSON.stringify({ app: 'mvno-app', kind: 'backup', version: 1, exportedAt: new Date().toISOString(), appVersion: APP_VERSION, reviews: S.reviews, pasted: S.pasted, reads: S.reads, picks: S.picks, ...linesBackup() }, null, 1);
 }
 async function restoreFrom(text) {
   let data;
@@ -944,12 +1018,13 @@ async function restoreFrom(text) {
       for (const [k, v] of Object.entries(data.reviews || {})) S.reviews[k] ??= v;
       for (const [k, v] of Object.entries(data.pasted || {})) S.pasted[k] ??= v;
       for (const [k, v] of Object.entries(data.reads || {})) S.reads[k] ??= v;
-      await saveReviews(); await savePasted(); await saveReads();
+      for (const [k, v] of Object.entries(data.picks || {})) S.picks[k] ??= v;
+      await savePicks(); await saveReviews(); await savePasted(); await saveReads();
       const m = await mergeLinesFrom(data);
       toast(`합쳤습니다 — 회선 ${m.added.lines}개 · 가입 ${m.added.subs}건 · 혜택 ${m.added.payouts}줄 추가${m.skippedNumbers.length ? ` · 이미 있는 번호 ${m.skippedNumbers.length}개는 건너뜀` : ''}`);
       renderChips(); renderList(); if (S.key) openEvent(S.key);
     } },
-    { label: '모두 바꾸기', cls: 'danger', fn: async () => { S.reviews = data.reviews; S.pasted = data.pasted || {}; S.reads = data.reads || {}; await saveReviews(); await savePasted(); await saveReads(); await restoreLines(data); toast('불러왔습니다'); renderChips(); renderList(); if (S.key) openEvent(S.key); } },
+    { label: '모두 바꾸기', cls: 'danger', fn: async () => { S.reviews = data.reviews; S.pasted = data.pasted || {}; S.reads = data.reads || {}; S.picks = data.picks || {}; await savePicks(); await saveReviews(); await savePasted(); await saveReads(); await restoreLines(data); toast('불러왔습니다'); renderChips(); renderList(); if (S.key) openEvent(S.key); } },
   ]);
 }
 function thresholdRow() {
@@ -980,7 +1055,7 @@ function syncListControls() {
   $('npayOnly').checked = S.prefs.npayOnly;
   $('activeOnly').checked = S.prefs.activeOnly;
   $('sortSel').value = S.prefs.sort;
-  $('minOnlyText').textContent = `월 평균 ${won(S.prefs.threshold)}원 이상만(친구초대 제외)`;
+  $('minOnlyText').textContent = `월 평균 ${won(S.prefs.threshold)}원 이상만`;
 }
 /** 설정 탭(2단): 왼쪽 = 백업, 오른쪽 = 최소 쌀먹 기준·글씨 크기·앱 정보·행사 자료 */
 async function renderSettings() {
@@ -1008,7 +1083,7 @@ async function renderSettings() {
       autoList));
   $('setR').replaceChildren(
     el('div', { class: 'card setsec' }, el('h3', { text: '최소 쌀먹 기준(월)' }), thresholdRow(),
-      el('p', { class: 'hint', text: '두 곳에 쓰입니다. ① 행사 탭: 쌀먹 1위 요금제의 월 평균(순이익 ÷ 유지 개월, 친구초대·추천 혜택 제외)이 이 금액 이상인 행사만 보기(내가 검토·확정한 행사는 항상 보임). ② 회선·현황 탭: 해당 월 이득(혜택 − 요금)이 이 금액 밑으로 떨어지기 전까지 유지 → 이동 시점 계산. 바꾸면 이동 시점도 바뀝니다.' })),
+      el('p', { class: 'hint', text: '두 곳에 쓰입니다. ① 행사 탭: 가장 나은 요금제의 월 평균(순이익 ÷ 유지 개월)이 이 금액 이상인 행사만 보기(내가 검토·확정한 행사는 항상 보임). 쌀먹 숫자만 있는 행사는 친구추천을 뺀 값으로 봅니다. ② 회선·현황 탭: 해당 월 이득(혜택 − 요금)이 이 금액 밑으로 떨어지기 전까지 유지 → 이동 시점 계산. 바꾸면 이동 시점도 바뀝니다.' })),
     el('div', { class: 'card setsec' }, el('h3', { text: '글씨 크기' }), textSizeRow()),
     el('div', { class: 'card setsec' }, el('h3', { text: '앱 정보' }),
       el('div', { class: 'row verrow' }, el('span', { text: `버전 ${APP_VERSION}` }),
@@ -1034,6 +1109,7 @@ async function start() {
   if (mode === 'memory') banner('store', '이 브라우저에서는 저장이 되지 않습니다. 창을 닫으면 검토 내용이 사라집니다.');
   S.reviews = (await Store.get('reviews')) || {};
   S.reads = (await Store.get('reads')) || {};
+  S.picks = (await Store.get('picks')) || {};
   S.pasted = (await Store.get('pasted')) || {};
   const savedPrefs = (await Store.get('prefs')) || {};
   S.prefs = {
@@ -1041,7 +1117,10 @@ async function start() {
     npayOnly: typeof savedPrefs.npayOnly === 'boolean' ? savedPrefs.npayOnly : S.prefs.npayOnly,
     activeOnly: typeof savedPrefs.activeOnly === 'boolean' ? savedPrefs.activeOnly : S.prefs.activeOnly,
     sort: savedPrefs.sort === 'avg' ? 'avg' : 'date',
-    threshold: Number.isFinite(savedPrefs.threshold) && savedPrefs.threshold >= 0 ? savedPrefs.threshold : DEFAULT_THRESHOLD,
+    // 예전 기본값 15,000원이 저장돼 있으면 새 기준 10,000원으로 한 번만 바꿈(2027-01-02)
+    threshold: savedPrefs.threshold === 15000 && !savedPrefs.thresholdV ? DEFAULT_THRESHOLD : Number.isFinite(savedPrefs.threshold) && savedPrefs.threshold >= 0 ? savedPrefs.threshold : DEFAULT_THRESHOLD,
+    thresholdV: 2,
+    lastBackupAt: savedPrefs.lastBackupAt,
     textSize: ['s', 'm', 'l', 'xl'].includes(savedPrefs.textSize) ? savedPrefs.textSize : 'm',
     // 처음 보는 혜택 종류를 하니 님이 고른 분류(종류 키 → include·conditional·exclude, 12-19)
     benefitClass: savedPrefs.benefitClass && typeof savedPrefs.benefitClass === 'object' ? savedPrefs.benefitClass : {},
@@ -1086,7 +1165,7 @@ async function start() {
     // 새 회선 등록 직후 '행사에서 고르기' → 행사 탭으로 가서 고르는 중 표시
     onPickEvent: (line) => { S.pickFor = line; switchTab('events'); showDetail(false); renderList(); },
     onSubCreated: () => { if (S.pickFor) { S.pickFor = null; renderList(); } },
-    getThreshold: () => S.prefs.threshold ?? 15000,
+    getThreshold: () => S.prefs.threshold ?? DEFAULT_THRESHOLD,
     // 쌀먹 행사 가입의 혜택 줄 다시 계산: 확정본(없으면 지금 자료) + 가입의 요금제·개통일 + 행사 검토의 체크·종류
     onRegen: async (sub) => {
       const rv = S.reviews[sub.eventKey];

@@ -13,6 +13,8 @@ import { fileURLToPath } from 'node:url';
 import { generate } from '../js/ai.mjs';
 import { buildReadPrompt, parseReadResponse, readIncomplete, READ_VERSION, LOW_VALUE } from '../lib/interpret/reading.mjs';
 import { freeRead, FREE_MODEL, parseSk7PlanList, parseHelloPlanList, feeConditionIssues } from '../lib/interpret/free-read.mjs';
+import { readHello, fillCommon } from '../lib/interpret/hello-read.mjs';
+import { readKtm } from '../lib/interpret/ktm-read.mjs';
 import { gunzipSync } from 'node:zlib';
 
 export const AI_MODEL = 'gemini-3.8-flash';
@@ -303,8 +305,8 @@ export const isInconsistency = (reason) => /(≠|다름|서로 다른|카드에 
  * - 넘기면(defer) 그대로 Gemini 차례. 사유가 '페이지 안 불일치'면 freeCheck에 남겨 Gemini 판독 경고로 붙임.
  * 키·네트워크 불필요. 정답지 16건: Gemini만 75.8 → 무료 우선 91.7(scripts/hybrid-score.mjs, 12-11).
  */
-/** 무료 규칙 판(바뀌면 넘겼던 회차도 한 번 다시 봄). 2 = 유모바일 글자 카드형(12-18), 3 = 이어지는 지급 after(12-19), 4 = 유모바일 상품 카드형(01-02) */
-const FREE_RULES = 4;
+/** 무료 규칙 판(바뀌면 넘겼던 회차도 한 번 다시 봄). 2 = 유모바일 글자 카드형(12-18), 3 = 이어지는 지급 after(12-19), 4 = 유모바일 상품 카드형(01-02), 5 = SK세븐 조건·한 줄 사은품(01-02) */
+const FREE_RULES = 5;
 export function runFreeRead(archiveDir, { today, now = () => new Date(), log = () => {} } = {}) {
   const report = { read: [], deferred: 0, filled: 0, flagged: [], listFilled: 0 };
   const dir = join(archiveDir, 'official');
@@ -322,6 +324,7 @@ export function runFreeRead(archiveDir, { today, now = () => new Date(), log = (
       const ex = ed?.extracted;
       if (!ex?.sections || (ex.end && ex.end < today)) continue;
       const hash = inputHash(allLines(ex), usableImages(archiveDir, ed));
+      if (ed.ai?.by === 'list' && ed.ai.inputHash === hash) continue; // runListRead가 읽은 것
       if (ed.ai?.model === FREE_MODEL && ed.ai.version === READ_VERSION && ed.ai.inputHash === hash && (ed.ai.rules ?? 2) >= FREE_RULES) {
         // 같은 입력이라도 SK세븐 요금제 목록이 새로 들어왔으면 빈 요금만 채움
         if (slug === 'sk7mobile' && planList && ed.ai.planList !== planList.sha) {
@@ -365,6 +368,53 @@ export function runFreeRead(archiveDir, { today, now = () => new Date(), log = (
     }
   }
   return report;
+}
+
+/**
+ * 헬로·KT M 규칙 판독(2027-01-02, AI 안 씀): 공식 글자와 공식 요금제 목록을 함께 봄.
+ *  - 헬로: 혜택은 유의사항 구역, 요금제·요금은 카드 번호 = 요금제 목록 번호. 프로모션 코드·친구추천은 진행 중인 행사끼리 지금 글로 맞춤.
+ *  - KT M: 행사 글의 요금제에 공식 요금제 화면(ktmplans.json)의 요금·코드 혜택을 붙임. 못 찾으면 runFreeRead·Gemini 차례.
+ * 목록·날짜에 따라 결과가 바뀌므로 매번 다시 계산하고, 달라졌을 때만 적음.
+ */
+export function runListRead(archiveDir, { today, ktmItems = [], now = () => new Date() } = {}) {
+  const report = { read: [], same: 0, deferred: 0 };
+  const jobs = [];
+  const collect = (slug) => {
+    const dir = join(archiveDir, 'official', slug);
+    if (!existsSync(dir)) return [];
+    return readdirSync(dir).filter((f) => f.endsWith('.json')).flatMap((f) => {
+      try {
+        const path = join(dir, f);
+        const d = JSON.parse(readFileSync(path, 'utf8'));
+        const ex = d.editions?.[d.latest]?.extracted;
+        return ex?.sections && !(ex.end && ex.end < today) ? [{ slug, id: f.replace(/\.json$/, ''), path, d, ed: d.editions[d.latest], ex }] : [];
+      } catch { return []; }
+    });
+  };
+  const list = loadHelloPlanList(archiveDir);
+  if (list) {
+    const live = collect('hellomobile');
+    const byId = new Map(live.map((t) => [t.id, { ex: t.ex, res: readHello(t.ex, { plans: list.map, today }) }]));
+    fillCommon(byId, { plans: list.map, today });
+    for (const t of live) jobs.push({ ...t, res: byId.get(t.id).res });
+  }
+  if (ktmItems.length) for (const t of collect('ktmmobile')) jobs.push({ ...t, res: readKtm(t.ex, { items: ktmItems }) });
+  for (const { slug, id, path, d, ed, ex, res } of jobs) {
+    if (res.status !== 'accept') { report.deferred++; continue; }
+    const hash = inputHash(allLines(ex), usableImages(archiveDir, ed));
+    const read = { version: READ_VERSION, plans: res.read.plans.map((p) => ({ name: p.name, fee: p.fee ?? null, feeNote: p.feeNote ?? null })), benefits: res.read.benefits.map((b) => ({ ...b, when: b.when ?? null, note: b.note ?? null })), notes: ['규칙 판독: 공식 페이지 글자와 공식 요금제 목록에서 직접 읽음(Gemini 안 씀)'], warnings: [...res.warnings] };
+    if (ed.ai?.model === FREE_MODEL && ed.ai.inputHash === hash && JSON.stringify(ed.ai.read) === JSON.stringify(read)) { report.same++; continue; }
+    ed.ai = { version: READ_VERSION, rules: FREE_RULES, by: 'list', inputHash: hash, at: now().toISOString(), model: FREE_MODEL, state: 'free', input: { lines: allLines(ex).length, images: 0, mode: 'free' }, read, sec: 0 };
+    delete ed.freeCheck;
+    writeFileSync(path, JSON.stringify(d, null, 1) + '\n');
+    report.read.push(`${slug}/${id}`);
+  }
+  return report;
+}
+
+export function listReadSummaryText(r) {
+  if (!r) return '';
+  return `- 헬로·KT M 규칙 판독(Gemini 안 씀): 새로 읽음 ${r.read.length}건, 그대로 ${r.same}건, 넘김 ${r.deferred}건`;
 }
 
 export function freeSummaryText(r) {

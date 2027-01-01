@@ -226,6 +226,25 @@ export function pickReadLines(extracted) {
 }
 
 /**
+ * 쌀먹에도 있는 진행 중 행사를 목록에 더함(2027-01-02): 쌀먹 숫자는 친구추천을 빼거나 넣거나 둘뿐이라 하니 님 분류(22종)·켜고 끄기를 쓸 수 없고,
+ * 월 기준에 못 미쳐 숨겨지기도 했음(헬로 586·8231). alsoSs 표시 — 공식 판독이 없으면 dropUnreadSs에서 빼고 쌀먹 줄을 그대로 씀.
+ */
+export function addSsalmukLive(discovered, records, today) {
+  const have = new Set(discovered.items.map((e) => `${e.slug}/${e.extId}`));
+  const add = [];
+  for (const r of [...records].sort((a, b) => b.startDate.localeCompare(a.startDate))) {
+    const k = `${r.slug}/${r.extId}`;
+    const src = DISCOVER_SOURCES[r.slug];
+    if (!src || have.has(k) || r.startDate > today || (r.endDate && r.endDate < today)) continue;
+    have.add(k);
+    add.push({ slug: r.slug, carrier: src.carrier, extId: r.extId, title: r.title, startDate: r.startDate, endDate: r.endDate ?? null, url: src.page(r.extId), firstSeen: r.source?.fetchedAt ?? null, alsoSs: true, ssUrl: r.source?.url ?? null });
+  }
+  return { ...discovered, items: [...discovered.items, ...add] };
+}
+/** alsoSs 항목 중 이 회차의 공식 판독(요금·사은품)이 없는 것은 뺌 */
+export const dropUnreadSs = (discovered) => ({ ...discovered, items: discovered.items.filter((e) => !e.alsoSs || (e.official?.ai?.plans?.length && e.official.ai.benefits?.length && e.official.periodMatch !== 'different')) });
+
+/**
  * discovered 항목마다 공식 읽기 요지(official)와 판독용 글자(readLines)를 붙인다.
  * @param {(record: object, result: object|null) => object} summarize record.mjs의 officialSummary
  * @param {(slug: string, extId: string) => object|null} readResult 비공개 저장소 official/{통신사}/{번호}.json 읽기
