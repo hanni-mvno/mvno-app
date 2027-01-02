@@ -156,7 +156,13 @@
  ],
  "warnings": [],
  "officialRead": {
-  "status": "none",
-  "reason": "공식 모듈 없음"
+  "status": "fetch_fail",
+  "lastStatus": "fetch_fail",
+  "lastError": "timeout: 시간 초과(45초) / timeout: 시간 초과(45초)(다시 시도)",
+  "page": "https://www.wooriwonmobile.com/benefits/event/detail/EVT0015406",
+  "url": null,
+  "triedAt": "2027-01-02T02:43:36.917Z",
+  "readAt": null,
+  "editions": 0
  }
 }

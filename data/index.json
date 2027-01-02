@@ -179,11 +179,11 @@
    },
    "inSitemap": true,
    "fetchedAt": "2026-12-11T11:47:45.587Z",
-   "official": "none",
+   "official": "fetch_fail",
    "officialActive": false,
    "officialMatch": null,
    "officialCurrent": null,
-   "rev": "80b8902a6ea0",
+   "rev": "273a5170aaba",
    "path": "events/wooriwon/EVT0015406/2026-12-09.json"
   },
   {
@@ -456,11 +456,11 @@
    },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:29.691Z",
-   "official": "none",
+   "official": "fetch_fail",
    "officialActive": false,
    "officialMatch": null,
    "officialCurrent": null,
-   "rev": "c0fd5c400b9f",
+   "rev": "daf61992c0e4",
    "path": "events/wooriwon/EVT0015005/2026-11-11.json"
   },
   {
@@ -702,11 +702,11 @@
    },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:49:49.245Z",
-   "official": "none",
+   "official": "fetch_fail",
    "officialActive": false,
    "officialMatch": null,
    "officialCurrent": null,
-   "rev": "39a1be128790",
+   "rev": "76f728dffda2",
    "path": "events/wooriwon/EVT0014805/2026-11-01.json"
   },
   {
@@ -799,7 +799,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "9bba65e01eae",
+   "rev": "3dc0b4070283",
    "path": "events/hellomobile/4071/2026-10-16.json"
   },
   {
@@ -861,7 +861,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "5f2da0f9e240",
+   "rev": "6c63f23661b4",
    "path": "events/hellomobile/6691/2026-10-16.json"
   },
   {
@@ -979,11 +979,11 @@
    },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:15.392Z",
-   "official": "none",
+   "official": "fetch_fail",
    "officialActive": false,
    "officialMatch": null,
    "officialCurrent": null,
-   "rev": "bcb5c10a849a",
+   "rev": "a958eb73b292",
    "path": "events/wooriwon/EVT0014405/2026-10-15.json"
   },
   {
@@ -1076,7 +1076,7 @@
    "officialActive": true,
    "officialMatch": "different",
    "officialCurrent": "2026-12-11~2027-01-04",
-   "rev": "6d64193909a1",
+   "rev": "fdbd0e34604c",
    "path": "events/hellomobile/4071/2026-10-01.json"
   },
   {
@@ -1163,11 +1163,11 @@
    },
    "inSitemap": true,
    "fetchedAt": "2026-12-03T09:50:25.118Z",
-   "official": "none",
+   "official": "fetch_fail",
    "officialActive": false,
    "officialMatch": null,
    "officialCurrent": null,
-   "rev": "b6d111b7b404",
+   "rev": "b0cdda0729e1",
    "path": "events/wooriwon/EVT0013414/2026-10-01.json"
   },
   {

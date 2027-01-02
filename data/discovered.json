@@ -1,6 +1,6 @@
 {
  "version": 1,
- "checkedAt": "2027-01-01T22:32:49.112Z",
+ "checkedAt": "2027-01-02T02:43:36.912Z",
  "sources": [
   {
    "slug": "hellomobile",
@@ -9,7 +9,7 @@
    "listed": 13,
    "notInSsalmuk": 10,
    "windowDays": 30,
-   "at": "2027-01-01T22:32:24.051Z"
+   "at": "2027-01-02T02:42:22.251Z"
   },
   {
    "slug": "sk7mobile",
@@ -18,7 +18,7 @@
    "listed": 18,
    "notInSsalmuk": 18,
    "windowDays": 30,
-   "at": "2027-01-01T22:32:29.316Z"
+   "at": "2027-01-02T02:42:27.536Z"
   },
   {
    "slug": "ktmmobile",
@@ -27,7 +27,7 @@
    "listed": 33,
    "notInSsalmuk": 33,
    "windowDays": 30,
-   "at": "2027-01-01T22:32:44.396Z"
+   "at": "2027-01-02T02:42:42.535Z"
   },
   {
    "slug": "umobile",
@@ -36,7 +36,14 @@
    "listed": 29,
    "notInSsalmuk": 10,
    "windowDays": 30,
-   "at": "2027-01-01T22:32:49.111Z"
+   "at": "2027-01-02T02:42:47.135Z"
+  },
+  {
+   "slug": "wooriwon",
+   "carrier": "우리WON모바일",
+   "ok": false,
+   "error": "시간 초과(45초)",
+   "at": "2027-01-02T02:43:36.910Z"
   }
  ],
  "items": [
@@ -55,8 +62,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1892",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1892",
-    "triedAt": "2027-01-01T02:50:48.508Z",
-    "readAt": "2027-01-01T02:50:48.508Z",
+    "triedAt": "2027-01-02T02:56:01.614Z",
+    "readAt": "2027-01-02T02:56:01.614Z",
     "editions": 2,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-15",
@@ -438,8 +445,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1108",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1108",
-    "triedAt": "2027-01-01T02:47:45.818Z",
-    "readAt": "2027-01-01T02:47:45.818Z",
+    "triedAt": "2027-01-02T02:54:47.148Z",
+    "readAt": "2027-01-02T02:54:47.148Z",
     "editions": 2,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-15",
@@ -833,8 +840,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1786",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1786",
-    "triedAt": "2027-01-01T02:50:06.040Z",
-    "readAt": "2027-01-01T02:50:06.040Z",
+    "triedAt": "2027-01-02T02:55:36.108Z",
+    "readAt": "2027-01-02T02:55:36.108Z",
     "editions": 2,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-15",
@@ -1014,8 +1021,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=937",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=937",
-    "triedAt": "2027-01-01T02:51:42.491Z",
-    "readAt": "2027-01-01T02:51:42.491Z",
+    "triedAt": "2027-01-02T02:56:16.368Z",
+    "readAt": "2027-01-02T02:56:16.368Z",
     "editions": 2,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-15",
@@ -1518,8 +1525,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=934",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=934",
-    "triedAt": "2027-01-01T02:51:34.812Z",
-    "readAt": "2027-01-01T02:51:34.812Z",
+    "triedAt": "2027-01-02T02:56:11.406Z",
+    "readAt": "2027-01-02T02:56:11.406Z",
     "editions": 2,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-15",
@@ -1555,7 +1562,20 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2027-01-02T02:58:27.650Z",
+     "input": {
+      "lines": 22,
+      "images": 5,
+      "mode": "sliced",
+      "kb": 171
+     },
+     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+     "tries": 1
+    }
    },
    "readLines": [
     "월 2천원대 요금제",
@@ -1580,16 +1600,14 @@
      "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": null,
+    "reader": "gemini-3.8-flash",
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
     "review": [],
-    "flags": [
-     "no-read"
-    ]
+    "flags": []
    }
   },
   {
@@ -1839,8 +1857,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1435",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1435",
-    "triedAt": "2027-01-01T02:48:55.346Z",
-    "readAt": "2027-01-01T02:48:55.346Z",
+    "triedAt": "2027-01-02T02:55:02.492Z",
+    "readAt": "2027-01-02T02:55:02.492Z",
     "editions": 2,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-15",
@@ -2021,8 +2039,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1012",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1012",
-    "triedAt": "2027-01-01T02:47:41.280Z",
-    "readAt": "2027-01-01T02:47:41.280Z",
+    "triedAt": "2027-01-02T02:54:41.543Z",
+    "readAt": "2027-01-02T02:54:41.543Z",
     "editions": 2,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-15",
@@ -2252,8 +2270,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1556",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1556",
-    "triedAt": "2027-01-01T02:49:26.256Z",
-    "readAt": "2027-01-01T02:49:26.256Z",
+    "triedAt": "2027-01-02T02:55:12.531Z",
+    "readAt": "2027-01-02T02:55:12.531Z",
     "editions": 2,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-15",
@@ -2496,8 +2514,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1768",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1768",
-    "triedAt": "2027-01-01T02:49:47.346Z",
-    "readAt": "2027-01-01T02:49:47.346Z",
+    "triedAt": "2027-01-02T02:55:30.982Z",
+    "readAt": "2027-01-02T02:55:30.982Z",
     "editions": 2,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-15",
@@ -2671,8 +2689,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1830",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1830",
-    "triedAt": "2027-01-01T02:50:14.781Z",
-    "readAt": "2027-01-01T02:50:14.781Z",
+    "triedAt": "2027-01-02T02:55:46.398Z",
+    "readAt": "2027-01-02T02:55:46.398Z",
     "editions": 2,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-15",
@@ -3104,8 +3122,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=908",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=908",
-    "triedAt": "2027-01-01T02:51:11.832Z",
-    "readAt": "2027-01-01T02:51:11.832Z",
+    "triedAt": "2027-01-02T02:56:06.391Z",
+    "readAt": "2027-01-02T02:56:06.391Z",
     "editions": 2,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-15",
@@ -3154,7 +3172,20 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2027-01-02T02:58:18.016Z",
+     "input": {
+      "lines": 68,
+      "images": 9,
+      "mode": "sliced",
+      "kb": 492
+     },
+     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+     "tries": 1
+    }
    },
    "readLines": [
     "다이렉트몰 개편 후기 남기면 1등 상품 N pay 20만원",
@@ -3201,16 +3232,14 @@
      "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": null,
+    "reader": "gemini-3.8-flash",
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
     "review": [],
-    "flags": [
-     "no-read"
-    ]
+    "flags": []
    }
   },
   {
@@ -3445,8 +3474,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1686",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1686",
-    "triedAt": "2027-01-01T02:49:36.691Z",
-    "readAt": "2027-01-01T02:49:36.691Z",
+    "triedAt": "2027-01-02T02:55:21.431Z",
+    "readAt": "2027-01-02T02:55:21.431Z",
     "editions": 2,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-15",
@@ -3590,8 +3619,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1810",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1810",
-    "triedAt": "2027-01-01T02:50:10.403Z",
-    "readAt": "2027-01-01T02:50:10.403Z",
+    "triedAt": "2027-01-02T02:55:40.940Z",
+    "readAt": "2027-01-02T02:55:40.940Z",
     "editions": 2,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-15",
@@ -3795,8 +3824,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1840",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1840",
-    "triedAt": "2027-01-01T02:50:21.295Z",
-    "readAt": "2027-01-01T02:50:21.295Z",
+    "triedAt": "2027-01-02T02:55:51.183Z",
+    "readAt": "2027-01-02T02:55:51.183Z",
     "editions": 2,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-15",
@@ -3981,8 +4010,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1734",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1734",
-    "triedAt": "2027-01-01T02:49:42.831Z",
-    "readAt": "2027-01-01T02:49:42.831Z",
+    "triedAt": "2027-01-02T02:55:26.024Z",
+    "readAt": "2027-01-02T02:55:26.024Z",
     "editions": 2,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-15",
@@ -4275,8 +4304,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1866",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1866",
-    "triedAt": "2027-01-01T02:50:25.792Z",
-    "readAt": "2027-01-01T02:50:25.792Z",
+    "triedAt": "2027-01-02T02:55:56.245Z",
+    "readAt": "2027-01-02T02:55:56.245Z",
     "editions": 2,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-15",
@@ -4502,8 +4531,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1387",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1387",
-    "triedAt": "2027-01-01T02:48:32.029Z",
-    "readAt": "2027-01-01T02:48:32.029Z",
+    "triedAt": "2027-01-02T02:54:57.080Z",
+    "readAt": "2027-01-02T02:54:57.080Z",
     "editions": 2,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-15",
@@ -4747,8 +4776,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1675",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1675",
-    "triedAt": "2027-01-01T02:49:30.773Z",
-    "readAt": "2027-01-01T02:49:30.773Z",
+    "triedAt": "2027-01-02T02:55:17.504Z",
+    "readAt": "2027-01-02T02:55:17.504Z",
     "editions": 2,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-15",
@@ -5043,8 +5072,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1293",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1293",
-    "triedAt": "2027-01-01T02:48:08.959Z",
-    "readAt": "2027-01-01T02:48:08.959Z",
+    "triedAt": "2027-01-02T02:54:52.106Z",
+    "readAt": "2027-01-02T02:54:52.106Z",
     "editions": 2,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-15",
@@ -5586,8 +5615,8 @@
     "lastError": null,
     "page": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1486",
     "url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1486",
-    "triedAt": "2027-01-01T02:49:03.045Z",
-    "readAt": "2027-01-01T02:49:03.045Z",
+    "triedAt": "2027-01-02T02:55:07.360Z",
+    "readAt": "2027-01-02T02:55:07.360Z",
     "editions": 2,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-15",
@@ -6685,8 +6714,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=e0e499cc8b86355378cba3d9f2b2ddf5",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=e0e499cc8b86355378cba3d9f2b2ddf5",
-    "triedAt": "2027-01-01T02:45:57.602Z",
-    "readAt": "2027-01-01T02:45:57.602Z",
+    "triedAt": "2027-01-02T02:52:56.871Z",
+    "readAt": "2027-01-02T02:52:56.871Z",
     "editions": 4,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-07",
@@ -7088,7 +7117,20 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2027-01-02T02:56:55.589Z",
+     "input": {
+      "lines": 94,
+      "images": 7,
+      "mode": "sliced",
+      "kb": 1052
+     },
+     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+     "tries": 1
+    }
    },
    "readLines": [
     "20GB 대상 요금제",
@@ -7146,16 +7188,14 @@
      "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": null,
+    "reader": "gemini-3.8-flash",
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
     "review": [],
-    "flags": [
-     "no-read"
-    ]
+    "flags": []
    }
   },
   {
@@ -7620,8 +7660,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b0a5ffa8438f0fa0506a9994350063db",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=b0a5ffa8438f0fa0506a9994350063db",
-    "triedAt": "2027-01-01T02:45:30.498Z",
-    "readAt": "2027-01-01T02:45:30.498Z",
+    "triedAt": "2027-01-02T02:52:45.667Z",
+    "readAt": "2027-01-02T02:52:45.667Z",
     "editions": 5,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-31",
@@ -8689,8 +8729,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=efd6a777ba2cbf33705fd1213b6e825c",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=efd6a777ba2cbf33705fd1213b6e825c",
-    "triedAt": "2027-01-01T02:46:03.969Z",
-    "readAt": "2027-01-01T02:46:03.969Z",
+    "triedAt": "2027-01-02T02:53:00.297Z",
+    "readAt": "2027-01-02T02:53:00.297Z",
     "editions": 5,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-07",
@@ -9157,7 +9197,20 @@
      ]
     },
     "version": "official-read-1",
-    "ai": null
+    "ai": {
+     "state": "ai",
+     "version": "read-3",
+     "model": "gemini-3.8-flash",
+     "at": "2027-01-02T02:56:49.220Z",
+     "input": {
+      "lines": 85,
+      "images": 11,
+      "mode": "sliced",
+      "kb": 1483
+     },
+     "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+     "tries": 1
+    }
    },
    "readLines": [
     "이벤트별 진행 기간 및 사은품 발송일이 다르므로 각 이벤트별 유의사항을 확인해 주세요.",
@@ -9215,16 +9268,14 @@
      "latest": "2027-01-01",
      "isLatest": true
     },
-    "reader": null,
+    "reader": "gemini-3.8-flash",
     "best": null,
     "upper": null,
     "conditional": 0,
     "extras": [],
     "unknown": [],
     "review": [],
-    "flags": [
-     "no-read"
-    ]
+    "flags": []
    }
   },
   {
@@ -10265,8 +10316,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=c7b48737f0b188987778bb555dfa5ca3",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=c7b48737f0b188987778bb555dfa5ca3",
-    "triedAt": "2027-01-01T02:45:50.880Z",
-    "readAt": "2027-01-01T02:45:50.880Z",
+    "triedAt": "2027-01-02T02:52:50.017Z",
+    "readAt": "2027-01-02T02:52:50.017Z",
     "editions": 4,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-31",
@@ -10400,7 +10451,7 @@
      "state": "ai",
      "version": "read-3",
      "model": "gemini-3.8-flash",
-     "at": "2027-01-01T22:35:01.572Z",
+     "at": "2027-01-02T02:56:24.051Z",
      "input": {
       "lines": 53,
       "images": 14,
@@ -10408,7 +10459,7 @@
       "kb": 1342
      },
      "error": "Google 서버 바쁨(503) — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-     "tries": 2
+     "tries": 3
     }
    },
    "readLines": [
@@ -10487,8 +10538,8 @@
     "lastError": null,
     "page": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=d7b5d1770bab211ef30d73974df3a9b4",
     "url": "https://www.sk7mobile.com/bnef/event/eventIngView.do?cntId=d7b5d1770bab211ef30d73974df3a9b4",
-    "triedAt": "2027-01-01T02:45:54.240Z",
-    "readAt": "2027-01-01T02:45:54.240Z",
+    "triedAt": "2027-01-02T02:52:53.443Z",
+    "readAt": "2027-01-02T02:52:53.443Z",
     "editions": 5,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-07",
@@ -10750,8 +10801,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/12711",
-    "triedAt": "2027-01-01T02:46:12.362Z",
-    "readAt": "2027-01-01T02:46:12.362Z",
+    "triedAt": "2027-01-02T02:53:09.393Z",
+    "readAt": "2027-01-02T02:53:09.393Z",
     "editions": 7,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-06",
@@ -11433,8 +11484,8 @@
     "lastError": null,
     "page": "https://www.uplusumobile.com/event-benefit/event/ongoing/10314",
     "url": "https://www.uplusumobile.com/event-benefit/event/ongoing/10314",
-    "triedAt": "2027-01-01T02:46:07.333Z",
-    "readAt": "2027-01-01T02:46:07.333Z",
+    "triedAt": "2027-01-02T02:53:03.770Z",
+    "readAt": "2027-01-02T02:53:03.770Z",
     "editions": 5,
     "currentStart": "2027-01-01",
     "currentEnd": "2027-01-06",
@@ -12763,8 +12814,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8954",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2027-01-01T02:47:07.852Z",
-    "readAt": "2027-01-01T02:47:07.852Z",
+    "triedAt": "2027-01-02T02:54:07.802Z",
+    "readAt": "2027-01-02T02:54:07.802Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -13166,8 +13217,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=6691",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2027-01-01T02:46:30.018Z",
-    "readAt": "2027-01-01T02:46:30.018Z",
+    "triedAt": "2027-01-02T02:53:28.824Z",
+    "readAt": "2027-01-02T02:53:28.824Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -13734,8 +13785,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=8515",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2027-01-01T02:47:03.497Z",
-    "readAt": "2027-01-01T02:47:03.497Z",
+    "triedAt": "2027-01-02T02:54:02.979Z",
+    "readAt": "2027-01-02T02:54:02.979Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -14333,8 +14384,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=7711",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2027-01-01T02:46:59.790Z",
-    "readAt": "2027-01-01T02:46:59.790Z",
+    "triedAt": "2027-01-02T02:53:58.811Z",
+    "readAt": "2027-01-02T02:53:58.811Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -15200,8 +15251,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=2193",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2027-01-01T02:46:17.315Z",
-    "readAt": "2027-01-01T02:46:17.315Z",
+    "triedAt": "2027-01-02T02:53:15.004Z",
+    "readAt": "2027-01-02T02:53:15.004Z",
     "editions": 4,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -15783,8 +15834,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4071",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2027-01-01T02:46:21.609Z",
-    "readAt": "2027-01-01T02:46:21.609Z",
+    "triedAt": "2027-01-02T02:53:19.507Z",
+    "readAt": "2027-01-02T02:53:19.507Z",
     "editions": 6,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -16322,8 +16373,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=4631",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2027-01-01T02:46:25.801Z",
-    "readAt": "2027-01-01T02:46:25.801Z",
+    "triedAt": "2027-01-02T02:53:24.176Z",
+    "readAt": "2027-01-02T02:53:24.176Z",
     "editions": 2,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
@@ -16828,8 +16879,8 @@
     "lastError": null,
     "page": "https://direct.lghellovision.net/event/viewEventDetailGuest.do?idxOfEvent=926",
     "url": "https://direct.lghellovision.net/event/ajaxEventDetail.do",
-    "triedAt": "2027-01-01T02:47:37.529Z",
-    "readAt": "2027-01-01T02:47:37.529Z",
+    "triedAt": "2027-01-02T02:54:37.622Z",
+    "readAt": "2027-01-02T02:54:37.622Z",
     "editions": 1,
     "currentStart": "2026-12-11",
     "currentEnd": "2027-01-04",
