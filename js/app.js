@@ -2,18 +2,18 @@
 // 화면에 넣는 값은 모두 textContent(el 도우미)로 넣는다.
 import { Store } from './store.mjs';
 import { $, el, toast, modal, banner, registerSW, checkUpdate, APP_VERSION } from './shell.mjs';
-import { computeMatch, buildMonths, conditionTitle, mergeConditions, usageDaysDefault, benefitKind, officialBadge, ssOf, planNumbers, planSS, bestPlanIndex, discoveredView, bucketOf, signed, DEFAULT_THRESHOLD, mergeRows, statusLabel, ssEventStatus, newEventStatus, eventStatus, healthPlace } from './view.mjs';
+import { computeMatch, buildMonths, conditionTitle, mergeConditions, usageDaysDefault, benefitKind, editionNote, ssOf, planNumbers, planSS, bestPlanIndex, discoveredView, bucketOf, signed, DEFAULT_THRESHOLD, mergeRows, statusLabel, ssEventStatus, newEventStatus, eventStatus, healthPlace } from './view.mjs';
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { loadWait, initWait, waitItems, waitReady, waitWarnings } from './wait-ui.mjs';
-import { initMoves, renderMoves, renderMoveFilter, setMoveLine, setMoveThreshold, moveFilter } from './move-ui.mjs';
+import { initMoves, renderMoves, renderMoveFilter, setMoveLine, setMoveThreshold, moveFilter, moveKind } from './move-ui.mjs';
 import { renderFit } from './fit-ui.mjs';
 import { endsBefore } from '../lib/fit.mjs';
 import { baseOk, filterMoves, dealOf, eventMove, groupEvents, planMove } from '../lib/moves.mjs';
 import { classifyBenefit, CLASS_LABEL, withPicks, benefitId, isAgePlan } from '../lib/interpret/benefit-class.mjs';
-import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES, normalizeRead, COUPON_PACK_NOTE, readIncomplete, offTopicKind } from '../lib/interpret/reading.mjs';
+import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES, normalizeRead, readIncomplete, offTopicKind } from '../lib/interpret/reading.mjs';
 import { holdAll } from '../lib/interpret/hold.mjs';
+import { keepRules, plainNotes, easyWhen } from '../lib/interpret/detail-notes.mjs';
 import { NEED_LABEL } from '../lib/interpret/hello-read.mjs';
-import { crossCheck } from '../lib/interpret/read-eval.mjs';
 import { loadLines, renderLines, renderSummary, initLines, openLineById, mergeLinesFrom, linesCount, startSubFromEvent, showLineDetail, lineDetailOpen, linesBackup, restoreLines } from './lines-ui.mjs';
 import { payoutsFromMatch, payoutsFromRead } from '../lib/lines.mjs';
 import { buildRecord } from '../collector/record.mjs';
@@ -58,31 +58,28 @@ async function loadIndex() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     S.index = await res.json();
     S.indexAt = res.headers.get('x-sw-cache') ? null : new Date().toISOString();
-    S.indexFrom = res.headers.get('x-sw-cache') ? '저장본(오프라인)' : '최신';
+    S.indexFrom = res.headers.get('x-sw-cache') ? '지난번에 받은 것' : '최신';
   } catch (e) {
-    S.indexFrom = `불러오기 실패(${e.message})`;
+    S.indexFrom = '불러오지 못했습니다';
   }
 }
 /** 공식 목록에서 찾은 새 행사(없거나 실패해도 앱은 그대로) */
-/** 수집 상태(data/health.json): 사이트 개편으로 0건이 되거나 수집이 멈추면 행사 탭 위에 알림. 고장이 아닌 안내는 설정 탭에(healthPlace) */
+/** 수집 상태(data/health.json): 사이트 개편으로 0건이 되거나 수집이 멈추면 행사 탭 위에 알림. 고장이 아닌 안내는 화면에 안 보임(healthPlace) */
 async function loadHealth() {
   try { const res = await fetch('data/health.json', { cache: 'no-cache' }); S.health = res.ok ? await res.json() : null; } catch { S.health = null; }
 }
 const healthAt = (place) => (S.health?.warnings ?? []).filter((w) => healthPlace(w) === place);
-const healthLine = (m) => el('p', { class: m.level === 'warn' ? 'warn' : 'hint', text: `${m.level === 'warn' ? '⚠ ' : 'ℹ '}${m.text}` });
 function renderHealth() {
   const box = $('healthBox');
   const h = S.health;
   const msgs = [];
   if (h?.checkedAt) {
     const hours = Math.floor((Date.now() - Date.parse(h.checkedAt)) / 3600e3);
-    if (hours >= 30) msgs.push({ level: 'warn', text: `자료 수집이 ${hours}시간째 없습니다 — GitHub 수집(하루 2회)이 멈췄을 수 있습니다. 목록·판독이 오래된 내용일 수 있어요.` });
+    if (hours >= 30) msgs.push(`행사 목록이 ${Math.floor(hours / 24)}일째 그대로입니다. 금액이 바뀌었을 수 있으니 가입 전에 확인하세요.`);
   }
-  msgs.push(...healthAt('events'));
-  if (!msgs.length) { box.hidden = true; box.replaceChildren(); return; }
-  box.hidden = false;
-  box.replaceChildren(el('p', { class: 'hint', text: `수집 상태${h?.checkedAt ? ` · 마지막 수집 ${fmtTime(h.checkedAt)}` : ''}` }),
-    ...msgs.map(healthLine));
+  if (healthAt('events').length) msgs.push('일부 통신사 행사를 새로 받지 못했습니다. 가입 전에 공식 페이지에서 금액을 확인하세요.');
+  box.hidden = !msgs.length;
+  box.replaceChildren(...msgs.map((t) => el('p', { class: 'warn', text: t })));
 }
 /** 회선 탭 백업 알림: 회선 기록은 폰에만 있으니 14일 넘게 백업이 없으면 알림 */
 const BACKUP_REMIND_DAYS = 14;
@@ -151,17 +148,17 @@ function unknownBox(r) {
   const seen = new Set();
   const rows = (r?.benefits ?? []).map((b) => ({ b, c: classifyBenefit(b, ovr()) })).filter(({ c }) => c.cls === 'unknown' && !seen.has(c.kind) && seen.add(c.kind));
   if (!rows.length) return null;
-  const pick = (kind, cls) => () => { S.prefs.benefitClass = { ...ovr(), [kind]: cls }; savePrefs(); renderNew(); renderList(); toast(`이 종류는 앞으로 '${CLASS_LABEL[cls]}'로 계산합니다`); };
+  const pick = (kind, cls) => () => { S.prefs.benefitClass = { ...ovr(), [kind]: cls }; savePrefs(); renderNew(); renderList(); toast(`앞으로 '${CLASS_LABEL[cls]}'로 계산합니다`); };
   return el('div', { class: 'unkbox' },
-    el('h4', { text: `⚠ 처음 보는 혜택 종류 ${rows.length}개 — 계산에 넣을지 골라 주세요` }),
-    el('p', { class: 'hint', text: '고르기 전에는 숫자에서 뺍니다. 한 번 고르면 같은 종류는 다른 행사에서도 자동으로 분류됩니다.' }),
+    el('h4', { text: `처음 보는 혜택 ${rows.length}개를 이득에 넣을까요?` }),
+    el('p', { class: 'hint', text: '한 번 고르면 다른 행사에도 똑같이 적용됩니다.' }),
     ...rows.map(({ b, c }) => el('div', { class: 'unkrow' },
-      el('div', { class: 't', text: `${b.name}${b.total ? ` · ${won(b.total)}원` : ''} (${mediumLabel(b.medium)})` }),
+      el('div', { class: 't', text: `${b.name}${b.total ? ` · ${won(b.total)}원` : ''}` }),
       el('div', { class: 'clspick' }, ...['include', 'conditional', 'exclude'].map((k) => el('button', { type: 'button', class: 'btn sm ghost', text: CLASS_LABEL[k], onclick: pick(c.kind, k) }))))));
 }
 /** 혜택 표 '계산' 칸: 분류 이름(처음 보는 종류는 표 위 상자에서 고름), 내가 고른 것은 되돌리기 */
 function classCell(c) {
-  if (c.cls === 'unknown') return el('span', { class: 'badge warnb', text: '⚠ 분류 필요' });
+  if (c.cls === 'unknown') return el('span', { class: 'badge warnb', text: '고르기 전' });
   const tag = el('span', { class: `badge ${c.cls === 'include' ? 'okb' : 'gray'}`, text: CLASS_LABEL[c.cls], title: c.label });
   if (c.rule !== 'mine') return tag;
   return el('div', { class: 'clspick' }, tag, el('button', { type: 'button', class: 'btn sm ghost', text: '되돌리기', onclick: () => { const o = { ...ovr() }; delete o[c.kind]; S.prefs.benefitClass = o; savePrefs(); renderNew(); renderList(); } }));
@@ -198,11 +195,10 @@ function statusBadge(st, always = false) {
 function endBand(box, st) {
   if (!box) return;
   box.hidden = st.state !== 'ended';
-  box.textContent = st.state === 'ended' ? `행사 종료 — ${st.end ?? '?'}${st.early ? '(공식 페이지 기준 조기 종료)' : ''}. 새로 가입할 수 없습니다. 이미 가입한 회선 등록·기록용으로만 보세요.` : '';
+  box.textContent = st.state === 'ended' ? `행사 종료 — ${st.end ?? '?'}${st.early ? '(예정보다 일찍 끝남)' : ''}. 새로 가입할 수 없습니다.` : '';
 }
 
 // ── 새 행사 자세히 + 판독(F-3) ──
-const mediumLabel = (m) => (m === '쿠폰팩' ? `쿠폰팩(${COUPON_PACK_NOTE})` : m);
 const newKeyOf = (e) => `${e.slug}/${e.extId}/${e.startDate ?? ''}`;
 /** 서버 판독(수집 때 GitHub에서 Gemini로 읽은 결과, 확인 전) → 폰 판독과 같은 모양 */
 function serverReadOf(e) {
@@ -213,14 +209,14 @@ function serverReadOf(e) {
 /** 판독 상태(목록 배지·자세히 배지 공통).
  *  off 혜택 없는 안내 글·유심 가입과 무관 / none 판독 전 / failed AI 판독 실패 / incomplete 요금·현금성 금액이 모두 비어 '확인' 불가 / ai 내 확인 전 / confirmed 확인함 */
 function readState(e, rd) {
-  if (rd?.confirmedAt) return { kind: 'confirmed', label: '✔ 판독 확인', cls: 'okb' };
-  if (rd && readIncomplete(rd.result)) return { kind: 'incomplete', label: '판독 불완전 · 공식 페이지 확인', cls: 'warnb' };
-  if (rd) return { kind: 'ai', label: rd.model === 'free-rules-1' ? '자동 판독(규칙)' : '자동 판독', cls: 'gray' };
-  if (e?.official?.ai?.none) return { kind: 'off', label: '안내 글(혜택 없음)', cls: 'gray' };
+  if (rd?.confirmedAt) return { kind: 'confirmed', label: '✔ 확인함', cls: 'okb' };
+  if (rd && readIncomplete(rd.result)) return { kind: 'incomplete', label: '금액 확인 필요', cls: 'warnb' };
+  if (rd) return { kind: 'ai', label: '금액 모름', cls: 'gray' };
+  if (e?.official?.ai?.none) return { kind: 'off', label: '안내 글', cls: 'gray' };
   const off = offTopicKind(e?.title);
-  if (off) return { kind: 'off', label: `유심 가입과 무관 · ${off}`, cls: 'gray' };
-  if (e?.official?.ai?.error) return { kind: 'failed', label: 'AI 판독 실패', cls: 'gray' };
-  return { kind: 'none', label: '판독 전', cls: 'gray' };
+  if (off) return { kind: 'off', label: off, cls: 'gray' };
+  if (e?.official?.ai?.error) return { kind: 'failed', label: '아직 못 읽음', cls: 'gray' };
+  return { kind: 'none', label: '아직 못 읽음', cls: 'gray' };
 }
 /** 이 행사에 쓸 판독: 폰에 저장된 것(직접 읽었거나 확인·개통일을 넣은 것) → 없으면 서버 판독.
  *  폰에 저장된 서버 판독이 확인 전이고 서버에 더 새 판독이 있으면 새 것(개통일은 유지) */
@@ -257,35 +253,23 @@ async function renderNew() {
   const nst = newEventStatus(e, today);
   $('ndBadges').replaceChildren(el('span', { class: 'badge', text: e.carrier }), statusBadge(nst, true));
   endBand($('ndEnded'), nst);
-  $('subFromNewBtn').textContent = nst.state === 'ended' ? '지난 가입 등록(회선 탭) — 이미 가입한 회선만' : '이 행사로 가입 기록 만들기(회선 탭)';
+  $('subFromNewBtn').textContent = nst.state === 'ended' ? '이미 가입한 회선 등록하기' : '이 행사로 가입 기록 만들기';
   $('ndTitle').textContent = e.title || `행사 ${e.extId}`;
-  $('ndMeta').textContent = `기간 ${e.startDate ?? '?'} ~ ${e.endDate ?? '?'} · 공식 행사 번호 ${e.extId} · 처음 발견 ${fmtTime(e.firstSeen)}`;
-  $('ndLinks').replaceChildren(el('a', { href: e.url, target: '_blank', rel: 'noopener noreferrer', text: '공식 페이지 열기 ↗' }), ...(e.ssUrl ? [el('a', { href: e.ssUrl, target: '_blank', rel: 'noopener noreferrer', text: '쌀먹에서 보기 ↗' })] : []));
-  const imgs = newImages(e);
-  const found = e.official?.images?.found ?? imgs.length;
-  $('ndImages').replaceChildren(...imgs.map((u, i) => el('a', { href: u, target: '_blank', rel: 'noopener noreferrer', text: `이미지 ${i + 1} ↗` })));
-  const lines = e.readLines ?? [];
-  $('ndLines').replaceChildren(...(lines.length ? lines : ['(아직 공식 페이지를 읽지 않음 — 다음 수집 때 채워짐)']).map((l) => el('li', { text: l })));
+  const dot = (d) => (d ? d.slice(2).replaceAll('-', '.') : '?');
+  $('ndMeta').textContent = `${dot(e.startDate)} ~ ${dot(e.endDate)}`;
+  $('ndLinks').replaceChildren(el('a', { href: e.url, target: '_blank', rel: 'noopener noreferrer', text: '공식 페이지 열기 ↗' }));
+  $('ndImages').replaceChildren(...newImages(e).map((u, i) => el('a', { href: u, target: '_blank', rel: 'noopener noreferrer', text: `공식 그림 ${i + 1} ↗` })));
+  $('ndLines').replaceChildren(...(e.readLines ?? []).map((l) => el('li', { text: l })));
   const rd = readOf(e);
-  const srvErr = e.official?.ai?.error;
   const st = readState(e, rd);
-  $('ndReadBadge').textContent = `${st.kind === 'confirmed' ? `✔ 확인 ${fmtTime(rd.confirmedAt)}` : st.label}${rd?.editedAt ? ' · 직접 고침' : ''}`;
-  $('ndReadBadge').className = `badge ${st.cls}`;
-  $('ndReadHint').textContent = st.kind === 'incomplete'
-    ? `서버(GitHub)에서 Gemini가 읽었지만 요금제 월 요금과 현금성 사은품 금액을 하나도 찾지 못했습니다(공식 글자·이미지에 숫자가 없거나 못 읽음). 계산할 수 없으니 '공식 페이지 열기'로 직접 확인하고, 필요하면 '값 수정'으로 금액을 넣어 주세요 — 금액을 넣으면 '맞음(확인)'이 다시 보입니다.`
-    : rd?.source === 'server'
-    ? `수집 때 서버(GitHub)에서 ${rd.model === 'free-rules-1' ? '공식 페이지 글자를 규칙으로' : `Gemini가 공식 글자 전부와 이미지 ${rd.images.length}조각을`} 읽은 결과입니다. 확인하지 않아도 됩니다 — 금액은 하니 님이 고른 기준(넣기·따로·빼기)대로 계산하고, 이 행사만 다르게 하려면 아래에서 켜고 끄면 됩니다. 틀린 값이 보이면 '값 수정'.`
-    : rd ? '이 폰에서 읽은 결과입니다.'
-    : st.kind === 'off' ? '요금제 사은품 행사가 아니어서 금액을 계산하지 않습니다. 자세한 내용은 공식 페이지에서 확인해 주세요.'
-    : srvErr ? `서버 판독에 실패했습니다(${srvErr}) — 다음 수집(하루 두 번) 때 정해진 횟수까지 다시 읽습니다. 그동안은 공식 페이지를 직접 확인해 주세요.`
-    : '아직 판독 전입니다 — 다음 수집(하루 두 번) 때 서버에서 자동으로 읽습니다.';
   const btns = [];
-  if (rd) btns.push(el('button', { type: 'button', class: 'btn ghost', text: '값 수정', onclick: () => editReadForm(rd) }));
-  if (false) btns.push(el('button', { type: 'button', class: 'btn', text: '맞음(확인)', onclick: () => { rd.confirmedAt = new Date().toISOString(); keepRead(rd); renderNew(); renderList(); toast('판독을 확인으로 표시했습니다'); } }));
+  if (rd) btns.push(el('button', { type: 'button', class: 'btn ghost', text: '금액 고치기', onclick: () => editReadForm(rd) }));
   if (rd?.confirmedAt) btns.push(el('button', { type: 'button', class: 'btn ghost', text: '확인 취소', onclick: () => { rd.confirmedAt = null; saveReads(); renderNew(); renderList(); } }));
-  if (S.reads[S.newKey]) btns.push(el('button', { type: 'button', class: 'btn danger', text: rd?.source === 'server' ? (rd.editedAt ? '수정한 값·확인 지우기' : '확인·개통일 지우기') : '판독 지우기', onclick: () => modal('폰 기록 지우기', rd?.source === 'server' ? '이 행사의 수정한 값·확인 표시·개통 예정일을 폰에서 지웁니다(서버 판독 원래 값으로 돌아갑니다).' : '이 폰에서 읽은 판독 결과를 지웁니다(서버 판독이 있으면 그것이 보입니다).', [{ label: '취소' }, { label: '지우기', cls: 'danger', fn: () => { delete S.reads[S.newKey]; saveReads(); renderNew(); renderList(); } }]) }));
+  if (S.reads[S.newKey]) btns.push(el('button', { type: 'button', class: 'btn danger', text: '처음 값으로 되돌리기', onclick: () => modal('처음 값으로 되돌리기', '이 행사에서 고친 금액과 개통 예정일을 지웁니다.', [{ label: '취소' }, { label: '되돌리기', cls: 'danger', fn: () => { delete S.reads[S.newKey]; saveReads(); renderNew(); renderList(); } }]) }));
   $('ndReadBtns').replaceChildren(...btns);
-  renderReadResult(rd);
+  $('ndMore').hidden = !btns.length && !$('ndImages').childElementCount && !$('ndLines').childElementCount;
+  $('ndJoin').hidden = !rd;
+  renderReadResult(rd, st);
 }
 /** 판독 값 직접 수정: 요금제 요금, 사은품 종류·1회 금액·횟수·총액·조건. 수정한 값은 폰에만 저장(새 서버 판독이 와도 덮지 않음) */
 const MEDIA_CHOICES = ['네이버페이', '상품권', '현금', '포인트', '쿠폰팩', '쿠폰', '요금할인', '현물', '기타'];
@@ -303,12 +287,12 @@ function editReadForm(rd) {
   const body = el('div', { class: 'form editread' },
     el('h4', { text: '요금제 월 요금' }),
     ...r.plans.map((p, i) => el('label', { class: 'f' }, p.name, feeIns[i])),
-    el('h4', { text: '사은품' }),
+    el('h4', { text: '혜택' }),
     ...r.benefits.map((b, i) => el('fieldset', { class: 'benedit' }, el('legend', { text: b.name }),
       el('label', { class: 'f' }, '종류', bRows[i].medium), el('label', { class: 'f' }, '조건', bRows[i].cond),
       el('div', { class: 'row3' }, el('label', { class: 'f' }, '1회 금액', bRows[i].perMonth), el('label', { class: 'f' }, '횟수', bRows[i].months), el('label', { class: 'f' }, '총액(비우면 1회×횟수)', bRows[i].total)))),
-    el('p', { class: 'hint', text: '수정한 값은 이 폰에만 저장되고 계산(현금성 합계·유지 기간)에 바로 쓰입니다. 서버 판독이 새로 와도 덮어쓰지 않습니다. 원래 값으로 돌리려면 "수정한 값·확인 지우기".' }));
-  modal('판독 값 수정', body, [
+    el('p', { class: 'hint', text: '고친 금액은 이 폰에만 저장되고 이득에 바로 반영됩니다.' }));
+  modal('금액 고치기', body, [
     { label: '취소' },
     { label: '저장', cls: '', fn: () => {
       const plans = r.plans.map((p, i) => ({ ...p, fee: toN(feeIns[i]) }));
@@ -323,49 +307,32 @@ function editReadForm(rd) {
       rd.result = { ...r, plans, benefits };
       rd.editedAt = new Date().toISOString();
       if (S.reads[rd.key] === rd) saveReads(); else keepRead(rd);
-      renderNew(); renderList(); toast('수정한 값을 저장했습니다');
+      renderNew(); renderList(); toast('고친 금액을 저장했습니다');
     } },
   ]);
 }
-/** 유지 기간·월 평균 계산(F-4): 그달 이득이 기준 이상이면 유지, 가입월 일할 */
-function holdSection(rd) {
-  const join = rd.joinDate || todayStr();
+/** 요금제 비교: 그달 이득이 기준 이상이면 유지, 가입월 일할(계산은 hold.mjs) */
+function plansSection(rd, calc) {
   const thr = S.prefs.threshold;
-  let calc;
-  try { calc = holdAll(pickedOf(rd), { joinDate: join, threshold: thr, overrides: ovr() }); } catch (err) { return el('p', { class: 'warn', text: `계산 실패: ${err.message}` }); }
-  const dateIn = el('input', { type: 'date', value: join, 'aria-label': '가입(개통) 예정일', onchange: (ev) => { const v = ev.target.value; if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return; rd.joinDate = v === todayStr() ? null : v; keepRead(rd); renderReadResult(rd); renderList(); } });
+  const dateIn = el('input', { type: 'date', value: rd.joinDate || todayStr(), 'aria-label': '개통 예정일', onchange: (ev) => { const v = ev.target.value; if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return; rd.joinDate = v === todayStr() ? null : v; keepRead(rd); renderReadResult(rd); renderList(); } });
   const th = (t) => el('th', { text: t });
   const td = (t, cls = '') => el('td', { text: t ?? '', class: cls });
   const ymK = (s) => `${Number(s.slice(2, 4))}년 ${Number(s.slice(5))}월`;
-  const ordered = [...calc.plans].sort((a, b) => (b.recommend?.avg ?? -Infinity) - (a.recommend?.avg ?? -Infinity));
-  const planTable = (list) => el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
-    el('thead', {}, el('tr', {}, th('요금제'), th('추천 유지'), th('월 평균'), th('누적 이득'), th('쌀먹식(평균 최대)'))),
-    el('tbody', {}, ...list.map((p) => p.ok
-      ? el('tr', { class: calc.best && p.name === calc.best.name ? 'sel' : '' },
-        td(`${calc.best && p.name === calc.best.name ? '★ ' : ''}${p.name}`),
-        td(`${ymK(p.recommend.untilYm)}까지 ${p.recommend.months}개월 → ${ymK(p.recommend.moveYm)} 이동`),
-        td(`${signed(p.recommend.avg)}원`, p.recommend.avg >= thr ? 'pos' : 'neg'),
-        td(`${signed(p.recommend.cum)}원`),
-        td(p.ssalmukStyle.k === p.recommend.k ? '같음' : `${p.ssalmukStyle.months}개월 · ${signed(p.ssalmukStyle.avg)}원`))
-      : el('tr', {}, td(p.name), td(`계산 불가: ${p.reason}`), td(''), td(''), td(''))))));
-  // 이득이 큰 요금제 5개만 먼저, 나머지는 접어 둠
-  const sum = el('div', {}, planTable(ordered.slice(0, 5)), ordered.length > 5 ? el('details', {}, el('summary', { text: `다른 요금제 ${ordered.length - 5}개` }), planTable(ordered.slice(5))) : null);
   const b = calc.best;
-  const monthly = b ? el('details', {}, el('summary', { text: `월별 혜택 보기(${b.name})` }), el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
-    el('thead', {}, el('tr', {}, th('달'), th('요금'), th('사은품'), th('해당 월 이득'), th('누적'), th('월 평균'))),
-    el('tbody', {}, ...b.rows.map((r) => el('tr', { class: r.k === b.recommend.k ? 'sel' : '' },
-      td(`${ymK(r.ym)}${r.k === 0 ? ' (일할)' : ''}`), td(won(r.fee)), td(r.gift ? won(r.gift) : '—'),
-      td(signed(r.gain), r.k > 0 && r.gain < thr ? 'neg' : ''), td(signed(r.cum)), td(signed(r.avg)))))))) : null;
-  const warns = [...new Set(calc.plans.flatMap((p) => p.warnings ?? []))];
-  const reviews = [...new Set(calc.plans.flatMap((p) => p.review ?? []))];
-  return el('div', { class: 'holdbox' },
-    el('h4', { text: '유지 기간·월 평균(판독 값으로 계산)' }),
-    el('label', { class: 'f' }, '가입(개통) 예정일 ', dateIn),
-    el('p', { class: 'hint', text: `해당 월 받는 사은품 − 해당 월 요금이 기준(${won(thr)}원) 이상인 동안 유지하고, 기준 밑으로 떨어지기 전에 번호이동하는 것으로 계산합니다. 가입월 요금은 일할, 사은품은 지급되는 달에 셉니다(지급일에 회선 유지 필요). 위에서 켜진 혜택만 셉니다.${calc.hidden ? ` 키즈·시니어 요금제 ${calc.hidden}개는 숨겼습니다.` : ''}` }),
-    sum, monthly,
-    ...(() => { const ex = [...new Set(calc.plans.flatMap((p) => (p.extras ?? []).map((x) => `${x.name}${x.months ? ` ×${x.months}회` : ''}`)))]; return ex.length ? [el('p', { class: 'extraline', text: `🎁 기타 혜택(금액 환산 안 됨, 월 이득과 별도): ${ex.join(', ')}` })] : []; })(),
-    ...reviews.map((w) => el('p', { class: 'warn', text: `⚠ 검토 필요: ${w} — 공식 페이지에서 지급 방식을 보고 '값 수정'으로 1회 금액·횟수를 넣으면 계산에 들어갑니다.` })),
-    ...warns.map((w) => el('p', { class: 'warn', text: `⚠ ${w}` })));
+  const ordered = [...calc.plans].sort((x, y) => (y.recommend?.avg ?? -Infinity) - (x.recommend?.avg ?? -Infinity));
+  const table = (list) => el('div', { class: 'tablewrap' }, el('table', { class: 'ntab plantab' },
+    el('thead', {}, el('tr', {}, th('요금제'), th('월 이득'), th('월 요금'), th('유지'))),
+    el('tbody', {}, ...list.map((p) => el('tr', { class: b && p.name === b.name ? 'sel' : '' }, td(p.name),
+      p.ok ? td(`${signed(p.recommend.avg)}원`, p.recommend.avg >= thr ? 'pos' : 'neg') : td('모름'), td(p.fee === null || p.fee === undefined ? '모름' : `${won(p.fee)}원`), td(p.ok ? `${p.recommend.months}개월` : ''))))));
+  return [
+    el('h3', { text: '요금제 비교' }),
+    el('label', { class: 'f' }, '개통 예정일 ', dateIn),
+    table(ordered.slice(0, 5)),
+    ordered.length > 5 ? el('details', {}, el('summary', { text: `다른 요금제 ${ordered.length - 5}개` }), table(ordered.slice(5))) : null,
+    b ? el('details', {}, el('summary', { text: '달마다 얼마씩 남는지' }), el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
+      el('thead', {}, el('tr', {}, th('달'), th('요금'), th('혜택'), th('이득'), th('누적'))),
+      el('tbody', {}, ...b.rows.map((x) => el('tr', { class: x.k === b.recommend.k ? 'sel' : '' },
+        td(ymK(x.ym)), td(won(x.fee)), td(x.gift ? won(x.gift) : '—'), td(signed(x.gain), x.k > 0 && x.gain < thr ? 'neg' : ''), td(signed(x.cum)))))))) : null];
 }
 /** 혜택 고르기(2027-01-02 하니 님: 조건을 하나씩 읽고 넣을지 뺄지 고르기). 켜면 이득에 더하고 끄면 뺌 — 누르면 바로 다시 계산 */
 function pickSection(rd) {
@@ -383,16 +350,16 @@ function pickSection(rd) {
   const set = (x, on) => {
     setPick(rd.key, x.id, on === (x.base.cls === 'include') ? null : on);
     // 다시 그려도 펼쳐 둔 칸은 그대로
-    const open = [...document.querySelectorAll('#ndResult details')].map((d) => d.open);
+    const open = [...document.querySelectorAll('#newDetail details')].map((d) => d.open);
     savePicks(); renderReadResult(rd); renderList();
-    const now = [...document.querySelectorAll('#ndResult details')];
+    const now = [...document.querySelectorAll('#newDetail details')];
     if (now.length === open.length) now.forEach((d, i) => { d.open = open[i]; });
   };
   const money = (b) => b.perMonth != null || b.total != null;
   const amount = (b) => (b.perMonth != null && b.months ? `${won(b.perMonth)}원 × ${b.months}번` : b.total != null ? `${won(b.total)}원` : b.perMonth != null ? `${won(b.perMonth)}원` : '');
   const sub = (x) => {
     const pl = plansOf(x.id);
-    return [x.c.cls === 'include' && x.base.cls === 'include' ? '' : x.base.label, x.b.need?.length ? `조건: ${x.b.need.map((k) => NEED_LABEL[k] ?? k).join(', ')}` : '', pl === 'all' ? '모든 요금제' : pl.length <= 2 ? pl.join(', ') : `${pl[0]} 외 ${pl.length - 1}개`, x.b.after ? '앞 지급이 끝난 뒤' : x.b.when ?? ''].filter(Boolean).join(' · ');
+    return [x.c.cls === 'include' && x.base.cls === 'include' ? '' : x.base.label, x.b.need?.length ? `조건: ${x.b.need.map((k) => NEED_LABEL[k] ?? k).join(', ')}` : '', pl === 'all' ? '모든 요금제' : pl.length <= 2 ? pl.join(', ') : `${pl[0]} 외 ${pl.length - 1}개`, x.b.after ? '앞 혜택이 끝난 뒤' : x.b.when ?? ''].filter(Boolean).join(' · ');
   };
   /** 켜면 늘어나는 월 이득(가장 나은 요금제 기준) */
   const gain = (x) => { const v = calc(withPicks(r, { [x.id]: true })); return v ? v.recommend.avg - (best?.recommend.avg ?? 0) : null; };
@@ -412,12 +379,11 @@ function pickSection(rd) {
   const out = of((x) => x.base.cls === 'exclude');
   const block = (title, hint, list) => (list.length ? [el('h4', { text: title }), hint ? el('p', { class: 'hint', text: hint }) : null, ...list.filter(mine).map(row),
     list.some((x) => !mine(x)) ? el('details', { class: 'pickmore' }, el('summary', { text: `다른 요금제 혜택 ${list.filter((x) => !mine(x)).length}개` }), ...list.filter((x) => !mine(x)).map(row)) : null] : []);
+  if (!rows.length) return null;
   return el('div', { class: 'pickbox' },
-    best ? el('p', { class: 'picksum' }, el('b', { class: best.recommend.avg >= opt.threshold ? 'pos' : 'neg', text: `월 ${signed(best.recommend.avg)}원` }), el('span', { text: `${best.name} · 월 요금 ${won(best.fee)}원 · ${best.recommend.months}개월 유지 · 모두 ${signed(best.recommend.cum)}원` }))
-      : el('p', { class: 'picksum' }, el('span', { text: '이득으로 셀 혜택이 없습니다.' })),
-    ...block('넣기 — 이득에 더하는 혜택', '받지 않을 것은 끄세요. 바로 다시 계산합니다.', inc),
-    ...block('따로 — 이것도 받으면', '이득에는 안 들어 있습니다. 쓸 것만 켜면 더해집니다.', side),
-    out.length ? el('details', { class: 'pickmore' }, el('summary', { text: `빼기 ${out.length}개 — 계산하지 않는 혜택` }), ...out.map(row)) : null,
+    ...block('받을 혜택', '받지 않을 것은 끄세요.', inc),
+    ...block('이것도 받으면', '이득에는 안 들어 있습니다. 쓸 것만 켜세요.', side),
+    out.length ? el('details', { class: 'pickmore' }, el('summary', { text: `이득에 안 넣는 혜택 ${out.length}개` }), ...out.map(row)) : null,
     rows.some((x) => x.id in picks) ? el('button', { type: 'button', class: 'btn sm ghost', text: '처음 기준으로 되돌리기', onclick: () => { for (const x of rows) setPick(rd.key, x.id, null); savePicks(); renderReadResult(rd); renderList(); } }) : null);
 }
 const COND_LABEL = { friend: '(친구초대) ', phone: '(휴대폰 구매 시) ', bundle: '(결합 시) ', other: '(별도 조건) ' };
@@ -433,33 +399,50 @@ function renderFits() {
   const ss = allEvents().find((e) => e.key === S.key)?.ss;
   renderFit($('evFit'), fitEvent(r, eventStatus({ startDate: r.startDate, endDate: r.endDate, officialStart: o?.start ?? null, officialEnd: o?.end ?? null }, todayStr()), ss?.monthly ?? ss?.monthlyFull), subFromEvent);
 }
-function renderReadResult(rd) {
+/** 이득에 넣은 혜택을 받는 조건(가장 나은 요금제 기준): 이벤트 코드와 혜택마다 적힌 조건 */
+function needsOf(r, best) {
+  const bens = r.benefits.filter((b) => classifyBenefit(b, ovr()).cls === 'include' && (!best || b.plans === 'all' || b.plans.includes(best.name)));
+  const code = dealOf(bens.map((b) => ({ ...b, counted: true }))).code;
+  const need = new Set(bens.flatMap((b) => [...(b.need ?? []), ...(b.friend ? ['friend'] : [])]));
+  return [code ? `이벤트 코드: ${code}` : need.has('code') ? NEED_LABEL.code : '', ...[...need].filter((k) => k !== 'code' && !(k === 'selfopen' && code.includes('셀프개통'))).map((k) => NEED_LABEL[k] ?? '')].filter(Boolean);
+}
+function renderReadResult(rd, st = null) {
   renderFits();
-  const box = $('ndResult');
-  if (!rd) { box.replaceChildren(); return; }
+  const e = findNew(S.newKey);
+  const put = (id, kids) => { const list = (kids ?? []).filter(Boolean); $(id).replaceChildren(...list); $(id).hidden = !list.length; };
+  const state = st ?? readState(e, rd);
+  const note = (t) => el('p', { class: 'warn', text: t });
+  const rules = keepRules(e?.readLines);
+  const keep = (needs) => [...(needs.length || rules.length ? [el('h3', { text: '받으려면 지킬 것' }), el('ul', { class: 'keeplist' }, ...needs.map((t) => el('li', { text: t })), ...rules.map((x) => el('li', { text: x.text })))] : []),
+    rules.length ? el('details', { class: 'pickmore' }, el('summary', { text: '공식 페이지에 적힌 글' }), el('ul', { class: 'plain' }, ...rules.flatMap((x) => x.raw).map((t) => el('li', { text: t })))) : null];
+  if (!rd) {
+    put('ndGain', []); put('ndPick', []); put('ndPlans', []); put('ndTable', []); put('ndKeep', keep([]));
+    put('ndNotes', [el('p', { class: 'hint', text: state.kind === 'off' ? '요금제 가입 혜택이 아닌 행사입니다.' : '아직 금액을 읽지 못했습니다. 공식 페이지에서 확인해 주세요.' })]);
+    return;
+  }
   const r = pickedOf(rd);
+  let calc = { plans: [], best: null };
+  try { calc = holdAll(r, { joinDate: rd.joinDate || todayStr(), threshold: S.prefs.threshold, overrides: ovr() }); } catch { /* 아래에서 '금액 확인' 안내 */ }
+  const b = calc.best;
+  const extras = [...new Set((b?.extras ?? []).map((x) => x.name.replace(/^요금제 혜택:\s*/, '')))];
+  put('ndGain', state.kind === 'incomplete' ? [] : b ? [el('p', { class: 'picksum' }, el('b', { class: b.recommend.avg >= S.prefs.threshold ? 'pos' : 'neg', text: `월 ${signed(b.recommend.avg)}원` }),
+    el('span', { text: `${b.name} · 월 요금 ${won(b.fee)}원 · ${b.recommend.months}개월 유지 · 모두 ${signed(b.recommend.cum)}원` })), extras.length ? el('p', { class: 'extraline', text: `함께 쓰는 혜택: ${extras.join(', ')}` }) : null]
+    : [el('p', { class: 'hint', text: '이득으로 셀 혜택이 없습니다.' })]);
+  // '공식 페이지에 m/d까지로 적힘'은 이득에 넣은 혜택일 때만 알림
+  const counted = new Set(r.benefits.filter((x) => classifyBenefit(x, ovr()).cls === 'include').map((x) => x.name));
+  const matters = (w) => { const m = /^(.+): 페이지에는 \S+까지로 적혀 있음/.exec(w); return !m || counted.has(m[1]); };
+  // 가장 나은 요금제의 메모와, 글 전체의 메모(이득에 영향을 주는 것만 쉬운 말로)
+  put('ndNotes', [state.kind === 'incomplete' ? note("공식 페이지에서 금액을 찾지 못했습니다. 직접 확인한 뒤 맨 아래 '금액 고치기'로 넣어 주세요.") : null,
+    ...plainNotes([...(b?.warnings ?? []), ...new Set(calc.plans.flatMap((p) => p.review ?? [])), ...r.warnings.filter(matters)]).map(note)]);
+  put('ndKeep', keep(needsOf(r, b)));
+  put('ndPick', [unknownBox(r), pickSection(rd)]);
+  put('ndPlans', calc.plans.some((p) => p.ok || p.fee) ? plansSection(rd, calc) : []);
   const th = (t) => el('th', { text: t });
   const td = (t, cls = '') => el('td', { text: t ?? '', class: cls });
-  const tot = shownTotals(r);
-  const planTab = el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
-    el('thead', {}, el('tr', {}, th('요금제'), th('월 요금'), th('넣은 사은품 합'), th('네이버페이'), th('최대 지급 횟수'), th('친구초대'), th('따로·할인쿠폰'))),
-    el('tbody', {}, ...tot.map((t) => el('tr', {}, td(t.name), td(t.fee === null ? '?' : `${won(t.fee)}원`), td(`${won(t.total)}원${t.unknown ? ` (+금액 모름 ${t.unknown})` : ''}${t.extras?.length ? ` + 기타 ${t.extras.length}` : ''}`), td(t.naverPay ? `${won(t.naverPay)}원` : '—'), td(t.maxMonths ? `${t.maxMonths}회` : '?'), td(t.friend ? `${won(t.friend)}원` : '—'), td([t.conditional ? `따로 ${won(t.conditional)}원` : '', t.coupon ? `쿠폰 ${won(t.coupon)}원` : ''].filter(Boolean).join(' · ') || '—'))))));
-  const fmtPlans = (p) => (p === 'all' ? '전체' : p.join(', '));
-  const benTab = el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
-    el('thead', {}, el('tr', {}, th('계산'), th('사은품'), th('종류'), th('1회'), th('횟수'), th('총액'), th('대상'), th('지급 시기'))),
-    el('tbody', {}, ...r.benefits.map((b) => {
-      const c = classifyBenefit(b, ovr());
-      return el('tr', { class: c.cls === 'include' ? '' : 'gray' }, el('td', {}, classCell(c)), td(`${COND_LABEL[b.friend ? 'friend' : b.condition] ?? ''}${b.name}`), td(mediumLabel(b.medium)), td(b.perMonth === null ? '?' : won(b.perMonth)), td(b.months === null ? '?' : `${b.months}`), td(b.total === null ? '?' : won(b.total)), td(fmtPlans(b.plans)), td(b.after ? `${b.after} 끝난 다음 달부터` : b.when ?? ''));
-    }))));
-  const feeNotes = r.plans.filter((p) => p.feeNote).map((p) => `${p.name}: ${p.feeNote}`);
-  box.replaceChildren(...[
-    el('p', { class: 'hint', text: `${fmtTime(rd.at)} · ${rd.model} · ${rd.source === 'server' ? '서버 판독' : '폰 판독'} · 이미지 ${rd.images.length}${rd.source === 'server' ? '조각' : '장'}.` }),
-    unknownBox(r), pickSection(rd),
-    holdSection(rd),
-    el('details', {}, el('summary', { text: '요금제별 합계·읽은 값 전체 표' }), planTab, benTab),
-    ...feeNotes.map((t) => el('p', { class: 'hint', text: `요금 표기: ${t}` })),
-    ...r.warnings.map((w) => el('p', { class: 'warn', text: `⚠ ${w}` })),
-    ...r.notes.map((n) => el('p', { class: 'hint', text: `판독 메모: ${n}` }))].filter(Boolean)); // 빈 칸(null)이 'null' 글자로 찍히던 것 고침
+  const num = (v) => (v === null || v === undefined ? '?' : won(v));
+  put('ndTable', r.benefits.length ? [el('details', { class: 'pickmore' }, el('summary', { text: `읽은 혜택 ${r.benefits.length}줄 모두 보기` }), el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
+    el('thead', {}, el('tr', {}, th('혜택'), th('한 번에'), th('횟수'), th('모두'), th('이득에'), th('대상 요금제'), th('주는 때'))),
+    el('tbody', {}, ...r.benefits.map((x) => el('tr', {}, td(`${COND_LABEL[x.friend ? 'friend' : x.condition] ?? ''}${x.name}`), td(num(x.perMonth)), td(num(x.months)), td(num(x.total)), el('td', {}, classCell(classifyBenefit(x, ovr()))), td(x.plans === 'all' ? '전체' : x.plans.join(', ')), td(x.after ? '앞 혜택이 끝난 뒤' : x.when ?? '')))))))] : []);
 }
 
 async function loadRecord(key) {
@@ -468,7 +451,7 @@ async function loadRecord(key) {
   const item = S.index.events.find((e) => e.key === key);
   if (!item) throw new Error('목록에 없는 행사');
   const res = await fetch(`data/${item.path}`, { cache: 'no-cache' });
-  if (!res.ok) throw new Error(`행사 자료를 받지 못했습니다(HTTP ${res.status})`);
+  if (!res.ok) throw new Error('행사 내용을 받지 못했습니다');
   const rec = await res.json();
   S.records.set(key, rec);
   return rec;
@@ -521,7 +504,7 @@ function renderList() {
     if (r.kind === 'new') {
       const c = newCalc(e);
       const isNew = fresh2(e.firstSeen);
-      const badges = [...dday(r), isNew && { text: '새로', cls: 'new' }, c.unknownKinds.length && { text: `분류 필요 ${c.unknownKinds.length}`, cls: 'warnb' }, c.review.length && { text: '검토 필요', cls: 'warnb' }].filter(Boolean);
+      const badges = [...dday(r), isNew && { text: '새로', cls: 'new' }, c.unknownKinds.length && { text: `고를 혜택 ${c.unknownKinds.length}`, cls: 'warnb' }, c.review.length && { text: '금액 확인', cls: 'warnb' }].filter(Boolean);
       return { bucket: bucketOf(e, c), m: eventMove({ ...base, npay: c.npay, mine: Boolean(c.rd?.confirmedAt), isNew, id: String(e.extId), end: e.endDate ?? '',
         plans: c.calc ? c.plans.map((p) => ({ name: p.name, fee: p.fee, gain: p.recommend.avg, months: p.recommend.months, npay: p.npay, deal: p.deal })) : [],
         src: { ...common(r), badges, state: c.st.label, key: newKeyOf(e), open: () => openNew(e, true) } }) };
@@ -529,14 +512,14 @@ function renderList() {
     const rv = S.reviews[e.key];
     const gain = e.ss?.monthly ?? e.ss?.monthlyFull ?? null;
     const isNew = !rv && fresh2(e.fetchedAt);
-    const badges = [...dday(r), rv?.status === 'confirmed' ? { text: '✔ 확정', cls: 'okb' } : rv ? { text: '검토 중', cls: 'gray' } : isNew ? { text: '새로', cls: 'new' } : null, gain !== null && e.ss.monthly == null && { text: '친구초대 포함 금액', cls: 'warnb' }, e.ss?.warn > 0 && { text: '숫자 확인', cls: 'warnb' }].filter(Boolean);
+    const badges = [...dday(r), rv?.status === 'confirmed' ? { text: '✔ 확정', cls: 'okb' } : rv ? { text: '확정 전', cls: 'gray' } : isNew ? { text: '새로', cls: 'new' } : null, gain !== null && e.ss.monthly == null && { text: '친구초대 포함 금액', cls: 'warnb' }, e.ss?.warn > 0 && { text: '금액 확인', cls: 'warnb' }].filter(Boolean);
     return { bucket: gain === null ? 'unsure' : 'known', m: eventMove({ ...base, npay: e.ss?.naverPay > 0, mine: Boolean(rv), isNew, code: (e.codes ?? []).join(' '),
       plans: gain === null ? [] : [{ name: e.ss.plan ?? '', fee: null, gain, months: e.ss.hold ?? null, npay: e.ss.naverPay > 0 }],
-      src: { ...common(r), badges, state: '쌀먹 숫자 없음', key: e.key, open: () => openEvent(e.key, true) } }) };
+      src: { ...common(r), badges, state: '금액 모름', key: e.key, open: () => openEvent(e.key, true) } }) };
   };
   const items = live.map(toItem);
   const known = items.filter((x) => x.bucket === 'known').map((x) => x.m);
-  S.moves = { live: items, deals: [...known.filter((m) => !m.id), ...groupEvents(known.filter((m) => m.id))], ended: ended.map(toItem), plans: waitItems().map(planMove), failed: dv.sources.filter((x) => !x.ok).map((x) => `⚠ ${x.carrier} 공식 목록 확인 실패 — 지난번 목록`) };
+  S.moves = { live: items, deals: [...known.filter((m) => !m.id), ...groupEvents(known.filter((m) => m.id))], ended: ended.map(toItem), plans: waitItems().map(planMove), failed: dv.sources.filter((x) => !x.ok).map((x) => `${x.carrier} 행사는 지난번 목록입니다`) };
   drawList();
 }
 /** 거르기만 다시: 만들어 둔 항목으로 */
@@ -548,10 +531,10 @@ function drawList() {
   // 회선에 넣을 행사를 고르는 중이면 끝난 행사·금액 모르는 행사도 모두(지난 가입 등록용)
   const picking = Boolean(S.pickFor);
   $('pickBar').hidden = !picking;
-  if (picking) $('pickText').textContent = `📱 ${S.pickFor.label} 회선에 넣을 행사를 고르세요`;
-  const items = picking ? [...live, ...ended].map(({ m }) => ({ ...m, always: true })) : [...deals, ...plans];
+  if (picking) $('pickText').textContent = `📱 ${S.pickFor.label} 회선에 넣을 행사나 요금제를 고르세요`;
+  const items = picking ? [...[...live, ...ended].map(({ m }) => ({ ...m, always: true })), ...plans] : [...deals, ...plans];
   const f = moveFilter();
-  const needKey = !picking && f.kind === 'zero' && !waitReady();
+  const needKey = moveKind(picking) === 'zero' && !waitReady();
   renderMoves(items, { picking, today: todayStr(), info: [...failed, ...waitWarnings(), S.indexFrom === '최신' ? '' : `행사 목록 ${S.indexFrom}`],
     empty: needKey ? el('div', {}, el('p', { text: '0원 요금제 목록이 아직 이 폰에 연결되지 않았습니다.' }), el('button', { type: 'button', class: 'btn', text: '연결하기', onclick: () => { $('waitBox').open = true; $('waitBox').scrollIntoView({ block: 'start' }); } })) : null });
   // 아래 접은 칸: 통신사·검색 같은 조건만 따라감(금액·데이터를 모르거나 끝난 행사라서)
@@ -605,7 +588,7 @@ function subFromEvent() {
 function subFromNew() {
   const e = findNew(S.newKey);
   const rd = e ? readOf(e) : null;
-  if (!rd) { toast('아직 판독 전입니다(다음 수집 때 서버에서 읽음)'); return; }
+  if (!rd) { toast('아직 금액을 읽지 못한 행사입니다'); return; }
   let best = null;
   try { best = holdAll(pickedOf(rd), { joinDate: rd.joinDate || todayStr(), threshold: S.prefs.threshold, overrides: ovr() }).best; } catch { best = null; }
   const plan = best ? rd.result.plans.find((p) => p.name === best.name) : rd.result.plans[0];
@@ -644,7 +627,8 @@ async function openEvent(key, fromList = false) {
 function renderStatus() {
   const rv = S.reviews[S.key];
   const confirmed = rv?.status === 'confirmed';
-  $('evStatus').textContent = confirmed ? `✔ 확정 ${fmtTime(rv.confirmedAt)}` : rv ? '검토 중(자동 저장)' : '미검토';
+  $('evStatus').textContent = confirmed ? `✔ 확정 ${fmtTime(rv.confirmedAt)}` : rv ? '확정 전' : '';
+  $('evStatus').hidden = !rv;
   $('evStatus').className = `badge ${confirmed ? 'okb' : 'gray'}`;
 }
 
@@ -652,23 +636,20 @@ function renderStatus() {
 function renderNumbers() {
   const box = $('numBox');
   const nums = planNumbers(S.record);
-  if (!nums) { box.hidden = false; box.open = false; $('numSum').textContent = '쌀먹 숫자: 읽지 못함 — 쌀먹 원문에서 직접 확인'; $('numNote').textContent = ''; $('numTable').replaceChildren(); return; }
+  if (!nums) { box.hidden = false; box.open = false; $('numSum').textContent = '금액을 읽지 못했습니다. 쌀먹 사이트에서 확인하세요'; $('numNote').textContent = ''; $('numTable').replaceChildren(); return; }
   box.hidden = false;
   const b = nums.best;
   const selIndex = Number($('plan').value || 0);
   const selName = S.record.plans[selIndex]?.name ?? null;
   const sel = nums.rows.find((x) => x.name === selName) ?? null;
-  const line = (x) => `${x.hold}개월 · 월 ${signed(x.monthly ?? x.monthlyFull)}원${x.monthly !== null && x.friend > 0 ? ` (친구초대 제외 · 쌀먹 ${signed(x.monthlyFull)})` : ''}${x.naverPay > 0 ? ` · 네이버페이 ${won(x.naverPay)}원` : ''}`;
-  $('numSum').textContent = sel
-    ? `고른 요금제 ${sel.name} · ${line(sel)}${b && b.name !== sel.name ? ` — 쌀먹 1위는 ${b.name} 월 ${signed(b.monthly ?? b.monthlyFull)}원` : ' (쌀먹 1위)'}`
-    : b ? `쌀먹 1위 ${b.name} · ${line(b)}` : '쌀먹 1위 요금제를 찾지 못함';
+  const line = (x) => `${x.name} · 월 ${signed(x.monthly ?? x.monthlyFull)}원 · ${x.hold}개월 유지`;
+  $('numSum').textContent = sel ? `${line(sel)}${b && b.name !== sel.name ? ` (가장 나은 요금제는 ${b.name} 월 ${signed(b.monthly ?? b.monthlyFull)}원)` : ''}` : b ? line(b) : '요금제별 이득';
   // 검토 중인 행사는 목록 배지도 고른 요금제 숫자로(폰에만 저장)
   const rvn = S.reviews[S.key];
   if (rvn) { const ps = planSS(S.record, rvn.planIndex ?? selIndex); if (JSON.stringify(rvn.planSS ?? null) !== JSON.stringify(ps)) { rvn.planSS = ps; saveReviews(); } }
-  const notes = ['월 평균 = 순이익 ÷ 유지 개월(쌀먹과 같은 방식). 친구초대·추천 혜택은 실제로 받기 어려워 뺀 값을 따로 보여 줍니다.', ...nums.warnings];
-  $('numNote').textContent = notes.join(' / ');
+  $('numNote').textContent = nums.warnings.length ? '금액이 서로 다르게 적힌 곳이 있습니다. 가입 전에 확인하세요.' : '';
   const th = (t) => el('th', { text: t });
-  const head = el('tr', {}, th('요금제'), th('월요금'), th('유지'), th('쌀먹 월 평균'), th('친구초대 제외'), th('네이버페이'));
+  const head = el('tr', {}, th('요금제'), th('월 요금'), th('유지'), th('월 이득'), th('친구초대 빼면'), th('네이버페이'));
   const rows = nums.rows.map((x) => {
     const m = x.monthly;
     return el('tr', { class: selName !== null && x.name === selName ? 'sel' : '' },
@@ -676,7 +657,7 @@ function renderNumbers() {
       el('td', { text: won(x.fee) }),
       el('td', { text: x.hold ? `${x.hold}개월` : '' }),
       el('td', { class: x.monthlyFull >= S.prefs.threshold ? 'pos' : 'neg', text: signed(x.monthlyFull) }),
-      el('td', { class: m === null ? '' : m >= S.prefs.threshold ? 'pos' : 'neg', text: m === null ? '계산 불가' : signed(m) }),
+      el('td', { class: m === null ? '' : m >= S.prefs.threshold ? 'pos' : 'neg', text: m === null ? '모름' : signed(m) }),
       el('td', { text: x.naverPay > 0 ? won(x.naverPay) : x.naverPay === 0 ? '—' : '?' }));
   });
   $('numTable').replaceChildren(el('thead', {}, head), el('tbody', {}, rows));
@@ -695,15 +676,12 @@ function renderEvent() {
   const est = eventStatus({ startDate: r.startDate, endDate: r.endDate, officialStart: o?.status === 'ok' ? o.start : null, officialEnd: o?.status === 'ok' ? o.end : null }, todayStr());
   endBand($('evEnded'), est);
   renderFits();
-  $('evMeta').textContent = [`기간 ${r.startDate} ~ ${r.endDate ?? '?'}`, r.codes.length ? `코드 ${r.codes.join(', ')}` : null, `요금제 ${r.plans.length} · 혜택 ${r.benefits.length}`, `쌀먹 ${fmtTime(r.source?.fetchedAt)} 받음`].filter(Boolean).join(' · ');
-  const ob = officialBadge(r, fmtTime);
-  $('evSources').replaceChildren(
-    el('span', { class: 'badge', text: `${r.source?.kind === 'paste' ? '붙여넣기' : '쌀먹'} ${fmtTime(r.source?.fetchedAt)} 받음` }),
-    el('span', { class: `badge ${ob.cls}`, text: ob.text }),
-  );
-  const links = [el('a', { href: r.source.url, target: '_blank', rel: 'noopener noreferrer', text: '쌀먹 원문' })];
+  const dot = (d) => (d ? d.slice(2).replaceAll('-', '.') : '?');
+  $('evMeta').textContent = [`${dot(r.startDate)} ~ ${dot(r.endDate)}`, r.codes.length ? `코드 ${r.codes.join(', ')}` : null].filter(Boolean).join(' · ');
+  const other = editionNote(r);
+  $('evSources').textContent = other ?? ''; $('evSources').hidden = !other;
+  const links = [el('a', { href: r.source.url, target: '_blank', rel: 'noopener noreferrer', text: '쌀먹 사이트 열기 ↗' })];
   for (const o of r.official || []) if (/^https:\/\//.test(o.url)) links.push(el('a', { href: o.url, target: '_blank', rel: 'noopener noreferrer', text: o.label }));
-  if (!(r.official || []).length) links.push(el('span', { class: 'hint', text: '공식 페이지 연결 규칙 없음' }));
   $('evLinks').replaceChildren(...links);
 
   const plan = $('plan');
@@ -717,7 +695,7 @@ function renderEvent() {
   {
     const o2 = S.record.officialRead;
     const ended = eventStatus({ startDate: S.record.startDate, endDate: S.record.endDate, officialStart: o2?.status === 'ok' ? o2.start : null, officialEnd: o2?.status === 'ok' ? o2.end : null }, todayStr()).state === 'ended';
-    $('subFromEventBtn').textContent = ended ? `${confirmed ? '' : '확정하고 '}지난 가입 등록(회선 탭) — 이미 가입한 회선만` : confirmed ? '이 행사로 가입 기록 만들기(회선 탭)' : '확정하고 가입 기록 만들기(회선 탭)';
+    $('subFromEventBtn').textContent = ended ? '이미 가입한 회선 등록하기' : '이 행사로 가입 기록 만들기';
   }
   renderNumbers();
   renderConditions();
@@ -732,21 +710,19 @@ function condItem(it) {
   const checked = Boolean(rv?.condChecks?.[it.key]);
   const box = el('input', { type: 'checkbox', checked, disabled: confirmed, 'aria-label': `${conditionTitle(c)} 확인함` });
   box.addEventListener('change', () => { const v = reviewOf(S.key); v.condChecks[it.key] = box.checked; touch(v); renderList(); });
-  const srcText = it.otherEdition ? '공식(다른 회차)' : it.source;
-  const srcCls = it.otherEdition ? 'warnb' : it.source === '둘 다' ? 'okb' : it.source === '공식' ? '' : 'gray';
-  const kids = [el('div', { class: 'r1' }, box, el('span', { class: 'name', text: `${conditionTitle(c)}${it.friendOnly ? ' (친구초대용)' : ''}` }), el('span', { class: `badge src ${srcCls}`, text: srcText }))];
+  const kids = [el('div', { class: 'r1' }, box, el('span', { class: 'name', text: `${easyWhen(conditionTitle(c))}${it.friendOnly ? ' (친구초대용)' : ''}` }), it.otherEdition ? el('span', { class: 'badge src warnb', text: '다른 기간 글' }) : null)];
   if (c.type === 'group_threshold') {
     const s = el('select', { 'aria-label': '인원 조건 상태', disabled: confirmed }, ...['미확인', '달성', '미달'].map((v) => el('option', { text: v })));
     s.value = rv?.groupStatus?.[it.key] ?? '미확인';
     s.addEventListener('change', () => { const v = reviewOf(S.key); v.groupStatus[it.key] = s.value; touch(v); });
     kids.push(s);
   }
-  const rawLine = (r) => el('div', { class: 'raw' }, el('b', { text: `${r.from}${r.heading ? `·${r.heading}` : ''}` }), r.raw);
+  const rawLine = (r) => el('div', { class: 'raw' }, r.heading ? el('b', { text: r.heading }) : null, r.raw);
   const firstOf = (from) => it.raws.find((r) => r.from === from && r.raw && r.raw !== r.heading);
   const shown = [firstOf('쌀먹'), firstOf('공식')].filter(Boolean);
   kids.push(...shown.map(rawLine));
   const more = it.raws.filter((r) => !shown.includes(r) && r.raw);
-  if (more.length) kids.push(el('details', {}, el('summary', { text: `근거 ${more.length}줄 더` }), ...more.map(rawLine)));
+  if (more.length) kids.push(el('details', {}, el('summary', { text: `같은 내용 ${more.length}줄 더` }), ...more.map(rawLine)));
   return el('li', {}, kids);
 }
 
@@ -759,9 +735,9 @@ function renderConditions() {
   const main = items.filter((it) => it.main);
   const rest = items.filter((it) => !it.main);
   $('condMain').replaceChildren(...(main.length ? main.map(condItem)
-    : [el('li', { class: 'hint', text: '사용량 발생·마케팅 동의·회선 유지 조건을 쌀먹·공식 글자에서 찾지 못했습니다. 조건이 없다고 단정하지 말고 원문을 확인하세요.' })]));
+    : [el('li', { class: 'hint', text: '찾은 조건이 없습니다. 가입 전에 공식 페이지에서 확인하세요.' })]));
   $('condMoreBox').hidden = !rest.length;
-  $('condMoreSum').textContent = `참고 조건 ${rest.length}개 (기한·코드·유효기간 등)`;
+  $('condMoreSum').textContent = `그 밖의 조건 ${rest.length}개`;
   $('condMore').replaceChildren(...rest.map(condItem));
   // 사용량 기간(일): 저장값 > 쌀먹 > 같은 회차 공식
   const def = usageDaysDefault(items);
@@ -769,9 +745,8 @@ function renderConditions() {
   const saved = rv?.usageDays !== undefined && rv?.usageDays !== '' ? Number(rv.usageDays) : null;
   $('usageBox').hidden = !def.hasUsage && saved === null;
   $('usageDays').value = saved ?? def.days ?? '';
-  $('usageFrom').textContent = saved !== null
-    ? `직접 입력한 값${def.days && def.days !== saved ? ` (자동: ${def.from} ${def.days}일)` : ''}`
-    : def.days ? `${def.from} 글자에서 읽음 — 다르면 수정하세요` : def.hint ? `${def.hint} — 이번 회차 값은 원문에서 확인 후 입력` : '원문에서 기간을 찾지 못했습니다. 알면 입력하세요(사용량 마감일 계산에 씀).';
+  $('usageFrom').textContent = saved !== null ? (def.days && def.days !== saved ? `직접 넣은 값입니다(행사 글에는 ${def.days}일)` : '')
+    : def.days ? '' : '행사 글에 기간이 없습니다. 알면 넣어 주세요.';
 }
 
 function usageDaysValue() {
@@ -791,62 +766,20 @@ function onUsageDays() {
 // ── 공식 페이지 내용(요지) ──
 function renderOfficial() {
   const o = S.record.officialRead;
-  if (!o || o.status === 'none' || o.status === 'pending') {
-    $('offCard').hidden = !o;
-    $('offSum').textContent = o?.status === 'none' ? '공식 페이지: 이 통신사는 웹 행사 페이지가 없음(쌀먹·직접 확인)' : '공식 페이지: 다음 수집 때 읽습니다';
-    $('offBody').replaceChildren();
-    return;
-  }
+  if (o?.status !== 'ok') { $('offCard').hidden = true; $('offBody').replaceChildren(); return; }
   $('offCard').hidden = false;
-  if (o.status !== 'ok') {
-    $('offSum').textContent = `공식 페이지: ${o.status === 'read_fail' ? '읽기 실패' : '접속 실패'}`;
-    $('offBody').replaceChildren(...[el('p', { class: 'hint warn', text: `${o.lastError || ''} — 쌀먹 내용으로만 보여 줍니다. 원문은 비공개 저장소에 보관됩니다.` }),
-      o.page ? el('p', {}, el('a', { href: o.page, target: '_blank', rel: 'noopener noreferrer', text: '공식 페이지 열기' })) : null].filter(Boolean));
-    return;
-  }
   const sec = (title, list, fn) => (list?.length ? el('div', { class: 'offsec' }, el('h3', { text: title }), el('ul', {}, ...list.map(fn))) : null);
   const ln = (l) => el('li', { text: `${l.raw}${l.heading ? ` (${l.heading})` : ''}` });
   const imgs = o.images?.urls || [];
-  $('offSum').textContent = `공식 페이지 내용 — 지급 시기 ${o.payouts?.length ?? 0} · 유효기간 ${o.expiries?.length ?? 0} · 이미지 ${o.images?.found ?? 0}장`;
+  $('offSum').textContent = '공식 페이지 글';
   $('offBody').replaceChildren(...[
-    el('p', { class: 'hint' }, `공식 제목: ${o.title || '-'} · 기간 ${o.start ?? '?'} ~ ${o.end ?? '?'}`),
-    o.periodMatch === 'different' ? el('p', { class: 'hint warn', text: '통신사가 같은 행사 주소에 다음 회차 내용을 덮어써서, 공식 페이지는 지금 위 기간의 회차를 보여 줍니다. 이 행사(쌀먹 기간) 당시의 공식 내용은 받아 둔 것이 없어 조건·금액은 참고만 하세요.' }) : null,
-    o.periodMatch === 'same' && o.editions > 1 ? el('p', { class: 'hint', text: `이 번호의 공식 회차 ${o.editions}개를 보관 중 — 이 행사 기간에 맞는 회차를 보여 줍니다.` }) : null,
-    sec('지급 시기(공식 글자)', o.payouts, ln),
+    sec('주는 때', o.payouts, ln),
     sec('상품권 유효기간', o.expiries, (e) => el('li', { text: `${e.days}일 — ${e.raw}` })),
-    sec('대상 요금제 단서', o.targets, ln),
-    sec('종류 단서(섹션별)', o.sectionBrands, (b) => el('li', { text: `${b.heading}: ${b.brands.join(', ')}` })),
-    aiCheckSection(o),
-    imgs.length ? el('div', { class: 'offsec' }, el('h3', { text: `공식 이미지 ${o.images.found}장${o.images.found > imgs.length ? `(앞 ${imgs.length}장)` : ''} — 금액·종류는 대부분 이미지 안` }),
-      el('ul', { class: 'imgs' }, ...imgs.map((u, i) => el('li', {}, el('a', { href: u, target: '_blank', rel: 'noopener noreferrer', text: `이미지 ${i + 1}` }))))) : null,
-    el('p', { class: 'hint' }, `읽은 시각 ${fmtTime(o.readAt)} · `, el('a', { href: o.page, target: '_blank', rel: 'noopener noreferrer', text: '공식 페이지 열기' })),
+    sec('대상 요금제', o.targets, ln),
+    imgs.length ? el('div', { class: 'offsec' }, el('h3', { text: '공식 그림' }),
+      el('ul', { class: 'imgs' }, ...imgs.map((u, i) => el('li', {}, el('a', { href: u, target: '_blank', rel: 'noopener noreferrer', text: `그림 ${i + 1} ↗` }))))) : null,
+    o.page ? el('p', {}, el('a', { href: o.page, target: '_blank', rel: 'noopener noreferrer', text: '공식 페이지 열기 ↗' })) : null,
   ].filter(Boolean));
-}
-
-/** 서버 AI 판독(공식 원문) ↔ 쌀먹 표 대조. 쌀먹 의존을 줄이기 위한 검증용 — 다르면 '확인 필요'일 뿐 */
-function aiCheckSection(o) {
-  const ai = o.ai;
-  if (!ai) return null;
-  if (ai.error) return el('p', { class: 'hint', text: `AI 판독(서버): 실패 ${ai.tries ?? 1}회 — ${ai.error}. 다음 수집 때 다시 시도합니다.` });
-  const c = crossCheck(S.record, ai);
-  const th = (t) => el('th', { text: t });
-  const td = (t, cls = '') => el('td', { text: t ?? '', class: cls });
-  const mark = (ok) => (ok === null ? '—' : ok ? '✓' : '≠');
-  const v = (n) => (n === null || n === undefined ? '?' : won(n));
-  const diffPeriod = o.periodMatch === 'different';
-  const head = c ? `자동 판독(서버) — 쌀먹과 요금·사은품 합계 ${c.agree}/${c.total} 일치` : '자동 판독(서버)';
-  const body = c ? el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
-    el('thead', {}, el('tr', {}, th('요금제(쌀먹)'), th('요금 쌀먹 / AI'), th(''), th('사은품 합 쌀먹 / AI'), th(''))),
-    el('tbody', {}, ...c.rows.map((r) => el('tr', {},
-      td(r.aiPlan && r.aiPlan !== r.plan ? `${r.plan} (AI: ${r.aiPlan})` : r.aiPlan ? r.plan : `${r.plan} (AI에 없음)`),
-      td(`${v(r.ssFee)} / ${v(r.aiFee)}`), td(mark(r.feeOk), r.feeOk === false ? 'neg' : ''),
-      td(`${v(r.ssGift)} / ${v(r.aiGift)}${r.aiUnknown ? ` (+금액 모름 ${r.aiUnknown})` : ''}`), td(mark(r.giftOk), r.giftOk === false ? 'neg' : '')))))) : null;
-  const ben = el('details', {}, el('summary', { text: `AI가 읽은 사은품 ${ai.benefits.length}줄` }), el('ul', {}, ...normalizeRead(ai).benefits.map((b) => el('li', { text: `${COND_LABEL[b.friend ? 'friend' : b.condition] ?? ''}${b.name} · ${mediumLabel(b.medium)} · ${b.perMonth === null ? '?' : won(b.perMonth)}원 × ${b.months ?? '?'}회${b.total !== null ? ` = ${won(b.total)}원` : ''} · ${b.plans === 'all' ? '전체 요금제' : b.plans.join(', ')}${b.when ? ` · ${b.when}` : ''}` }))));
-  return el('div', { class: 'offsec' }, el('h3', { text: head }),
-    diffPeriod ? el('p', { class: 'hint warn', text: '공식 페이지가 다음 회차로 바뀌어, AI 판독은 위 기간(지금 회차) 내용입니다 — 쌀먹 숫자와 다를 수 있습니다.' }) : null,
-    el('p', { class: 'hint', text: `${fmtTime(ai.at)} · ${ai.model} · 공식 글자 ${ai.input?.lines ?? '?'}줄 + 이미지 ${ai.input?.images ?? '?'}조각. 쌀먹 합계는 요금제 자체 쿠폰(PAY쿠폰 등)을 넣기도 해 차이가 날 수 있습니다. 공식 원문이 우선입니다.` }),
-    body, c?.onlyAi.length ? el('p', { class: 'hint', text: `AI만 읽은 요금제: ${c.onlyAi.join(', ')}` }) : null, ben,
-    ...(ai.warnings ?? []).map((w) => el('p', { class: 'warn', text: `⚠ ${w}` })));
 }
 
 function amountText(a) {
@@ -864,21 +797,18 @@ function benefitItem(r) {
   const k = S.kinds?.[r.index];
   const kindBtn = el('button', { type: 'button', class: `kindbtn${k?.edited ? ' edited' : ''}`, text: `${k?.label ?? '종류'} ✎`, 'aria-label': `${r.name} 종류 수정`, onclick: () => editKind(r.index, r.name) });
   const tags = [];
-  if (r.kindRaw) tags.push(el('span', { class: 'badge gray', text: `쌀먹 종류: ${r.kindRaw}` }));
-  if (k && !k.edited && k.source !== '쌀먹 이름') tags.push(el('span', { class: 'badge gray', text: `종류 출처: ${k.source}` }));
-  if (r.basis) tags.push(el('span', { class: `badge ${r.basis === '가격 기준' ? 'warnb' : 'gray'}`, text: r.basis }));
-  if (r.variable) tags.push(el('span', { class: 'badge warnb', text: '변동 혜택' }));
+  if (r.basis === '가격 기준') tags.push(el('span', { class: 'badge warnb', text: '대상 요금제 확인' }));
+  if (r.variable) tags.push(el('span', { class: 'badge warnb', text: '금액이 바뀔 수 있음' }));
   const sched = r.schedule?.rounds?.length
-    ? `${r.schedule.rounds[0].text}${r.schedule.rounds.length > 1 ? ` ~ ${r.schedule.rounds.at(-1).text} (${r.schedule.rounds.length}회)` : ''}${r.schedule.open ? ' · 종료 미정' : ''}`
+    ? `${r.schedule.rounds[0].text}${r.schedule.rounds.length > 1 ? ` ~ ${r.schedule.rounds.at(-1).text} (${r.schedule.rounds.length}회)` : ''}${r.schedule.open ? ' · 끝나는 때 모름' : ''}`
     : `지급 ${r.payoutRaw || '?'} · ${r.countRaw || '?'}`;
-  const warns = [...r.notes.filter((n) => !/^가격 기준 판정/.test(n)), ...(r.schedule?.warnings ?? []).filter((w) => !/개통일 없음/.test(w)), ...r.warnings];
+  const unsure = (r.schedule?.warnings ?? []).some((w) => !/개통일 없음/.test(w)) || r.warnings.length > 0;
   return el('li', {},
     el('div', { class: 'r1' }, box, el('span', { class: 'name', text: r.name }), kindBtn, el('span', { class: 'amt', text: amountText(r.amount) })),
     tags.length ? el('div', { class: 'tags' }, tags) : null,
-    k?.officialOther?.length ? el('div', { class: 'w', text: `⚠ 공식 글자(관련 섹션)에는: ${k.officialOther.join(', ')} — 확인 후 종류를 수정하세요` }) : null,
-    el('div', { class: 'sub', text: sched }),
-    ...warns.map((w) => el('div', { class: 'w', text: `⚠ ${w}` })),
-    r.basis === '가격 기준' ? el('div', { class: 'sub', text: '가격 기준 판정 — 쌀먹 표시 요금으로 비교, 공식 미확인' }) : null,
+    k?.officialOther?.length ? el('div', { class: 'w', text: `공식 페이지에는 ${k.officialOther.join(', ')}(으)로 적혀 있습니다` }) : null,
+    el('div', { class: 'sub', text: easyWhen(sched) }),
+    unsure ? el('div', { class: 'w', text: '금액이나 받는 때를 공식 페이지에서 확인하세요' }) : null,
   );
 }
 
@@ -890,30 +820,30 @@ function runMatch() {
     S.match = computeMatch(S.record, planIndex, { activationDate: $('act').value || null, today: todayStr(), decisions: rv?.planIndex === planIndex ? rv.decisions : {}, usageDays: usageDaysValue(), kinds: S.kinds.map((k) => k.label) });
   } catch (e) { toast(`계산 실패: ${e.message}`); return; }
   const s = S.match.summary;
-  $('benSummary').textContent = `적용 ${s['적용']}(가격 기준 ${s['가격기준']}) · 판단 불가 ${s['판단 불가']} · 미적용 ${s['미적용']}`;
+  $('benSummary').textContent = `${s['적용']}개${s['판단 불가'] ? ` · 확인할 것 ${s['판단 불가']}개` : ''}`;
   const by = (res) => S.match.rows.filter((r) => r.result === res);
   $('listOk').replaceChildren(...(by('적용').length ? by('적용').map(benefitItem) : [el('li', { class: 'hint', text: '없음' })]));
   $('listUnk').replaceChildren(...(by('판단 불가').length ? by('판단 불가').map(benefitItem) : [el('li', { class: 'hint', text: '없음' })]));
   $('noCount').textContent = `(${by('미적용').length})`;
   $('listNo').replaceChildren(...by('미적용').map(benefitItem));
-  $('deadlines').textContent = S.match.deadlines.map((d) => `사용량 기한 ${d.deadline}${d.days ? `(${d.days}일)` : ''}${d.remaining !== null && d.remaining !== undefined ? ` (D-${d.remaining})` : ''}`).join(' · ');
+  $('deadlines').textContent = S.match.deadlines.map((d) => `사용량 채울 날 ${d.deadline}${d.days ? `(${d.days}일)` : ''}${d.remaining !== null && d.remaining !== undefined ? ` (D-${d.remaining})` : ''}`).join(' · ');
   renderMonths();
 }
 
 function renderMonths() {
   const months = buildMonths(S.match?.rows ?? []);
   const row = (m) => el('li', {},
-    el('div', { class: 'mh' }, el('span', { text: m.key }), el('span', { text: Object.entries(m.totals).map(([u, v]) => `${won(v)}${u}`).join(' + ') || '—' })),
-    el('ul', {}, ...m.entries.map((t) => el('li', { text: t }))));
+    el('div', { class: 'mh' }, el('span', { text: easyWhen(m.key) }), el('span', { text: easyWhen(Object.entries(m.totals).map(([u, v]) => `${won(v)}${u}`).join(' + ')) || '—' })),
+    el('ul', {}, ...m.entries.map((t) => el('li', { text: easyWhen(t) }))));
   // 현금성 혜택이 끝난 뒤의 달(데이터 같은 현물만 남은 달)은 접어 둔다
   const cut = months.lastCash;
   const head = cut ? months.filter((m) => !/^\d{4}-\d{2}$/.test(m.key) || m.key <= cut) : months;
   const tail = cut ? months.filter((m) => /^\d{4}-\d{2}$/.test(m.key) && m.key > cut) : [];
   const items = head.map(row);
-  if (tail.length) items.push(el('li', {}, el('details', {}, el('summary', { text: `이후 ${tail.length}개월(${tail[0].key} ~ ${tail.at(-1).key}) — 현물·종료 미정 혜택만` }), el('ul', { class: 'mlist' }, ...tail.map(row)))));
-  if (months.some((m) => m.totals['(단위 미상)'])) items.unshift(el('li', { class: 'hint warn', text: "⚠ 단위를 모르는 금액이 있습니다(종류 '기타'). 혜택의 종류 ✎를 눌러 'M마켓 포인트'·'네이버페이' 등으로 고르면 원·P로 나뉘어 더해집니다." }));
-  if (!$('act').value) items.unshift(el('li', { class: 'hint', text: '개통일을 넣으면 달력 월로 보여 줍니다. 지금은 M+n(개통월 기준 회차)입니다.' }));
-  if (!months.length) items.push(el('li', { class: 'hint', text: '체크한 혜택이 없거나 지급 회차를 만들 수 없습니다.' }));
+  if (tail.length) items.push(el('li', {}, el('details', {}, el('summary', { text: `이후 ${tail.length}개월(${tail[0].key} ~ ${tail.at(-1).key}) — 현금이 아닌 혜택만` }), el('ul', { class: 'mlist' }, ...tail.map(row)))));
+  if (months.some((m) => m.totals['(단위 미상)'])) items.unshift(el('li', { class: 'hint warn', text: '무엇으로 주는지 모르는 금액이 있습니다. 혜택 옆 ✎를 눌러 골라 주세요.' }));
+  if (!$('act').value) items.unshift(el('li', { class: 'hint', text: '개통일을 넣으면 몇 월에 받는지 보여 줍니다.' }));
+  if (!months.length) items.push(el('li', { class: 'hint', text: '체크한 혜택이 없습니다.' }));
   $('monthList').replaceChildren(...items);
 }
 
@@ -938,14 +868,14 @@ function editKind(index, name) {
     if (!t || t === k.suggested) delete v.kinds[index]; else v.kinds[index] = t;
     touch(v);
     runMatch();
-    toast(t && t !== k.suggested ? `종류를 '${t}'(으)로 저장했습니다` : '자동 제안으로 되돌렸습니다');
+    toast(t && t !== k.suggested ? `종류를 '${t}'(으)로 저장했습니다` : '처음 값으로 되돌렸습니다');
   };
   const cands = [...new Set([k.suggested, ...(k.candidates || [])])].filter(Boolean).slice(0, 10);
   const body = el('div', {},
-    el('p', { class: 'hint', text: `${name} — 자동 제안: ${k.suggested} (${k.edited ? '지금은 직접 수정값' : k.source})` }),
+    el('p', { class: 'hint', text: name }),
     input,
     el('div', { class: 'kindcands' }, ...cands.map((c) => el('button', { type: 'button', class: 'chip', text: c, onclick: () => { input.value = c; } }))),
-    el('p', { class: 'hint', text: '확정한 행사도 종류는 고칠 수 있습니다. 비우면 자동 제안으로 돌아갑니다.' }));
+    el('p', { class: 'hint', text: '비우면 처음 값으로 돌아갑니다.' }));
   modal('혜택 종류', body, [{ label: '취소' }, { label: '저장', cls: 'primary', fn: () => save(input.value) }]);
   setTimeout(() => input.focus(), 50);
 }
@@ -963,7 +893,7 @@ function confirmNow({ quiet = false } = {}) {
   openEvent(S.key);
 }
 function unconfirm() {
-  modal('확정 해제', '확정을 풀면 다시 수정할 수 있습니다. 체크 내용은 그대로 남고, 행사 내용은 최신 수집본으로 바뀝니다.', [
+  modal('확정 해제', '확정을 풀면 다시 수정할 수 있습니다. 체크 내용은 그대로 남고, 행사 내용은 새로 받은 것으로 바뀝니다.', [
     { label: '취소' },
     { label: '확정 해제', cls: 'danger', fn: () => { const v = reviewOf(S.key); v.status = 'draft'; delete v.record; delete v.confirmedAt; touch(v); toast('확정을 해제했습니다.'); openEvent(S.key); } },
   ]);
@@ -986,7 +916,7 @@ async function pasteImport() {
     S.pasted[rec.key] = rec;
     await savePasted();
     $('pasteHtml').value = '';
-    toast(`붙여넣기로 열었습니다${parsed.warnings.length ? ` (경고 ${parsed.warnings.length})` : ''}`);
+    toast(`행사를 열었습니다${parsed.warnings.length ? '. 금액을 한 번 확인하세요' : ''}`);
     openEvent(rec.key, true);
   } catch (e) { toast(e.message); }
 }
@@ -1002,12 +932,12 @@ function backupJson() {
 }
 async function restoreFrom(text) {
   let data;
-  try { data = JSON.parse(text); } catch { toast('JSON 형식이 아닙니다'); return; }
+  try { data = JSON.parse(text); } catch { toast('이 앱의 백업 파일이 아닙니다'); return; }
   if (data?.app !== 'mvno-app' || data.kind !== 'backup' || typeof data.reviews !== 'object') { toast('이 앱의 백업 파일이 아닙니다'); return; }
   const nLines = Array.isArray(data.lines) ? data.lines.length : 0;
   modal('백업 불러오기', el('div', {},
-    el('p', { text: `이 파일: 회선 ${nLines}개 · 행사 검토 ${Object.keys(data.reviews).length}건 · 붙여넣기 ${Object.keys(data.pasted || {}).length}건. 지금 폰: 회선 ${linesCount()}개.` }),
-    el('p', { class: 'hint', text: "'합치기'는 지금 폰 내용을 그대로 두고, 없는 회선(번호 기준)과 없는 행사 검토만 더합니다. '모두 바꾸기'는 지금 폰 내용을 지우고 파일 내용으로 바꿉니다." })), [
+    el('p', { text: `이 파일: 회선 ${nLines}개 · 행사 ${Object.keys(data.reviews).length}건. 지금 폰: 회선 ${linesCount()}개.` }),
+    el('p', { class: 'hint', text: "'합치기'는 지금 폰 내용을 그대로 두고, 없는 회선과 행사만 더합니다. '모두 바꾸기'는 지금 폰 내용을 지우고 파일 내용으로 바꿉니다." })), [
     { label: '취소' },
     { label: '합치기', cls: ' ', fn: async () => {
       for (const [k, v] of Object.entries(data.reviews || {})) S.reviews[k] ??= v;
@@ -1053,7 +983,7 @@ async function renderSettings() {
   const stamp = todayStr().replace(/-/g, '');
   const file = el('input', { type: 'file', accept: 'application/json,.json', hidden: true });
   file.addEventListener('change', async () => { const f = file.files?.[0]; if (f) { await restoreFrom(await f.text()); file.value = ''; } });
-  const autoList = el('div', { class: 'autobk' }, el('h4', { text: '자동 저장본(이 폰 안, 최근 7일)' }), el('p', { class: 'hint', text: '앱을 열 때 하루 1번, 내용이 바뀌었으면 자동으로 남깁니다. 실수로 지우거나 잘못 합쳤을 때 되돌리기용이고, 브라우저 데이터가 지워지면 함께 사라집니다(파일 백업은 따로 해 두세요).' }));
+  const autoList = el('div', { class: 'autobk' }, el('h4', { text: '자동 저장본(이 폰 안, 최근 7일)' }), el('p', { class: 'hint', text: '실수로 지웠을 때 되돌리는 용도입니다. 파일 백업은 따로 해 두세요.' }));
   Store.get('autoBackups').then((list) => {
     const rows = (list ?? []).map((b) => el('div', { class: 'autorow' }, el('span', { text: `${fmtTime(b.at)} · 회선 ${b.lines}개` }), el('button', { type: 'button', class: 'linkbtn', text: '이걸로 되돌리기', onclick: () => restoreFrom(b.json) })));
     autoList.append(...(rows.length ? rows : [el('p', { class: 'hint', text: '아직 없음' })]));
@@ -1061,7 +991,7 @@ async function renderSettings() {
   const backedUp = () => { S.prefs.lastBackupAt = new Date().toISOString(); savePrefs(); renderBackupHint(); renderSettings(); };
   $('setL').replaceChildren(
     el('div', { class: 'card setsec' }, el('h3', { text: '백업' }),
-      el('p', { class: 'hint', text: '회선·가입·검토 내용은 이 폰에만 있습니다. 브라우저 데이터를 지우면 함께 사라지므로 가끔 백업하세요. 백업 파일에는 번호·개통일 등 개인 자료가 들어 있으니 안전한 곳에 보관하세요.' }),
+      el('p', { class: 'hint', text: '회선과 가입 기록은 이 폰에만 있습니다. 가끔 백업하고, 파일에는 전화번호가 들어 있으니 안전한 곳에 두세요.' }),
       kv('마지막 백업', S.prefs.lastBackupAt ? fmtTime(S.prefs.lastBackupAt) : '없음(이 폰)'),
       kv('삭제 방지', persisted === true ? '켜짐' : persisted === false ? '꺼짐 — 브라우저가 자료를 지울 수 있음' : '확인 불가'),
       persisted === true ? null : el('button', { type: 'button', class: 'btn ghost block', text: '삭제 방지 켜기', onclick: async () => { toast((await Store.persist()) ? '삭제 방지가 켜졌습니다' : '브라우저가 허용하지 않았습니다(홈 화면에 설치하면 켜지기 쉬움)'); renderSettings(); } }),
@@ -1072,7 +1002,7 @@ async function renderSettings() {
       autoList));
   $('setR').replaceChildren(
     el('div', { class: 'card setsec' }, el('h3', { text: '최소 쌀먹 기준(월)' }), thresholdRow(),
-      el('p', { class: 'hint', text: '두 곳에 쓰입니다. ① 옮길 곳 탭: 월 이득이 이 금액 이상이면 금액을 초록 바탕으로 보여 주고, 월 이득 고르기에 이 금액이 들어갑니다. 쌀먹 숫자만 있는 행사는 친구추천을 뺀 값으로 봅니다. ② 회선·현황 탭: 해당 월 이득(혜택 − 요금)이 이 금액 밑으로 떨어지기 전까지 유지 → 이동 시점 계산. 바꾸면 이동 시점도 바뀝니다.' })),
+      el('p', { class: 'hint', text: '월 이득이 이 금액 밑으로 떨어지면 옮길 때로 봅니다. 옮길 곳 탭에서는 이 금액 이상을 초록색으로 보여 줍니다.' })),
     el('div', { class: 'card setsec' }, el('h3', { text: '글씨 크기' }), textSizeRow()),
     el('div', { class: 'card setsec' }, el('h3', { text: '앱 정보' }),
       el('div', { class: 'row verrow' }, el('span', { text: `버전 ${APP_VERSION}` }),
@@ -1080,24 +1010,18 @@ async function renderSettings() {
           const r = await checkUpdate();
           toast({ applying: '새 버전을 적용합니다', installing: '새 버전을 받는 중입니다', latest: '최신 버전입니다', offline: '인터넷 연결을 확인하세요', unsupported: '이 화면에서는 확인할 수 없습니다' }[r]);
         } })),
-      el('details', { class: 'more' }, el('summary', { text: '자세히' }),
-        kv('화면 크기(CSS px)', `${innerWidth} × ${innerHeight}`),
-        kv('픽셀 배율', String(devicePixelRatio)),
-        kv('화면 배치', WIDE.matches ? '2단(펼친 화면)' : '1단(접은 화면)'),
-        kv('저장 방식', { indexeddb: '폰 안(IndexedDB)', localstorage: '폰 안(localStorage)', memory: '임시(창 닫으면 사라짐)' }[Store.mode()]),
-        kv('검토·확정 / 붙여넣기', `${Object.keys(S.reviews).length}건 / ${Object.keys(S.pasted).length}건`))),
+      kv('저장', { indexeddb: '이 폰 안', localstorage: '이 폰 안', memory: '임시(창 닫으면 사라짐)' }[Store.mode()])),
     el('div', { class: 'card setsec' }, el('h3', { text: '행사 자료' }),
-      kv('목록', `${S.index.count ?? S.index.events.length}건 · ${S.indexFrom}`),
-      kv('마지막 수집', S.health?.checkedAt ? fmtTime(S.health.checkedAt) : '모름'),
-      healthAt('log').length ? el('details', {}, el('summary', { text: `수집 기록 ${healthAt('log').length}건` }), ...healthAt('log').map((m) => healthLine({ ...m, level: 'info' }))) : null,
-      el('p', { class: 'hint', text: '행사 자료와 AI 판독 결과는 공개 저장소(hanni-mvno/mvno-app)에서 받습니다. 판독은 수집 서버(GitHub)가 하루 두 번 합니다. 개인 자료는 어디로도 보내지 않습니다.' })));
+      kv('마지막으로 받은 때', S.health?.checkedAt ? fmtTime(S.health.checkedAt) : '모름'),
+      el('p', { class: 'hint', text: '하루 두 번, 아침과 저녁에 새로 받습니다. 번호와 가입 기록은 어디로도 보내지 않습니다.' }),
+      el('a', { id: 'collectLink', href: 'https://github.com/hanni-mvno/mvno-archive/actions/workflows/collect.yml', target: '_blank', rel: 'noopener noreferrer', text: '지금 새로 모으기 ↗' })));
 }
 
 // ── 시작 ──
 async function start() {
   registerSW();
   const mode = await Store.init();
-  if (mode === 'memory') banner('store', '이 브라우저에서는 저장이 되지 않습니다. 창을 닫으면 검토 내용이 사라집니다.');
+  if (mode === 'memory') banner('store', '이 브라우저에서는 저장이 되지 않습니다. 창을 닫으면 넣은 내용이 사라집니다.');
   S.reviews = (await Store.get('reviews')) || {};
   S.reads = (await Store.get('reads')) || {};
   S.picks = (await Store.get('picks')) || {};

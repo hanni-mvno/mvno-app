@@ -62,7 +62,7 @@ function keyForm() {
   const input = el('input', { type: 'password', class: 'wq', autocomplete: 'off', spellcheck: 'false', placeholder: 'github_pat_…', 'aria-label': '읽기 전용 열쇠' });
   const btn = el('button', { type: 'button', class: 'btn block', text: '연결하기', onclick: () => connect(input, btn) });
   return [
-    el('p', { class: 'hint', text: '목록이 비공개라서 읽기 전용 열쇠를 한 번 넣어야 합니다. 열쇠는 이 폰에만 저장되고 백업 파일에는 들어가지 않습니다.' }),
+    el('p', { class: 'hint', text: '열쇠를 한 번만 넣으면 됩니다. 이 폰에만 저장됩니다.' }),
     el('ol', { class: 'hint' },
       el('li', {}, el('a', { href: WAIT_KEY_PAGE, target: '_blank', rel: 'noopener noreferrer', text: 'GitHub 열쇠 만들기 화면' }), '을 엽니다. 이름과 권한은 미리 채워져 있습니다.'),
       el('li', { text: `Repository access에서 Only select repositories를 누르고 ${WAIT_REPO} 하나만 고릅니다.` }),
@@ -91,7 +91,7 @@ export function waitWarnings() {
   const failed = Object.entries(d?.sites ?? {}).filter(([, s]) => !s.ok).map(([k]) => k);
   return [
     W.error ? `⚠ 0원 요금제: ${W.error}${d ? ' 지난번 목록입니다.' : ''}` : '',
-    d?.checkedAt && Date.now() - new Date(d.checkedAt) > WAIT_STALE_H * 3600e3 ? '⚠ 0원 요금제를 하루 넘게 새로 모으지 못했습니다(봇을 돌리는 PC 확인)' : '',
+    d?.checkedAt && Date.now() - new Date(d.checkedAt) > WAIT_STALE_H * 3600e3 ? '0원 요금제는 하루 넘은 목록입니다. 목록을 모으는 PC가 켜져 있는지 확인하세요' : '',
     failed.length ? `⚠ ${failed.join(', ')}은(는) 지난 목록` : '',
   ].filter(Boolean);
 }

@@ -9,7 +9,7 @@ import { readOfficial, suggestKind, periodMatch, brandsIn, pickEdition } from '.
 import { htmlToLines, decodeEntities, sliceBetween } from '../lib/official/html.mjs';
 import { officialSummary, buildRecord, buildIndex } from '../collector/record.mjs';
 import { pickOfficialTargets, runOfficial, kstDate, migrateResult, monthsBefore, retentionReport, contentKey } from '../collector/official.mjs';
-import { mergeConditions, usageDaysDefault, benefitKind, computeMatch, buildMonths, conditionTitle, officialBadge } from '../js/view.mjs';
+import { mergeConditions, usageDaysDefault, benefitKind, computeMatch, buildMonths, conditionTitle, editionNote } from '../js/view.mjs';
 
 // ── 가짜 공식 페이지 ──
 const SK7_HTML = `<html><body><div class="view-head"><strong class="title">세븐 가짜 행사</strong><p class="date">기간 2026-11-06 ~ 2026-11-10</p></div>
@@ -192,7 +192,7 @@ test('화면: 쌀먹+공식 조건 합치기(둘 다), 사용량 90일은 공식
   const k = benefitKind(rec, 0, {});
   assert.equal(k.label, '신세계상품권');
   assert.equal(benefitKind(rec, 0, { 0: '롯데상품권' }).label, '롯데상품권'); // 하니 님 수정값 우선
-  assert.equal(officialBadge(rec).cls, 'okb');
+  assert.equal(editionNote(rec), null, '같은 기간이면 알릴 것 없음');
   const m = computeMatch(rec, 0, { activationDate: '2026-11-08', today: '2026-12-03', usageDays: 90, kinds: ['신세계상품권'] });
   assert.equal(m.deadlines[0].days, 90);
   assert.equal(m.deadlines[0].deadline, '2027-02-05');
@@ -210,7 +210,7 @@ test('화면: 공식이 다른 회차면 합치지 않고 따로(공식 다른 �
   assert.equal(d.days, null);
   assert.match(d.hint, /다른 회차 공식 글자: 90일/);
   assert.equal(benefitKind(rec, 0).label, '상품권'); // 다른 회차 공식 글자는 종류 제안에 안 씀
-  assert.equal(officialBadge(rec).cls, 'warnb');
+  assert.match(editionNote(rec), /다른 기간\(.+\) 행사를 보여 줍니다/);
 });
 
 // ── 수집기(가짜 fetch) ──
@@ -283,7 +283,7 @@ test('수집: 접속 실패는 지난 읽기 결과를 지우지 않음, 읽기 
   assert.equal(res.lastStatus, 'fetch_fail');
   assert.ok(res.editions['2026-12-01'].read);
   const sum = officialSummary({ slug: 'sk7mobile', startDate: '2026-12-01', endDate: '2026-12-31' }, res);
-  assert.match(officialBadge({ officialRead: sum }).text, /최근 재시도 실패/);
+  assert.equal(editionNote({ officialRead: sum }), null, '다시 받기 실패 같은 작업 기록은 화면에 안 보임');
 
   const arc2 = mkdtempSync(join(tmpdir(), 'arc-'));
   const r3 = await runOfficial({ archiveDir: arc2, records: recs, gapMs: 0, fetchImpl: fakeFetch({ [SK_ING]: { body: '<html>점검 중</html>', type: 'text/html' } }, []), now: () => new Date('2026-12-03T10:00:00Z') });

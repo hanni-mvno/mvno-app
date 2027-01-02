@@ -4,8 +4,10 @@ import { Store } from './store.mjs';
 import { buildIcs, payDate } from '../lib/ics.mjs';
 import { $, el, toast, modal } from './shell.mjs';
 import { lineNow, byMove, moreThanStay, oldSubs, endByMove } from '../lib/fit.mjs';
-import { mergeLines, regenPayouts, switchPlan, moveReady, todoItems } from '../lib/lines.mjs';
+import { mergeLines, regenPayouts, switchPlan, moveReady, todoItems, keptEnd } from '../lib/lines.mjs';
+import { keepPlan, planPayouts, lineNetOf, blockedFor } from '../lib/waitplans.mjs';
 import { NETWORKS, MVNO_BY_NETWORK, MONEY_UNITS, formatPhone, makeLine, ownersOf, newId, toPayouts, markReceived, sumByUnit, lineStatus, groupByMonth, monthView, shiftYm } from '../lib/lines.mjs';
+import { easyWhen } from '../lib/interpret/detail-notes.mjs';
 
 const L = { lines: [], subs: [], payouts: [], lineId: null, subId: null, sum: { ym: null, owner: '', lineId: '' } };
 const WIDE = matchMedia('(min-width: 700px)');
@@ -115,7 +117,8 @@ export function renderLines() {
         n.gain !== null ? el('span', { text: `이번 달 ${signWon(n.gain)}` }) : null,
         leftovers(l.id).olds.length ? el('span', { class: 'badge warnb', text: '예전 가입 남음' }) : null,
         st.overdue ? el('span', { class: 'badge warnb', text: `지난달 미수령 ${st.overdue}` }) : null),
-      st.active ? el('div', { class: 'u', text: st.active.title }) : null),
+      st.active ? el('div', { class: 'u', text: st.active.title }) : null,
+      n.feeUp ? el('div', { class: 'u', text: `${ymLabel(n.feeUp.ym)}부터 월 ${won(n.feeUp.fee)}원` }) : null),
     canGo ? el('button', { type: 'button', class: 'lngo', onclick: () => switchHook('events', { lineId: l.id }) },
       el('span', { text: more > 0 ? `옮기면 월 ${signWon(best.gain)}` : best ? '그대로 두는 것보다 나은 곳 없음' : n.state === 'next' ? '혜택을 받은 뒤 갈 행사는 아직 없음' : '' }), el('b', { text: '갈 곳 보기' })) : null);
   }));
@@ -166,10 +169,10 @@ function lineForm(line = null) {
         openLine(v.id);
         if (line) { toast('수정했습니다'); return; }
         // 회선 등록 → 바로 가입(어느 행사로 개통했는지)으로 이어 감
-        modal('회선을 등록했습니다', `${formatPhone(v.number)} — 이 회선이 어느 행사로 가입(개통)했는지 이어서 넣을까요? 받을 혜택이 달마다 채워집니다.`, [
+        modal('회선을 등록했습니다', `${formatPhone(v.number)} — 이 회선이 어느 행사나 요금제로 가입했는지 이어서 넣을까요? 받을 혜택이 달마다 채워집니다.`, [
           { label: '나중에' },
           { label: '직접 입력', fn: () => manualSubForm() },
-          { label: '행사에서 고르기', cls: ' ', fn: () => pickHook({ id: v.id, label: `${formatPhone(v.number)}${v.owner ? ` · ${v.owner}` : ''}` }) },
+          { label: '행사·요금제에서 고르기', cls: ' ', fn: () => pickHook({ id: v.id, label: `${formatPhone(v.number)}${v.owner ? ` · ${v.owner}` : ''}` }) },
         ]);
       } catch (e) { toast(e.message); setTimeout(() => lineForm(line), 50); }
     } },
@@ -193,27 +196,32 @@ export function startSubFromEvent(p) {
   const upd = () => {
     const list = p.build(act.value);
     const sum = sumByUnit(list.map((x) => ({ ...x, status: 'pending' })));
-    preview.textContent = `받을 혜택 ${list.length}건 · 합계 ${unitsText(sum.plan)}${list.some((x) => !x.ym) ? ' · 달을 모르는 건 있음(개통일·지급 시기 확인)' : ''}`;
+    preview.textContent = !list.length && p.kept ? '받을 혜택 없음' : `받을 혜택 ${list.length}건 · 합계 ${unitsText(sum.plan)}${list.some((x) => !x.ym) ? ' · 달을 모르는 건 있음(개통일·지급 시기 확인)' : ''}${p.kept ? '. 받는 달은 다음 달부터로 넣었으니 다르면 고치세요' : ''}`;
   };
   act.addEventListener('change', upd);
   upd();
   const old = oldSubBox(() => sel.value, act);
   sel.addEventListener('change', old.update);
+  // 요금제는 망을 아니까, 지금 회선과 같은 통신사·같은 망이면 미리 알림
+  const same = el('p', { class: 'warn', text: '이 회선은 지금도 같은 통신사(같은 망)라 번호이동이 안 됩니다. 이미 쓰고 있는 가입을 적는 것이면 그대로 만드세요.' });
+  const check = () => { const l = L.lines.find((x) => x.id === sel.value); same.hidden = !p.kept || !blockedFor({ brand: p.carrier, net: p.kept.net }, l); };
+  sel.addEventListener('change', check); check();
   const body = el('div', { class: 'form' },
     el('p', { text: `${p.carrier} · ${p.title}` }),
-    el('p', { class: 'hint', text: `요금제 ${p.plan ?? '?'}${p.fee ? ` · 월 ${won(p.fee)}원` : ''}${p.code ? ` · 코드 ${p.code}` : ''}${p.holdUntilYm ? ` · 추천 유지 ${ymLabel(p.holdUntilYm)}까지` : ''}` }),
+    el('p', { class: 'hint', text: `${p.kept ? [p.kept.data, p.kept.call && `통화 ${p.kept.call}`].filter(Boolean).join(' · ') : `요금제 ${p.plan ?? '?'}`}${p.fee !== null && p.fee !== undefined ? ` · 월 ${won(p.fee)}원` : ''}${p.kept?.months ? ` × ${p.kept.months}개월, 이후 ${won(p.kept.after)}원` : ''}${p.code ? ` · 코드 ${p.code}` : ''}${p.holdUntilYm ? ` · 추천 유지 ${ymLabel(p.holdUntilYm)}까지` : ''}` }),
     el('label', { class: 'f' }, '회선', sel),
     el('label', { class: 'f' }, '개통일(YYYY-MM-DD)', act),
-    preview, old.box);
-  modal('이 행사로 가입 기록 만들기', body, [
+    preview, p.kept ? el('p', { class: 'hint', text: '이 내용은 가입 기록에 남아, 목록에서 사라져도 다음에 옮길 때까지 그대로 보입니다.' }) : null, same, old.box);
+  modal(p.kept ? '이 요금제로 가입 기록 만들기' : '이 행사로 가입 기록 만들기', body, [
     { label: '취소' },
     { label: '만들기', cls: '', fn: async () => {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(act.value)) { toast('개통일을 넣어 주세요'); return; }
-      const sub = { id: newId('sb'), lineId: sel.value, source: p.source, eventKey: p.eventKey ?? null, carrier: p.carrier ?? '', title: p.title ?? '', plan: p.plan ?? '', fee: p.fee ?? null, code: p.code ?? '', activationDate: act.value, holdUntilYm: p.holdUntilYm ?? null, status: 'active', endedAt: null, memo: '', createdAt: new Date().toISOString() };
+      const sub = { id: newId('sb'), lineId: sel.value, source: p.source, eventKey: p.eventKey ?? null, carrier: p.carrier ?? '', title: p.title ?? '', plan: p.plan ?? '', fee: p.fee ?? null, code: p.code ?? '', activationDate: act.value, holdUntilYm: p.holdUntilYm ?? null, status: 'active', endedAt: null, memo: '', createdAt: new Date().toISOString(), ...(p.kept ? { kept: p.kept } : {}) };
+      if (sub.kept) sub.holdUntilYm = keptEnd(sub);
       const ended = old.end();
       L.subs.push(sub);
       // 가장 최근 가입이면 회선의 통신사(·망)를 이 가입 기준으로 바꿈(번호이동 뒤 예전 통신사가 남지 않게)
-      const ask = syncLineCarrier(sub);
+      const ask = syncLineCarrier(sub, lineNetOf(p.kept?.net));
       L.payouts.push(...toPayouts(sub.id, p.build(act.value)));
       await save();
       L.subId = sub.id;
@@ -225,6 +233,12 @@ export function startSubFromEvent(p) {
       if (ask) askNetwork(ask);
     } },
   ]);
+}
+
+/** 옮길 곳의 0원 요금제 → 가입 기록. 요금제 내용을 통째로 복사해 둔다(sub.kept) */
+export function startSubFromPlan(x, carrier) {
+  const kept = keepPlan(x, carrier);
+  startSubFromEvent({ source: 'plan', carrier, title: kept.name, plan: kept.name, fee: kept.fee, kept, build: (date) => planPayouts(kept, date) });
 }
 
 /** 새 가입을 만드는 창의 '예전 가입 끝내기' 확인 칸. 회선·개통일을 바꾸면 따라 바뀜 */
@@ -294,7 +308,7 @@ function giftRows(act) {
     list,
     el('button', { type: 'button', class: 'btn ghost sm', text: '＋ 혜택 하나 더', onclick: addRow }),
     preview,
-    el('p', { class: 'hint', text: '예: 네이버페이 30,000원 · 다음 달 · 6회 → 다음 달부터 6달 동안 한 줄씩. [＋ 새 가입] → [행사에서 고르기]로 고르면 혜택이 자동으로 채워집니다.' }));
+    el('p', { class: 'hint', text: '예: 네이버페이 30,000원 · 다음 달 · 6회 → 다음 달부터 6달 동안 한 줄씩. [＋ 새 가입] → [행사·요금제에서 고르기]로 고르면 혜택이 자동으로 채워집니다.' }));
   return { box, build };
 }
 
@@ -319,11 +333,13 @@ function manualSubForm(sub = null) {
     ...(sub?.source === 'ssalmuk' && sub.eventKey ? [{ label: '혜택 줄 다시 계산', fn: () => regenSub(sub) }] : []),
     { label: '저장', cls: '', fn: async () => {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(act.value)) { toast('개통일을 넣어 주세요'); return; }
-      const feeN = Number(String(fee.value).replace(/[^\d]/g, '')) || null;
+      const digits = String(fee.value).replace(/[^\d]/g, '');
+      const feeN = digits === '' ? null : Number(digits); // 0원도 그대로
       const v = { carrier: carrier.value.trim(), title: title.value.trim() || '(행사 이름 없음)', plan: plan.value.trim(), fee: feeN, code: code.value.trim(), activationDate: act.value };
       const changed = sub && (sub.activationDate !== v.activationDate || (sub.plan ?? '') !== v.plan);
       let created = null;
-      if (sub) Object.assign(sub, v);
+      const moved = sub?.kept && sub.activationDate !== v.activationDate && (sub.kept.perks ?? []).length > 0;
+      if (sub) { Object.assign(sub, v); if (sub.kept) sub.holdUntilYm = keptEnd(sub); }
       else {
         old.end();
         created = { id: newId('sb'), lineId: L.lineId, source: 'manual', eventKey: null, holdUntilYm: null, status: 'active', endedAt: null, memo: '', createdAt: new Date().toISOString(), ...v };
@@ -334,7 +350,7 @@ function manualSubForm(sub = null) {
       await save();
       renderLines();
       // 행사에서 만든 가입은 개통일·요금제를 바꾸면 혜택 줄을 다시 계산(받은 표시는 옮기고, 바뀌는 내용은 확인 창에서 보여 줌)
-      if (changed && sub.source === 'ssalmuk' && sub.eventKey) regenSub(sub);
+      if (moved || (changed && sub.source === 'ssalmuk' && sub.eventKey)) regenSub(sub);
       else if (ask) askNetwork(ask);
     } },
   ]);
@@ -346,9 +362,9 @@ function payoutForm(p = null) {
   const amount = el('input', { type: 'text', inputmode: 'numeric', value: p?.amount ?? '', placeholder: '금액(숫자)' });
   const unit = el('select', {}, ...['원', 'P', '개'].map((u) => el('option', { value: u, text: u })));
   unit.value = p?.unit ?? '원';
-  const when = el('input', { type: 'text', value: p?.whenRaw ?? '', placeholder: '지급 시기 원문(예: 매월 20일경)', maxlength: '60' });
+  const when = el('input', { type: 'text', value: p?.whenRaw ?? '', placeholder: '예: 매월 20일경', maxlength: '60' });
   modal(p ? '혜택 줄 수정' : '혜택 줄 추가', el('div', { class: 'form' },
-    el('label', { class: 'f' }, '지급 달', ym), el('label', { class: 'f' }, '혜택 이름', label), el('label', { class: 'f' }, '금액', amount), el('label', { class: 'f' }, '단위', unit), el('label', { class: 'f' }, '지급 시기(원문)', when)), [
+    el('label', { class: 'f' }, '지급 달', ym), el('label', { class: 'f' }, '혜택 이름', label), el('label', { class: 'f' }, '금액', amount), el('label', { class: 'f' }, '단위', unit), el('label', { class: 'f' }, '지급 시기', when)), [
     { label: '취소' },
     { label: '저장', cls: '', fn: async () => {
       const a = Number(String(amount.value).replace(/[^\d]/g, ''));
@@ -384,7 +400,7 @@ async function receiveChange(p, change, after) {
 function partialForm(p) {
   const a = el('input', { type: 'text', inputmode: 'numeric', value: p.received || '', placeholder: `받은 금액(예정 ${amt(p.amount, p.unit)})` });
   const d = el('input', { type: 'date', value: p.receivedDate ?? todayStr() });
-  modal('받은 금액 다름', el('div', { class: 'form' }, el('p', { text: `${p.ym ? ymLabel(p.ym) : p.rel ?? ''} · ${p.label}` }), el('label', { class: 'f' }, '받은 금액', a), el('label', { class: 'f' }, '받은 날', d),
+  modal('받은 금액 다름', el('div', { class: 'form' }, el('p', { text: `${p.ym ? ymLabel(p.ym) : easyWhen(p.rel)} · ${p.label}` }), el('label', { class: 'f' }, '받은 금액', a), el('label', { class: 'f' }, '받은 날', d),
     el('p', { class: 'hint', text: '예정 금액 이상이면 "받음", 적으면 "일부 받음", 비우면 받기 전으로 돌아갑니다.' })), [
     { label: '취소' },
     { label: '저장', cls: '', fn: () => receiveChange(p, markReceived(p, { amount: String(a.value).replace(/[^\d]/g, ''), date: d.value || null }), refreshAll) },
@@ -397,11 +413,13 @@ function partialForm(p) {
  * 망: 통신 3사면 그대로, 알뜰폰이면 그 통신사가 쓰는 망이 하나뿐일 때만 정하고, 여럿이면 비우고 물어볼 후보를 돌려줌.
  * @returns {null | {line, carrier, cands: string[]}}
  */
-function syncLineCarrier(sub) {
+function syncLineCarrier(sub, net = null) {
   const ln = L.lines.find((l) => l.id === sub.lineId);
   if (!ln || !sub.carrier || sub.status !== 'active') return null;
   const newest = L.subs.filter((s) => s.lineId === ln.id && s.status === 'active').sort((a, b) => String(b.activationDate ?? '').localeCompare(String(a.activationDate ?? '')))[0];
-  if (newest?.id !== sub.id || ln.carrier === sub.carrier) return null;
+  if (newest?.id !== sub.id) return null;
+  if (net) { ln.carrier = sub.carrier; ln.network = net; return null; }
+  if (ln.carrier === sub.carrier) return null;
   ln.carrier = sub.carrier;
   if (['SKT', 'KT', 'LG U+'].includes(sub.carrier)) { ln.network = sub.carrier; return null; }
   const cands = Object.entries(MVNO_BY_NETWORK).filter(([, cs]) => cs.includes(sub.carrier)).map(([n]) => n);
@@ -491,7 +509,7 @@ function renderLineDetail() {
       el('div', { class: 'subinfo' },
         el('span', { class: `badge ${s.status === 'active' ? 'okb' : 'gray'}`, text: s.status === 'active' ? '진행' : `종료${s.endReason ? ` · ${END_REASON[s.endReason]}` : ''}${s.endedAt ? ` ${shortDate(s.endedAt)}` : ''}` }),
         el('div', { class: 'l1', text: [`개통일 ${shortDate(s.activationDate) ?? '?'}`, s.carrier || null, s.code ? `가입코드 ${s.code}` : null].filter(Boolean).join(' · ') }),
-        el('div', { class: 'l2', text: [s.fee ? `월 ${won(s.fee)}원` : null, s.plan || null].filter(Boolean).join(' · ') || '월 요금·요금제 미입력' }))),
+        el('div', { class: 'l2', text: [s.kept ? feeText(s) : s.fee !== null && s.fee !== undefined && s.fee !== '' ? `월 ${won(s.fee)}원` : null, s.kept ? null : s.plan || null].filter(Boolean).join(' · ') || '월 요금·요금제 미입력' }))),
     s.id === L.subId ? subActions(s) : null)));
   renderSub();
 }
@@ -543,10 +561,23 @@ function spanText(fromDate, toYm) {
 /** 요약 칸 한 줄: 이름 + 값(한 줄, 넘치면 … / scroll이면 좌우로 밀기) */
 const sumRow = (k, v, { cls = '' } = {}) => el('div', { class: `sr ${cls}` }, el('span', { class: 'k', text: k }), el('span', { class: 'v scroll', text: v }));
 
+/** 골라 둔 요금제의 요금: 언제까지 얼마, 그 뒤 얼마 */
+const feeText = (s) => `월 ${won(s.fee)}원${keptEnd(s) ? ` (${ymLabel(keptEnd(s))}까지), 이후 ${won(s.kept.after)}원` : ''}`;
+/** 골라 둔 요금제 내용(목록이 바뀌어도 가입할 때 그대로) */
+function keptRows(sub) {
+  const k = sub.kept;
+  return [sumRow('데이터', [k.data, k.call && `통화 ${k.call}`].filter(Boolean).join(' · ') || '모름'),
+    k.perks?.length ? sumRow('혜택', k.perks.join(' / ')) : null, k.note ? sumRow('참고', k.note) : null].filter(Boolean);
+}
 function summaryBox(sub, ps) {
+  if (sub.kept && sub.status !== 'ended') {
+    const r = switchPlan(sub, L.payouts, { threshold: thresholdOf(), today: todayStr() });
+    return [...keptRows(sub), sumRow('이동 시점', r.feeUp ? `언제든. 늦어도 ${ymLabel(r.untilYm)} 안에` : '언제든', { cls: r.ok && r.feeUp && r.status !== 'later' ? 'warn' : '' })];
+  }
   if (sub.status === 'ended') {
     const got = benefitGroups(ps, 'received');
     return [
+      ...(sub.kept ? keptRows(sub) : []),
       sumRow('기간', `${ymLabel(String(sub.activationDate ?? '').slice(0, 7)) || '?'} ~ ${sub.endedAt ? ymLabel(sub.endedAt.slice(0, 7)) : '?'}${sub.endReason ? ` (${END_REASON[sub.endReason]})` : ''}`),
       sumRow('받은 혜택', got.length ? groupShort(got) : '받음 체크 없음'),
       sumRow('예정이던 혜택', groupShort(benefitGroups(ps)) || '없음'),
@@ -624,7 +655,7 @@ function payMenu(p) {
   const go = (fn) => () => { $('modal').classList.remove('on'); fn(); };
   const item = (label, fn, cls = 'ghost') => el('button', { type: 'button', class: `btn ${cls} block`, text: label, onclick: go(fn) });
   modal(payName(p), el('div', { class: 'menu' },
-    el('p', { class: 'hint', text: `${p.ym ? ymLabel(p.ym) : p.rel ?? ''} · 예정 ${amt(p.amount, p.unit)}${p.status === 'skip' ? ' · 못 받음' : ''}` }),
+    el('p', { class: 'hint', text: `${p.ym ? ymLabel(p.ym) : easyWhen(p.rel)} · 예정 ${amt(p.amount, p.unit)}${p.status === 'skip' ? ' · 못 받음' : ''}` }),
     item(p.status === 'skip' ? '되살리기' : '못 받음', async () => { Object.assign(p, p.status === 'skip' ? markReceived(p, {}) : { status: 'skip' }); await save(); refreshAll(); }),
     item('받은 금액 다름', () => partialForm(p)),
     item('수정', () => payoutForm(p)),
@@ -660,8 +691,8 @@ function switchDetail(sub) {
   return [el('details', {}, el('summary', { text: '월별 혜택 보기' }), el('div', { class: 'tablewrap' }, el('table', { class: 'ntab' },
       el('thead', {}, el('tr', {}, th('달'), th('요금'), th('혜택'), th('해당 월 이득'), th('누적'))),
       el('tbody', {}, ...r.rows.map((x) => el('tr', { class: x.ym === r.untilYm ? 'sel' : '' },
-        td(`${ymLabel(x.ym)}${x.k === 0 ? ' (일할)' : ''}`), td(won(x.fee)), td(x.gift ? won(x.gift) : '—'), td(sign(x.gain), x.k > 0 && x.gain < thr ? 'neg' : ''), td(sign(x.cum))))))),
-      el('p', { class: 'hint', text: `해당 월 이득(받는 혜택 − 요금)이 기준 ${won(thr)}원 이상인 동안 유지하는 것으로 계산합니다(설정의 '최소 기준'). 원·포인트(1P=1원)만 셈. 받은 줄은 받은 금액, '안 받음' 줄은 뺌. 요금은 가입 기록의 월 요금 하나로 계산(할인 기간 뒤 요금이 오르면 가입 수정에서 바꿔 주세요).` })),
+        td(`${ymLabel(x.ym)}${x.k === 0 ? ' (쓴 날만큼)' : ''}`), td(won(x.fee)), td(x.gift ? won(x.gift) : '—'), td(sign(x.gain), x.k > 0 && x.gain < thr ? 'neg' : ''), td(sign(x.cum))))))),
+      sub.kept ? null : el('p', { class: 'hint', text: `해당 월 이득(받는 혜택 − 요금)이 기준 ${won(thr)}원 이상인 동안 유지하는 것으로 계산합니다(설정에서 바꿈). 원과 포인트만 셉니다.` })),
     ...r.warnings.map((w) => el('p', { class: 'hint warn', text: `⚠ ${w}` }))];
 }
 
@@ -685,7 +716,7 @@ function exportIcs() {
       if (r.ok && r.status !== 'done' && r.untilYm >= nowYm && r.untilYm <= endYm) {
         // 그 달 혜택 지급 예정일(모르면 1일)에 '받은 뒤 옮기기' 일정
         const last = L.payouts.filter((x) => x.subId === sub.id && x.ym === r.untilYm && x.status !== 'skip').map((x) => payDate(x.ym, x.whenRaw)).sort((a, b) => b.date.localeCompare(a.date))[0] ?? payDate(r.untilYm, '');
-        ev.push({ uid: `move-${sub.id}-${r.untilYm}`, date: last.date, title: `[번호이동] ${tag} ${sub.carrier || ''} — 혜택 받으면 옮길 곳 찾기`.replace(/\s+/g, ' '), desc: `${ymLabel(r.untilYm)} 혜택 수령 후 이동(그 뒤 혜택은 해당 월 이득이 기준 ${won(opt.threshold)}원 미만)${last.dayKnown ? '' : '\n지급일 모름 — 해당 월 1일에 넣음'}` });
+        ev.push({ uid: `move-${sub.id}-${r.untilYm}`, date: last.date, title: `[번호이동] ${tag} ${sub.carrier || ''} — ${r.feeUp ? '요금 오르기 전에 옮기기' : '혜택 받으면 옮길 곳 찾기'}`.replace(/\s+/g, ' '), desc: r.feeUp ? `${ymLabel(r.feeUp.ym)}부터 월 ${won(r.feeUp.fee)}원` : `${ymLabel(r.untilYm)} 혜택 수령 후 이동(그 뒤 혜택은 해당 월 이득이 기준 ${won(opt.threshold)}원 미만)${last.dayKnown ? '' : '\n지급일 모름 — 해당 월 1일에 넣음'}` });
       }
     }
   }
@@ -746,7 +777,7 @@ function renderSwitchList(S2) {
       el('div', { class: 't', text: `${formatPhone(l.number)}${l.alias ? ` · ${l.alias}` : ''}` }),
       el('div', { class: 's' },
         el('span', { class: `badge ${SW_BADGE[r.status][0]}`, text: left }),
-        el('span', { class: 'one', text: [r.status === 'done' ? `혜택 끝(${ymLabel(r.rows.at(-1).ym)})` : `${ymLabel(r.untilYm)} 혜택 수령 후 이동`, sub.carrier || l.carrier || null, l.owner || null].filter(Boolean).join(' · ') }))));
+        el('span', { class: 'one', text: [r.feeUp ? `${ymLabel(r.untilYm)}까지 쓰고 이동` : r.status === 'done' ? `혜택 끝(${ymLabel(r.rows.at(-1).ym)})` : `${ymLabel(r.untilYm)} 혜택 수령 후 이동`, sub.carrier || l.carrier || null, l.owner || null].filter(Boolean).join(' · ') }))));
   }));
 }
 const monthsBetween = (a, b) => { const [ay, am] = a.split('-').map(Number); const [by, bm] = b.split('-').map(Number); return (by - ay) * 12 + (bm - am); };
@@ -799,15 +830,15 @@ let thresholdOf = () => 10000;
 /** 쌀먹 행사 가입: 지금 개통일·요금제·행사 검토로 혜택 줄을 다시 만든다(받은 표시는 같은 혜택·같은 달이면 유지) */
 async function regenSub(sub) {
   let fresh;
-  try { fresh = await regenHook(sub); } catch (e) { toast(`다시 만들 수 없음: ${e.message}`); return; }
+  try { fresh = sub.kept ? planPayouts(sub.kept, sub.activationDate) : await regenHook(sub); } catch (e) { toast(`다시 만들 수 없음: ${e.message}`); return; }
   const old = L.payouts.filter((p) => p.subId === sub.id);
   const r = regenPayouts(sub.id, old, fresh);
   const sumOld = unitsText(sumByUnit(old).plan);
   const sumNew = unitsText(sumByUnit(r.payouts).plan);
   modal('지급 다시 만들기', el('div', {},
     el('p', { text: `지금 ${old.length}줄(${sumOld}) → 새로 ${r.payouts.length}줄(${sumNew}).` }),
-    el('p', { class: 'hint', text: `개통일 ${sub.activationDate} · 요금제 ${sub.plan || '?'} · 행사 검토의 체크·종류 기준. 받은 표시 ${r.kept}건은 그대로 옮깁니다. 직접 넣은 줄은 그대로 둡니다.` }),
-    r.removedWithReceipt.length ? el('p', { class: 'warn', text: `⚠ 받은 표시가 있는데 새 계산에 없는 줄 ${r.removedWithReceipt.length}개가 지워집니다: ${r.removedWithReceipt.map((p) => `${p.ym ?? p.rel} ${p.label}`).join(', ')}` }) : null), [
+    el('p', { class: 'hint', text: `개통일 ${sub.activationDate} · 요금제 ${sub.plan || '?'}. 받은 표시 ${r.kept}건과 직접 넣은 줄은 그대로 둡니다.` }),
+    r.removedWithReceipt.length ? el('p', { class: 'warn', text: `⚠ 받은 표시가 있는데 새 계산에 없는 줄 ${r.removedWithReceipt.length}개가 지워집니다: ${r.removedWithReceipt.map((p) => `${p.ym ?? easyWhen(p.rel)} ${p.label}`).join(', ')}` }) : null), [
     { label: '취소' },
     { label: '다시 만들기', cls: ' ', fn: async () => { L.payouts = [...L.payouts.filter((p) => p.subId !== sub.id), ...r.payouts]; await save(); refreshAll(); toast('혜택 줄을 다시 만들었습니다'); } },
   ]);
@@ -843,10 +874,10 @@ export function initLines({ onSwitch, onPickEvent = () => {}, onSubCreated = () 
   $('subNewBtn').addEventListener('click', () => {
     const l = L.lines.find((x) => x.id === L.lineId);
     if (!l) return;
-    modal('새 가입', `${formatPhone(l.number)} — 번호이동·새 개통으로 들어간 행사를 넣습니다. 예전 가입을 끝난 것으로 할지는 만들 때 고릅니다.`, [
+    modal('새 가입', `${formatPhone(l.number)} — 번호이동이나 새 개통으로 들어간 행사나 요금제를 넣습니다. 예전 가입을 끝난 것으로 할지는 만들 때 고릅니다.`, [
       { label: '취소' },
       { label: '직접 입력', fn: () => manualSubForm() },
-      { label: '행사에서 고르기', cls: ' ', fn: () => pickHook({ id: l.id, label: `${formatPhone(l.number)}${l.owner ? ` · ${l.owner}` : ''}` }) },
+      { label: '행사·요금제에서 고르기', cls: ' ', fn: () => pickHook({ id: l.id, label: `${formatPhone(l.number)}${l.owner ? ` · ${l.owner}` : ''}` }) },
     ]);
   });
   $('lineQ').addEventListener('input', () => renderLines());

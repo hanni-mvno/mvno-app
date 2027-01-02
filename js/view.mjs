@@ -201,18 +201,12 @@ export function benefitKind(record, index, edited = {}) {
   return own ? { ...sug, label: own, source: '직접 수정', edited: true, suggested: sug.label } : { ...sug, edited: false, suggested: sug.label };
 }
 
-/** 공식 출처 표시 한 줄 */
-export function officialBadge(record, fmtTime = (x) => x) {
+/** 공식 페이지가 다른 기간의 행사를 보여 줄 때만 알림(같은 주소에 다음 행사를 덮어쓰는 통신사가 있음) */
+export function editionNote(record) {
   const o = record.officialRead;
-  if (!o) return { text: '공식: 아직 안 읽음', cls: 'gray' };
-  if (o.status === 'none') return { text: '공식: 웹 페이지 없음(모듈 없음)', cls: 'gray' };
-  if (o.status === 'pending') return { text: '공식: 아직 안 읽음', cls: 'gray' };
-  if (o.status !== 'ok') return { text: `공식: ${o.status === 'read_fail' ? '읽기 실패' : '접속 실패'}${o.lastError ? ` — ${o.lastError}` : ''}`, cls: 'warnb' };
-  const fail = o.lastStatus && o.lastStatus !== 'ok' ? ` · 최근 재시도 실패(${o.lastError || o.lastStatus})` : '';
-  const md = (d) => (d ? d.slice(5) : '?');
-  if (o.periodMatch === 'different') return { text: `공식 페이지는 같은 주소에 지금 ${md(o.start)}~${md(o.end)} 회차를 보여 줌(지난 내용은 덮어써짐) — 이 행사(${md(record.startDate)}~${md(record.endDate)})와 기간이 달라 참고만${fail}`, cls: 'warnb' };
-  const newer = o.currentStart && o.currentStart !== o.start ? ` · 공식에 새 회차 ${md(o.currentStart)}~${md(o.currentEnd)} 있음` : '';
-  return { text: `공식 ✔ 이 회차 ${fmtTime(o.readAt)} 읽음${newer}${fail}`, cls: fail ? 'warnb' : 'okb' };
+  if (o?.status !== 'ok' || o.periodMatch !== 'different') return null;
+  const md = (d) => (d ? `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}` : '?');
+  return `공식 페이지는 지금 다른 기간(${md(o.start)}~${md(o.end)}) 행사를 보여 줍니다. 조건과 금액은 참고만 하세요.`;
 }
 
 // ── 쌀먹 숫자(F-1): 월 평균 표시·거르기·정렬 ──
@@ -298,7 +292,7 @@ export function mergeRows({ ss = [], fresh = [], today, sort = 'date', splitEnde
 
 /**
  * 수집 알림을 어디에 보일지(2027-01-02 하니 님: 정상이면 행사 탭에 안 떠야 함).
- *  events 행사 탭 위 — 행사 목록·금액이 틀릴 수 있는 진짜 고장만 / log 설정 탭 — 진행 안내, 금액이 원래 없는 안내 글 / none 안 보임 — 그만둔 알뜰폰허브 수집
+ *  events 행사 탭 위 — 행사 목록·금액이 틀릴 수 있는 진짜 고장만 / log 화면에 안 보임(자료에만 남음) — 진행 안내, 금액이 원래 없는 안내 글 / none 안 보임 — 그만둔 알뜰폰허브 수집
  */
 export function healthPlace(w) {
   const t = String(w?.text ?? '');

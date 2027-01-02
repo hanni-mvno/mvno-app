@@ -1,6 +1,6 @@
 // 웹앱 껍데기: 공통 UI(토스트·확인 창·배너), 서비스워커 등록·업데이트(여행 가계부 shell.js 구조).
 // 화면에 넣는 글자는 모두 textContent로 넣는다.
-export const APP_VERSION = 'w4.13.0'; // sw.js의 VERSION과 항상 같게 올린다(tests/app-files.test.mjs가 확인)
+export const APP_VERSION = 'w4.14.0'; // sw.js의 VERSION과 항상 같게 올린다(tests/app-files.test.mjs가 확인)
 
 export const $ = (id) => document.getElementById(id);
 
@@ -74,7 +74,7 @@ export function registerSW() {
       const w = reg.installing;
       w?.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) offer(w); });
     });
-  }).catch(() => banner('sw', '오프라인 기능을 켜지 못했습니다. 인터넷이 있을 때만 열릴 수 있습니다.'));
+  }).catch(() => banner('sw', '인터넷이 있을 때만 앱이 열립니다.'));
   let reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; location.reload(); } });
 }

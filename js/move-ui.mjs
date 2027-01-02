@@ -4,18 +4,21 @@ import { $, el } from './shell.mjs';
 import { NO_FILTER, filterMoves, sortMoves, carrierCounts, cleanFilter } from '../lib/moves.mjs';
 import { discountUntil } from '../lib/waitplans.mjs';
 import { moreThanStay, endsBefore } from '../lib/fit.mjs';
-import { linesForWait, preferLine, moveLabel, ymLabel } from './lines-ui.mjs';
+import { linesForWait, preferLine, moveLabel, ymLabel, startSubFromPlan } from './lines-ui.mjs';
 
 const PAGE = 30;
 const SORTS = [['gain', '이득 큰 순'], ['gb', '데이터 많은 순'], ['months', '오래 쓰는 순'], ['date', '최신 행사 순']];
 /** f 거르기, more 접은 칸 펼침, all 통신사 모두 보기, n 보여 줄 개수 */
-const M = { f: { ...NO_FILTER }, sort: 'gain', lineId: '', more: false, all: false, n: PAGE, open: new Set(), items: [], picking: false, threshold: 10000, onChange: () => {}, onSave: () => {} };
+const M = { f: { ...NO_FILTER }, sort: 'gain', lineId: '', more: false, all: false, n: PAGE, open: new Set(), items: [], picking: false, pickKind: 'all', threshold: 10000, onChange: () => {}, onSave: () => {} };
+const KINDS = [['all', '전체'], ['event', '쌀먹 행사'], ['zero', '0원 요금제']];
 const won = (v) => (v === null || v === undefined ? '?' : Number(v).toLocaleString('ko-KR'));
 const signed = (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${won(Math.abs(v))}`;
 const ymShort = (ym) => `${ym.slice(2, 4)}년 ${Number(ym.slice(5, 7))}월`;
 const line = () => (M.lineId ? linesForWait().find((l) => l.id === M.lineId) ?? null : null);
 
 export const moveFilter = () => M.f;
+/** 지금 '보기'에서 고른 것(회선에 넣을 곳을 고르는 중에는 따로) */
+export const moveKind = (picking) => (picking ? M.pickKind : M.f.kind);
 export function initMoves({ saved, threshold, onChange, onSave }) {
   Object.assign(M, { f: cleanFilter(saved?.f), sort: SORTS.some(([v]) => v === saved?.sort) ? saved.sort : 'gain', threshold, onChange, onSave });
 }
@@ -70,7 +73,10 @@ export function renderMoveFilter() {
   const scroll = [...box.querySelectorAll('.chips')].map((c) => c.scrollLeft);
   const f = M.f;
   const search = el('input', { type: 'search', id: 'mvq', placeholder: '통신사·행사·요금제 이름 찾기', autocomplete: 'off', 'aria-label': '이름 찾기', value: f.q, oninput: (ev) => change({ q: ev.target.value }, { redraw: false }) });
-  if (M.picking) { box.replaceChildren(search, carrierRow()); return; }
+  if (M.picking) {
+    box.replaceChildren(row('보기', ...KINDS.map(([v, t]) => chip(t, M.pickKind === v, () => { M.pickKind = v; M.n = PAGE; renderMoveFilter(); M.onChange(); }))), search, carrierRow());
+    return;
+  }
   const more = MORE.filter((k) => f[k] !== NO_FILTER[k]).length;
   const any = more || f.kind !== 'all' || f.min !== null || f.gb || f.carriers.length || f.q;
   const mins = [...new Set([5000, 10000, 15000, 20000, M.threshold])].filter((n) => n > 0).sort((a, b) => a - b);
@@ -78,7 +84,7 @@ export function renderMoveFilter() {
   const flag = (k, t) => chip(t, f[k], () => change({ [k]: !f[k] }));
   box.replaceChildren(...[
     lineSelect(),
-    pick('보기', 'kind', [['all', '전체'], ['event', '쌀먹 행사'], ['zero', '0원 요금제']]),
+    pick('보기', 'kind', KINDS),
     pick('월 이득', 'min', [[null, '전체'], [0, '손해 없음'], ...mins.map((n) => [n, `${man(n)}+`])]),
     pick('데이터', 'gb', [[0, '전체'], [7, '7GB+'], [15, '15GB+'], [71, '71GB+'], [100, '100GB+']]),
     carrierRow(),
@@ -156,6 +162,7 @@ function planRow({ m, pick: p }, from, ln) {
     x.perks?.length ? el('div', { class: 's2', text: `혜택: ${x.perks.join(' / ')}` }) : null,
     x.note ? el('div', { class: 's2', text: x.note }) : null,
     ...(x.changes ?? []).map((c) => el('div', { class: 's2', text: `바뀐 점 — ${c}` })),
+    el('button', { type: 'button', class: 'btn ghost fitgo', text: '이 요금제로 가입 기록', onclick: () => startSubFromPlan(x, m.carrier) }),
     el('div', { class: 'mvgo' }, ...x.places.map((q) => el('a', { href: q.url, target: '_blank', rel: 'noopener noreferrer', text: `${q.site} ↗` }))));
 }
 
@@ -165,13 +172,14 @@ function planRow({ m, pick: p }, from, ln) {
  */
 export function renderMoves(items, { picking = false, today, info = [], empty = null }) {
   const redraw = M.picking !== picking || carrierCounts(items).map((c) => c.name + c.count).join() !== carrierCounts(M.items).map((c) => c.name + c.count).join() || !$('moveFilter').childElementCount;
+  if (picking && !M.picking) M.pickKind = 'all';
   M.items = items; M.picking = picking;
   if (redraw) renderMoveFilter();
   renderSort();
   const ln = picking ? null : line();
   const note = $('mvLine');
   if (note) { note.hidden = !ln; note.textContent = ln ? lineNote(ln) : ''; }
-  const r = picking ? filterMoves(items, { q: M.f.q, carriers: M.f.carriers }) : filterMoves(items, M.f, ln);
+  const r = picking ? filterMoves(items, { kind: M.pickKind, q: M.f.q, carriers: M.f.carriers }) : filterMoves(items, M.f, ln);
   const rows = sortMoves(r.rows, picking ? 'date' : M.sort);
   const ev = rows.filter((x) => x.m.kind === 'event').length;
   const from = ln?.moveYm && ln.moveYm > today.slice(0, 7) ? `${ln.moveYm}-01` : today;

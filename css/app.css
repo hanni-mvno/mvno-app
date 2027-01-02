@@ -69,10 +69,13 @@ input:disabled,select:disabled{background:#f1f3f6;color:var(--sub)}
 .discbox li button{all:unset;display:block;width:100%;cursor:pointer}
 .discbox li[aria-current="true"]{background:var(--soft)}
 ul.plain{margin:.4rem 0 0;padding-left:1.1rem;font-size:.85rem;line-height:1.45}
-#ndResult .ntab td,#ndResult .ntab th{white-space:nowrap}
-#ndResult .holdbox{margin-top:.8rem;border-top:1px solid #e6ecf3;padding-top:.6rem}
-#ndResult .holdbox h4{margin:.2rem 0 .4rem}
-#ndResult .warn{color:var(--unk);font-size:.85rem}
+#newDetail .ntab td,#newDetail .ntab th{white-space:nowrap}
+#newDetail .plantab th:first-child,#newDetail .plantab td:first-child{min-width:7.5rem}
+#newDetail .plantab td,#newDetail .plantab th{padding-left:.25rem;padding-right:.25rem}
+#newDetail .plantab td:first-child{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+#newDetail .warn,#evSources{color:var(--unk);font-size:.85rem}
+.keeplist{margin:.4rem 0 .2rem;padding-left:1.15rem;line-height:1.5}
+.keeplist li{margin:.25rem 0}
 .discbox li{padding:.45rem 0;border-top:1px solid #e6ecf3}
 .discbox li .t{font-weight:600;line-height:1.35}
 .discbox li .s{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;font-size:.8rem;color:var(--sub);margin-top:.2rem}
@@ -162,8 +165,6 @@ input.num{width:7.5rem;text-align:right}
 .clist select{margin:.35rem 0 0 1.65rem;width:auto;min-width:8rem;font-size:.9rem;padding:.35rem 2.3rem .35rem .6rem}
 
 /* 출처·공식(W4) */
-.srcs{display:flex;flex-wrap:wrap;gap:.3rem;margin:.35rem 0 .1rem}
-.srcs .badge{white-space:normal;text-align:left}
 .clist .src{flex:none}
 .clist .raw b{font-weight:650;color:var(--ink);margin-right:.25rem}
 .clist details{margin:.15rem 0 0 1.65rem}
@@ -370,6 +371,7 @@ details.more>summary{font-size:.85rem;color:var(--accent);cursor:pointer;margin-
 
 /* 혜택 고르기(켜고 끄기) */
 .pickbox h4{margin:.9rem 0 .1rem}
+.pickbox h4:first-child{margin-top:0}
 .picksum{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem;margin:.6rem 0 0;padding:.65rem .8rem;border-radius:.6rem;background:var(--soft)}
 .picksum b{font-size:1.25rem}
 .picksum span{font-size:.85rem;color:var(--sub)}
@@ -400,6 +402,7 @@ details.more>summary{font-size:.85rem;color:var(--accent);cursor:pointer;margin-
 .fittop .one{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fitlist .s2{font-size:.82rem;color:var(--sub);margin-top:.15rem}
 .fitlist .fitgo{width:100%;margin-top:.45rem}
+.elist .mvplan .fitgo{display:flex;width:100%;margin-top:.5rem;text-align:center;border:1px solid #bccbdc;background:#f6f9fd;color:var(--accent)}
 .mvline{margin:.35rem 0 .1rem;padding:.45rem .7rem;border-radius:.6rem;background:var(--soft);font-size:.84rem}
 .mvdiff{font-size:.84rem;color:var(--sub)}
 .mvdiff.pos b{color:var(--ok)}
