@@ -98,3 +98,26 @@ test('새 버전 적용(01-02): 아무것도 누르지 않았을 때만 바로 �
   for (const v of ['w4.11.1', 'w4.11.10', 'w4.12.0', 'w5.0.0']) assert.ok(!re.test(`mvno-app-${v}`), v);
   assert.ok(!re.test('mvno-app-data'));
 });
+
+test('새 버전으로 바꾸기(01-02): 가장 새 묶음만 남기고, 이미 새 화면이면 다시 불러오지 않는다', async () => {
+  const { updatePlan } = await import('../js/shell.mjs');
+  assert.deepEqual(updatePlan(['mvno-app-w5.0.1', 'mvno-app-data', 'mvno-app-w5.0.2'], 'w5.0.1'), { current: false, drop: ['mvno-app-w5.0.1'] });
+  assert.deepEqual(updatePlan(['mvno-app-data', 'mvno-app-w5.0.2'], 'w5.0.2'), { current: true, drop: [] });
+  assert.deepEqual(updatePlan(['mvno-app-w5.0.1', 'mvno-app-w5.0.2', 'mvno-app-data', 'mvno-app-w5.0.3'], 'w5.0.1').drop, ['mvno-app-w5.0.1', 'mvno-app-w5.0.2']);
+  assert.deepEqual(updatePlan(['mvno-app-data'], 'w5.0.1'), { current: true, drop: [] });
+});
+
+test('새 버전 알림(01-02): 앱이 준비되기 전에 받기 시작했어도 놓치지 않고, 한 번만 알린다', async () => {
+  const { watchUpdates } = await import('../js/shell.mjs');
+  const worker = (state) => Object.assign(new EventTarget(), { state, to(s) { this.state = s; this.dispatchEvent(new Event('statechange')); } });
+  const run = (waiting, installing) => { const reg = Object.assign(new EventTarget(), { waiting, installing }); const got = []; watchUpdates(reg, (w) => got.push(w)); return { reg, got }; };
+  const a = worker('installing'); const r1 = run(null, a); // 받는 중에 열림
+  assert.equal(r1.got.length, 0);
+  r1.reg.dispatchEvent(new Event('updatefound')); a.to('installed'); a.to('activating');
+  assert.deepEqual(r1.got, [a]);
+  const b = worker('installed'); assert.deepEqual(run(b, null).got, [b]); // 이미 받아 둠
+  const r3 = run(null, null); const c = worker('installing'); r3.reg.installing = c; r3.reg.dispatchEvent(new Event('updatefound')); c.to('installed'); // 나중에 받음
+  assert.deepEqual(r3.got, [c]);
+  const d = worker('installing'); const r4 = run(null, d); d.to('redundant'); // 받다가 실패
+  assert.equal(r4.got.length, 0);
+});

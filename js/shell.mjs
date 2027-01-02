@@ -1,6 +1,6 @@
 // 웹앱 껍데기: 공통 UI(토스트·확인 창·배너), 서비스워커 등록·업데이트(여행 가계부 shell.js 구조).
 // 화면에 넣는 글자는 모두 textContent로 넣는다.
-export const APP_VERSION = 'w5.0.0'; // sw.js의 VERSION과 항상 같게 올린다(tests/app-files.test.mjs가 확인)
+export const APP_VERSION = 'w5.0.1'; // sw.js의 VERSION과 항상 같게 올린다(tests/app-files.test.mjs가 확인)
 
 export const $ = (id) => document.getElementById(id);
 
@@ -79,32 +79,64 @@ let swReg = null;
 let touched = false; // 앱을 연 뒤 한 번이라도 누르거나 입력했는가
 /** 새 버전을 묻지 않고 바로 적용해도 되는가: 아직 아무것도 누르지 않았을 때만(적용하면 화면을 다시 불러와 입력이 사라짐) */
 export const canApplyNow = ({ touched: t, modalOpen }) => !t && !modalOpen;
+/** 저장된 앱 파일 묶음 이름들(만든 순서)을 보고: 이 화면이 이미 가장 새것인가, 아니면 어떤 묶음을 치울 것인가 */
+export function updatePlan(keys, version = APP_VERSION) {
+  const app = keys.filter((k) => k.startsWith('mvno-app-w'));
+  return { current: !app.length || app.at(-1) === `mvno-app-${version}`, drop: app.slice(0, -1) };
+}
+/** 다 받아 둔 새 버전으로 바꾼다. 예전 서비스워커는 마지막 일을 마치고 30초쯤 지나야 자리를 비켜서(2027-01-02 시험),
+    기다리지 않고 예전 묶음을 치운 뒤 화면을 한 번 다시 불러온다. 예전 서비스워커도 남은 묶음(새 파일)을 내준다. */
+async function applyUpdate(w) {
+  w.postMessage({ type: 'skip' });
+  const { current, drop } = updatePlan(await caches.keys());
+  if (current) return false; // 이미 새 화면. 서비스워커만 뒤따라 바뀌면 된다
+  await Promise.all(drop.map((k) => caches.delete(k)));
+  location.reload();
+  return true;
+}
 export async function checkUpdate() {
   if (!swReg) return 'unsupported';
   try {
     await swReg.update();
-    if (swReg.waiting) { swReg.waiting.postMessage({ type: 'skip' }); return 'applying'; }
+    if (swReg.waiting) return (await applyUpdate(swReg.waiting)) ? 'applying' : 'latest';
     return swReg.installing ? 'installing' : 'latest';
   } catch { return 'offline'; }
+}
+
+/** 새 버전이 다 받아지면 한 번 알린다. 이미 받아 둔 것, 지금 받는 중인 것, 나중에 받기 시작하는 것을 모두 본다.
+    (받는 중인 것을 빼먹으면 'updatefound'가 먼저 지나간 경우 다음에 열 때까지 옛 화면에 머문다) */
+export function watchUpdates(reg, ready) {
+  const seen = new WeakSet();
+  const watch = (w) => {
+    if (!w || seen.has(w)) return;
+    seen.add(w);
+    if (w.state === 'installed') { ready(w); return; }
+    w.addEventListener('statechange', () => { if (w.state === 'installed') ready(w); });
+  };
+  watch(reg.waiting); watch(reg.installing);
+  reg.addEventListener('updatefound', () => watch(reg.installing));
 }
 
 export function registerSW() {
   if (!('serviceWorker' in navigator) || !(location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) return;
   for (const t of ['pointerdown', 'keydown', 'input']) document.addEventListener(t, () => { touched = true; }, { capture: true, passive: true });
+  const free = () => canApplyNow({ touched, modalOpen: $('modal').classList.contains('on') });
+  const ask = (go) => banner('update', [
+    '새 버전이 있습니다. ',
+    el('button', { type: 'button', class: 'btn sm', text: '업데이트', onclick: go }),
+    el('span', { class: 'hint', text: ' 기록은 그대로 남습니다.' }),
+  ], 'ok');
   navigator.serviceWorker.register('sw.js').then((reg) => {
     swReg = reg;
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
-    const offer = (w) => (canApplyNow({ touched, modalOpen: $('modal').classList.contains('on') }) ? w.postMessage({ type: 'skip' }) : banner('update', [
-      '새 버전이 있습니다. ',
-      el('button', { type: 'button', class: 'btn sm', text: '업데이트', onclick: () => w.postMessage({ type: 'skip' }) }),
-      el('span', { class: 'hint', text: ' 기록은 그대로 남습니다.' }),
-    ], 'ok'));
-    if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
-    reg.addEventListener('updatefound', () => {
-      const w = reg.installing;
-      w?.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) offer(w); });
+    watchUpdates(reg, async (w) => {
+      if (!navigator.serviceWorker.controller) return;
+      if (updatePlan(await caches.keys()).current || free()) applyUpdate(w); else ask(() => applyUpdate(w));
     });
   }).catch(() => banner('sw', '인터넷이 있을 때만 앱이 열립니다.'));
-  let reloaded = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; location.reload(); } });
+  /* 서비스워커가 뒤늦게 바뀌었을 때: 이미 새 화면이면 그대로 두고, 쓰는 중이면 입력이 사라지지 않게 묻는다 */
+  navigator.serviceWorker.addEventListener('controllerchange', async () => {
+    if (updatePlan(await caches.keys()).current) return;
+    if (free()) location.reload(); else ask(() => location.reload());
+  });
 }
