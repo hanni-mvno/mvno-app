@@ -1,11 +1,12 @@
 // 알뜰폰 행사 웹앱 — 화면 동작. 행사 자료(data/)는 공개 자료, 검토·확정 결과는 폰 안(Store)에만 저장.
 // 화면에 넣는 값은 모두 textContent(el 도우미)로 넣는다.
 import { Store } from './store.mjs';
-import { $, el, toast, modal, banner, registerSW, checkUpdate, APP_VERSION } from './shell.mjs';
+import { $, el, icon, toast, modal, banner, registerSW, checkUpdate, APP_VERSION } from './shell.mjs';
 import { computeMatch, buildMonths, conditionTitle, mergeConditions, usageDaysDefault, benefitKind, editionNote, ssOf, planNumbers, planSS, bestPlanIndex, discoveredView, bucketOf, signed, DEFAULT_THRESHOLD, mergeRows, statusLabel, ssEventStatus, newEventStatus, eventStatus, healthPlace } from './view.mjs';
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { loadWait, initWait, waitItems, waitReady, waitWarnings } from './wait-ui.mjs';
-import { initMoves, renderMoves, renderMoveFilter, setMoveLine, setMoveThreshold, moveFilter, moveKind } from './move-ui.mjs';
+import { initMoves, renderMoves, renderMoveFilter, setMoveLine, setMoveThreshold, moveFilter, moveKind, toggleMoveSearch } from './move-ui.mjs';
+import { initHome, renderHome } from './home-ui.mjs';
 import { renderFit } from './fit-ui.mjs';
 import { endsBefore } from '../lib/fit.mjs';
 import { baseOk, filterMoves, dealOf, eventMove, groupEvents, planMove } from '../lib/moves.mjs';
@@ -14,12 +15,12 @@ import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES, normal
 import { holdAll } from '../lib/interpret/hold.mjs';
 import { keepRules, plainNotes, easyWhen } from '../lib/interpret/detail-notes.mjs';
 import { NEED_LABEL } from '../lib/interpret/hello-read.mjs';
-import { loadLines, renderLines, renderSummary, initLines, openLineById, mergeLinesFrom, linesCount, startSubFromEvent, showLineDetail, lineDetailOpen, linesBackup, restoreLines } from './lines-ui.mjs';
+import { loadLines, renderLines, renderSummary, initLines, openLineById, mergeLinesFrom, linesCount, startSubFromEvent, showLineDetail, lineDetailOpen, linesBackup, restoreLines, autoOpenLine, toggleLineSearch, addLine, exportIcs } from './lines-ui.mjs';
 import { payoutsFromMatch, payoutsFromRead } from '../lib/lines.mjs';
 import { buildRecord } from '../collector/record.mjs';
 
 const S = {
-  discovered: null, tab: 'events', pickFor: null,
+  discovered: null, tab: 'home', prevTab: 'home', pickFor: null,
   index: { events: [] }, indexAt: null, indexFrom: '',
   reviews: {}, pasted: {},
   // 새 행사 판독 결과(F-3): { '통신사/번호/시작일': {at, model, images[], result, confirmedAt} } — 폰에만
@@ -251,13 +252,13 @@ async function renderNew() {
   if (!e) { $('newDetail').hidden = true; $('emptyDetail').hidden = false; return; }
   const today = todayStr();
   const nst = newEventStatus(e, today);
-  $('ndBadges').replaceChildren(el('span', { class: 'badge', text: e.carrier }), statusBadge(nst, true));
+  $('ndBadges').replaceChildren(...[el('b', { text: e.carrier }), statusBadge(nst, true)].filter(Boolean));
   endBand($('ndEnded'), nst);
-  $('subFromNewBtn').textContent = nst.state === 'ended' ? '이미 가입한 회선 등록하기' : '이 행사로 가입 기록 만들기';
+  $('subFromNewBtn').textContent = nst.state === 'ended' ? '이미 가입한 회선 등록' : '가입 기록 만들기';
   $('ndTitle').textContent = e.title || `행사 ${e.extId}`;
   const dot = (d) => (d ? d.slice(2).replaceAll('-', '.') : '?');
   $('ndMeta').textContent = `${dot(e.startDate)} ~ ${dot(e.endDate)}`;
-  $('ndLinks').replaceChildren(el('a', { href: e.url, target: '_blank', rel: 'noopener noreferrer', text: '공식 페이지 열기 ↗' }));
+  $('ndLinks').replaceChildren(el('a', { class: 'btn', href: e.url, target: '_blank', rel: 'noopener noreferrer' }, '공식 페이지', icon('out')));
   $('ndImages').replaceChildren(...newImages(e).map((u, i) => el('a', { href: u, target: '_blank', rel: 'noopener noreferrer', text: `공식 그림 ${i + 1} ↗` })));
   $('ndLines').replaceChildren(...(e.readLines ?? []).map((l) => el('li', { text: l })));
   const rd = readOf(e);
@@ -521,7 +522,10 @@ function renderList() {
   const known = items.filter((x) => x.bucket === 'known').map((x) => x.m);
   S.moves = { live: items, deals: [...known.filter((m) => !m.id), ...groupEvents(known.filter((m) => m.id))], ended: ended.map(toItem), plans: waitItems().map(planMove), failed: dv.sources.filter((x) => !x.ok).map((x) => `${x.carrier} 행사는 지난번 목록입니다`) };
   drawList();
+  drawHome();
 }
+/** 홈은 보고 있을 때만 다시 그림(열 때마다 새로 그리니까) */
+function drawHome() { if (S.tab === 'home') renderHome(); }
 /** 거르기만 다시: 만들어 둔 항목으로 */
 function drawList() {
   if (!S.moves) return;
@@ -531,12 +535,12 @@ function drawList() {
   // 회선에 넣을 행사를 고르는 중이면 끝난 행사·금액 모르는 행사도 모두(지난 가입 등록용)
   const picking = Boolean(S.pickFor);
   $('pickBar').hidden = !picking;
-  if (picking) $('pickText').textContent = `📱 ${S.pickFor.label} 회선에 넣을 행사나 요금제를 고르세요`;
+  if (picking) $('pickText').textContent = `${S.pickFor.label} 회선에 넣을 행사나 요금제를 고르세요`;
   const items = picking ? [...[...live, ...ended].map(({ m }) => ({ ...m, always: true })), ...plans] : [...deals, ...plans];
   const f = moveFilter();
   const needKey = moveKind(picking) === 'zero' && !waitReady();
   renderMoves(items, { picking, today: todayStr(), info: [...failed, ...waitWarnings(), S.indexFrom === '최신' ? '' : `행사 목록 ${S.indexFrom}`],
-    empty: needKey ? el('div', {}, el('p', { text: '0원 요금제 목록이 아직 이 폰에 연결되지 않았습니다.' }), el('button', { type: 'button', class: 'btn', text: '연결하기', onclick: () => { $('waitBox').open = true; $('waitBox').scrollIntoView({ block: 'start' }); } })) : null });
+    empty: needKey ? el('div', {}, el('p', { text: '0원 요금제 목록이 아직 이 폰에 연결되지 않았습니다.' }), el('button', { type: 'button', class: 'btn', text: '연결하기', onclick: () => { switchTab('settings'); $('waitBox').open = true; $('waitBox').scrollIntoView({ block: 'start' }); } })) : null });
   // 아래 접은 칸: 통신사·검색 같은 조건만 따라감(금액·데이터를 모르거나 끝난 행사라서)
   const box = (id, label, list) => {
     const rows = picking ? [] : list.filter((x) => baseOk(x.m, f));
@@ -550,25 +554,40 @@ function drawList() {
   box('none', '셀 혜택이 없는 행사', live.filter((x) => x.bucket === 'none'));
 }
 
-// ── 탭(행사·회선) ──
-function switchTab(tab, { lineId = null } = {}) {
-  S.tab = ['lines', 'summary', 'settings'].includes(tab) ? tab : 'events';
-  $('panes').hidden = S.tab !== 'events';
-  $('linePanes').hidden = S.tab !== 'lines';
-  $('sumPanes').hidden = S.tab !== 'summary';
-  $('setPanes').hidden = S.tab !== 'settings';
+// ── 탭 ──
+const TABS = { home: ['homePanes', '홈'], events: ['panes', '옮길 곳'], lines: ['linePanes', '내 회선'], summary: ['sumPanes', '받을 돈'], settings: ['setPanes', '설정'] };
+/** 머리줄 오른쪽 단추: 화면마다 꼭 쓰는 것만 */
+function topActs() {
+  const b = (id, label, fn, press = false) => el('button', { type: 'button', class: 'iconbtn', 'aria-label': label, 'aria-pressed': press ? 'false' : null, onclick: (ev) => { const on = fn(); if (press) ev.currentTarget?.setAttribute('aria-pressed', String(on)); } }, icon(id));
+  const acts = { events: [b('search', '찾기', toggleMoveSearch, true)], summary: [b('cal', '캘린더로 보내기', exportIcs)],
+    lines: [linesCount() > 3 ? b('search', '회선 찾기', toggleLineSearch, true) : null, b('plus', '회선 등록', addLine)] }[S.tab] ?? [];
+  $('topActs').replaceChildren(...[...acts, S.tab === 'settings' ? el('button', { type: 'button', class: 'iconbtn here', 'aria-label': '설정 닫기', 'aria-current': 'page', onclick: () => $('backBtn').click() }, icon('gear')) : b('gear', '설정', () => switchTab('settings'))].filter(Boolean));
+}
+function switchTab(tab, { lineId = null, auto = true } = {}) {
+  const next = TABS[tab] ? tab : 'home';
+  if (next === 'settings' && S.tab !== 'settings') { S.prevTab = S.tab; history.pushState({ settings: true }, ''); }
+  S.tab = next;
+  for (const [t, [id]] of Object.entries(TABS)) $(id).hidden = t !== S.tab;
   for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-current', b.dataset.tab === S.tab ? 'page' : 'false');
-  if (S.tab === 'lines') { renderLines(); renderBackupHint(); showLineDetail(lineDetailOpen()); $('topTitle').textContent = '내 회선'; }
-  else if (S.tab === 'summary') { renderSummary(); $('backBtn').hidden = true; $('topTitle').textContent = '내 혜택 현황'; }
-  else if (S.tab === 'settings') { $('backBtn').hidden = true; $('topTitle').textContent = '설정'; renderSettings(); }
+  $('topTitle').textContent = TABS[S.tab][1];
+  $('backBtn').hidden = S.tab !== 'settings';
+  $('topActs').classList.remove('off');
+  topActs();
+  if (S.tab === 'home') drawHome();
+  else if (S.tab === 'lines') { renderLines(); renderBackupHint(); showLineDetail(!WIDE.matches && auto ? false : lineDetailOpen()); if (auto) autoOpenLine(); }
+  else if (S.tab === 'summary') renderSummary();
+  else if (S.tab === 'settings') renderSettings();
   else {
     if (lineId) setMoveLine(lineId);
-    showDetail(!lineId && $('panes').classList.contains('show-detail'));
+    showDetail(WIDE.matches && $('panes').classList.contains('show-detail'));
     renderMoveFilter(); drawList(); renderFits();
     loadWait();
+    // 펼친 화면은 오른쪽이 비지 않게 첫 행사를 열어 둠
+    if (auto) autoOpenEvent();
   }
   window.scrollTo(0, 0);
 }
+function autoOpenEvent() { if (S.tab === 'events' && WIDE.matches && !S.key && !S.newKey && !S.pickFor) $('eventList').querySelector('.mvb')?.click(); }
 /** 쌀먹 행사 → 가입 기록(검토 화면에서 체크한 혜택과 요금제로) */
 function subFromEvent() {
   if (!S.record) return;
@@ -603,6 +622,7 @@ function subFromNew() {
 function showDetail(on) {
   $('panes').classList.toggle('show-detail', on);
   $('backBtn').hidden = !on || WIDE.matches;
+  $('topActs').classList.toggle('off', on && !WIDE.matches);
   $('topTitle').textContent = on && !WIDE.matches && S.record ? S.record.carrier : '옮길 곳';
 }
 
@@ -695,7 +715,7 @@ function renderEvent() {
   {
     const o2 = S.record.officialRead;
     const ended = eventStatus({ startDate: S.record.startDate, endDate: S.record.endDate, officialStart: o2?.status === 'ok' ? o2.start : null, officialEnd: o2?.status === 'ok' ? o2.end : null }, todayStr()).state === 'ended';
-    $('subFromEventBtn').textContent = ended ? '이미 가입한 회선 등록하기' : '이 행사로 가입 기록 만들기';
+    $('subFromEventBtn').textContent = ended ? '이미 가입한 회선 등록' : '가입 기록 만들기';
   }
   renderNumbers();
   renderConditions();
@@ -964,10 +984,10 @@ function thresholdRow() {
     if (S.record) renderNumbers();
     toast(`기준을 ${won(n)}원으로 바꿨습니다`);
   });
-  return el('div', { class: 'row' }, el('label', { class: 'f', for: 'thr', text: '기준 금액' }), inp, el('span', { class: 'unit', text: '원' }));
+  return el('div', { class: 'row' }, el('label', { class: 'f', for: 'thr', text: '월 이득' }), inp, el('span', { class: 'unit', text: '원' }));
 }
 // 글씨 크기(설정): 보통 = 여행 가계부 앱과 같은 크기(기본 16px). 화면 전체가 rem이라 한 번에 바뀜
-const TEXT_SIZES = { s: ['작게', '15px'], m: ['보통', '16px'], l: ['크게', '17.5px'], xl: ['아주 크게', '19px'] };
+const TEXT_SIZES = { s: ['작게', '13px'], m: ['보통', '14px'], l: ['크게', '16px'], xl: ['아주 크게', '18px'] };
 function applyTextSize() { document.documentElement.style.fontSize = (TEXT_SIZES[S.prefs.textSize] ?? TEXT_SIZES.m)[1]; }
 function textSizeRow() {
   const box = el('div', { class: 'chips', role: 'group', 'aria-label': '글씨 크기' });
@@ -976,6 +996,15 @@ function textSizeRow() {
   return box;
 }
 function syncListControls() { setMoveThreshold(S.prefs.threshold); renderMoveFilter(); }
+// 화면 밝기: 폰 설정을 따르거나 하나로 고정
+const THEMES = { auto: '폰 설정대로', light: '밝게', dark: '어둡게' };
+function applyTheme() { const t = S.prefs.theme; if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }
+function themeRow() {
+  const box = el('div', { class: 'chips', role: 'group', 'aria-label': '화면 밝기' });
+  const draw = () => box.replaceChildren(...Object.entries(THEMES).map(([k, t]) => el('button', { type: 'button', class: `chip${(S.prefs.theme ?? 'auto') === k ? ' on' : ''}`, 'aria-pressed': String((S.prefs.theme ?? 'auto') === k), text: t, onclick: () => { S.prefs.theme = k; savePrefs(); applyTheme(); draw(); } })));
+  draw();
+  return box;
+}
 /** 설정 탭(2단): 왼쪽 = 백업, 오른쪽 = 최소 쌀먹 기준·글씨 크기·앱 정보·행사 자료 */
 async function renderSettings() {
   const persisted = await Store.persisted();
@@ -1001,8 +1030,9 @@ async function renderSettings() {
       el('button', { type: 'button', class: 'btn ghost block', text: '백업 불러오기(파일 고르기)', onclick: () => file.click() }), file,
       autoList));
   $('setR').replaceChildren(
-    el('div', { class: 'card setsec' }, el('h3', { text: '최소 쌀먹 기준(월)' }), thresholdRow(),
-      el('p', { class: 'hint', text: '월 이득이 이 금액 밑으로 떨어지면 옮길 때로 봅니다. 옮길 곳 탭에서는 이 금액 이상을 초록색으로 보여 줍니다.' })),
+    el('div', { class: 'card setsec' }, el('h3', { text: '쌀먹 기준' }), thresholdRow(),
+      el('p', { class: 'hint', text: '월 이득이 이 금액 밑으로 떨어지면 옮길 때로 봅니다. 회선 달력과 옮길 회선도 이 금액으로 계산합니다.' })),
+    el('div', { class: 'card setsec' }, el('h3', { text: '화면 밝기' }), themeRow()),
     el('div', { class: 'card setsec' }, el('h3', { text: '글씨 크기' }), textSizeRow()),
     el('div', { class: 'card setsec' }, el('h3', { text: '앱 정보' }),
       el('div', { class: 'row verrow' }, el('span', { text: `버전 ${APP_VERSION}` }),
@@ -1014,7 +1044,7 @@ async function renderSettings() {
     el('div', { class: 'card setsec' }, el('h3', { text: '행사 자료' }),
       kv('마지막으로 받은 때', S.health?.checkedAt ? fmtTime(S.health.checkedAt) : '모름'),
       el('p', { class: 'hint', text: '하루 두 번, 아침과 저녁에 새로 받습니다. 번호와 가입 기록은 어디로도 보내지 않습니다.' }),
-      el('a', { id: 'collectLink', href: 'https://github.com/hanni-mvno/mvno-archive/actions/workflows/collect.yml', target: '_blank', rel: 'noopener noreferrer', text: '지금 새로 모으기 ↗' })));
+      el('a', { id: 'collectLink', href: 'https://github.com/hanni-mvno/mvno-archive/actions/workflows/collect.yml', target: '_blank', rel: 'noopener noreferrer', class: 'btn ghost block', text: '지금 새로 모으기' })));
 }
 
 // ── 시작 ──
@@ -1033,46 +1063,26 @@ async function start() {
     threshold: savedPrefs.threshold === 15000 && !savedPrefs.thresholdV ? DEFAULT_THRESHOLD : Number.isFinite(savedPrefs.threshold) && savedPrefs.threshold >= 0 ? savedPrefs.threshold : DEFAULT_THRESHOLD,
     thresholdV: 2,
     lastBackupAt: savedPrefs.lastBackupAt,
+    theme: ['light', 'dark'].includes(savedPrefs.theme) ? savedPrefs.theme : 'auto',
     textSize: ['s', 'm', 'l', 'xl'].includes(savedPrefs.textSize) ? savedPrefs.textSize : 'm',
     // 처음 보는 혜택 종류를 하니 님이 고른 분류(종류 키 → include·conditional·exclude, 12-19)
     benefitClass: savedPrefs.benefitClass && typeof savedPrefs.benefitClass === 'object' ? savedPrefs.benefitClass : {},
   };
   applyTextSize();
+  applyTheme();
   Store.persist();
-  await loadIndex();
-  await loadDiscovered();
-  await loadHealth();
-  renderHealth();
   await loadLines();
   initMoves({ saved: S.prefs.move, threshold: S.prefs.threshold, onChange: drawList, onSave: (v) => { S.prefs.move = v; savePrefs(); } });
   initWait(renderList);
-  renderList();
-  loadWait();
-  $('topStatus').textContent = S.indexFrom.startsWith('불러오기 실패') ? '목록 오류' : '';
-  setTimeout(() => prefetchRecords().catch(() => {}), 1500);
-
-  $('plan').addEventListener('change', onPlanOrDate);
-  $('act').addEventListener('change', onPlanOrDate);
-  $('usageDays').addEventListener('change', onUsageDays);
-  $('confirmBtn').addEventListener('click', confirmNow);
-  $('unconfirmBtn').addEventListener('click', unconfirm);
-  $('pasteBtn').addEventListener('click', pasteImport);
-  $('backBtn').addEventListener('click', () => {
-    if (S.tab === 'lines') { if (history.state?.line) history.back(); else showLineDetail(false); return; }
-    if (history.state?.detail) history.back(); else showDetail(false);
-  });
-  window.addEventListener('popstate', () => { if (WIDE.matches) return; if (S.tab === 'lines') showLineDetail(false); else showDetail(false); });
-  for (const b of document.querySelectorAll('#tabs button')) b.addEventListener('click', () => switchTab(b.dataset.tab));
-  $('subFromEventBtn').addEventListener('click', subFromEvent);
-  $('subFromNewBtn').addEventListener('click', subFromNew);
-  autoSnapshot().catch(() => {});
+  initHome({ go: switchTab, deals: () => S.moves?.deals ?? [], today: todayStr });
   initLines({
     onSwitch: switchTab,
+    onHome: drawHome,
     // 새 회선 등록 직후 '행사에서 고르기' → 옮길 곳 탭으로 가서 고르는 중 표시
-    onPickEvent: (line) => { S.pickFor = line; switchTab('events'); showDetail(false); renderList(); },
+    onPickEvent: (line) => { S.pickFor = line; switchTab('events', { auto: false }); showDetail(false); renderList(); },
     onSubCreated: () => { if (S.pickFor) { S.pickFor = null; renderList(); } },
     // 이 회선이 갈 수 있는 곳 중 월 이득이 가장 큰 곳(같은 통신사인데 망을 모르는 곳, 옮기기 전에 끝나는 행사는 뺌)
-    bestFor: (n) => (S.moves ? filterMoves([...S.moves.deals, ...S.moves.plans], {}, n).rows.filter((x) => x.move === 'ok' && endsBefore(n, x.m.end) !== 'over' && x.pick && x.pick.gain !== null).reduce((a, x) => (!a || x.pick.gain > a.gain ? { gain: x.pick.gain, carrier: x.m.carrier } : a), null) : null),
+    bestFor: (n) => (S.moves ? filterMoves([...S.moves.deals, ...S.moves.plans], {}, n).rows.filter((x) => x.move === 'ok' && endsBefore(n, x.m.end) !== 'over' && x.pick && x.pick.gain !== null).reduce((a, x) => (!a || x.pick.gain > a.gain ? { gain: x.pick.gain, carrier: x.m.carrier } : a), null) : undefined),
     getThreshold: () => S.prefs.threshold ?? DEFAULT_THRESHOLD,
     // 쌀먹 행사 가입의 혜택 줄 다시 계산: 확정본(없으면 지금 자료) + 가입의 요금제·개통일 + 행사 검토의 체크·종류
     onRegen: async (sub) => {
@@ -1085,8 +1095,39 @@ async function start() {
       return payoutsFromMatch(computeMatch(record, planIndex, { activationDate: sub.activationDate, today: todayStr(), decisions: rv?.planIndex === planIndex ? rv.decisions : {}, usageDays: usage, kinds }).rows);
     },
   });
-  $('pickCancel').addEventListener('click', () => { const id = S.pickFor?.id; S.pickFor = null; renderList(); switchTab('lines'); if (id) openLineById(id); });
-  $('pickManual').addEventListener('click', () => { const id = S.pickFor?.id; S.pickFor = null; renderList(); switchTab('lines'); if (id) openLineById(id, true); });
-  WIDE.addEventListener('change', () => S.tab === 'events' && showDetail(Boolean(S.key) && (WIDE.matches || $('panes').classList.contains('show-detail'))));
+  topActs();
+  renderHome(); // 내 회선은 폰에 있으니 행사를 받기 전에 먼저 보여 줌
+
+  $('plan').addEventListener('change', onPlanOrDate);
+  $('act').addEventListener('change', onPlanOrDate);
+  $('usageDays').addEventListener('change', onUsageDays);
+  $('confirmBtn').addEventListener('click', confirmNow);
+  $('unconfirmBtn').addEventListener('click', unconfirm);
+  $('pasteBtn').addEventListener('click', pasteImport);
+  const leaveSettings = () => switchTab(S.prevTab, { auto: false });
+  $('backBtn').addEventListener('click', () => {
+    if (S.tab === 'settings') { if (history.state?.settings) history.back(); else leaveSettings(); return; }
+    if (S.tab === 'lines') { if (history.state?.line) history.back(); else showLineDetail(false); return; }
+    if (history.state?.detail) history.back(); else showDetail(false);
+  });
+  window.addEventListener('popstate', () => { if (S.tab === 'settings') { leaveSettings(); return; } if (WIDE.matches) return; if (S.tab === 'lines') showLineDetail(false); else showDetail(false); });
+  for (const b of document.querySelectorAll('#tabs button')) b.addEventListener('click', () => switchTab(b.dataset.tab));
+  $('subFromEventBtn').addEventListener('click', subFromEvent);
+  $('subFromNewBtn').addEventListener('click', subFromNew);
+  autoSnapshot().catch(() => {});
+  $('pickCancel').addEventListener('click', () => { const id = S.pickFor?.id; S.pickFor = null; renderList(); switchTab('lines', { auto: false }); if (id) openLineById(id); });
+  $('pickManual').addEventListener('click', () => { const id = S.pickFor?.id; S.pickFor = null; renderList(); switchTab('lines', { auto: false }); if (id) openLineById(id, true); });
+  // 접었다 펼 때: 보던 것은 그대로, 펼치면 빈 칸이 없게
+  WIDE.addEventListener('change', () => {
+    if (S.tab === 'lines') { showLineDetail(lineDetailOpen()); autoOpenLine(); }
+    if (S.tab === 'events') { showDetail(Boolean(S.key || S.newKey) && (WIDE.matches || $('panes').classList.contains('show-detail'))); autoOpenEvent(); }
+  });
+  await Promise.all([loadIndex(), loadDiscovered(), loadHealth()]);
+  renderHealth();
+  renderList();
+  renderLines();
+  autoOpenEvent();
+  loadWait();
+  setTimeout(() => prefetchRecords().catch(() => {}), 1500);
 }
 start();

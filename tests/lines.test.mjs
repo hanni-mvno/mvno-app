@@ -174,7 +174,7 @@ test('갈아탈 시점: 그달 이득이 기준 밑으로 떨어지기 전 달�
   // 안 받음 제외, 받은 줄은 받은 금액, 개 단위·달 모름은 빼고 알림
   const r3 = switchPlan(sub, [P('2027-02', 40000, { status: 'skip' }), P('2027-02', 30000, { status: 'partial', received: 10000 }), P('2027-03', 10, { unit: '개' }), P(null, 5000)], { today: '2027-03-01' });
   assert.equal(r3.rows.find((x) => x.ym === '2027-02').gift, 10000);
-  assert.ok(r3.warnings.some((w) => /개·단위/.test(w)) && r3.warnings.some((w) => /지급 달/.test(w)));
+  assert.ok(r3.warnings.some((w) => /개수로 받는/.test(w)) && r3.warnings.some((w) => /받는 달/.test(w)));
   assert.equal(r3.status, 'done'); // 마지막 지급 달(2월)이 지남
   const r4 = switchPlan(sub, [P('2027-02', 40000), P('2027-03', 20000)], { today: '2027-03-05' });
   assert.deepEqual([r4.moveYm, r4.status], ['2027-03', 'now']); // 3월 지급은 기준 미만 → 2월까지, 3월은 이동할 달

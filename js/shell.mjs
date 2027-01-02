@@ -1,6 +1,6 @@
 // 웹앱 껍데기: 공통 UI(토스트·확인 창·배너), 서비스워커 등록·업데이트(여행 가계부 shell.js 구조).
 // 화면에 넣는 글자는 모두 textContent로 넣는다.
-export const APP_VERSION = 'w4.14.0'; // sw.js의 VERSION과 항상 같게 올린다(tests/app-files.test.mjs가 확인)
+export const APP_VERSION = 'w5.0.0'; // sw.js의 VERSION과 항상 같게 올린다(tests/app-files.test.mjs가 확인)
 
 export const $ = (id) => document.getElementById(id);
 
@@ -19,6 +19,20 @@ export function el(tag, props = {}, ...kids) {
   return n;
 }
 
+const SVG = 'http://www.w3.org/2000/svg';
+function svg(id, cls) {
+  const n = document.createElementNS(SVG, 'svg');
+  n.setAttribute('class', cls); n.setAttribute('aria-hidden', 'true');
+  const u = document.createElementNS(SVG, 'use');
+  u.setAttribute('href', `#i-${id}`);
+  n.append(u);
+  return n;
+}
+/** 그림 기호(index.html의 #i-… 모음) */
+export const icon = (id) => svg(id, 'i');
+/** 회선을 나타내는 작은 유심. 통신망마다 색이 다름 */
+export const simIcon = (network) => svg('card', `simi ${/SKT/.test(network ?? '') ? 'skt' : /^KT|\bKT/.test(network ?? '') ? 'kt' : /U\+/.test(network ?? '') ? 'lgu' : ''}`);
+
 export function toast(msg) {
   const t = $('toast');
   t.textContent = msg;
@@ -27,13 +41,29 @@ export function toast(msg) {
   toast.t = setTimeout(() => t.classList.remove('on'), 2600);
 }
 
-/** 확인 창. body는 요소 또는 글자, buttons: [{label, cls, fn}] */
+/** 확인 창. body는 요소 또는 글자, buttons: [{label, cls, fn}] — cls를 안 적으면 연한 단추, ''·' '이면 짙은 단추 */
 export function modal(title, body, buttons) {
   $('modalTitle').textContent = title;
   $('modalBody').replaceChildren(typeof body === 'string' ? el('p', { text: body }) : body);
-  $('modalActs').replaceChildren(...buttons.map((b) => el('button', { type: 'button', class: `btn ${b.cls || 'ghost'}`, text: b.label, onclick: () => { $('modal').classList.remove('on'); b.fn?.(); } })));
+  $('modalBody').scrollTop = 0;
+  $('modal').dataset.sheet = '';
+  $('modalActs').hidden = !buttons.length;
+  $('modalActs').replaceChildren(...buttons.map((b) => el('button', { type: 'button', class: `btn ${b.cls === undefined ? 'ghost' : b.cls.trim()}`.trim(), text: b.label, onclick: () => { $('modal').classList.remove('on'); b.fn?.(); } })));
   $('modal').classList.add('on');
 }
+/**
+ * 고르기 창. draw(close, redraw)가 안을 그리고, 바깥을 눌러도 닫힌다.
+ * done이 있으면 아래에 그 글자의 단추(고를 때마다 새로 씀), 없으면 하나 고르고 바로 닫는 창
+ */
+export function sheet(title, draw, done = null) {
+  const close = () => $('modal').classList.remove('on');
+  const box = el('div');
+  const redraw = () => { box.replaceChildren(...draw(close, redraw)); const b = $('modalActs').querySelector('button'); if (done && b) b.textContent = done(); };
+  modal(title, box, done ? [{ label: done(), cls: '' }] : []);
+  $('modal').dataset.sheet = 'on';
+  redraw();
+}
+globalThis.document?.getElementById('modal')?.addEventListener('click', (ev) => { if (ev.target === $('modal') && $('modal').dataset.sheet) $('modal').classList.remove('on'); });
 
 export function banner(id, content, cls = '') {
   const box = $('banners');

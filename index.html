@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#1f3a5f">
+  <meta name="theme-color" content="#efeeea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)">
   <title>알뜰폰 행사</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -14,18 +15,40 @@
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.2 12 4l8 7.2V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5V14h5v6.5"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8.5h14.5M14.5 4.5l4 4-4 4"/><path d="M20 15.5H5.5M9.5 11.5l-4 4 4 4"/></symbol>
+    <symbol id="i-sim" viewBox="0 0 24 24"><path d="M6.5 3.5H14L18.5 8v11a1.5 1.5 0 0 1-1.5 1.5H6.5A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M8.5 11.5H15V17H8.5zM11.75 11.5V17"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M7.7 9.5 9.8 15 12 9.8 14.2 15l2.1-5.5M7 12.2h10"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7.5h9M18 7.5h2M4 16.5h2M11 16.5h9"/><circle cx="15.5" cy="7.5" r="2.5"/><circle cx="8.5" cy="16.5" r="2.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9.5 15.2l2 2 3.5-3.7"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 6h9v9M18 6 6.5 17.5"/></symbol>
+    <symbol id="i-card" viewBox="0 0 32 40"><path class="body" d="M4 0h17.2a3 3 0 0 1 2.1.9l7.8 7.8a3 3 0 0 1 .9 2.1V36a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z"/><path class="chip" d="M7 19h18v14H7z"/><path class="cut" d="M13 19v14M19 19v14M7 26h18"/></symbol>
+  </svg>
   <header class="top">
-    <button type="button" id="backBtn" class="iconbtn back" aria-label="목록으로" hidden>←</button>
-    <h1 id="topTitle">옮길 곳</h1>
-    <span id="topStatus" class="small"></span>
+    <button type="button" id="backBtn" class="iconbtn back" aria-label="뒤로" hidden><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button>
+    <h1 id="topTitle">홈</h1>
+    <div id="topActs" class="topacts"></div>
   </header>
 
   <div id="banners" class="banners"></div>
 
-  <main id="panes" class="panes">
+  <!-- 홈: 이번 달 받을 돈, 지금 옮길 회선, 회선 달력, 챙길 혜택 -->
+  <main id="homePanes" class="panes stack">
+    <section id="homeL" class="pane pl" aria-label="이번 달과 옮길 회선"></section>
+    <section id="homeR" class="pane pd" aria-label="회선 달력과 챙길 혜택"></section>
+  </main>
+
+  <main id="panes" class="panes" hidden>
     <!-- 왼쪽 칸: 고르기 -->
     <section id="paneList" class="pane pl" aria-label="옮길 곳 목록">
-      <div id="pickBar" class="card pickbar" hidden>
+      <div id="pickBar" class="pickbar" hidden>
         <p id="pickText"></p>
         <p class="hint">행사는 열어서, 요금제는 바로 "가입 기록"을 누르세요. 끝난 행사도 함께 보입니다.</p>
         <div class="row wrap">
@@ -33,9 +56,9 @@
           <button type="button" id="pickCancel" class="btn ghost sm">그만두기</button>
         </div>
       </div>
-      <div id="moveFilter" class="card mvfilter" aria-label="거르기"></div>
+      <div id="moveFilter" class="mvfilter" aria-label="거르기"></div>
       <div id="healthBox" class="card healthbox" hidden role="status"></div>
-      <div class="mvinfo"><p id="listInfo" class="hint pad" role="status"></p><select id="sortSel" aria-label="정렬"></select></div>
+      <div class="mvinfo"><p id="listInfo" class="hint" role="status">불러오는 중</p><select id="sortSel" aria-label="정렬"></select></div>
       <ul id="eventList" class="elist mvlist"></ul>
       <button type="button" id="moreBtn" class="btn ghost block morebtn" hidden></button>
       <details id="unsureBox" class="card discbox" hidden>
@@ -52,44 +75,29 @@
         <p class="hint">안내 글이나 후기·로밍처럼 가입 이득과 상관없는 행사입니다.</p>
         <ul id="noneList" class="elist"></ul>
       </details>
-      <details id="waitBox" class="card"><summary id="waitSum"></summary><div id="waitBody"></div></details>
-
-      <details class="card">
-        <summary>목록에 없는 행사 직접 넣기</summary>
-        <p class="hint">PC에서 쌀먹 행사 페이지를 열고 "페이지 소스 보기" 전체를 복사해 넣으세요.</p>
-        <label class="f" for="pasteUrl">쌀먹 행사 주소</label>
-        <input id="pasteUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://ssalmuk.life/events/통신사/ID/시작일">
-        <label class="f" for="pasteHtml">페이지 소스(HTML)</label>
-        <textarea id="pasteHtml" rows="4" placeholder="&lt;html&gt; …"></textarea>
-        <button type="button" id="pasteBtn" class="btn block">붙여넣은 내용으로 열기</button>
-      </details>
     </section>
 
     <!-- 오른쪽 칸: 자세히 -->
     <section id="paneDetail" class="pane pd" aria-label="행사 자세히">
       <div id="emptyDetail" class="empty">
         <p>왼쪽 목록에서 행사를 고르세요.</p>
-        <p class="hint">요금제를 고르면 받을 혜택과 월별 예정이 정리됩니다.</p>
+        <p class="hint">받을 혜택과 지킬 것, 갈 만한 회선이 여기에 나옵니다.</p>
       </div>
 
       <!-- 공식 페이지에서 읽은 행사 -->
       <div id="newDetail" hidden>
-        <div class="card">
-          <div id="ndBadges" class="row wrap"></div>
-          <p id="ndEnded" class="endband" hidden></p>
-          <h2 id="ndTitle" class="evtitle"></h2>
-          <p id="ndMeta" class="hint"></p>
+        <div class="sim hero">
+          <div id="ndBadges" class="simtop"></div>
           <div id="ndGain"></div>
-          <div id="ndNotes"></div>
-          <div id="ndLinks" class="links"></div>
+          <h2 id="ndTitle" class="evtitle"></h2>
+          <p id="ndMeta" class="simsub"></p>
         </div>
+        <p id="ndEnded" class="endband" hidden></p>
+        <div id="ndNotes" class="notes"></div>
         <div id="ndFit" class="card fit" hidden></div>
         <div id="ndKeep" class="card" hidden></div>
         <div id="ndPick" class="card" hidden></div>
         <div id="ndPlans" class="card" hidden></div>
-        <div id="ndJoin" class="card">
-          <button type="button" id="subFromNewBtn" class="btn ghost block"></button>
-        </div>
         <details id="ndMore" class="card">
           <summary>공식 페이지 글과 금액 고치기</summary>
           <div id="ndReadBtns" class="row wrap"></div>
@@ -97,20 +105,25 @@
           <div id="ndImages" class="links"></div>
           <ul id="ndLines" class="plain"></ul>
         </details>
+        <div class="dock">
+          <span id="ndLinks"></span>
+          <span id="ndJoin" class="dockmain"><button type="button" id="subFromNewBtn" class="btn"></button></span>
+        </div>
       </div>
 
       <div id="detail" hidden>
-        <div class="card">
-          <div class="row wrap">
-            <span id="evCarrier" class="badge"></span>
+        <div class="sim hero">
+          <div class="simtop">
+            <b id="evCarrier"></b>
             <span id="evStatus" class="badge gray"></span>
             <span id="evChanged" class="badge warnb" hidden>행사 내용 바뀜</span>
           </div>
-          <p id="evEnded" class="endband" hidden></p>
           <h2 id="evTitle" class="evtitle"></h2>
-          <p id="evMeta" class="hint"></p>
+          <p id="evMeta" class="simsub"></p>
+        </div>
+        <p id="evEnded" class="endband" hidden></p>
+        <div class="card">
           <p id="evSources" class="warn" hidden></p>
-          <div id="evLinks" class="links"></div>
           <details id="numBox" class="numbox" hidden>
             <summary id="numSum"></summary>
             <p id="numNote" class="hint"></p>
@@ -164,10 +177,11 @@
         </div>
 
         <div class="card">
-          <button type="button" id="subFromEventBtn" class="btn block">이 행사로 가입 기록 만들기</button>
+          <div id="evLinks" class="links"></div>
           <button type="button" id="confirmBtn" class="btn ghost block">가입 기록 없이 이 내용만 확정</button>
           <button type="button" id="unconfirmBtn" class="btn ghost block" hidden>확정 풀고 고치기</button>
         </div>
+        <div class="dock"><span class="dockmain"><button type="button" id="subFromEventBtn" class="btn">가입 기록 만들기</button></span></div>
       </div>
     </section>
   </main>
@@ -175,87 +189,77 @@
   <!-- 회선 탭(B-1): 회선 → 가입 기록 → 월별 수령 체크. 자료는 폰에만 -->
   <main id="linePanes" class="panes" hidden>
     <section id="lineListPane" class="pane pl" aria-label="회선 목록">
-      <div class="card">
-        <input id="lineQ" type="search" placeholder="번호(뒤 4자리)·별칭·명의자·통신사 검색" autocomplete="off" aria-label="회선 검색">
-        <div id="lineOwners" class="chips one" role="group" aria-label="명의자로 거르기" hidden></div>
-        <div id="lineTags" class="chips one" role="group" aria-label="상태로 거르기" hidden></div>
-        <div id="backupHint" hidden></div>
-      </div>
-      <div class="listhead"><p id="lineInfo" class="hint"></p><button type="button" id="lineAddBtn" class="btn sm">＋ 회선 등록</button></div>
-      <ul id="lineList" class="elist"></ul>
-      <div id="lineEmpty" class="card">
-        <p>등록한 회선이 없습니다.</p>
-        <p class="hint">회선을 등록한 뒤, 옮길 곳 탭에서 행사를 열고 "이 행사로 가입 기록 만들기"를 누르면 받을 혜택이 달마다 채워집니다. 번호·명의자는 이 폰에만 저장됩니다.</p>
-        <button type="button" id="lineAddBtn2" class="btn ghost">회선 등록</button>
+      <input id="lineQ" type="search" placeholder="번호 뒤 4자리, 별칭, 명의자, 통신사" autocomplete="off" aria-label="회선 찾기" hidden>
+      <div id="lineOwners" class="chips one" role="group" aria-label="명의자로 거르기" hidden></div>
+      <div id="lineTags" class="chips one" role="group" aria-label="상태로 거르기" hidden></div>
+      <div id="backupHint" class="notice" hidden></div>
+      <p id="lineInfo" class="hint pad"></p>
+      <ul id="lineList" class="linelist"></ul>
+      <div id="lineEmpty" class="card welcome">
+        <h2>회선을 등록하면 시작됩니다</h2>
+        <p class="hint">회선마다 받을 혜택이 달별로 채워지고, 언제 어디로 옮길지 알려 드립니다. 번호와 명의자는 이 폰에만 저장됩니다.</p>
+        <button type="button" id="lineAddBtn2" class="btn block">회선 등록</button>
       </div>
     </section>
     <section id="lineDetailPane" class="pane pd" aria-label="회선 자세히">
       <div id="lineEmptyDetail" class="empty"><p>왼쪽에서 회선을 고르세요.</p></div>
       <div id="lineDetail" hidden>
-        <div class="card">
-          <div class="ldtop">
-            <h2 id="ldTitle" class="evtitle"></h2>
-            <div id="ldBtns" class="row"></div>
-          </div>
-          <p id="ldMeta" class="hint"></p>
+        <div class="sim hero">
+          <div class="simtop"><b id="ldTitle"></b><span id="ldBtns" class="simacts"></span></div>
+          <p id="ldNum" class="simnum"></p>
+          <p id="ldMeta" class="simsub"></p>
+          <p id="ldNow" class="simsub ldnow"></p>
+          <span class="chipart" aria-hidden="true"></span>
+        </div>
+        <div id="ldOld" class="notice oldsub" hidden></div>
+        <div id="ldSub" class="card" hidden>
+          <div id="lsHead"></div>
+          <div id="lsBox" class="sumbox"></div>
+          <div id="lsSwitch"></div>
+        </div>
+        <div id="ldPays" class="card" hidden>
+          <h3>받을 혜택</h3>
+          <div id="lsMonths"></div>
         </div>
         <div class="card">
           <div class="cardhead">
             <h3>가입 이력</h3>
-            <button type="button" id="subNewBtn" class="btn sm">＋ 새 가입</button>
+            <button type="button" id="subNewBtn" class="btn ghost sm">새 가입</button>
           </div>
-          <p id="ldSubsEmpty" class="hint" hidden>아직 가입 기록이 없습니다. 이 회선이 어느 행사로 가입했는지 [＋ 새 가입]으로 넣어 주세요.</p>
-          <div id="ldOld" class="oldsub" hidden></div>
-          <ul id="ldSubs" class="elist"></ul>
-        </div>
-        <div id="ldSub" class="card" hidden>
-          <div id="lsBox" class="sumbox"></div>
-          <div id="lsSwitch"></div>
-          <ul id="lsMonths" class="mlist"></ul>
+          <p id="ldSubsEmpty" class="hint" hidden>아직 가입 기록이 없습니다. 이 회선이 어느 행사로 가입했는지 [새 가입]으로 넣어 주세요.</p>
+          <ul id="ldSubs" class="sublist"></ul>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 현황 탭: 왼쪽 = 지금 할 일(달과 무관: 할 일·이동 시점), 오른쪽 = 월별 보기(고른 달 합계·종류별·혜택 목록). 명의자·회선 거르기는 둘 다에 적용 -->
+  <!-- 받을 돈 탭: 왼쪽 = 달 고르기(막대)와 합계, 오른쪽 = 그달 혜택 목록(체크 = 받음) -->
   <main id="sumPanes" class="panes stack" hidden>
-    <section class="pane pl" aria-label="지금 할 일">
-      <div class="card">
-        <div id="sumOwners" class="chips one first" role="group" aria-label="명의자"></div>
-        <select id="sumLine" aria-label="회선" class="mt"></select>
+    <section class="pane pl" aria-label="달별 합계">
+      <div class="sumfilter">
+        <div id="sumOwners" class="chips one" role="group" aria-label="명의자"></div>
+        <select id="sumLine" aria-label="회선"></select>
       </div>
-      <div class="card" id="todoCard">
-        <div class="cardhead">
-          <h3>할 일</h3>
-          <button type="button" id="icsBtn" class="btn ghost sm" title="지급 예정일·번호이동을 폰 캘린더 파일(.ics)로 — 앞으로 6개월, 그날 오전 9시 알림, 번호는 뒤 4자리만">📅 캘린더로</button>
+      <div class="sim hero">
+        <div class="simtop"><b id="sumYm"></b><button type="button" id="sumNow" class="simbtn">이번 달로</button></div>
+        <p id="sumPlan" class="simbig"></p>
+        <p id="sumSub" class="simsub"></p>
+        <div class="monthbars">
+          <button type="button" id="sumPrev" aria-label="이전 달"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button>
+          <div id="sumBars" class="mbars" role="group" aria-label="달 고르기"></div>
+          <button type="button" id="sumNext" aria-label="다음 달"><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></button>
         </div>
-        <p id="todoInfo" class="hint"></p>
-        <div id="todoList" class="todogroups"></div>
       </div>
-      <div class="card" id="switchCard">
-        <h3>이동 시점</h3>
-        <p id="switchInfo" class="hint"></p>
-        <ul id="switchList" class="elist switchlist"></ul>
-      </div>
-    </section>
-    <section class="pane pd" aria-label="월별 보기">
-      <div class="card sumtotal">
-        <div class="monthnav">
-          <button type="button" id="sumPrev" class="btn ghost sm" aria-label="이전 달">◀</button>
-          <strong id="sumYm"></strong>
-          <button type="button" id="sumNext" class="btn ghost sm" aria-label="다음 달">▶</button>
-          <button type="button" id="sumNow" class="btn ghost sm">이번 달</button>
-        </div>
-        <div class="lbl">받을 혜택(같은 단위끼리)</div>
-        <div id="sumPlan" class="big"></div>
-        <div id="sumSub" class="hint"></div>
-      </div>
-      <div class="card">
-        <h3>종류별</h3>
+      <details class="card" id="sumSplit">
+        <summary>종류별, 명의자별로 보기</summary>
         <ul id="sumKinds" class="bars"></ul>
-        <h3>명의자별</h3>
-        <ul id="sumOwnersBar" class="bars"></ul>
-      </div>
+        <div id="sumOwnerSplit">
+          <h3>명의자별</h3>
+          <ul id="sumOwnersBar" class="bars"></ul>
+        </div>
+      </details>
+    </section>
+    <section class="pane pd" aria-label="그달 혜택 목록">
       <p id="sumInfo" class="hint pad"></p>
       <div id="sumList"></div>
     </section>
@@ -263,15 +267,28 @@
 
   <!-- 설정 탭(2단): 왼쪽 백업 / 오른쪽 기준·글씨·앱 정보·행사 자료 -->
   <main id="setPanes" class="panes stack" hidden>
-    <section id="setL" class="pane pl" aria-label="설정"></section>
-    <section id="setR" class="pane pd" aria-label="앱 정보"></section>
+    <section class="pane pl" aria-label="설정"><div id="setL"></div></section>
+    <section class="pane pd" aria-label="앱 정보">
+      <div id="setR"></div>
+      <details id="waitBox" class="card"><summary id="waitSum"></summary><div id="waitBody"></div></details>
+
+      <details class="card">
+        <summary>목록에 없는 행사 직접 넣기</summary>
+        <p class="hint">PC에서 쌀먹 행사 페이지를 열고 "페이지 소스 보기" 전체를 복사해 넣으세요.</p>
+        <label class="f" for="pasteUrl">쌀먹 행사 주소</label>
+        <input id="pasteUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://ssalmuk.life/events/통신사/ID/시작일">
+        <label class="f" for="pasteHtml">페이지 소스(HTML)</label>
+        <textarea id="pasteHtml" rows="4" placeholder="&lt;html&gt; …"></textarea>
+        <button type="button" id="pasteBtn" class="btn block">붙여넣은 내용으로 열기</button>
+      </details>
+    </section>
   </main>
 
   <nav id="tabs" class="tabbar" aria-label="화면">
-    <button type="button" data-tab="events" aria-current="page"><span class="ti" aria-hidden="true">🎁</span><span class="tl">옮길 곳</span></button>
-    <button type="button" data-tab="lines"><span class="ti" aria-hidden="true">📱</span><span class="tl">회선</span></button>
-    <button type="button" data-tab="summary"><span class="ti" aria-hidden="true">📊</span><span class="tl">현황</span></button>
-    <button type="button" data-tab="settings"><span class="ti" aria-hidden="true">⚙️</span><span class="tl">설정</span></button>
+    <button type="button" data-tab="home" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span class="tl">홈</span></button>
+    <button type="button" data-tab="events"><svg class="i" aria-hidden="true"><use href="#i-swap"/></svg><span class="tl">옮길 곳</span></button>
+    <button type="button" data-tab="lines"><svg class="i" aria-hidden="true"><use href="#i-sim"/></svg><span class="tl">회선</span></button>
+    <button type="button" data-tab="summary"><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg><span class="tl">받을 돈</span></button>
   </nav>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

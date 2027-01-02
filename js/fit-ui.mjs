@@ -5,7 +5,7 @@ import { linesForWait, preferLine, moveLabel, ymLabel } from './lines-ui.mjs';
 
 const won = (v) => Number(v).toLocaleString('ko-KR');
 const md = (d) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
-const BADGE = { good: ['okb', '지금 가기 좋음'], open: ['gray', '갈 수 있음'], wait: ['warnb', '아직 아님'], worse: ['gray', '그대로가 나음'], check: ['warnb', '망 확인'], unknown: ['gray', '적을 것 있음'], no: ['gray', '못 감'] };
+const BADGE = { good: ['go', '지금 가기 좋음'], open: ['gray', '갈 수 있음'], wait: ['warnb', '아직 아님'], worse: ['gray', '그대로가 나음'], check: ['warnb', '망 확인'], unknown: ['gray', '적을 것 있음'], no: ['gray', '못 감'] };
 const COUNT = { wait: '아직 아님', worse: '그대로가 나음', check: '망 확인', unknown: '적을 것 있음', no: '못 감' };
 
 /** 한 줄 까닭 */
