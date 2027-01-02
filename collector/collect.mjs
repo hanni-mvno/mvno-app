@@ -12,6 +12,7 @@ import { pathToFileURL } from 'node:url';
 import { parseEventPage, validateEventUrl, ParseError, PARSER_VERSION } from '../lib/parse-ssalmuk.mjs';
 import { parseSitemap } from './sitemap.mjs';
 import { buildRecord, buildIndex, officialSummary } from './record.mjs';
+import { openPcData } from './pc-data.mjs';
 import { runDiscover, discoverSummaryText, enrichDiscovered, addSsalmukLive, dropUnreadSs } from './discover.mjs';
 import { analyzeNew, analysisChecks, FLAG_TEXT } from '../lib/analyze/event.mjs';
 import { runOfficial, officialResultPath, officialKey, officialSummaryText, kstDate, monthsBefore, OFFICIAL_MAX_PER_RUN } from './official.mjs';
@@ -95,7 +96,8 @@ export function pickTargets(entries, state, { max, nowMs }) {
   return due.slice(0, max);
 }
 
-export async function runCollect({ appDir, archiveDir, url = null, max = 30, gapMs = 3000, official = true, discover = true, officialMax = OFFICIAL_MAX_PER_RUN, imageGapMs = 1500, fetchImpl, now = () => new Date(), log = console.log, aiKey = null, aiMax = AI_MAX_PER_RUN, aiModel, aiImpl, ktmPlans = true, ktmListImpl }) {
+export async function runCollect({ appDir, archiveDir, url = null, max = 30, gapMs = 3000, official = true, discover = true, officialMax = OFFICIAL_MAX_PER_RUN, imageGapMs = 1500, fetchImpl, now = () => new Date(), log = console.log, aiKey = null, aiMax = AI_MAX_PER_RUN, aiModel, aiImpl, ktmPlans = true, ktmListImpl, pcDir = null }) {
+  const pc = openPcData(pcDir, { now });
   const statePath = join(archiveDir, 'state', 'ssalmuk.json');
   const state = readJson(statePath, { version: 1, events: {}, sitemap: null });
   const report = { sitemap: null, picked: 0, created: [], updated: [], unchanged: [], failed: [], privacy: [], official: null };
@@ -167,7 +169,7 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
   // 새 행사 찾기(F-2): 공식 목록에서 쌀먹에 없는 진행 중 행사. 실패해도 수집은 계속한다
   let discovered = null;
   if (discover && !url) {
-    try { discovered = await runDiscover({ archiveDir, records, today: kstDate(now()), fetchImpl, now, gapMs }); } catch (e) { report.discoverError = String(e?.message ?? e).slice(0, 160); }
+    try { discovered = await runDiscover({ archiveDir, records, today: kstDate(now()), fetchImpl, now, gapMs, pc }); } catch (e) { report.discoverError = String(e?.message ?? e).slice(0, 160); }
     report.discover = discovered;
   }
 
@@ -176,7 +178,7 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
     if (url) for (const r of records) if (url.includes(`/${r.slug}/${r.extId}/`)) touchedIds.add(officialKey(r.slug, r.extId));
     // 쌀먹에 없는 새 행사도 공식 원문을 보관한다(마감이 짧은 타임딜 등) — 목록 번호를 기록처럼 대상에 넣음
     const extra = (discovered?.items ?? []).map((e) => ({ slug: e.slug, extId: e.extId, startDate: e.startDate ?? kstDate(now()), endDate: e.endDate }));
-    report.official = await runOfficial({ archiveDir, records: [...records, ...extra], forced: touchedIds, max: officialMax, gapMs, imageGapMs, fetchImpl, now, log: () => {} });
+    report.official = await runOfficial({ archiveDir, records: [...records, ...extra], forced: touchedIds, max: officialMax, gapMs, imageGapMs, fetchImpl, now, pc, log: () => {} });
   }
 
   // 통신사 요금제 목록 화면 원문(판독 재료, 비공개 저장소만): 하루 1번. 실패해도 수집은 계속
@@ -356,7 +358,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const gapMs = Math.max(Number.parseInt(values.gap, 10) || 3000, 2000);
   const officialMax = Math.min(Math.max(Number.parseInt(values['official-max'], 10) || 16, 1), 40);
   const aiMax = Math.min(Math.max(Number.parseInt(values['ai-max'], 10) || 0, 0), 20);
-  const report = await runCollect({ appDir: values.app, archiveDir: values.archive, url: values.url?.trim() || null, max, gapMs, official: !values['no-official'], officialMax, aiKey: process.env.GEMINI_API_KEY || null, aiMax, aiModel: process.env.AI_MODEL || undefined });
+  const report = await runCollect({ appDir: values.app, archiveDir: values.archive, url: values.url?.trim() || null, max, gapMs, official: !values['no-official'], officialMax, aiKey: process.env.GEMINI_API_KEY || null, aiMax, aiModel: process.env.AI_MODEL || undefined, pcDir: process.env.PC_DATA_DIR || null });
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summaryText(report) + '\n');
   for (const x of report.health?.warnings ?? []) if (x.level === 'warn') console.log(`::warning::${x.text}`);
   if (report.privacy.length) process.exit(2); // 공개 저장소에 올리는 단계를 막는다

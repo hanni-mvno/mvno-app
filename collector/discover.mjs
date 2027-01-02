@@ -171,7 +171,7 @@ export function pickNotInSsalmuk(listed, records, slug) {
 /**
  * @returns {Promise<{checkedAt: string, sources: object[], items: object[]}>} 그대로 data/discovered.json 이 된다
  */
-export async function runDiscover({ archiveDir, records, today, fetchImpl, now = () => new Date(), gapMs = 3000, renderImpl = { ktmmobile: renderKtmEventList, wooriwon: renderWooriList } }) {
+export async function runDiscover({ archiveDir, records, today, fetchImpl, now = () => new Date(), gapMs = 3000, pc = null, renderImpl = { ktmmobile: renderKtmEventList, wooriwon: renderWooriList } }) {
   const statePath = join(archiveDir, 'state', 'discovered.json');
   const state = readJson(statePath, { version: 1, firstSeen: {}, last: {} });
   const sources = [];
@@ -183,7 +183,8 @@ export async function runDiscover({ archiveDir, records, today, fetchImpl, now =
     const rq = src.request;
     try {
       let listed;
-      if (rq.render) {
+      if (pc?.has(slug)) listed = PARSERS[slug](pc.list(slug)); // PC 봇이 모은 것이 있으면 서버는 열지 않음
+      else if (rq.render) {
         if (!renderImpl?.[slug]) throw new Error('헤드리스 화면 읽기 없음');
         listed = PARSERS[slug](await renderImpl[slug]());
       } else {
@@ -194,7 +195,7 @@ export async function runDiscover({ archiveDir, records, today, fetchImpl, now =
       const fresh = pickNotInSsalmuk(listed, records, slug).filter((e) => (!e.endDate || e.endDate >= today) && (!e.startDate || e.startDate >= since || keepUntilEnd(e, state.firstSeen[seenKey(slug, e)])));
       state.last[slug] = fresh.map((e) => ({ ...e }));
       // 목록이 0건이면 사이트 개편으로 읽기가 조용히 망가졌을 수 있음 → 경고(앱 상단·수집 요약)
-      sources.push({ slug, carrier: src.carrier, ok: true, listed: listed.length, notInSsalmuk: fresh.length, windowDays: NEW_WINDOW_DAYS, at: now().toISOString(), ...(listed.length ? {} : { warn: '0건 — 사이트 구조가 바뀌었을 수 있음' }) });
+      sources.push({ slug, carrier: src.carrier, ok: true, listed: listed.length, notInSsalmuk: fresh.length, windowDays: NEW_WINDOW_DAYS, at: pc?.has(slug) ? pc.at(slug) : now().toISOString(), ...(pc?.has(slug) ? { via: 'pc' } : {}), ...(listed.length ? {} : { warn: '0건 — 사이트 구조가 바뀌었을 수 있음' }) });
     } catch (e) {
       const why = e instanceof FetchError ? e.message : String(e?.message ?? e);
       // 실패하면 지난번 성공 때 목록을 그대로 두되(종료일 지난 것은 뺌) 실패 사실을 표시한다
@@ -215,7 +216,7 @@ export async function runDiscover({ archiveDir, records, today, fetchImpl, now =
 }
 
 export function discoverSummaryText(r) {
-  const s = r.sources.map((x) => `${x.carrier} ${x.maintenance ? '점검 중(지난 목록 그대로)' : x.ok ? `목록 ${x.listed}건 중 쌀먹에 없음 ${x.notInSsalmuk}건${x.warn ? ` ⚠ ${x.warn}` : ''}` : `확인 실패(${x.error})`}`).join(' · ');
+  const s = r.sources.map((x) => `${x.carrier} ${x.maintenance ? '점검 중(지난 목록 그대로)' : x.ok ? `목록 ${x.listed}건 중 쌀먹에 없음 ${x.notInSsalmuk}건${x.via === 'pc' ? '(PC 봇 자료)' : ''}${x.warn ? ` ⚠ ${x.warn}` : ''}` : `확인 실패(${x.error})`}`).join(' · ');
   return `새 행사 찾기: ${s}`;
 }
 

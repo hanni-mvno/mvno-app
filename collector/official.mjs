@@ -96,11 +96,17 @@ function extOf(type, url) {
  * @param {{archiveDir: string, records: object[], forced?: Set<string>, max?: number, gapMs?: number, imageGapMs?: number,
  *          imageBudget?: number, fetchImpl?: typeof fetch, now?: () => Date, log?: Function}} opt
  */
-export async function runOfficial({ archiveDir, records, forced = new Set(), max = OFFICIAL_MAX_PER_RUN, gapMs = 3000, retryGapMs = 15000, imageGapMs = 1500, imageBudget = IMAGE_RUN_BUDGET, renderOpen = openWooriwon, fetchImpl, now = () => new Date(), log = () => {} }) {
+export async function runOfficial({ archiveDir, records, forced = new Set(), max = OFFICIAL_MAX_PER_RUN, gapMs = 3000, retryGapMs = 15000, imageGapMs = 1500, imageBudget = IMAGE_RUN_BUDGET, renderOpen = openWooriwon, pc = null, fetchImpl, now = () => new Date(), log = () => {} }) {
   const statePath = join(archiveDir, 'state', 'official.json');
   const state = readJson(statePath, { version: 1, ids: {}, images: {} });
   state.images ??= {};
   const report = { picked: 0, ok: [], changed: [], readFail: [], fetchFail: [], maintenance: [], unreachable: [], imageOnly: [], images: { saved: 0, bytes: 0, skipped: 0, failed: 0 }, cards: { made: 0, failed: 0, error: null } };
+  // PC 봇이 모으는 통신사: 봇이 가져온 행사만 확인하고(나머지는 지난 기록 그대로), 봇이 새로 연 것이면 20시간을 기다리지 않음
+  if (pc) {
+    records = records.filter((r) => !pc.has(r.slug) || pc.detailAt(r.slug, r.extId));
+    const newer = records.filter((r) => pc.has(r.slug)).map((r) => [officialKey(r.slug, r.extId), pc.detailAt(r.slug, r.extId)]).filter(([k, at]) => !(state.ids[k]?.fetchedAt >= at)).map(([k]) => k);
+    forced = new Set([...forced, ...newer]);
+  }
   const targets = pickOfficialTargets(records, state, { forced, max, nowMs: now().getTime() });
   report.picked = targets.length;
   let budget = imageBudget;
@@ -127,7 +133,8 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
     let got = null;
     let usedUrl = null;
     const errors = [];
-    for (const rq of plan.requests) {
+    if (pc?.has(t.slug)) { got = pc.detail(t.slug, t.extId); usedUrl = plan.requests[0].url; }
+    for (const rq of got ? [] : plan.requests) {
       await wait(gapMs);
       // 연결 실패·시간 초과는 일시적인 경우가 많아(헬로 12-05~07: 같은 행사가 연속 연결 실패 → 이미지를 못 받아 판독에 금액 없음) 잠깐 뒤 한 번만 더
       for (let attempt = 1; attempt <= 2 && !got; attempt++) {
@@ -184,6 +191,7 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
     // '바뀜'은 행사 내용(제목·기간·글자·이미지·카드)으로 판단한다(01-02). 페이지에는 조회수처럼 볼 때마다 달라지는 값이 있어,
     // 파일 전체로 비교하면 매번 '바뀜'이 되고 원문도 매번 새로 쌓였다. 내용이 같으면 원문을 새로 두지 않고 contentSha도 보관해 둔 원문 것을 그대로 쓴다.
     const contentSha = sameAsStored(archiveDir, t, prev, extracted) ? prev.contentSha : sha256(got.body);
+    const fetchedAt = got.at ?? triedAt; // PC 봇 자료는 PC에서 연 시각
     const changed = prev.contentSha !== contentSha;
     if (changed) {
       const stamp = triedAt.replace(/[-:.]/g, '');
@@ -193,11 +201,11 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
     }
     let entry;
     if (extracted) {
-      entry = { status: 'ok', lastStatus: 'ok', triedAt, fetchedAt: triedAt, url: usedUrl, contentSha, moduleVersion: OFFICIAL_MODULE_VERSION, start: extracted.start, end: extracted.end, title: extracted.title, images: prev.contentSha === contentSha ? (prev.images ?? []).filter((i) => i.sha) : [] }; // 실패한 이미지는 다음 확인 때 다시
+      entry = { status: 'ok', lastStatus: 'ok', triedAt, fetchedAt, url: usedUrl, contentSha, moduleVersion: OFFICIAL_MODULE_VERSION, start: extracted.start, end: extracted.end, title: extracted.title, images: prev.contentSha === contentSha ? (prev.images ?? []).filter((i) => i.sha) : [] }; // 실패한 이미지는 다음 확인 때 다시
       report.ok.push(t.key);
       if (changed) report.changed.push(`${t.key} ${extracted.title}`);
     } else {
-      entry = { ...prev, status: 'read_fail', lastStatus: 'read_fail', triedAt, fetchedAt: triedAt, url: usedUrl, contentSha, moduleVersion: OFFICIAL_MODULE_VERSION, lastError: readError.message, images: [] };
+      entry = { ...prev, status: 'read_fail', lastStatus: 'read_fail', triedAt, fetchedAt, url: usedUrl, contentSha, moduleVersion: OFFICIAL_MODULE_VERSION, lastError: readError.message, images: [] };
       report.readFail.push(`${t.key} — ${readError.message}`);
     }
     // 이미지: 진행 중(또는 기간 미상) 회차만, 아직 안 받은 것만
