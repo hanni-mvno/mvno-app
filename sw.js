@@ -1,7 +1,7 @@
 /* 서비스워커: 앱 파일을 폰에 저장해 인터넷 없이도 열리게 한다(여행 가계부 sw.js 구조).
    배포할 때마다 VERSION을 올려야 새 버전이 설치된다(js/shell.mjs의 APP_VERSION과 같게).
    행사 자료(data/)는 '인터넷 먼저, 안 되면 저장본'. 개인 자료(IndexedDB)는 건드리지 않는다. */
-const VERSION = 'w4.11.0';
+const VERSION = 'w4.11.1';
 const CACHE = 'mvno-app-' + VERSION;
 const DATA_CACHE = 'mvno-app-data';
 const FILES = [
@@ -19,7 +19,11 @@ self.addEventListener('install', (e) => {
   /* cache:'reload' — 브라우저 HTTP 캐시(GitHub Pages 10분)의 옛 파일이 새 버전에 섞이지 않게 */
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(FILES.map((f) =>
     fetch(new Request(f, { cache: 'reload' })).then((r) => { if (!r.ok) throw new Error(f + ' ' + r.status); return c.put(f, r); })
-  ))));
+  ))).then(() => caches.keys()).then((keys) => {
+    /* w4.11.0까지는 '업데이트' 단추를 눌러야만 바뀌어 옛 화면에 머물렀다(01-02 하니 님). 그 버전이 남아 있으면 바로 교체.
+       w4.11.1부터는 화면 쪽(js/shell.mjs)이 입력 중이 아닐 때 스스로 적용한다. */
+    if (keys.some((k) => /^mvno-app-w4\.(\d|10|11\.0)(\.|$)/.test(k))) return self.skipWaiting();
+  }));
 });
 
 self.addEventListener('activate', (e) => {

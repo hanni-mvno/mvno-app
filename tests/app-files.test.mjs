@@ -91,3 +91,14 @@ test('목록 검색: 단어 모두 포함, 통신사·내 행사 거르기', () 
   assert.deepEqual(filterIndex(ev, { onlyKeys: new Set(['b']) }).map((e) => e.key), ['b']);
   assert.equal(toMatchEvent(REC).plans[0].priceWon, 10200);
 });
+
+test('새 버전 적용(01-02): 아무것도 누르지 않았을 때만 바로 적용, 누르거나 창이 열려 있으면 단추로 묻기', async () => {
+  const { canApplyNow } = await import('../js/shell.mjs');
+  assert.equal(canApplyNow({ touched: false, modalOpen: false }), true);
+  assert.equal(canApplyNow({ touched: true, modalOpen: false }), false);
+  assert.equal(canApplyNow({ touched: false, modalOpen: true }), false);
+  const re = new RegExp(readFileSync(new URL('../sw.js', import.meta.url), 'utf8').match(/some\(\(k\) => \/(.+)\/\.test/)[1]);
+  for (const v of ['w4.9.1', 'w4.10.4', 'w4.10.23', 'w4.11.0']) assert.ok(re.test(`mvno-app-${v}`), v);
+  for (const v of ['w4.11.1', 'w4.11.10', 'w4.12.0', 'w5.0.0']) assert.ok(!re.test(`mvno-app-${v}`), v);
+  assert.ok(!re.test('mvno-app-data'));
+});

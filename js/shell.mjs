@@ -1,6 +1,6 @@
 // 웹앱 껍데기: 공통 UI(토스트·확인 창·배너), 서비스워커 등록·업데이트(여행 가계부 shell.js 구조).
 // 화면에 넣는 글자는 모두 textContent로 넣는다.
-export const APP_VERSION = 'w4.11.0'; // sw.js의 VERSION과 항상 같게 올린다(tests/app-files.test.mjs가 확인)
+export const APP_VERSION = 'w4.11.1'; // sw.js의 VERSION과 항상 같게 올린다(tests/app-files.test.mjs가 확인)
 
 export const $ = (id) => document.getElementById(id);
 
@@ -46,6 +46,9 @@ export function banner(id, content, cls = '') {
 }
 
 let swReg = null;
+let touched = false; // 앱을 연 뒤 한 번이라도 누르거나 입력했는가
+/** 새 버전을 묻지 않고 바로 적용해도 되는가: 아직 아무것도 누르지 않았을 때만(적용하면 화면을 다시 불러와 입력이 사라짐) */
+export const canApplyNow = ({ touched: t, modalOpen }) => !t && !modalOpen;
 export async function checkUpdate() {
   if (!swReg) return 'unsupported';
   try {
@@ -57,14 +60,15 @@ export async function checkUpdate() {
 
 export function registerSW() {
   if (!('serviceWorker' in navigator) || !(location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) return;
+  for (const t of ['pointerdown', 'keydown', 'input']) document.addEventListener(t, () => { touched = true; }, { capture: true, passive: true });
   navigator.serviceWorker.register('sw.js').then((reg) => {
     swReg = reg;
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
-    const offer = (w) => banner('update', [
+    const offer = (w) => (canApplyNow({ touched, modalOpen: $('modal').classList.contains('on') }) ? w.postMessage({ type: 'skip' }) : banner('update', [
       '새 버전이 있습니다. ',
       el('button', { type: 'button', class: 'btn sm', text: '업데이트', onclick: () => w.postMessage({ type: 'skip' }) }),
       el('span', { class: 'hint', text: ' 기록은 그대로 남습니다.' }),
-    ], 'ok');
+    ], 'ok'));
     if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
     reg.addEventListener('updatefound', () => {
       const w = reg.installing;
