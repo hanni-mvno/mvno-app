@@ -3,7 +3,8 @@
 import { $, el } from './shell.mjs';
 import { NO_FILTER, filterMoves, sortMoves, carrierCounts, cleanFilter } from '../lib/moves.mjs';
 import { discountUntil } from '../lib/waitplans.mjs';
-import { linesForWait, preferLine } from './lines-ui.mjs';
+import { moreThanStay, endsBefore } from '../lib/fit.mjs';
+import { linesForWait, preferLine, moveLabel, ymLabel } from './lines-ui.mjs';
 
 const PAGE = 30;
 const SORTS = [['gain', '이득 큰 순'], ['gb', '데이터 많은 순'], ['months', '오래 쓰는 순'], ['date', '최신 행사 순']];
@@ -37,10 +38,20 @@ function lineSelect() {
   const lines = linesForWait();
   if (!lines.length) return null;
   if (M.lineId && !lines.some((l) => l.id === M.lineId)) M.lineId = '';
-  return el('div', { class: 'mvf' }, el('span', { class: 'lbl', text: '회선' }),
+  return el('div', {}, el('div', { class: 'mvf' }, el('span', { class: 'lbl', text: '회선' }),
     el('select', { 'aria-label': '옮길 회선', onchange: (ev) => { setMoveLine(ev.target.value); M.onChange(); } },
       el('option', { value: '', text: '옮길 회선 고르기(못 가는 곳 빼기)' }),
-      ...lines.map((l) => el('option', { value: l.id, selected: l.id === M.lineId, text: [l.label, l.carrier, l.moveYm ? `${ymShort(l.moveYm)} 이동` : ''].filter(Boolean).join(' · ') }))));
+      ...lines.map((l) => el('option', { value: l.id, selected: l.id === M.lineId, text: [l.label, l.carrier, moveLabel(l)].filter(Boolean).join(' · ') })))),
+    el('p', { id: 'mvLine', class: 'mvline', hidden: true }));
+}
+/** 고른 회선의 지금 형편 한 줄 */
+function lineNote(n) {
+  const stay = n.stay === null ? '' : `그대로 두면 월 ${signed(n.stay)}원`;
+  if (n.state === 'later') return `${moveLabel(n)} 좋은 회선입니다 · 지금 옮기면 ${won(n.lose)}원을 못 받음`;
+  if (n.state === 'next') return [`${ymLabel(n.untilYm)} 혜택을 받고 옮기기`, `그 뒤 ${stay}`].join(' · ');
+  if (n.state === 'need') return `${n.need}을(를) 적으면 얼마나 더 이득인지 비교됩니다(회선 탭)`;
+  if (n.state === 'none') return '진행 중 가입 기록이 없어 금액 비교는 못 합니다';
+  return [moveLabel(n), stay].filter(Boolean).join(' · ');
 }
 function carrierRow() {
   const all = carrierCounts(M.items);
@@ -108,7 +119,13 @@ function money(p) {
 }
 const monthsText = (p) => (p?.months === Infinity ? '평생' : p?.months ? `${p.months}개월` : '');
 
-function eventRow({ m, pick: p, move }) {
+/** 고른 회선이 있으면 금액 옆에: 그대로 둘 때보다 얼마 더 */
+function diff(p, ln) {
+  const d = ln && p ? moreThanStay(p.gain, ln) : null;
+  return d === null ? null : el('div', { class: `mvdiff ${d > 0 ? 'pos' : 'neg'}` }, '그대로 둘 때보다 ', el('b', { text: `월 ${signed(d)}원` }));
+}
+
+function eventRow({ m, pick: p, move }, ln) {
   const x = (p?.post ?? m).src; // 묶은 행사는 보여 주는 요금제가 든 글로
   const posts = m.posts ?? [];
   const title = m.plain ? '이벤트 코드 없이 가입' : (p?.post ?? m).title;
@@ -117,8 +134,9 @@ function eventRow({ m, pick: p, move }) {
   return el('li', { class: x.ended ? 'ended' : '' },
     el('button', { type: 'button', 'aria-current': String(x.current), onclick: x.open },
       el('div', { class: 'mvtop' }, el('span', { class: 'mvcar', text: m.carrier }), m.code && m.posts ? badge(`코드 ${m.code}`, 'ev') : badge('행사', 'ev'), ...x.badges.map((b) => badge(b.text, b.cls)), p?.npay ? badge('네이버페이', 'okb') : null,
-        move === 'check' ? badge('지금 회선과 같은 통신사 — 망 확인', 'warnb') : M.f.net && !m.net ? badge('망 확인', 'warnb') : null),
+        move === 'check' ? badge('지금 회선과 같은 통신사 — 망 확인', 'warnb') : M.f.net && !m.net ? badge('망 확인', 'warnb') : null, endsBefore(ln, m.end) === 'over' ? badge(ln.state === 'next' ? '혜택 받기 전에 끝남' : '옮길 때엔 끝남', 'gray') : null),
       el('div', { class: 'mvnum' }, money(p), el('span', { text: [monthsText(p) && `${monthsText(p)} 유지`, x.period].filter(Boolean).join(' · ') })),
+      diff(p, ln),
       el('div', { class: 't one', text: title }),
       p ? el('div', { class: 's2', text: [p.name, p.fee !== null && p.fee !== undefined ? `요금 ${won(p.fee)}원` : '', m.plans.length > 1 ? `요금제 ${m.plans.length}개 중` : ''].filter(Boolean).join(' · ') }) : null),
     others.length ? el('details', { class: 'mvposts', open: M.open.has(m.key), ontoggle: (ev) => { if (ev.target.open) M.open.add(m.key); else M.open.delete(m.key); } },
@@ -126,12 +144,13 @@ function eventRow({ m, pick: p, move }) {
       ...others.map((q) => el('button', { type: 'button', 'aria-current': String(q.src.current), onclick: q.src.open }, el('span', { class: 't one', text: q.title }), el('b', { text: `월 ${signed(best(q))}원` })))) : null,
     x.ended ? el('span', { class: 'stamp', text: '행사종료' }) : null);
 }
-function planRow({ m, pick: p }, from) {
+function planRow({ m, pick: p }, from, ln) {
   const x = m.src;
   const until = discountUntil(from, x.months);
   return el('li', { class: 'mvplan' },
     el('div', { class: 'mvtop' }, el('span', { class: 'mvcar', text: m.carrier }), m.zero ? badge('0원 요금제') : badge('요금제'), x.net ? badge([x.net, x.gen].filter(Boolean).join(' '), 'gray') : null, x.isNew ? badge('새로 나옴', 'new') : x.changes?.length ? badge('바뀜', 'warnb') : null),
     el('div', { class: 'mvnum' }, money(p), el('span', { text: x.months ? `${won(x.fee)}원 × ${x.months}개월 → 이후 ${won(x.after)}원` : `${won(x.fee)}원 평생${x.perks?.length && x.hold ? ` (이득은 ${x.hold}개월로 계산)` : ''}` })),
+    diff(p, ln),
     el('div', { class: 't one', text: x.name }),
     el('div', { class: 's2', text: [x.data, x.call && `통화 ${x.call}`, until && `지금 가면 ${ymShort(until)}까지`].filter(Boolean).join(' · ') }),
     x.perks?.length ? el('div', { class: 's2', text: `혜택: ${x.perks.join(' / ')}` }) : null,
@@ -150,12 +169,14 @@ export function renderMoves(items, { picking = false, today, info = [], empty = 
   if (redraw) renderMoveFilter();
   renderSort();
   const ln = picking ? null : line();
+  const note = $('mvLine');
+  if (note) { note.hidden = !ln; note.textContent = ln ? lineNote(ln) : ''; }
   const r = picking ? filterMoves(items, { q: M.f.q, carriers: M.f.carriers }) : filterMoves(items, M.f, ln);
   const rows = sortMoves(r.rows, picking ? 'date' : M.sort);
   const ev = rows.filter((x) => x.m.kind === 'event').length;
   const from = ln?.moveYm && ln.moveYm > today.slice(0, 7) ? `${ln.moveYm}-01` : today;
   $('listInfo').textContent = [`${won(rows.length)}곳`, ev && ev < rows.length ? `행사 ${ev} · 요금제 ${rows.length - ev}` : '', r.blocked ? `같은 통신사·같은 망 ${r.blocked}곳 뺌` : '', r.unknown ? `값이 안 적혀 있어 빠진 것 ${r.unknown}` : '', ...info].filter(Boolean).join(' · ');
-  $('eventList').replaceChildren(...rows.slice(0, M.n).map((x) => (x.m.kind === 'event' ? eventRow(x) : planRow(x, from))));
+  $('eventList').replaceChildren(...rows.slice(0, M.n).map((x) => (x.m.kind === 'event' ? eventRow(x, ln) : planRow(x, from, ln))));
   if (!rows.length) $('eventList').replaceChildren(el('li', { class: 'empty' }, empty ?? '조건에 맞는 곳이 없습니다. 위에서 고른 조건을 넓혀 보세요.'));
   const left = rows.length - M.n;
   $('moreBtn').hidden = left <= 0;

@@ -6,7 +6,9 @@ import { computeMatch, buildMonths, conditionTitle, mergeConditions, usageDaysDe
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { loadWait, initWait, waitItems, waitReady, waitWarnings } from './wait-ui.mjs';
 import { initMoves, renderMoves, renderMoveFilter, setMoveLine, setMoveThreshold, moveFilter } from './move-ui.mjs';
-import { baseOk, dealOf, eventMove, groupEvents, planMove } from '../lib/moves.mjs';
+import { renderFit } from './fit-ui.mjs';
+import { endsBefore } from '../lib/fit.mjs';
+import { baseOk, filterMoves, dealOf, eventMove, groupEvents, planMove } from '../lib/moves.mjs';
 import { classifyBenefit, CLASS_LABEL, withPicks, benefitId, isAgePlan } from '../lib/interpret/benefit-class.mjs';
 import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES, normalizeRead, COUPON_PACK_NOTE, readIncomplete, offTopicKind } from '../lib/interpret/reading.mjs';
 import { holdAll } from '../lib/interpret/hold.mjs';
@@ -419,7 +421,20 @@ function pickSection(rd) {
     rows.some((x) => x.id in picks) ? el('button', { type: 'button', class: 'btn sm ghost', text: '처음 기준으로 되돌리기', onclick: () => { for (const x of rows) setPick(rd.key, x.id, null); savePicks(); renderReadResult(rd); renderList(); } }) : null);
 }
 const COND_LABEL = { friend: '(친구초대) ', phone: '(휴대폰 구매 시) ', bundle: '(결합 시) ', other: '(별도 조건) ' };
+/** '내 회선' 칸에 넘길 행사(끝났거나 금액을 모르거나, 넣을 회선을 이미 고르는 중이면 null) */
+const fitEvent = (e, st, gain) => (S.pickFor || st.state === 'ended' || gain === null || gain === undefined ? null : { ...eventMove({ slug: e.slug, carrier: e.carrier }), gain, end: e.endDate ?? '' });
+/** 열려 있는 행사의 '내 회선' 칸. 회선 탭에서 가입을 고치고 돌아왔을 때도 다시 그림 */
+function renderFits() {
+  const ev = S.newKey ? findNew(S.newKey) : null;
+  renderFit($('ndFit'), ev && readOf(ev) ? fitEvent(ev, newEventStatus(ev, todayStr()), newCalc(ev).calc?.recommend?.avg) : null, subFromNew);
+  const r = S.key ? S.record : null;
+  if (!r) { renderFit($('evFit'), null); return; }
+  const o = r.officialRead?.status === 'ok' ? r.officialRead : null;
+  const ss = allEvents().find((e) => e.key === S.key)?.ss;
+  renderFit($('evFit'), fitEvent(r, eventStatus({ startDate: r.startDate, endDate: r.endDate, officialStart: o?.start ?? null, officialEnd: o?.end ?? null }, todayStr()), ss?.monthly ?? ss?.monthlyFull), subFromEvent);
+}
 function renderReadResult(rd) {
+  renderFits();
   const box = $('ndResult');
   if (!rd) { box.replaceChildren(); return; }
   const r = pickedOf(rd);
@@ -566,7 +581,7 @@ function switchTab(tab, { lineId = null } = {}) {
   else {
     if (lineId) setMoveLine(lineId);
     showDetail(!lineId && $('panes').classList.contains('show-detail'));
-    renderMoveFilter(); drawList();
+    renderMoveFilter(); drawList(); renderFits();
     loadWait();
   }
   window.scrollTo(0, 0);
@@ -679,6 +694,7 @@ function renderEvent() {
   const o = r.officialRead;
   const est = eventStatus({ startDate: r.startDate, endDate: r.endDate, officialStart: o?.status === 'ok' ? o.start : null, officialEnd: o?.status === 'ok' ? o.end : null }, todayStr());
   endBand($('evEnded'), est);
+  renderFits();
   $('evMeta').textContent = [`기간 ${r.startDate} ~ ${r.endDate ?? '?'}`, r.codes.length ? `코드 ${r.codes.join(', ')}` : null, `요금제 ${r.plans.length} · 혜택 ${r.benefits.length}`, `쌀먹 ${fmtTime(r.source?.fetchedAt)} 받음`].filter(Boolean).join(' · ');
   const ob = officialBadge(r, fmtTime);
   $('evSources').replaceChildren(
@@ -1131,6 +1147,8 @@ async function start() {
     // 새 회선 등록 직후 '행사에서 고르기' → 옮길 곳 탭으로 가서 고르는 중 표시
     onPickEvent: (line) => { S.pickFor = line; switchTab('events'); showDetail(false); renderList(); },
     onSubCreated: () => { if (S.pickFor) { S.pickFor = null; renderList(); } },
+    // 이 회선이 갈 수 있는 곳 중 월 이득이 가장 큰 곳(같은 통신사인데 망을 모르는 곳, 옮기기 전에 끝나는 행사는 뺌)
+    bestFor: (n) => (S.moves ? filterMoves([...S.moves.deals, ...S.moves.plans], {}, n).rows.filter((x) => x.move === 'ok' && endsBefore(n, x.m.end) !== 'over' && x.pick && x.pick.gain !== null).reduce((a, x) => (!a || x.pick.gain > a.gain ? { gain: x.pick.gain, carrier: x.m.carrier } : a), null) : null),
     getThreshold: () => S.prefs.threshold ?? DEFAULT_THRESHOLD,
     // 쌀먹 행사 가입의 혜택 줄 다시 계산: 확정본(없으면 지금 자료) + 가입의 요금제·개통일 + 행사 검토의 체크·종류
     onRegen: async (sub) => {
@@ -1145,6 +1163,6 @@ async function start() {
   });
   $('pickCancel').addEventListener('click', () => { const id = S.pickFor?.id; S.pickFor = null; renderList(); switchTab('lines'); if (id) openLineById(id); });
   $('pickManual').addEventListener('click', () => { const id = S.pickFor?.id; S.pickFor = null; renderList(); switchTab('lines'); if (id) openLineById(id, true); });
-  WIDE.addEventListener('change', () => showDetail(Boolean(S.key) && (WIDE.matches || $('panes').classList.contains('show-detail'))));
+  WIDE.addEventListener('change', () => S.tab === 'events' && showDetail(Boolean(S.key) && (WIDE.matches || $('panes').classList.contains('show-detail'))));
 }
 start();

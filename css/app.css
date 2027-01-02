@@ -389,3 +389,22 @@ details.more>summary{font-size:.85rem;color:var(--accent);cursor:pointer;margin-
 .mvposts button .t{flex:1;min-width:0;font-weight:500;font-size:.86rem}
 .mvposts button b{flex:0 0 auto;font-size:.82rem;color:var(--sub);font-variant-numeric:tabular-nums}
 .mvlist li:has(>.mvposts)>button{padding-bottom:.15rem}
+
+/* w4.13.0 회선 맞추기: 회선 줄 아래 '갈 곳 보기', 행사 상세의 내 회선 칸, 옮길 곳의 비교 */
+#lineList .lngo{display:flex;justify-content:space-between;align-items:center;gap:.5rem;width:calc(100% - 1.8rem);margin:0 .9rem .7rem;padding:.5rem .7rem;min-height:2.6rem;border:1px solid #bccbdc;border-radius:.6rem;background:#f6f9fd;color:var(--ink);font-size:.84rem;text-align:left}
+#lineList .lngo b{color:var(--accent);white-space:nowrap}
+.fit h3{margin:0 0 .3rem}
+.fitlist{list-style:none;margin:0;padding:0}
+.fitlist li{padding:.6rem 0;border-top:1px solid var(--line)}
+.fittop{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.fittop .one{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fitlist .s2{font-size:.82rem;color:var(--sub);margin-top:.15rem}
+.fitlist .fitgo{width:100%;margin-top:.45rem}
+.mvline{margin:.35rem 0 .1rem;padding:.45rem .7rem;border-radius:.6rem;background:var(--soft);font-size:.84rem}
+.mvdiff{font-size:.84rem;color:var(--sub)}
+.mvdiff.pos b{color:var(--ok)}
+.mvdiff.neg b{color:var(--bad)}
+.oldsub{margin:.5rem 0;padding:.6rem .7rem;border-radius:.6rem;background:var(--unkbg);font-size:.88rem}
+.oldsub label{display:flex;gap:.55rem;align-items:flex-start}
+.oldsub input{flex:0 0 1.25rem;height:1.25rem;margin:0}
+.oldsub p{margin:.3rem 0}

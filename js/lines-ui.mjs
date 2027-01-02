@@ -3,6 +3,7 @@
 import { Store } from './store.mjs';
 import { buildIcs, payDate } from '../lib/ics.mjs';
 import { $, el, toast, modal } from './shell.mjs';
+import { lineNow, byMove, moreThanStay, oldSubs, endByMove } from '../lib/fit.mjs';
 import { mergeLines, regenPayouts, switchPlan, moveReady, todoItems } from '../lib/lines.mjs';
 import { NETWORKS, MVNO_BY_NETWORK, MONEY_UNITS, formatPhone, makeLine, ownersOf, newId, toPayouts, markReceived, sumByUnit, lineStatus, groupByMonth, monthView, shiftYm } from '../lib/lines.mjs';
 
@@ -10,7 +11,7 @@ const L = { lines: [], subs: [], payouts: [], lineId: null, subId: null, sum: { 
 const WIDE = matchMedia('(min-width: 700px)');
 const won = (v) => (v === null || v === undefined ? '' : Number(v).toLocaleString('ko-KR'));
 const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-const ymLabel = (ym) => (/^\d{4}-\d{2}$/.test(ym) ? `${ym.slice(2, 4)}년 ${Number(ym.slice(5))}월` : ym);
+export const ymLabel = (ym) => (/^\d{4}-\d{2}$/.test(ym) ? `${ym.slice(2, 4)}년 ${Number(ym.slice(5))}월` : ym);
 const amt = (v, u) => (v === null || v === undefined ? '금액 모름' : `${won(v)}${u ?? ''}`);
 const unitsText = (o) => Object.entries(o).map(([u, v]) => `${won(v)}${u}`).join(' + ') || '0';
 
@@ -63,16 +64,25 @@ export const lineDetailOpen = () => $('linePanes').classList.contains('show-deta
 
 // ── 왼쪽: 회선 목록 ──
 // 거르기: 검색(번호 뒤 4자리 등) + 명의자 버튼 + 상태 버튼(개수가 있는 것만 보임). 셋 다 맞는 회선만.
-const TAG_LABEL = { active: '진행', ending: '종료 임박', overdue: '미수령', ended: '종료', none: '가입 없음' };
-const tagOf = (st) => ({ none: ['gray', '가입 없음'], active: ['okb', '진행'], ending: ['warnb', '종료 임박'], ended: ['gray', '종료'] }[st.tag]);
-const tagMatch = (t, st) => !t || (t === 'overdue' ? st.overdue > 0 : t === 'active' ? st.tag === 'active' || st.tag === 'ending' : st.tag === t);
+const TAG_LABEL = { move: '옮길 때', active: '진행', ending: '종료 임박', overdue: '미수령', ended: '종료', none: '가입 없음' };
+const tagMatch = (t, st, n) => !t || (t === 'move' ? n.state === 'now' || n.state === 'next' : t === 'overdue' ? st.overdue > 0 : t === 'active' ? st.tag === 'active' || st.tag === 'ending' : st.tag === t);
+/** 회선이 언제 옮길 때인지 짧은 말 */
+export const moveLabel = (n) => ({ now: '지금 옮길 때', next: '이번 달 혜택 받고 옮기기', free: '언제든 옮기기', later: `${ymLabel(n.moveYm)}에 옮기기`, need: `${n.need} 필요`, none: '진행 중 가입 없음' }[n.state]);
+const MOVE_CLS = { now: 'okb', next: 'warnb', need: 'warnb' };
+const signWon = (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${won(Math.abs(v))}원`;
+const nowOf = (l) => lineNow(l, L.subs, L.payouts, { threshold: thresholdOf(), today: todayStr() });
+/** 같은 회선에 겹쳐 남은 예전 가입(새 가입을 만들 때 끝내지 않은 것) */
+function leftovers(lineId) {
+  const act = L.subs.filter((s) => s.lineId === lineId && s.status === 'active').sort((a, b) => String(b.activationDate ?? '').localeCompare(String(a.activationDate ?? '')));
+  return act.length > 1 && act[0].activationDate ? { newest: act[0], olds: oldSubs(act.slice(1), lineId, act[0].activationDate) } : { newest: null, olds: [] };
+}
 const shortDate = (d) => (/^\d{4}-\d{2}-\d{2}/.test(d ?? '') ? `${d.slice(2, 4)}.${d.slice(5, 7)}.${d.slice(8, 10)}` : null);
 
 export function renderLines() {
   const today = todayStr();
   const F = (L.filter ??= { owner: '', tag: '' });
   const q = ($('lineQ')?.value ?? '').trim().toLowerCase();
-  const all = L.lines.map((l) => ({ l, st: lineStatus(l, L.subs, L.payouts, today) }));
+  const all = L.lines.map((l) => ({ l, st: lineStatus(l, L.subs, L.payouts, today), n: nowOf(l) })).sort((a, b) => byMove(a.n, b.n));
   // 명의자 버튼: 명의자가 2명 이상(미입력 포함)일 때만
   const owners = ownersOf(L.lines);
   const hasBlank = L.lines.some((l) => !l.owner);
@@ -82,28 +92,32 @@ export function renderLines() {
   $('lineOwners').replaceChildren(ownerChip('', '명의 전체'), ...owners.map((o) => ownerChip(o, o)), ...(hasBlank ? [ownerChip('(미입력)', '명의 미입력')] : []));
   // 상태 버튼: 명의자로 거른 회선 안에서 개수, 0개인 상태는 숨김
   const byOwner = all.filter(({ l }) => !F.owner || (F.owner === '(미입력)' ? !l.owner : l.owner === F.owner));
-  const counts = Object.fromEntries(Object.keys(TAG_LABEL).map((t) => [t, byOwner.filter(({ st }) => tagMatch(t, st)).length]));
+  const counts = Object.fromEntries(Object.keys(TAG_LABEL).map((t) => [t, byOwner.filter(({ st, n }) => tagMatch(t, st, n)).length]));
   if (F.tag && !counts[F.tag]) F.tag = '';
   const tagChip = (v, label) => el('button', { type: 'button', class: `chip${F.tag === v ? ' on' : ''}`, 'aria-pressed': String(F.tag === v), text: label, onclick: () => { F.tag = v; renderLines(); } });
   $('lineTags').hidden = !L.lines.length;
   $('lineTags').replaceChildren(tagChip('', '상태 전체'), ...Object.entries(TAG_LABEL).filter(([t]) => counts[t]).map(([t, label]) => tagChip(t, `${label} ${counts[t]}`)));
-  const list = byOwner.filter(({ l, st }) => tagMatch(F.tag, st) && (!q || `${l.number} ${formatPhone(l.number)} ${l.alias} ${l.owner} ${l.carrier} ${l.network}`.toLowerCase().includes(q)));
+  const list = byOwner.filter(({ l, st, n }) => tagMatch(F.tag, st, n) && (!q || `${l.number} ${formatPhone(l.number)} ${l.alias} ${l.owner} ${l.carrier} ${l.network}`.toLowerCase().includes(q)));
   const narrowed = list.length !== L.lines.length;
   $('lineInfo').textContent = L.lines.length ? `회선 ${list.length}개${narrowed ? ` (전체 ${L.lines.length})` : ''}` : '';
   $('lineAddBtn').hidden = !L.lines.length; // 회선이 없을 때는 아래 안내 칸의 등록 버튼만
-  $('lineList').replaceChildren(...list.map(({ l, st }) => {
-    const tag = tagOf(st);
-    const opened = shortDate(st.active?.activationDate);
-    // 1줄: 번호·별칭 / 2줄: 상태·명의자·통신사·개통일·미수령 / 3줄: 진행 중 행사 이름(1줄, 넘치면 …)
+  $('lineList').replaceChildren(...list.map(({ l, st, n }) => {
+    const canGo = ['now', 'next', 'free'].includes(n.state);
+    const best = canGo ? bestHook(n) : null;
+    const more = best ? moreThanStay(best.gain, n) : null;
+    // 1줄: 번호·별칭 / 2줄: 옮길 때·명의자·통신사·이번 달 이득 / 3줄: 진행 중 행사 이름 / 옮길 수 있는 회선은 아래에 갈 곳 단추
     return el('li', { 'aria-current': String(l.id === L.lineId) }, el('button', { type: 'button', onclick: () => openLine(l.id, true) },
       el('div', { class: 't', text: `${formatPhone(l.number)}${l.alias ? ` · ${l.alias}` : ''}` }),
       el('div', { class: 's' },
-        el('span', { class: `badge ${tag[0]}`, text: tag[1] }),
+        el('span', { class: `badge ${MOVE_CLS[n.state] ?? 'gray'}`, text: moveLabel(n) }),
         l.owner ? el('span', { class: 'badge gray', text: l.owner }) : null,
         l.carrier || l.network ? el('span', { text: l.carrier || l.network }) : null,
-        opened ? el('span', { text: `개통일 ${opened}` }) : null,
+        n.gain !== null ? el('span', { text: `이번 달 ${signWon(n.gain)}` }) : null,
+        leftovers(l.id).olds.length ? el('span', { class: 'badge warnb', text: '예전 가입 남음' }) : null,
         st.overdue ? el('span', { class: 'badge warnb', text: `지난달 미수령 ${st.overdue}` }) : null),
-      st.active ? el('div', { class: 'u', text: st.active.title }) : null));
+      st.active ? el('div', { class: 'u', text: st.active.title }) : null),
+    canGo ? el('button', { type: 'button', class: 'lngo', onclick: () => switchHook('events', { lineId: l.id }) },
+      el('span', { text: more > 0 ? `옮기면 월 ${signWon(best.gain)}` : best ? '그대로 두는 것보다 나은 곳 없음' : n.state === 'next' ? '혜택을 받은 뒤 갈 행사는 아직 없음' : '' }), el('b', { text: '갈 곳 보기' })) : null);
   }));
   $('lineEmpty').hidden = L.lines.length > 0;
   renderLineDetail();
@@ -183,17 +197,20 @@ export function startSubFromEvent(p) {
   };
   act.addEventListener('change', upd);
   upd();
+  const old = oldSubBox(() => sel.value, act);
+  sel.addEventListener('change', old.update);
   const body = el('div', { class: 'form' },
     el('p', { text: `${p.carrier} · ${p.title}` }),
     el('p', { class: 'hint', text: `요금제 ${p.plan ?? '?'}${p.fee ? ` · 월 ${won(p.fee)}원` : ''}${p.code ? ` · 코드 ${p.code}` : ''}${p.holdUntilYm ? ` · 추천 유지 ${ymLabel(p.holdUntilYm)}까지` : ''}` }),
     el('label', { class: 'f' }, '회선', sel),
     el('label', { class: 'f' }, '개통일(YYYY-MM-DD)', act),
-    preview);
+    preview, old.box);
   modal('이 행사로 가입 기록 만들기', body, [
     { label: '취소' },
     { label: '만들기', cls: '', fn: async () => {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(act.value)) { toast('개통일을 넣어 주세요'); return; }
       const sub = { id: newId('sb'), lineId: sel.value, source: p.source, eventKey: p.eventKey ?? null, carrier: p.carrier ?? '', title: p.title ?? '', plan: p.plan ?? '', fee: p.fee ?? null, code: p.code ?? '', activationDate: act.value, holdUntilYm: p.holdUntilYm ?? null, status: 'active', endedAt: null, memo: '', createdAt: new Date().toISOString() };
+      const ended = old.end();
       L.subs.push(sub);
       // 가장 최근 가입이면 회선의 통신사(·망)를 이 가입 기준으로 바꿈(번호이동 뒤 예전 통신사가 남지 않게)
       const ask = syncLineCarrier(sub);
@@ -204,11 +221,28 @@ export function startSubFromEvent(p) {
       createdHook();
       switchToLines();
       openLine(sub.lineId);
-      toast('가입 기록을 만들었습니다');
+      toast(ended ? `가입 기록을 만들고 예전 가입 ${ended}건을 끝냈습니다` : '가입 기록을 만들었습니다');
       if (ask) askNetwork(ask);
     } },
   ]);
 }
+
+/** 새 가입을 만드는 창의 '예전 가입 끝내기' 확인 칸. 회선·개통일을 바꾸면 따라 바뀜 */
+function oldSubBox(lineId, act) {
+  const box = el('div', { class: 'oldsub' });
+  let list = []; let cb = null;
+  const update = () => {
+    list = /^\d{4}-\d{2}-\d{2}$/.test(act.value) ? oldSubs(L.subs, lineId(), act.value) : [];
+    box.hidden = !list.length;
+    cb = el('input', { type: 'checkbox', checked: cb?.checked ?? true });
+    box.replaceChildren(el('label', {}, cb, el('span', { text: `예전 가입을 끝난 것으로 표시: ${list.map(subShort).join(', ')}` })),
+      el('p', { class: 'hint', text: '끝낸 달 뒤에 받을 예정이던 혜택은 현황 합계에서 빠집니다. 가입 이력에서 다시 진행으로 되돌릴 수 있습니다.' }));
+  };
+  act.addEventListener('change', update);
+  update();
+  return { box, update, end: () => { if (!cb.checked) return 0; for (const s of list) endByMove(s, act.value); return list.length; } };
+}
+const subShort = (s) => `${s.carrier || s.title || '통신사 미입력'}(개통일 ${shortDate(s.activationDate) ?? '?'})`;
 
 /**
  * 직접 입력 창의 '받을 혜택' 칸. 혜택마다 이름·1회 금액·단위·시작(개통 몇 달 뒤)·횟수.
@@ -274,10 +308,11 @@ function manualSubForm(sub = null) {
   const act = el('input', { type: 'date', value: sub?.activationDate ?? todayStr() });
   // 새 가입(직접 입력)은 받을 혜택까지 한 번에: 혜택마다 이름·1회 금액·단위·시작 달·횟수 → 달별 혜택 줄로 펼침
   const gifts = sub ? null : giftRows(act);
+  const old = sub ? null : oldSubBox(() => L.lineId, act);
   const body = el('div', { class: 'form' },
     el('label', { class: 'f' }, '통신사', carrier), el('label', { class: 'f' }, '행사', title), el('label', { class: 'f' }, '요금제', plan),
     el('label', { class: 'f' }, '월 요금', fee), el('label', { class: 'f' }, '가입코드', code), el('label', { class: 'f' }, '개통일(YYYY-MM-DD)', act),
-    gifts ? gifts.box : null);
+    gifts ? gifts.box : null, old ? old.box : null);
   modal(sub ? '가입 기록 수정' : '가입 추가(직접 입력)', body, [
     { label: '취소' },
     // 행사에서 만든 가입: 계산 규칙이 고쳐졌을 때 개통일·요금제를 안 바꿔도 혜택 줄을 다시 계산(12-22 KT M 피날레 바로유심 '(27년 4월)' 표기)
@@ -290,6 +325,7 @@ function manualSubForm(sub = null) {
       let created = null;
       if (sub) Object.assign(sub, v);
       else {
+        old.end();
         created = { id: newId('sb'), lineId: L.lineId, source: 'manual', eventKey: null, holdUntilYm: null, status: 'active', endedAt: null, memo: '', createdAt: new Date().toISOString(), ...v };
         L.subs.push(created); L.subId = created.id;
         L.payouts.push(...toPayouts(created.id, gifts.build(v.activationDate)).map((x) => ({ ...x, manual: true })));
@@ -442,6 +478,11 @@ function renderLineDetail() {
   $('ldSubs').hidden = !subs.length;
   $('ldSubsEmpty').hidden = subs.length > 0;
   const sub = subs.find((s) => s.id === L.subId);
+  const left = leftovers(line.id);
+  $('ldOld').hidden = !left.olds.length;
+  $('ldOld').replaceChildren(...(left.olds.length ? [
+    el('p', { text: `새로 옮긴 뒤에도 예전 가입이 진행으로 남아 있습니다: ${left.olds.map(subShort).join(', ')}` }),
+    el('button', { type: 'button', class: 'btn sm', text: '예전 가입 끝내기', onclick: () => modal('예전 가입 끝내기', `${left.olds.map(subShort).join(', ')} 가입을 ${shortDate(left.newest.activationDate)}에 번호이동으로 끝난 것으로 표시합니다. 그 달 뒤의 안 받은 혜택은 현황 합계에서 빠지고, 가입 이력에서 다시 진행으로 되돌릴 수 있습니다.`, [{ label: '취소' }, { label: '끝내기', cls: ' ', fn: async () => { for (const s of left.olds) endByMove(s, left.newest.activationDate); await save(); renderLines(); toast('예전 가입을 끝냈습니다'); } }]) })] : []));
   // 제목만(최대 2줄), 작은 줄: 상태·개통일·요금제+월 요금(한 덩어리)·가입코드. 고른 가입 줄 안에 관리 버튼
   $('ldSubs').replaceChildren(...subs.map((s) => el('li', { 'aria-current': String(s.id === L.subId) },
     el('button', { type: 'button', onclick: () => { L.subId = s.id; renderLineDetail(); } },
@@ -778,18 +819,18 @@ export function openLineById(id, manual = false) { if (!L.lines.some((l) => l.id
 export function switchToLines() { switchHook('lines'); }
 /** 옮길 곳에서 고른 회선: 가입 기록을 만들 때 이 회선이 먼저 골라져 있게 */
 export function preferLine(id) { if (L.lines.some((l) => l.id === id)) L.lineId = id; }
-/** 옮길 곳 탭용: 회선마다 지금 통신사·망, 진행 중 가입의 이동 권장 달 */
+/** 옮길 곳·행사 상세용: 회선마다 지금 형편(lib/fit.mjs lineNow) + 부르는 이름. 옮길 때가 가까운 순 */
 export function linesForWait() {
-  const opt = { threshold: thresholdOf(), today: todayStr() };
   return L.lines.map((l) => {
-    const sub = L.subs.filter((x) => x.lineId === l.id && x.status !== 'ended').sort((a, b) => String(b.activationDate ?? '').localeCompare(String(a.activationDate ?? '')))[0];
-    const r = sub ? switchPlan(sub, L.payouts, opt) : null;
-    return { id: l.id, label: `${formatPhone(l.number)}${l.alias ? ` · ${l.alias}` : ''}${l.owner ? ` · ${l.owner}` : ''}`, carrier: sub?.carrier || l.carrier || '', network: l.network || '', moveYm: r?.ok ? r.moveYm : null };
-  });
+    const short = l.alias || formatPhone(l.number);
+    return { ...nowOf(l), short: l.owner ? `${short} · ${l.owner}` : short, label: `${formatPhone(l.number)}${l.alias ? ` · ${l.alias}` : ''}${l.owner ? ` · ${l.owner}` : ''}` };
+  }).sort(byMove);
 }
+let bestHook = () => null;
 
-export function initLines({ onSwitch, onPickEvent = () => {}, onSubCreated = () => {}, onRegen, getThreshold }) {
+export function initLines({ onSwitch, onPickEvent = () => {}, onSubCreated = () => {}, onRegen, getThreshold, bestFor }) {
   switchHook = onSwitch;
+  if (bestFor) bestHook = bestFor;
   $('icsBtn')?.addEventListener('click', exportIcs);
   if (onRegen) regenHook = onRegen;
   if (getThreshold) thresholdOf = getThreshold;
@@ -802,7 +843,7 @@ export function initLines({ onSwitch, onPickEvent = () => {}, onSubCreated = () 
   $('subNewBtn').addEventListener('click', () => {
     const l = L.lines.find((x) => x.id === L.lineId);
     if (!l) return;
-    modal('새 가입', `${formatPhone(l.number)} — 번호이동·새 개통으로 들어간 행사를 넣습니다. 진행 중인 가입이 있으면 먼저 [종료]로 표시해 두세요.`, [
+    modal('새 가입', `${formatPhone(l.number)} — 번호이동·새 개통으로 들어간 행사를 넣습니다. 예전 가입을 끝난 것으로 할지는 만들 때 고릅니다.`, [
       { label: '취소' },
       { label: '직접 입력', fn: () => manualSubForm() },
       { label: '행사에서 고르기', cls: ' ', fn: () => pickHook({ id: l.id, label: `${formatPhone(l.number)}${l.owner ? ` · ${l.owner}` : ''}` }) },
