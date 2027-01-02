@@ -11,7 +11,8 @@ import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { generate } from '../js/ai.mjs';
-import { buildReadPrompt, parseReadResponse, readIncomplete, READ_VERSION, LOW_VALUE } from '../lib/interpret/reading.mjs';
+import { acceptEmpty, noneRead } from './settle.mjs';
+import { buildReadPrompt, parseReadResponse, readIncomplete, READ_VERSION, LOW_VALUE, isEmptyAnswer } from '../lib/interpret/reading.mjs';
 import { freeRead, FREE_MODEL, parseSk7PlanList, parseHelloPlanList, feeConditionIssues } from '../lib/interpret/free-read.mjs';
 import { readHello, fillCommon } from '../lib/interpret/hello-read.mjs';
 import { readKtm } from '../lib/interpret/ktm-read.mjs';
@@ -472,8 +473,13 @@ export async function runAiRead({ archiveDir, key, model = AI_MODEL, max = AI_MA
         report.failed.push({ key: t.key, error: `다시 읽기 실패(기존 판독 유지): ${ed.ai.rereadError}`, sec: Math.round((Date.now() - t0) / 1000) });
       } else {
         const prevTries = ed.ai && ed.ai.inputHash === t.hash && ed.ai.version === READ_VERSION ? (ed.ai.tries ?? 1) : 0;
-        ed.ai = { ...base, model, error: String(e?.message ?? e).slice(0, 200), errorKind: e?.kind ?? null, tries: prevTries + 1, read: null, sec: Math.round((Date.now() - t0) / 1000) };
-        report.failed.push({ key: t.key, error: ed.ai.error, sec: ed.ai.sec });
+        if (isEmptyAnswer(e?.message) && acceptEmpty({ title: ex.title, lines, tries: prevTries + 1 })) {
+          ed.ai = { ...noneRead({ ...base, model }, '요금제·사은품이 없는 안내 글'), sec: Math.round((Date.now() - t0) / 1000) };
+          report.read.push(t.key);
+        } else {
+          ed.ai = { ...base, model, error: String(e?.message ?? e).slice(0, 200), errorKind: e?.kind ?? null, tries: prevTries + 1, read: null, sec: Math.round((Date.now() - t0) / 1000) };
+          report.failed.push({ key: t.key, error: ed.ai.error, sec: ed.ai.sec });
+        }
       }
     } finally {
       prep.cleanup();
@@ -488,12 +494,14 @@ export async function runAiRead({ archiveDir, key, model = AI_MODEL, max = AI_MA
 /**
  * 판독 상태 한눈에(수집 상태 경고용). 진행 중 회차만 본다. Gemini를 부르지 않음(키 없어도 됨).
  * - pending: 다음 수집에서 읽을 건(아직 안 읽음 + 실패했지만 시도 횟수가 남은 것) — pickAiTargets와 같은 기준
+ * - low: 그중 유심 가입과 무관해 보여 맨 뒤로 미룬 건(pending에는 안 셈)
  * - givenUp: 같은 입력으로 AI_MAX_TRIES번(서버 바쁨은 AI_MAX_BUSY_TRIES번) 실패해 더는 안 읽는 건
  * - incomplete: 판독은 됐는데 요금제 요금도 현금성 금액도 하나도 없는 건(수집기가 금액을 놓쳤을 수 있음, 12-08 유모바일 HTML형).
  *   사은품과 무관해 보이는 제목(LOW_VALUE: 중고폰·가전 등)은 원래 금액이 없을 수 있어 뺀다.
  */
 export function aiOverview(archiveDir, { today, model = AI_MODEL }) {
-  const out = { pending: pickAiTargets(archiveDir, { today, model }).length, givenUp: [], incomplete: [] };
+  const waiting = pickAiTargets(archiveDir, { today, model });
+  const out = { pending: waiting.filter((t) => !t.low).length, low: waiting.filter((t) => t.low).length, givenUp: [], incomplete: [] };
   const dir = join(archiveDir, 'official');
   if (!existsSync(dir)) return out;
   for (const slug of readdirSync(dir)) {
@@ -511,7 +519,7 @@ export function aiOverview(archiveDir, { today, model = AI_MODEL }) {
       const hash = inputHash(allLines(ex), usableImages(archiveDir, ed));
       const same = ed.ai.version === READ_VERSION && (ed.ai.model === model || ed.ai.model === FREE_MODEL) && ed.ai.inputHash === hash;
       if (same && !ed.ai.read && triesExhausted(ed.ai)) out.givenUp.push({ key, title, error: String(ed.ai.error ?? '').slice(0, 60) });
-      if (ed.ai.read && readIncomplete(ed.ai.read) && !LOW_VALUE.test(ex.title ?? '')) out.incomplete.push({ key, title });
+      if (ed.ai.read && !ed.ai.none && readIncomplete(ed.ai.read) && !LOW_VALUE.test(ex.title ?? '')) out.incomplete.push({ key, title });
     }
   }
   return out;

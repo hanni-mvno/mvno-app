@@ -6,7 +6,7 @@ import { computeMatch, buildMonths, conditionTitle, filterIndex, mergeConditions
 import { parseEventPage, validateEventUrl } from '../lib/parse-ssalmuk.mjs';
 import { loadWait, renderWait } from './wait-ui.mjs';
 import { classifyBenefit, CLASS_LABEL, withPicks, benefitId, isAgePlan } from '../lib/interpret/benefit-class.mjs';
-import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES, normalizeRead, COUPON_PACK_NOTE, readIncomplete } from '../lib/interpret/reading.mjs';
+import { buildReadPrompt, parseReadResponse, planTotals, MAX_READ_IMAGES, normalizeRead, COUPON_PACK_NOTE, readIncomplete, offTopicKind } from '../lib/interpret/reading.mjs';
 import { holdAll } from '../lib/interpret/hold.mjs';
 import { NEED_LABEL } from '../lib/interpret/hello-read.mjs';
 import { crossCheck } from '../lib/interpret/read-eval.mjs';
@@ -236,11 +236,14 @@ function serverReadOf(e) {
   return { key: newKeyOf(e), source: 'server', at: ai.at, model: ai.model, images: Array.from({ length: ai.input?.images ?? 0 }, () => ''), result: normalizeRead({ version: ai.version, plans: ai.plans ?? [], benefits: ai.benefits ?? [], notes: ai.notes ?? [], warnings: ai.warnings ?? [] }), confirmedAt: null };
 }
 /** 판독 상태(목록 배지·자세히 배지 공통).
- *  none 판독 전 / failed AI 판독 실패 / incomplete 요금·현금성 금액이 모두 비어 '확인' 불가 / ai 내 확인 전 / confirmed 확인함 */
+ *  off 혜택 없는 안내 글·유심 가입과 무관 / none 판독 전 / failed AI 판독 실패 / incomplete 요금·현금성 금액이 모두 비어 '확인' 불가 / ai 내 확인 전 / confirmed 확인함 */
 function readState(e, rd) {
   if (rd?.confirmedAt) return { kind: 'confirmed', label: '✔ 판독 확인', cls: 'okb' };
   if (rd && readIncomplete(rd.result)) return { kind: 'incomplete', label: '판독 불완전 · 공식 페이지 확인', cls: 'warnb' };
   if (rd) return { kind: 'ai', label: rd.model === 'free-rules-1' ? '자동 판독(규칙)' : '자동 판독', cls: 'gray' };
+  if (e?.official?.ai?.none) return { kind: 'off', label: '안내 글(혜택 없음)', cls: 'gray' };
+  const off = offTopicKind(e?.title);
+  if (off) return { kind: 'off', label: `유심 가입과 무관 · ${off}`, cls: 'gray' };
   if (e?.official?.ai?.error) return { kind: 'failed', label: 'AI 판독 실패', cls: 'gray' };
   return { kind: 'none', label: '판독 전', cls: 'gray' };
 }
@@ -298,6 +301,7 @@ async function renderNew() {
     : rd?.source === 'server'
     ? `수집 때 서버(GitHub)에서 ${rd.model === 'free-rules-1' ? '공식 페이지 글자를 규칙으로' : `Gemini가 공식 글자 전부와 이미지 ${rd.images.length}조각을`} 읽은 결과입니다. 확인하지 않아도 됩니다 — 금액은 하니 님이 고른 기준(넣기·따로·빼기)대로 계산하고, 이 행사만 다르게 하려면 아래에서 켜고 끄면 됩니다. 틀린 값이 보이면 '값 수정'.`
     : rd ? '이 폰에서 읽은 결과입니다.'
+    : st.kind === 'off' ? '요금제 사은품 행사가 아니어서 금액을 계산하지 않습니다. 자세한 내용은 공식 페이지에서 확인해 주세요.'
     : srvErr ? `서버 판독에 실패했습니다(${srvErr}) — 다음 수집(하루 두 번) 때 정해진 횟수까지 다시 읽습니다. 그동안은 공식 페이지를 직접 확인해 주세요.`
     : '아직 판독 전입니다 — 다음 수집(하루 두 번) 때 서버에서 자동으로 읽습니다.';
   const btns = [];
@@ -544,7 +548,7 @@ function renderList() {
     view.hiddenNpay + ff.n.noNpay ? `네이버페이 없음 ${view.hiddenNpay + ff.n.noNpay}` : null,
     ff.n.npayUnknown ? `판독 전이라 네이버페이 모름 ${ff.n.npayUnknown}` : null,
     ff.n.noGift ? `셀 사은품 없음 ${ff.n.noGift}` : null,
-    ff.n.offTopic ? `판독 전·가전·로밍·단말 등 ${ff.n.offTopic}` : null,
+    ff.n.offTopic ? `안내 글·후기·로밍·단말 등 ${ff.n.offTopic}` : null,
   ].filter(Boolean);
   const pendNote = minOnly && ff.n.pending ? ` · 분류·검토 필요 ${ff.n.pending}건은 거르지 않고 표시` : '';
   const unreadNote = minOnly && ff.n.unread ? ` · 판독 전 ${ff.n.unread}건은 쌀먹인지 아직 몰라 그대로 표시` : '';

@@ -297,7 +297,7 @@ export function discoveredView(data, { today, slug = '', q = '' } = {}) {
       && (!needle || `${e.carrier} ${e.title} ${e.extId}`.toLowerCase().includes(needle)))
     .map((e) => ({ ...e, daysLeft: e.endDate && today ? days(today, e.endDate) : null, npayTitle: isNaverPay(e.title) }));
   items.sort((a, b) => (a.daysLeft ?? 1e9) - (b.daysLeft ?? 1e9) || (b.startDate ?? '').localeCompare(a.startDate ?? ''));
-  return { items, sources: data?.sources ?? [], checkedAt: data?.checkedAt ?? null };
+  return { items, sources: (data?.sources ?? []).filter((s) => !knownUnreachable(s)), checkedAt: data?.checkedAt ?? null };
 }
 
 /**
@@ -313,7 +313,8 @@ export function filterFresh(rows, { minOnly = false, npayOnly = false, threshold
     if ((calc.unknownKinds.length > 0 && calc.upper !== null && calc.upper >= threshold) || calc.review.length > 0) { n.pending++; return true; }
     if (minOnly && calc.calc && calc.calc.recommend.avg < threshold) { n.low++; return false; }
     if (minOnly && calc.rd && !calc.calc) { n.noGift++; return false; }
-    if (minOnly && !calc.rd && !item.npayTitle && LOW_VALUE.test(item.title ?? '')) { n.offTopic++; return false; }
+    // 후기 이벤트는 제목에 네이버페이가 있어도 추첨·소액(01-02 원문 확인: KT M 908, SK세븐 b0a5)
+    if (minOnly && !calc.rd && (item.official?.ai?.none || (LOW_VALUE.test(item.title ?? '') && (!item.npayTitle || /후기/.test(item.title ?? ''))))) { n.offTopic++; return false; }
     const npay = item.npayTitle || (calc.rd?.result?.benefits ?? []).some((b) => b.medium === '네이버페이');
     if (npayOnly && !npay) { if (calc.rd) n.noNpay++; else n.npayUnknown++; return false; }
     if (!calc.rd) n.unread++;
@@ -344,7 +345,7 @@ export function planNumbers(record) {
 }
 
 // ── 진행·종료 판정과 한 줄 목록(12-19 하니 님: 쌀먹·쌀먹에 없음 섹션 나누지 말고 최신 순 한 목록, 종료는 아래 칸에 도장) ──
-import { dayDiff, eventStatus, ssEventStatus, newEventStatus, statusLabel } from '../lib/analyze/status.mjs';
+import { dayDiff, eventStatus, ssEventStatus, newEventStatus, statusLabel, knownUnreachable } from '../lib/analyze/status.mjs';
 
 export { eventStatus, ssEventStatus, newEventStatus, statusLabel };
 
@@ -373,6 +374,7 @@ export function mergeRows({ ss = [], fresh = [], today, sort = 'date', splitEnde
 export function healthPlace(w) {
   const t = String(w?.text ?? '');
   if (/^대기 요금제/.test(t)) return 'none';
+  if (/^우리WON모바일 공식 목록 확인 실패\(시간 초과/.test(t)) return 'log'; // 01-02 수집 자료에 이미 경고로 적힌 것(다음 수집부터는 info)
   if (w?.level !== 'warn' || /^판독 불완전/.test(t)) return 'log';
   return 'events';
 }

@@ -15,6 +15,8 @@ import { buildRecord, buildIndex, officialSummary } from './record.mjs';
 import { runDiscover, discoverSummaryText, enrichDiscovered, addSsalmukLive, dropUnreadSs } from './discover.mjs';
 import { analyzeNew, analysisChecks, FLAG_TEXT } from '../lib/analyze/event.mjs';
 import { runOfficial, officialResultPath, officialKey, officialSummaryText, kstDate, monthsBefore, OFFICIAL_MAX_PER_RUN } from './official.mjs';
+import { knownUnreachable } from '../lib/analyze/status.mjs';
+import { runSettle, settleSummaryText } from './settle.mjs';
 import { runListRead, listReadSummaryText, runAiRead, aiSummaryText, aiOverview, AI_MAX_PER_RUN, runFreeRead, freeSummaryText, runPlanListCheck, planListSummaryText, runFeeConditionCheck, feeCheckSummaryText } from './ai-read.mjs';
 import { runReuse, reuseSummaryText } from './ai-reuse.mjs';
 import { runKtmPlans, ktmSummaryText } from './ktm-plans.mjs';
@@ -193,9 +195,13 @@ export async function runCollect({ appDir, archiveDir, url = null, max = 30, gap
   if (official) {
     try { report.listRead = runListRead(archiveDir, { today: kstDate(now()), now, ktmItems: readJson(join(appDir, 'data', 'ktmplans.json'), null)?.items ?? [] }); } catch (e) { report.listReadError = String(e?.message ?? e).slice(0, 160); }
   }
+  // 공통 유의사항만 바뀐 행사는 지난 판독을 이어 쓰고, 혜택 없는 안내 글은 여기서 끝냄(01-02) — Gemini 하루 한도를 아낌
+  // 규칙으로 읽히는 곳은 규칙이 먼저라 그 뒤에 둠
+  const settle = () => { try { report.settle = runSettle(archiveDir, { today: kstDate(now()), now }); } catch (e) { report.settleError = String(e?.message ?? e).slice(0, 160); } };
   // 무료 판독(12-12~): 글자만으로 읽히는 행사(KT M·유모바일 HTML형·SK세븐)는 규칙으로 먼저 읽어 Gemini를 건너뜀. 키 불필요
   if (official) {
     try { report.free = runFreeRead(archiveDir, { today: kstDate(now()), now }); } catch (e) { report.freeError = String(e?.message ?? e).slice(0, 160); }
+    settle();
   }
 
   // 지난 판독 이어 쓰기(01-02): 기간만 바뀌고 글자·그림이 같은 회차는 Gemini를 다시 부르지 않음. 키 불필요
@@ -275,6 +281,8 @@ export function buildHealth(r, { now = new Date(), url = null } = {}) {
   if (r.picked > 0 && r.failed.length === r.picked) add('warn', `쌀먹 행사 ${r.picked}건을 모두 못 읽음 — 쌀먹 페이지 구조가 바뀌었을 수 있음`);
   for (const s of r.discover?.sources ?? []) {
     if (s.maintenance) add('info', `${s.carrier} 사이트 점검 중 — 지난번 목록을 보여 줌(다음 수집 때 다시)`);
+    // 우리WON은 GitHub 서버(외국)에서 열리지 않음(01-02 수집에서 시간 초과) — 매번 같은 일이라 행사 탭에는 띄우지 않고 기록만
+    else if (knownUnreachable(s)) add('info', `${s.carrier} 사이트가 수집 서버에서 열리지 않음(${s.error}) — 지난번 목록을 보여 줌`);
     else if (!s.ok) add('warn', `${s.carrier} 공식 목록 확인 실패(${s.error}) — 지난번 목록을 보여 줌`);
     else if (s.warn) add('warn', `${s.carrier} 공식 목록 ${s.warn}`);
   }
@@ -287,6 +295,7 @@ export function buildHealth(r, { now = new Date(), url = null } = {}) {
   if (r.ai?.stopped && /quota/.test(r.ai.stopped)) add('info', `서버 판독: 무료 하루 한도에 걸려 ${r.ai.read.length}건만 읽음 — 다음 수집 때 이어서(판독 대기 ${pending}건)`);
   else if (r.ai?.stopped && !/키 없음/.test(r.ai.stopped)) add('warn', `서버 판독 중단: ${r.ai.stopped}`);
   else if (r.ai && pending > 0) add('info', `서버 판독: 판독 대기 ${pending}건 — 다음 수집 때 이어서`);
+  if (st?.low) add('info', `서버 판독: 유심 가입과 무관해 보이는 ${st.low}건은 맨 뒤로 미룸(한도가 남으면 읽음)`);
   if (st?.givenUp.length) add('info', `서버 판독: ${st.givenUp.length}건은 같은 내용으로 여러 번 실패해 더 읽지 않음(공식 페이지가 바뀌면 다시) — ${st.givenUp.map((x) => x.key).join(', ')}`);
   if (st?.incomplete.length) add('warn', `판독 불완전 ${st.incomplete.length}건: 요금제 요금·현금성 금액이 모두 비어 있음 — 수집기가 금액을 놓쳤을 수 있음(공식 페이지 확인) — ${st.incomplete.map((x) => `${x.key} ${x.title}`).join(' / ')}`);
   if (r.aiStateError) add('warn', `판독 상태 집계 오류: ${r.aiStateError}`);
@@ -318,6 +327,8 @@ export function summaryText(r) {
   if (r.analysisError) lines.push(`- ③ 분석 오류: ${r.analysisError}`);
   if (r.discoverError) lines.push(`- 새 행사 찾기 실패: ${r.discoverError}`);
   if (r.official) lines.push(officialSummaryText(r.official));
+  if (r.settle && settleSummaryText(r.settle)) lines.push(settleSummaryText(r.settle));
+  if (r.settleError) lines.push(`- 판독 전 정리 오류: ${r.settleError}`);
   if (r.listRead) lines.push(listReadSummaryText(r.listRead));
   if (r.listReadError) lines.push(`- 헬로·KT M 규칙 판독 오류: ${r.listReadError}`);
   if (r.free) lines.push(freeSummaryText(r.free));

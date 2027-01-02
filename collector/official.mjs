@@ -12,7 +12,7 @@ import { join, dirname } from 'node:path';
 const HERE = dirname(fileURLToPath(import.meta.url));
 import { getOnce, FetchError } from './http.mjs';
 import { openWooriwon } from './wooriwon.mjs';
-import { officialRequests, extractOfficial, hasOfficialModule, OfficialReadError, MAX_IMAGES, OFFICIAL_MODULE_VERSION } from '../lib/official/carriers.mjs';
+import { officialRequests, extractOfficial, hasOfficialModule, OfficialReadError, maxImages, OFFICIAL_MODULE_VERSION } from '../lib/official/carriers.mjs';
 import { readOfficial, editionSince } from '../lib/official/read.mjs';
 
 export const RECHECK_AFTER_MS = 20 * 60 * 60 * 1000;
@@ -53,7 +53,7 @@ export function pickOfficialTargets(records, state, { forced = new Set(), max = 
   const due = [...byId.values()].filter((t) => {
     if (forced.has(t.key)) return true;
     const s = state.ids[t.key];
-    if (!s) return true;
+    if (!s) return t.active || t.slug !== 'wooriwon'; // 우리WON은 끝난 행사를 지워서 처음 보는 지난 행사는 확인할 것이 없음(01-02)
     const since = nowMs - Date.parse(s.triedAt);
     // 읽는 규칙(모듈 판)이 바뀌면 20시간을 기다리지 않음: 읽기 실패한 번호, 진행 중인 번호(12-11: 읽기 실패 4건을 고친 뒤 다음 날 저녁까지 기다리던 문제)
     // (판 기록이 없는 예전 기록은 읽기 실패만 해당 — 정상 기록을 한꺼번에 다시 받지 않게)
@@ -100,7 +100,7 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
   const statePath = join(archiveDir, 'state', 'official.json');
   const state = readJson(statePath, { version: 1, ids: {}, images: {} });
   state.images ??= {};
-  const report = { picked: 0, ok: [], changed: [], readFail: [], fetchFail: [], maintenance: [], imageOnly: [], images: { saved: 0, bytes: 0, skipped: 0, failed: 0 }, cards: { made: 0, failed: 0, error: null } };
+  const report = { picked: 0, ok: [], changed: [], readFail: [], fetchFail: [], maintenance: [], unreachable: [], imageOnly: [], images: { saved: 0, bytes: 0, skipped: 0, failed: 0 }, cards: { made: 0, failed: 0, error: null } };
   const targets = pickOfficialTargets(records, state, { forced, max, nowMs: now().getTime() });
   report.picked = targets.length;
   let budget = imageBudget;
@@ -115,10 +115,12 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
     try { return await browser.detail(t.extId); } catch (e) { throw e instanceof FetchError ? e : new FetchError('network', `화면 읽기 실패: ${String(e?.message ?? e).split('\n')[0].slice(0, 120)}`); }
   };
   const closed = new Set(); // 이번 실행에서 점검 중인 통신사
+  const blocked = new Set(); // 이번 실행에서 아예 열리지 않는 통신사(화면을 그려 읽는 곳만: 한 건에 45초씩 기다리다 수집이 길어짐)
 
   try {
   for (const t of targets) {
     if (closed.has(t.slug)) { report.maintenance.push(t.key); continue; }
+    if (blocked.has(t.slug)) { report.unreachable.push(t.key); continue; }
     const plan = officialRequests(t.slug, t.extId);
     const prev = state.ids[t.key] ?? {};
     const triedAt = now().toISOString();
@@ -136,14 +138,16 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
         } catch (e) {
           if (!(e instanceof FetchError)) throw e;
           if (e.kind === 'maintenance') { closed.add(t.slug); break; }
+          if (rq.render && ['timeout', 'network'].includes(e.kind)) { blocked.add(t.slug); break; }
           errors.push(`${e.kind}: ${e.message}${attempt === 2 ? '(다시 시도)' : ''}`);
           if (!['network', 'timeout'].includes(e.kind)) break;
         }
       }
-      if (got || closed.has(t.slug)) break;
+      if (got || closed.has(t.slug) || blocked.has(t.slug)) break;
     }
     // 점검 중: 고장이 아니므로 시도한 것으로 적지 않음(지난 기록 그대로, 다음 수집 때 다시)
     if (closed.has(t.slug)) { report.maintenance.push(t.key); continue; }
+    if (blocked.has(t.slug)) { report.unreachable.push(t.key); continue; }
     if (!got) {
       state.ids[t.key] = { ...prev, triedAt, lastError: errors.join(' / '), lastStatus: 'fetch_fail' };
       if (!prev.status) state.ids[t.key].status = 'fetch_fail';
@@ -156,7 +160,7 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
       const today = kstDate(now());
       if (ed?.extracted && ed.extracted.end && ed.extracted.end >= today && (ed.images || []).some((i) => !i.sha)) {
         const prevImgs = (prev.images?.length ? prev.images : ed.images).map((i) => ({ ...i }));
-        const imgs = await fetchImages(t, (ed.extracted.images || []).slice(0, MAX_IMAGES), prevImgs, ctx);
+        const imgs = await fetchImages(t, (ed.extracted.images || []).slice(0, maxImages(t.slug)), prevImgs, ctx);
         state.ids[t.key].images = imgs;
         report.imageOnly.push(`${t.key} — 이미지 ${imgs.filter((i) => i.sha).length}/${imgs.length}장`);
         writeResult(archiveDir, t, plan, state.ids[t.key], null, { images: imgs });
@@ -199,7 +203,7 @@ export async function runOfficial({ archiveDir, records, forced = new Set(), max
     // 이미지: 진행 중(또는 기간 미상) 회차만, 아직 안 받은 것만
     const today = kstDate(now());
     if (extracted && (!extracted.end || extracted.end >= today)) {
-      entry.images = await fetchImages(t, extracted.images.slice(0, MAX_IMAGES), entry.images || [], { ...ctx, given: got.images });
+      entry.images = await fetchImages(t, extracted.images.slice(0, maxImages(t.slug)), entry.images || [], { ...ctx, given: got.images });
       // 요금제 카드 잘라 두기(좌표가 있는 카드만, 헬로 image map) — 판독 입력엔 안 넣음, 판독 쪽이 쓸지 정함
       if (extracted.cards?.some((c) => c.coords)) {
         const cc = cropCards(archiveDir, t.slug, extracted.cards, entry.images);
@@ -445,6 +449,7 @@ function writeResult(archiveDir, t, plan, entry, fresh, { images = null } = {}) 
 
 export function officialSummaryText(r) {
   const lines = ['', '## 공식 페이지', '', `- 이번에 확인: ${r.picked}건 · 읽기 성공 ${r.ok.length}(내용 바뀜 ${r.changed.length}) · 읽기 실패 ${r.readFail.length} · 접속 실패 ${r.fetchFail.length}${r.imageOnly?.length ? `(그중 이미지만 다시 받음 ${r.imageOnly.length})` : ''}`,
+    ...(r.unreachable?.length ? [`- 사이트가 열리지 않아 건너뜀(지난 기록 그대로): ${r.unreachable.join(', ')}`] : []),
     ...(r.maintenance?.length ? [`- 사이트 점검 중이라 다음에 확인: ${r.maintenance.join(', ')}`] : []),
     `- 이미지: 새로 보관 ${r.images.saved}장(${(r.images.bytes / 1048576).toFixed(1)}MB) · 실패 ${r.images.failed} · 용량 상한으로 건너뜀 ${r.images.skipped}`];
   const sec = (title, list) => (list.length ? ['', `### ${title}`, ...list.map((x) => `- ${x}`)] : []);

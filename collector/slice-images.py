@@ -5,7 +5,7 @@
 import json, os, sys
 from PIL import Image
 
-MAX_PIECES, CUT, MIN_BYTES, MAX_W = 16, 1600, 15000, 1600
+MAX_PIECES, CUT, MIN_BYTES, MAX_W = 24, 1600, 15000, 1600
 out_dir, files = sys.argv[1], sys.argv[2:]
 os.makedirs(out_dir, exist_ok=True)
 made = []

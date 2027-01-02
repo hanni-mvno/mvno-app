@@ -74,3 +74,14 @@ test('우리WON 점검 중: 고장으로 세지 않고 지난 기록·목록을 
   const f = await run(async () => { throw new FetchError('timeout', '시간 초과'); });
   assert.equal(f.sources.find((s) => s.slug === 'wooriwon').ok, false);
 });
+
+test('우리WON이 열리지 않을 때(01-02 GitHub 수집): 첫 건에서 그만두고 지난 기록 그대로, 처음 보는 끝난 행사는 확인 안 함, 경고는 기록에만', async () => {
+  const arc = mkdtempSync(join(tmpdir(), 'woori-'));
+  let tried = 0;
+  const records = [...['EVT0099001', 'EVT0099002'].map((extId) => ({ slug: 'wooriwon', extId, startDate: '2027-01-01', endDate: '2027-01-31' })), { slug: 'wooriwon', extId: 'EVT0090000', startDate: '2026-11-01', endDate: '2026-11-30' }];
+  const r = await runOfficial({ archiveDir: arc, records, gapMs: 0, imageGapMs: 0, retryGapMs: 0, fetchImpl: noFetch, renderOpen: async () => ({ detail: async () => { tried++; throw new FetchError('timeout', '시간 초과(45초)'); }, close: async () => {} }), now });
+  assert.deepEqual([r.picked, r.unreachable.length, r.fetchFail.length, tried], [2, 2, 0, 1]);
+  assert.match(officialSummaryText(r), /열리지 않아 건너뜀/);
+  const w = buildHealth({ sitemap: '행사 3건', picked: 0, failed: [], discover: { sources: [{ slug: 'wooriwon', carrier: '우리WON모바일', ok: false, error: '시간 초과(45초)' }, { slug: 'umobile', carrier: '유모바일', ok: false, error: '시간 초과(30초)' }] } }).warnings;
+  assert.deepEqual(w.map(healthPlace), ['log', 'events']);
+});

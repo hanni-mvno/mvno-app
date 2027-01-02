@@ -351,17 +351,20 @@ test('filterFresh(01-02): 판독 전·실패는 숨기지 않고, 무관한 제�
   const rows = [
     row('[롱타임] 대용량 요금제 4종, 48만원 대용량 혜택!'),
     row('LG전자 가전구독 정수기 무료!'),
-    row('후기 작성하고 최대 Npay 5만원', {}, true),
+    row('통신비 줄이고 Npay 받는 단말 안내', {}, true),
+    row('후기 작성하고 최대 Npay 5만원', {}, true), // 후기는 추첨·소액이라 제목에 네이버페이가 있어도 뺌(01-02 원문 확인)
+    row('편의점에서 유심 사기', {}, false),
     row('판독함 셀 것 없음', { rd: read() }),
     row('기준 미만', { rd: read(), calc: avg(14999) }),
     row('기준 이상', { rd: read([{ medium: '네이버페이' }]), calc: avg(15000) }),
     row('분류 필요', { rd: read(), calc: avg(-5000), unknownKinds: ['?'], upper: 20000 }),
     row('분류해도 미만', { rd: read(), calc: avg(-5000), unknownKinds: ['?'], upper: 100 }),
   ];
+  rows[4].item.official = { ai: { none: true } }; // 혜택 없는 안내 글
   const titles = (v) => v.rows.map((x) => x.item.title);
   const v = filterFresh(rows, { minOnly: true, threshold: 15000 });
-  assert.deepEqual(titles(v), [rows[0], rows[2], rows[5], rows[6]].map((x) => x.item.title));
-  assert.deepEqual(v.n, { pending: 1, unread: 2, low: 2, noGift: 1, offTopic: 1, noNpay: 0, npayUnknown: 0 });
+  assert.deepEqual(titles(v), [rows[0], rows[2], rows[7], rows[8]].map((x) => x.item.title));
+  assert.deepEqual(v.n, { pending: 1, unread: 2, low: 2, noGift: 1, offTopic: 3, noNpay: 0, npayUnknown: 0 });
   // 기준 거르기를 끄면 모두 보임
   assert.equal(filterFresh(rows, { threshold: 15000 }).rows.length, rows.length);
   // 네이버페이만: 판독 전은 '없음'이 아니라 '모름'으로 셈
