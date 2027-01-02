@@ -1,22 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { filterWait, discountUntil, readWait, waitError, WAIT_API, WAIT_KEY_PAGE } from '../lib/waitplans.mjs';
+import { discountUntil, readWait, waitError, WAIT_API, WAIT_KEY_PAGE } from '../lib/waitplans.mjs';
 
 const P = (o) => ({ id: 1, brand: 'A', name: 'a', net: 'KT', gb: 7, call: '100분', fee: 10, months: 7, hold: 7, after: 20000, monthly: 10, places: [], ...o });
-const ids = (l) => l.map((x) => x.id);
 
-test('대기 요금제: 고르기(0원·이득·새로/바뀜·망·기간·데이터·통화·이름)와 정렬, 평생 요금은 가장 긴 것으로', () => {
-  const items = [P({ id: 1 }), P({ id: 2, brand: 'B', net: 'SKT', fee: 1650, monthly: -3350, months: 12, after: 9900, gb: 11, call: '무제한' }), P({ id: 3, name: 'Cc', fee: 900, monthly: 900, months: null, after: null, gb: 1, isNew: true }), P({ id: 4, fee: 110, monthly: 110, months: 6, after: 15000, changes: ['x'] })];
-  assert.deepEqual(ids(filterWait(items, {})), [2, 1, 4, 3]);
-  assert.deepEqual(ids(filterWait(items, { sort: 'months' })), [3, 2, 1, 4]);
-  assert.deepEqual(ids(filterWait(items, { sort: 'after' })), [3, 2, 4, 1]);
-  assert.deepEqual(ids(filterWait(items, { show: 'zero' })), [1, 4]);
-  assert.deepEqual(ids(filterWait(items, { show: 'gain' })), [2]);
-  assert.deepEqual(ids(filterWait(items, { show: 'new' })), [4, 3]);
-  assert.deepEqual(ids(filterWait(items, { net: 'KT', minMonths: 7 })), [1, 3]);
-  assert.deepEqual(ids(filterWait(items, { minGb: 10, freeCall: true })), [2]);
-  assert.deepEqual(ids(filterWait(items, { q: 'cC' })), [3]);
+test('0원대 요금제: 할인이 끝나는 달', () => {
   assert.equal(discountUntil('2026-12-05', 7), '2027-06');
   assert.equal(discountUntil('2026-12-05', null), null);
 });

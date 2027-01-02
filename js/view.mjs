@@ -132,17 +132,6 @@ export function conditionTitle(c) {
   return c.type;
 }
 
-/** 목록 검색: 제목·통신사·코드에 모든 단어가 들어 있는지 */
-export function filterIndex(events, { q = '', slug = '', onlyKeys = null } = {}) {
-  const words = clean(q).toLowerCase().split(/\s+/).filter(Boolean);
-  return events.filter((e) => {
-    if (slug && e.slug !== slug) return false;
-    if (onlyKeys && !onlyKeys.has(e.key)) return false;
-    const hay = clean(`${e.title} ${e.carrier} ${(e.codes || []).join(' ')}`).toLowerCase();
-    return words.every((w) => hay.includes(w));
-  });
-}
-
 // ── 쌀먹 + 공식 조건 합치기(W4) ──
 /** 같은 종류끼리 짝짓는 열쇠. 짝이 없으면 null */
 export function conditionCategory(c) {
@@ -234,57 +223,6 @@ export const signed = (n) => (n === null || n === undefined ? '' : `${n > 0 ? '+
 /** 목록 항목의 쌀먹 숫자: 목록(index.json)의 ss 우선, 없으면 행사 기록(summary)에서 계산 */
 export const ssOf = (item, record = null) => item?.ss ?? (record ? indexSummary(record) : null);
 
-/** 목록 한 줄에 붙일 표시. 기준 비교는 '친구초대 제외' 월 평균으로 한다 */
-export function ssBadges(ss, threshold = DEFAULT_THRESHOLD) {
-  if (!ss) return [];
-  const out = [];
-  if (ss.monthly !== null && ss.monthly !== undefined) {
-    out.push({ text: `${ss.mine ? '내 요금제 ' : ''}월 ${signed(ss.monthly)}원`, cls: ss.monthly >= threshold ? 'okb' : 'gray', title: `친구초대·추천 혜택을 뺀 월 평균(${ss.mine ? `내가 고른 요금제 ${ss.plan}` : '쌀먹 1위 요금제'} 기준)` });
-    out.push({ text: ss.friend > 0 ? `쌀먹 ${signed(ss.monthlyFull)} · ${ss.hold}개월` : `${ss.hold}개월`, cls: 'gray', title: ss.friend > 0 ? `쌀먹이 보여 주는 월 평균(친구초대 ${ss.friend.toLocaleString('ko-KR')}원 포함)` : '쌀먹 유지 개월' });
-  } else {
-    out.push({ text: `월 ${signed(ss.monthlyFull)}원(쌀먹)`, cls: 'warnb', title: '친구초대 제외 계산을 못 함 — 쌀먹 표시값' });
-  }
-  if (ss.naverPay > 0) out.push({ text: `네이버페이 ${ss.naverPay.toLocaleString('ko-KR')}원`, cls: 'okb', title: '그 요금제에서 네이버페이로 받는 합계(친구초대 제외)' });
-  if (ss.warn > 0) out.push({ text: '⚠ 숫자 확인', cls: 'warnb', title: '쌀먹 숫자 검산에서 걸린 것이 있음 — 행사 상세에서 확인' });
-  return out;
-}
-
-/**
- * 목록 거르기·정렬.
- * - minOnly: 친구초대 제외 월 평균이 기준 미만인 행사를 숨긴다. 숫자가 없는 행사는 판단할 수 없으므로 숨기지 않고
- *   그대로 보여 주며(쌀먹 페이지 모양이 바뀌어 읽기 실패해도 좋은 행사를 놓치지 않게), 개수(noNumber)를 알려 준다.
- *   친구초대 제외를 계산하지 못한 행사(monthly 없음)는 쌀먹 표시값으로 비교한다.
- * - npayOnly: 네이버페이를 주는 행사만.
- * - keep: 내가 검토·확정한 행사는 거르기에서 빼고 항상 보여 준다.
- * - sort 'avg': 친구초대 제외 월 평균 높은 순(숫자 없는 행사는 맨 뒤), 'date': 받은 순서 그대로.
- */
-export function applyListView(events, { minOnly = false, npayOnly = false, activeOnly = false, today = null, sort = 'date', threshold = DEFAULT_THRESHOLD, keep = new Set() } = {}) {
-  let noNumber = 0;
-  let hiddenEnded = 0;
-  let hiddenLow = 0;
-  let hiddenNpay = 0;
-  let out = events.filter((e) => {
-    if (keep.has(e.key)) return true;
-    const ss = e.ss ?? null;
-    // 종료일이 오늘보다 앞이면 끝난 행사. 종료일을 모르면 숨기지 않는다
-    if (activeOnly && today && e.endDate && e.endDate < today) { hiddenEnded++; return false; }
-    if (minOnly) {
-      if (!ss) noNumber++;
-      else {
-        const v = ss.monthly ?? ss.monthlyFull;
-        if (v === null || v === undefined || v < threshold) { hiddenLow++; return false; }
-      }
-    }
-    if (npayOnly && !(ss?.naverPay > 0)) { hiddenNpay++; return false; }
-    return true;
-  });
-  if (sort === 'avg') {
-    const val = (e) => e.ss?.monthly ?? e.ss?.monthlyFull ?? Number.NEGATIVE_INFINITY;
-    out = [...out].sort((a, b) => val(b) - val(a) || b.startDate.localeCompare(a.startDate));
-  }
-  return { events: out, noNumber, hiddenLow, hiddenNpay, hiddenEnded };
-}
-
 /**
  * 공식 목록에서 찾은 '쌀먹에 없는 새 행사'(data/discovered.json) 화면용 정리.
  * 끝난 것은 뺀다. 마감 임박(남은 날 적은 순) 먼저 → 같으면 최근 시작 순. 제목에 네이버페이 말이 있으면 표시(제목 글자 기준 — 금액 확인 아님).
@@ -301,26 +239,17 @@ export function discoveredView(data, { today, slug = '', q = '' } = {}) {
 }
 
 /**
- * 공식 새 행사 거르기(목록 화면). rows: { item, calc } — calc는 app.js newCalc 결과({ rd, calc, unknownKinds, upper, review }).
- * - 판독 전·실패(rd 없음)는 쌀먹인지 '모르는' 것이지 '아닌' 것이 아니므로 숨기지 않는다(01-02 하니 님. 12-19에는 제목에 네이버페이가 없으면 숨겼음).
- *   단 제목이 가전·로밍·단말 등 유심 가입과 무관하면(LOW_VALUE) 빼고 개수를 따로 알린다.
- * - 판독했는데 셀 사은품이 없으면(휴대폰 구매 조건·할인쿠폰뿐 등) 숨김.
- * - 분류 필요·검토 필요는 숫자가 일부 빠진 값이라 기준 미만이어도 남김(12-20 하니 님). 분류 필요는 모두 포함으로 쳐서 기준을 넘을 수 있을 때만.
+ * 공식 행사를 어느 칸에 둘지. calc는 app.js newCalc 결과({ rd, calc, st, unknownKinds, review }).
+ *  known  월 이득을 셈함 → 목록
+ *  unsure 판독 전·실패·불완전·분류 필요: 쌀먹인지 '모르는' 것이지 '아닌' 것이 아님 → 목록 아래 '금액 확인 중' 칸(01-02 하니 님)
+ *  none   셀 혜택이 없음 / 안내 글·후기·로밍·단말 등 유심 가입과 무관 → 접어 둠
  */
-export function filterFresh(rows, { minOnly = false, npayOnly = false, threshold = DEFAULT_THRESHOLD } = {}) {
-  const n = { pending: 0, unread: 0, low: 0, noGift: 0, offTopic: 0, noNpay: 0, npayUnknown: 0 };
-  const out = rows.filter(({ item, calc }) => {
-    if ((calc.unknownKinds.length > 0 && calc.upper !== null && calc.upper >= threshold) || calc.review.length > 0) { n.pending++; return true; }
-    if (minOnly && calc.calc && calc.calc.recommend.avg < threshold) { n.low++; return false; }
-    if (minOnly && calc.rd && !calc.calc) { n.noGift++; return false; }
-    // 후기 이벤트는 제목에 네이버페이가 있어도 추첨·소액(01-02 원문 확인: KT M 908, SK세븐 b0a5)
-    if (minOnly && !calc.rd && (item.official?.ai?.none || (LOW_VALUE.test(item.title ?? '') && (!item.npayTitle || /후기/.test(item.title ?? ''))))) { n.offTopic++; return false; }
-    const npay = item.npayTitle || (calc.rd?.result?.benefits ?? []).some((b) => b.medium === '네이버페이');
-    if (npayOnly && !npay) { if (calc.rd) n.noNpay++; else n.npayUnknown++; return false; }
-    if (!calc.rd) n.unread++;
-    return true;
-  });
-  return { rows: out, n };
+export function bucketOf(item, calc) {
+  if (calc.calc) return 'known';
+  if (calc.rd) return calc.st?.kind === 'incomplete' || calc.unknownKinds.length ? 'unsure' : 'none';
+  // 후기 이벤트는 제목에 네이버페이가 있어도 추첨·소액(01-02 원문 확인: KT M 908, SK세븐 b0a5)
+  const t = item.title ?? '';
+  return item.official?.ai?.none || (LOW_VALUE.test(t) && (!item.npayTitle || /후기/.test(t))) ? 'none' : 'unsure';
 }
 
 /** 쌀먹 1위 요금제가 record.plans 중 몇 번째인지(이름 일치). 없으면 null */

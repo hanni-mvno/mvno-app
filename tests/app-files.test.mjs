@@ -5,7 +5,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildRecord } from '../collector/record.mjs';
-import { computeMatch, buildMonths, conditionTitle, isMainCondition, filterIndex, toMatchEvent } from '../js/view.mjs';
+import { computeMatch, buildMonths, conditionTitle, isMainCondition, toMatchEvent } from '../js/view.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -84,11 +84,7 @@ test('조건: 사용량·마케팅 동의는 핵심, 유효기간은 참고', ()
   assert.ok(titles.some(([t, main]) => t === '인원 조건: 1,500명' && main));
 });
 
-test('목록 검색: 단어 모두 포함, 통신사·내 행사 거르기', () => {
-  const ev = [{ key: 'a', slug: 'sk7mobile', carrier: 'SK 7모바일', title: '세븐 타임딜 행사', codes: ['세븐타임딜'] }, { key: 'b', slug: 'umobile', carrier: 'U+유모바일', title: '데이터 행사', codes: [] }];
-  assert.deepEqual(filterIndex(ev, { q: '행사 세븐' }).map((e) => e.key), ['a']);
-  assert.deepEqual(filterIndex(ev, { slug: 'umobile' }).map((e) => e.key), ['b']);
-  assert.deepEqual(filterIndex(ev, { onlyKeys: new Set(['b']) }).map((e) => e.key), ['b']);
+test('요금 글자를 숫자로', () => {
   assert.equal(toMatchEvent(REC).plans[0].priceWon, 10200);
 });
 

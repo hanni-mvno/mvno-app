@@ -16,7 +16,7 @@
 <body>
   <header class="top">
     <button type="button" id="backBtn" class="iconbtn back" aria-label="목록으로" hidden>←</button>
-    <h1 id="topTitle">알뜰폰 행사</h1>
+    <h1 id="topTitle">옮길 곳</h1>
     <span id="topStatus" class="small"></span>
   </header>
 
@@ -24,7 +24,7 @@
 
   <main id="panes" class="panes">
     <!-- 왼쪽 칸: 고르기 -->
-    <section id="paneList" class="pane pl" aria-label="행사 목록">
+    <section id="paneList" class="pane pl" aria-label="옮길 곳 목록">
       <div id="pickBar" class="card pickbar" hidden>
         <p id="pickText"></p>
         <p class="hint">행사를 열고 요금제·혜택을 확인한 뒤 "이 행사로 가입 기록 만들기"를 누르세요. 지금은 끝난 행사·기준 미만 행사도 모두 보여 줍니다(이미 가입한 회선 등록용).</p>
@@ -33,27 +33,27 @@
           <button type="button" id="pickCancel" class="btn ghost sm">그만두기</button>
         </div>
       </div>
-      <div class="card">
-        <input id="q" type="search" placeholder="행사 이름·통신사·코드 검색" autocomplete="off" aria-label="검색">
-        <div id="carrierChips" class="chips" role="group" aria-label="통신사"></div>
-        <label class="check"><input id="onlyMine" type="checkbox"> 내가 검토·확정한 행사만</label>
-        <label class="check"><input id="activeOnly" type="checkbox"> 끝난 행사는 맨 아래 "종료" 칸에 모으기</label>
-        <label class="check"><input id="minOnly" type="checkbox"> <span id="minOnlyText">월 평균 10,000원 이상만</span></label>
-        <label class="check"><input id="npayOnly" type="checkbox"> 네이버페이 주는 행사만</label>
-        <label class="f" for="sortSel">정렬</label>
-        <select id="sortSel" aria-label="정렬">
-          <option value="date">최신 행사 순</option>
-          <option value="avg">월 평균 높은 순</option>
-        </select>
-      </div>
+      <div id="moveFilter" class="card mvfilter" aria-label="거르기"></div>
       <div id="healthBox" class="card healthbox" hidden role="status"></div>
-      <p id="listInfo" class="hint pad"></p>
-      <ul id="eventList" class="elist"></ul>
+      <div class="mvinfo"><p id="listInfo" class="hint pad" role="status"></p><select id="sortSel" aria-label="정렬"></select></div>
+      <ul id="eventList" class="elist mvlist"></ul>
+      <button type="button" id="moreBtn" class="btn ghost block morebtn" hidden></button>
+      <details id="unsureBox" class="card discbox" hidden>
+        <summary id="unsureSum"></summary>
+        <p class="hint">아직 못 읽었거나 혜택 분류가 필요해 쌀먹인지 모르는 행사입니다. 데이터·월 이득으로는 거르지 못해 따로 모았습니다.</p>
+        <ul id="unsureList" class="elist"></ul>
+      </details>
       <details id="endedBox" class="card discbox" hidden>
         <summary id="endedSum">종료된 행사</summary>
-        <p class="hint">기간이 끝난 행사입니다(목록 종료일, 같은 회차 공식 페이지가 더 일찍 끝나면 그날). 쌀먹에 없는 공식 행사는 종료 뒤 7일까지만 보입니다.</p>
+        <p class="hint">기간이 끝난 행사입니다(목록 종료일, 같은 회차 공식 페이지가 더 일찍 끝나면 그날). 공식 페이지에서 찾은 행사는 종료 뒤 7일까지만 보입니다.</p>
         <ul id="endedList" class="elist"></ul>
       </details>
+      <details id="noneBox" class="card discbox" hidden>
+        <summary id="noneSum"></summary>
+        <p class="hint">안내 글, 후기·로밍·단말처럼 유심 가입과 무관한 행사, 셀 수 있는 혜택이 없는 행사입니다.</p>
+        <ul id="noneList" class="elist"></ul>
+      </details>
+      <details id="waitBox" class="card"><summary id="waitSum"></summary><div id="waitBody"></div></details>
 
       <details class="card">
         <summary>목록에 없는 행사: 쌀먹 페이지 붙여넣기</summary>
@@ -186,7 +186,7 @@
       <ul id="lineList" class="elist"></ul>
       <div id="lineEmpty" class="card">
         <p>등록한 회선이 없습니다.</p>
-        <p class="hint">회선을 등록한 뒤, 행사 탭에서 행사를 열고 "이 행사로 가입 기록 만들기"를 누르면 받을 혜택이 달마다 채워집니다. 번호·명의자는 이 폰에만 저장됩니다.</p>
+        <p class="hint">회선을 등록한 뒤, 옮길 곳 탭에서 행사를 열고 "이 행사로 가입 기록 만들기"를 누르면 받을 혜택이 달마다 채워집니다. 번호·명의자는 이 폰에만 저장됩니다.</p>
         <button type="button" id="lineAddBtn2" class="btn ghost">회선 등록</button>
       </div>
     </section>
@@ -261,20 +261,6 @@
     </section>
   </main>
 
-  <main id="waitPanes" class="panes stack" hidden>
-    <section class="pane pl" aria-label="대기 요금제 고르기">
-      <div class="card">
-        <h3>대기 요금제</h3>
-        <p class="hint">쌀먹 행사가 없을 때 몇 달 머무는 0원대 요금제입니다. 월 1,000원 이하이거나, 네이버페이를 빼면 그만큼인 것을 모았습니다.</p>
-        <div id="waitFilters"></div>
-      </div>
-    </section>
-    <section class="pane pd" aria-label="대기 요금제 목록">
-      <p id="waitInfo" class="hint pad"></p>
-      <ul id="waitList" class="elist waitlist"></ul>
-    </section>
-  </main>
-
   <!-- 설정 탭(2단): 왼쪽 백업 / 오른쪽 기준·글씨·앱 정보·행사 자료 -->
   <main id="setPanes" class="panes stack" hidden>
     <section id="setL" class="pane pl" aria-label="설정"></section>
@@ -282,8 +268,7 @@
   </main>
 
   <nav id="tabs" class="tabbar" aria-label="화면">
-    <button type="button" data-tab="events" aria-current="page"><span class="ti" aria-hidden="true">🎁</span><span class="tl">행사</span></button>
-    <button type="button" data-tab="wait"><span class="ti" aria-hidden="true">⏳</span><span class="tl">대기</span></button>
+    <button type="button" data-tab="events" aria-current="page"><span class="ti" aria-hidden="true">🎁</span><span class="tl">옮길 곳</span></button>
     <button type="button" data-tab="lines"><span class="ti" aria-hidden="true">📱</span><span class="tl">회선</span></button>
     <button type="button" data-tab="summary"><span class="ti" aria-hidden="true">📊</span><span class="tl">현황</span></button>
     <button type="button" data-tab="settings"><span class="ti" aria-hidden="true">⚙️</span><span class="tl">설정</span></button>

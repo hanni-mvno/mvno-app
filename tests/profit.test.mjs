@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { parseEventPage } from '../lib/parse-ssalmuk.mjs';
 import { interpretSummary, indexSummary, parseSigned, parseHold, readGiftLines, isNaverPay, mediumOfLine } from '../lib/interpret/profit.mjs';
 import { buildRecord, buildIndex } from '../collector/record.mjs';
-import { applyListView, ssBadges, ssOf, planNumbers, bestPlanIndex, signed, DEFAULT_THRESHOLD } from '../js/view.mjs';
+import { ssOf, planNumbers, bestPlanIndex, signed, DEFAULT_THRESHOLD } from '../js/view.mjs';
 
 const URL = 'https://ssalmuk.life/events/hellomobile/9999/2026-11-01';
 const tr = (cls, name, nums) => `<tr${cls ? ` class="${cls}"` : ''}><td class="plan-name" title="${name}">${name}</td>${nums.map((n) => `<td class="num"><span class="plan-metric">${n}</span></td>`).join('')}</tr>`;
@@ -107,8 +107,7 @@ test('친구초대로 보이는 줄을 읽지 못하면 제외 계산을 하지 
   assert.equal(r.best.monthlyFull, 12500);
   assert.equal(r.best.monthly, null);
   assert.ok(r.warnings.some((w) => /제외 계산을 못 함/.test(w)));
-  const b = ssBadges(indexSummary({ summary: p.summary, benefits: p.benefits }));
-  assert.equal(b[0].cls, 'warnb');
+  assert.equal(indexSummary({ summary: p.summary, benefits: p.benefits }).monthly, null);
 });
 
 test('요금제 표·요약이 없으면 summary=null + 경고(없는 숫자를 지어내지 않음)', () => {
@@ -162,53 +161,8 @@ test('친구초대 네이버페이는 네이버페이 합계에서도 뺌', () =
 });
 
 // ── 화면: 거르기·정렬·표시 ──
-const ev = (key, startDate, ss) => ({ key, startDate, ...(ss ? { ss } : {}) });
-const ss = (monthly, monthlyFull = monthly, naverPay = 0, extra = {}) => ({ plan: 'p', hold: 8, profit: 0, monthlyFull, monthly, friend: monthlyFull - monthly, naverPay, warn: 0, ...extra });
-const EVS = [
-  ev('a', '2026-11-01', ss(20000, 25000, 100000)),
-  ev('b', '2026-11-05', ss(14999, 20000)),
-  ev('c', '2026-11-09', ss(15000)),
-  ev('d', '2026-11-12'), // 숫자 없음
-  ev('e', '2026-11-15', ss(null, 16000, 0)), // 친구초대 제외 계산 못 함 — 쌀먹 표시값이 기준 이상
-  ev('f', '2026-11-20', ss(30000, 30000, 50000)),
-];
 
-test('거르기: 기준은 친구초대 제외 월 평균 이상(경계 15,000 포함), 숫자 없는 행사는 판단 불가라 숨기지 않고 개수를 알림', () => {
-  const v = applyListView(EVS, { minOnly: true, threshold: 15000 });
-  assert.deepEqual(v.events.map((e) => e.key), ['a', 'c', 'd', 'e', 'f']);
-  assert.equal(v.hiddenLow, 1);
-  assert.equal(v.noNumber, 1);
-  assert.equal(applyListView(EVS, { minOnly: true, threshold: 20000 }).events.map((e) => e.key).join(''), 'adf');
-  assert.equal(applyListView(EVS, {}).events.length, 6);
-});
-
-test('거르기: 내가 검토·확정한 행사는 기준과 관계없이 항상 보임', () => {
-  const v = applyListView(EVS, { minOnly: true, npayOnly: true, keep: new Set(['b', 'd']) });
-  assert.deepEqual(v.events.map((e) => e.key), ['a', 'b', 'd', 'f']);
-  assert.equal(applyListView(EVS, { minOnly: true, keep: new Set(['b']) }).events.some((e) => e.key === 'b'), true);
-});
-
-test('거르기: 네이버페이만', () => {
-  assert.deepEqual(applyListView(EVS, { npayOnly: true }).events.map((e) => e.key), ['a', 'f']);
-});
-
-test('정렬: 월 평균 높은 순(친구초대 제외), 숫자 없는 행사는 맨 뒤', () => {
-  const keys = applyListView(EVS, { sort: 'avg' }).events.map((e) => e.key);
-  assert.deepEqual(keys, ['f', 'a', 'e', 'c', 'b', 'd']);
-  assert.deepEqual(applyListView(EVS, { sort: 'date' }).events.map((e) => e.key), ['a', 'b', 'c', 'd', 'e', 'f']);
-});
-
-test('표시: 기준 이상이면 초록, 쌀먹 값과 다르면 쌀먹 값도, 네이버페이·경고 표시', () => {
-  const b = ssBadges(ss(20000, 25000, 100000, { warn: 1 }), DEFAULT_THRESHOLD);
-  assert.equal(b[0].text, '월 +20,000원');
-  assert.equal(b[0].cls, 'okb');
-  assert.equal(b[1].text, '쌀먹 +25,000 · 8개월');
-  assert.equal(b[2].text, '네이버페이 100,000원');
-  assert.equal(b[3].text, '⚠ 숫자 확인');
-  assert.equal(ssBadges(ss(9000, 9000), DEFAULT_THRESHOLD)[0].cls, 'gray');
-  assert.equal(ssBadges(ss(9000, 9000), 8000)[0].cls, 'okb');
-  assert.equal(ssBadges(ss(-1830, 11770))[0].text, '월 −1,830원');
-  assert.deepEqual(ssBadges(null), []);
+test('signed: 0은 부호 없이, 모르면 빈 글자', () => {
   assert.equal(signed(0), '0');
   assert.equal(signed(null), '');
 });
@@ -222,20 +176,6 @@ test('ssOf: 목록의 ss 우선, 없으면 행사 기록에서 계산(붙여넣�
   const nums = planNumbers(rec);
   assert.equal(nums.rows.length, 2);
   assert.equal(planNumbers({ summary: null }), null);
-});
-
-test('진행 중만: 종료일이 오늘보다 앞이면 숨기고, 종료일 모르거나 확정·검토한 행사는 남김', () => {
-  const evs = [
-    { ...ev('x', '2026-11-01', ss(20000)), endDate: '2026-11-30' },
-    { ...ev('y', '2026-11-10', ss(20000)), endDate: '2026-12-03' },
-    { ...ev('z', '2026-11-20', ss(20000)), endDate: null },
-    { ...ev('w', '2026-12-01', ss(20000)), endDate: '2026-12-10' },
-  ];
-  const v = applyListView(evs, { activeOnly: true, today: '2026-12-03', keep: new Set() });
-  assert.deepEqual(v.events.map((e) => e.key).sort(), ['w', 'y', 'z']);
-  assert.equal(v.hiddenEnded, 1);
-  assert.equal(applyListView(evs, { activeOnly: true, today: '2026-12-03', keep: new Set(['x']) }).events.length, 4);
-  assert.equal(applyListView(evs, { activeOnly: false, today: '2026-12-03' }).events.length, 4);
 });
 
 test('bestPlanIndex: 쌀먹 1위 요금제가 plans 중 몇 번째인지, 숫자 없으면 null', () => {
@@ -261,7 +201,7 @@ test('discoveredView: 끝난 행사도 넘김(종료 칸은 mergeRows가 거름,
 });
 
 test('planSS: 고른 요금제의 쌀먹 숫자(내 요금제 배지), 없으면 null', async () => {
-  const { planSS, ssBadges } = await import('../js/view.mjs');
+  const { planSS } = await import('../js/view.mjs');
   const { readFileSync, readdirSync } = await import('node:fs');
   const { join, dirname } = await import('node:path');
   const { fileURLToPath } = await import('node:url');
@@ -272,7 +212,6 @@ test('planSS: 고른 요금제의 쌀먹 숫자(내 요금제 배지), 없으면
   const i = r.plans.findIndex((p) => p.name === 'LTE 유심 (10GB/100분)');
   const s = planSS(r, i);
   assert.deepEqual([s.monthly, s.monthlyFull, s.hold, s.mine], [15514, 16943, 7, true]);
-  assert.match(ssBadges(s)[0].text, /^내 요금제 월 \+15,514원$/);
   assert.equal(planSS(r, 99), null);
 });
 
@@ -342,34 +281,19 @@ test('한 목록(12-19): 쌀먹·쌀먹에 없음 섞어 최신 시작일 순, �
   assert.equal(all.live.find((r) => id(r) === 'b').st.state, 'ended');
 });
 
-test('filterFresh(01-02): 판독 전·실패는 숨기지 않고, 무관한 제목·판독했는데 셀 사은품 없음·기준 미만만 숨김', async () => {
-  const { filterFresh } = await import('../js/view.mjs');
-  const calc = (o = {}) => ({ rd: null, calc: null, unknownKinds: [], upper: null, review: [], ...o });
-  const read = (benefits = []) => ({ result: { plans: [], benefits } });
-  const avg = (n) => ({ recommend: { avg: n } });
-  const row = (title, c, npayTitle = false) => ({ item: { title, npayTitle }, calc: calc(c) });
-  const rows = [
-    row('[롱타임] 대용량 요금제 4종, 48만원 대용량 혜택!'),
-    row('LG전자 가전구독 정수기 무료!'),
-    row('통신비 줄이고 Npay 받는 단말 안내', {}, true),
-    row('후기 작성하고 최대 Npay 5만원', {}, true), // 후기는 추첨·소액이라 제목에 네이버페이가 있어도 뺌(01-02 원문 확인)
-    row('편의점에서 유심 사기', {}, false),
-    row('판독함 셀 것 없음', { rd: read() }),
-    row('기준 미만', { rd: read(), calc: avg(14999) }),
-    row('기준 이상', { rd: read([{ medium: '네이버페이' }]), calc: avg(15000) }),
-    row('분류 필요', { rd: read(), calc: avg(-5000), unknownKinds: ['?'], upper: 20000 }),
-    row('분류해도 미만', { rd: read(), calc: avg(-5000), unknownKinds: ['?'], upper: 100 }),
-  ];
-  rows[4].item.official = { ai: { none: true } }; // 혜택 없는 안내 글
-  const titles = (v) => v.rows.map((x) => x.item.title);
-  const v = filterFresh(rows, { minOnly: true, threshold: 15000 });
-  assert.deepEqual(titles(v), [rows[0], rows[2], rows[7], rows[8]].map((x) => x.item.title));
-  assert.deepEqual(v.n, { pending: 1, unread: 2, low: 2, noGift: 1, offTopic: 3, noNpay: 0, npayUnknown: 0 });
-  // 기준 거르기를 끄면 모두 보임
-  assert.equal(filterFresh(rows, { threshold: 15000 }).rows.length, rows.length);
-  // 네이버페이만: 판독 전은 '없음'이 아니라 '모름'으로 셈
-  const np = filterFresh(rows, { minOnly: true, npayOnly: true, threshold: 15000 });
-  assert.deepEqual([np.n.noNpay, np.n.npayUnknown], [0, 1]);
+test('bucketOf: 판독 전·실패·분류 필요는 확인 중, 무관한 제목·안내 글·셀 것 없는 행사는 접어 둠', async () => {
+  const { bucketOf } = await import('../js/view.mjs');
+  const calc = (o = {}) => ({ rd: null, calc: null, unknownKinds: [], review: [], st: {}, ...o });
+  const at = (title, c, o = {}) => bucketOf({ title, ...o }, calc(c));
+  assert.equal(at('[롱타임] 대용량 요금제 4종, 48만원 대용량 혜택!'), 'unsure');
+  assert.equal(at('통신비 줄이고 Npay 받는 단말 안내', {}, { npayTitle: true }), 'unsure');
+  assert.equal(at('불완전', { rd: {}, st: { kind: 'incomplete' } }), 'unsure');
+  assert.equal(at('분류 필요', { rd: {}, unknownKinds: ['?'] }), 'unsure');
+  assert.equal(at('LG전자 가전구독 정수기 무료!'), 'none');
+  assert.equal(at('후기 작성하고 최대 Npay 5만원', {}, { npayTitle: true }), 'none');
+  assert.equal(at('편의점에서 유심 사기', {}, { official: { ai: { none: true } } }), 'none');
+  assert.equal(at('판독함 셀 것 없음', { rd: {} }), 'none');
+  assert.equal(at('셈함', { rd: {}, calc: {} }), 'known');
 });
 
 test('한 목록(01-02): 같은 날 시작한 행사는 월 이득을 아는 것이 판독 전보다 먼저', async () => {

@@ -117,8 +117,7 @@ ul.plain{margin:.4rem 0 0;padding-left:1.1rem;font-size:.85rem;line-height:1.45}
 .badge.okb{background:var(--okbg);color:var(--ok)}
 .badge.warnb{background:var(--unkbg);color:var(--unk)}
 .badge.new{background:#fde8ef;color:#a3214f}
-.badge.src-ss{background:#fff1dc;color:#9a5300}
-.badge.src-new{background:#ede7fb;color:#5b3aa8}
+.badge.ev{background:#fff1dc;color:#9a5300}
 .elist li{position:relative}
 .elist li.ended button{background:#f1f2f4;color:var(--sub)}
 .elist li.ended .t{color:var(--sub)}
@@ -234,11 +233,29 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b4
 /* 갈아탈 시점 목록 */
 .switchlist .s span { margin-right: .3rem; }
 /* 대기 요금제 */
-.waitlist .waitrow{display:block;padding:.7rem .9rem;color:var(--ink)}
-.waitgain{color:var(--ok)}
-.waitgo a{display:inline-block;padding:.5rem .9rem .5rem 0}
-#waitFilters .lbl{margin-top:.6rem}
-#waitFilters .wq{margin-top:.7rem;width:100%}
+.mvfilter{padding:.55rem .7rem}
+.mvf{display:flex;align-items:center;gap:.5rem;min-height:2.4rem}
+.mvf>.lbl{flex:0 0 3.3rem;font-size:.78rem;color:var(--sub);margin:0}
+.mvf>.chips{flex:1;min-width:0;margin:0;padding:.15rem 0}
+.mvf>select{flex:1;min-width:0;padding-top:.4rem;padding-bottom:.4rem;font-size:.88rem;text-overflow:ellipsis}
+.mvlast>input{flex:1;min-width:0;padding:.4rem .6rem;font-size:.88rem}
+.mvlast>.chip{flex:0 0 auto}
+.mvmore{border-top:1px dashed var(--line);margin-top:.3rem}
+.mvinfo{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 0 .35rem}
+.mvinfo>.hint{margin:0;flex:1;min-width:0}
+.mvinfo>select{flex:0 0 auto;width:auto;border:0;background-color:transparent;color:var(--accent);font-weight:650;font-size:.84rem;padding:.4rem 2rem .4rem .4rem}
+.mvfilter .linkbtn{min-height:2.2rem}
+.mvtop{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+.mvcar{font-size:.82rem;font-weight:700;color:var(--sub)}
+.mvnum{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .5rem;margin:.15rem 0;font-size:.8rem;color:var(--sub);font-variant-numeric:tabular-nums}
+.mvgain{font-size:1.25rem;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.mvgain.pos{color:var(--ok)}
+.mvgain.best{color:var(--ok);background:var(--okbg);border-radius:.4rem;padding:0 .4rem;margin-left:-.1rem}
+.mvplan{padding:.7rem .9rem}
+.mvlist .t{font-size:.92rem;font-weight:600}
+.mvgo{display:flex;flex-wrap:wrap;gap:0 1rem}
+.mvgo a{display:inline-flex;align-items:center;min-height:2.4rem;font-size:.84rem}
+.morebtn{margin-bottom:.75rem}
 .todolist button{padding:.6rem .9rem}
 .editread h4{margin:.6rem 0 .2rem}
 .editread .benedit{border:1px solid var(--line);border-radius:.6rem;padding:.4rem .6rem;margin:.4rem 0}
@@ -365,3 +382,10 @@ details.more>summary{font-size:.85rem;color:var(--accent);cursor:pointer;margin-
 .pickrow .pa b{font-size:.85rem;font-variant-numeric:tabular-nums}
 .pickrow .pa small{color:var(--ok);font-weight:650}
 .pickrow:not(.on) .pt b,.pickrow:not(.on) .pa b{color:var(--sub)}
+.elist .empty .btn{display:inline-block;width:auto;background:var(--accent);color:#fff;padding:.6rem 1.4rem}
+.mvposts{padding:0 .9rem .35rem}
+.mvposts>summary{font-size:.82rem;min-height:2.2rem}
+.elist .mvposts button{display:flex;align-items:center;gap:.6rem;padding:.45rem .2rem;min-height:2.6rem;border-top:1px solid #e6ecf3}
+.mvposts button .t{flex:1;min-width:0;font-weight:500;font-size:.86rem}
+.mvposts button b{flex:0 0 auto;font-size:.82rem;color:var(--sub);font-variant-numeric:tabular-nums}
+.mvlist li:has(>.mvposts)>button{padding-bottom:.15rem}

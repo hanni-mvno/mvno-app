@@ -339,9 +339,9 @@ async function receiveChange(p, change, after) {
     modal('지금 옮길 곳을 찾을 때입니다', el('div', {},
       el('p', { text: `${l ? `${formatPhone(l.number)}${l.alias ? ` · ${l.alias}` : ''} — ` : ''}${sub.carrier || ''} ${sub.title || ''}`.trim() }),
       el('p', { text: `${ymLabel(now.untilYm)} 혜택까지 받았습니다. 그 뒤 혜택${now.lostAfter ? `(${won(now.lostAfter)}원)` : ''}은 해당 월 이득이 기준 ${won(opt.threshold)}원 미만이라 기다릴 가치가 적습니다.` }),
-      el('p', { class: 'hint', text: `권장: 지금 번호이동(늦어도 ${ymLabel(now.moveYm)} 요금이 나가기 전). 갈 곳이 없으면 대기 요금제(청구 100원 이하)를 보세요.` })), [
+      el('p', { class: 'hint', text: `권장: 지금 번호이동(늦어도 ${ymLabel(now.moveYm)} 요금이 나가기 전). 쌀먹 행사가 없으면 0원 요금제로 잠시 옮겨 두세요.` })), [
       { label: '닫기' },
-      { label: '대기 요금제 보기', cls: '', fn: () => switchHook('wait') },
+      { label: '옮길 곳 찾기', cls: '', fn: () => switchHook('events', { lineId: sub.lineId }) },
     ]);
   }
 }
@@ -374,7 +374,7 @@ function syncLineCarrier(sub) {
   return { line: ln, carrier: sub.carrier, cands: cands.length ? cands : NETWORKS.filter((n) => n.includes('알뜰폰')) };
 }
 function askNetwork({ line, carrier, cands }) {
-  modal('망 확인', `회선 통신사를 ${carrier}(으)로 바꿨습니다. 어느 망인가요? (대기 탭에서 같은 통신사·같은 망을 빼는 데 씁니다)`, [
+  modal('망 확인', `회선 통신사를 ${carrier}(으)로 바꿨습니다. 어느 망인가요? (옮길 곳에서 같은 통신사·같은 망을 빼는 데 씁니다)`, [
     { label: '나중에' },
     ...cands.map((n) => ({ label: n, cls: ' ', fn: async () => { line.network = n; await save(); refreshAll(); } })),
   ]);
@@ -776,7 +776,9 @@ let createdHook = () => {};
 /** 행사 고르기를 그만두거나 직접 입력으로 갈 때 회선 열기 */
 export function openLineById(id, manual = false) { if (!L.lines.some((l) => l.id === id)) return; openLine(id); if (manual) manualSubForm(); }
 export function switchToLines() { switchHook('lines'); }
-/** 대기 요금제 탭용: 회선마다 지금 통신사·망, 진행 중 가입의 이동 권장 달 */
+/** 옮길 곳에서 고른 회선: 가입 기록을 만들 때 이 회선이 먼저 골라져 있게 */
+export function preferLine(id) { if (L.lines.some((l) => l.id === id)) L.lineId = id; }
+/** 옮길 곳 탭용: 회선마다 지금 통신사·망, 진행 중 가입의 이동 권장 달 */
 export function linesForWait() {
   const opt = { threshold: thresholdOf(), today: todayStr() };
   return L.lines.map((l) => {
